@@ -208,8 +208,8 @@ nav>a{text-decoration:none}
 .pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
 .pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
 .pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
-.lang{margin-left:auto;border:1px solid #77736A;border-radius:3px}
-@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Сакартвело</span></a><a class="subject" href="index.html#food">Кухня и вино</a><div class="pair"><a href="vine-and-table.html" aria-current=page>Интерактивная</a><a href="cloth-and-horn.html">Книга</a></div><a class="lang" href="../vine-and-table.html" hreflang="en" lang="en">English</a></nav></template></div>
+.lang{margin-left:auto;min-width:46px;border:1px solid #77736A;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Сакартвело</span></a><a class="subject" href="index.html#food">Кухня и вино</a><div class="pair"><a href="vine-and-table.html" aria-current=page>Интерактивная</a><a href="cloth-and-horn.html">Книга</a></div><a class="lang" href="../vine-and-table.html" hreflang="en" lang="en" title="English">En</a></nav></template></div>
 <div id="root"></div>
 
 <script src="../assets/react.production.min.js"></script>
@@ -342,7 +342,7 @@ window.PERIODS = [
 {id:"p12",name:"Самтрест: план в тоннах",range:"1921–1955",tag:"Ранний СССР",wiki:"ქართული ღვინო",
  lead:"Виноградник и винодельня оказываются в разных ведомостях, и связь между ними рвётся.",
  text:["С 1924 года грузинским вином управляет «Самтрест». Виноградников больше, но виноградарь выполняет план в тоннах, а винодел не выбирает, из чего делать вино. Качеством жертвуют сознательно. В ответ люди пьют домашнее вино вместо заводского, и это считается патриотизмом.",
- "В 1930 году рачинское вино Кипиани получает имя по местности: Хванчкара. Потом чуть ли не о каждой известной марке скажут, что её любил Сталин. Документы говорят о другом: в 1943 году вино у семьи конфисковали.",
+ "В 1930 году рачинское вино Кипиани получает имя по местности: Хванчкара. Потом чуть ли не о каждой известной марке скажут, что её любил Сталин.",
  "В 1938 году Берия открывает в Москве ресторан «Арагви», и грузинская кухня попадает на стол советской верхушки. Блюдо «Арагви», баранину с баклажанами и картофелем, придумал сам Сталин. Его подавали на кунцевских ужинах, где тамадой часто бывал Берия."],
  zones:["z_khvanchkara","z_tvishi","z_atenuri","z_lagidze"],grapes:["g_aleksandrouli","g_mujuretuli","g_tsolikouri","g_chinuri"],items:["i_samtresti","i_aragvi","i_beria"]},
 
@@ -666,8 +666,8 @@ window.ZONES = [
  per:["p11","p12","p15"],grapes:["g_aleksandrouli","g_mujuretuli"],dims:"450–750 м, 903 га",src:"и",
  facts:[["Регистрация","№ 1, первая запись реестра"],["Высота","450–750 м"],["Сахар при сборе","не ниже 24 %"],["Сорта","александроули + муджуретули"]],
  text:["Склоны Лечхумского и Рачинского хребтов вдоль Риони. Гора закрывает долину от северного ветра, днём долина копит тепло, а высота даёт холодные ночи. Виноград набирает сахар, не теряет кислоту, и брожение останавливается само.",
- "Кипиани делали это вино для себя ещё в конце XIX века. В 1907 году оно получило Гран-при в Бельгии, в 1930-м его переименовали по местности. Около 1943 года вино у семьи конфисковали.",
- "Чуть ли не о каждой известной грузинской марке говорят, что её любил Сталин. Документ есть только об изъятии."]},
+ "Кипиани делали это вино для себя ещё в конце XIX века. В 1907 году оно получило Гран-при в Бельгии, в 1930-м его переименовали по местности.",
+ "Чуть ли не о каждой известной грузинской марке говорят, что её любил Сталин."]},
 
 {id:"z_tvishi",name:"Твиши",ka:"ტვიში",wiki:"ტვიში (ღვინო)",kind:"вино",reg:"rl",x:196,y:47,r:5,
  per:["p12","p15"],grapes:["g_tsolikouri"],dims:"400–600 м",src:"и",
