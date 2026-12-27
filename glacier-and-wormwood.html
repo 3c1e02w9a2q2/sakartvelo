@@ -1,0 +1,2065 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glacier and Wormwood</title>
+<meta name="description" content="The country as a staircase, from a bog below sea level to permanent snow, with sections, species, rivers and a calendar.">
+<meta name="theme-color" content="#1A1A18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CB2B26'/%3E%3Cpath d='M4 27 L15 8 L20 16 L23 12 L29 27 Z' fill='%231A1A18'/%3E%3Cpath d='M15 8 L11.5 14 L15 12.6 L17.6 12.2 Z' fill='%23F8F7F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Georgian:wght@400&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+:root{
+  --bone:#EFEDE6; --surface:#F8F7F2; --surface2:#E7E4DA; --sink:#E2DED2; --stone:#1A1A18;
+  --ink:#2E2B26; --ink2:#4E4A42; --muted:#6E6C66; --rule:#D6D2C6; --rule2:#C2BDAE;
+  --red:#CB2B26; --redink:#A8211D; --focus:#CB2B26;
+  
+  --w0:#E7EFF9; --w1:#B7D3F6; --w2:#86B6EF; --w3:#3987E5; --w4:#1C5CAB;
+  
+  --h0:#EDE7D8; --h1:#DCCDA6; --h2:#C4AC74; --h3:#A8884A; --h4:#7E6231;
+  
+  --c0:#E4E0D4; --c1:#D5DFCD; --c2:#B3C9AA; --c3:#84A87C; --c4:#4F7C52;
+  
+  --iucn-nt:#fab219; --iucn-vu:#ec835a; --iucn-en:#d03b3b; --iucn-cr:#d03b3b;
+  --ice:#8FB8CE; --water:#4E8FCB;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bone:#131311; --surface:#1C1B18; --surface2:#232120; --sink:#201F1B; --stone:#EDEAE1;
+  --ink:#DCD8CE; --ink2:#BFBAAF; --muted:#918C82; --rule:#312E28; --rule2:#433F37;
+  --red:#E2554F; --redink:#E8746D; --focus:#E2554F;
+  --w0:#1E2630; --w1:#24384F; --w2:#2B4E72; --w3:#33699C; --w4:#4E8FCB;
+  --h0:#262218; --h1:#383021; --h2:#4B3F2B; --h3:#61533A; --h4:#7C6A4B;
+  --c0:#22221C; --c1:#2B3226; --c2:#39472F; --c3:#4B613C; --c4:#5F7D4C;
+  --ice:#6E93A8; --water:#5A9AD4;
+}}
+:root[data-theme="dark"]{
+  --bone:#131311; --surface:#1C1B18; --surface2:#232120; --sink:#201F1B; --stone:#EDEAE1;
+  --ink:#DCD8CE; --ink2:#BFBAAF; --muted:#918C82; --rule:#312E28; --rule2:#433F37;
+  --red:#E2554F; --redink:#E8746D; --focus:#E2554F;
+  --w0:#1E2630; --w1:#24384F; --w2:#2B4E72; --w3:#33699C; --w4:#4E8FCB;
+  --h0:#262218; --h1:#383021; --h2:#4B3F2B; --h3:#61533A; --h4:#7C6A4B;
+  --c0:#22221C; --c1:#2B3226; --c2:#39472F; --c3:#4B613C; --c4:#5F7D4C;
+  --ice:#6E93A8; --water:#5A9AD4;
+}
+*{box-sizing:border-box}
+body{background:var(--bone);color:var(--ink);font-family:"Golos Text",system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.58;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;text-wrap:balance;color:var(--stone)}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--redink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ka{font-family:"Noto Serif Georgian",Georgia,serif}
+
+.shell{max-width:1220px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+@media (min-width:760px){.shell{padding-inline:28px}}
+.top{background:var(--stone);color:var(--bone);padding:18px 16px 16px}
+@media (min-width:760px){.top{padding:22px 28px 18px}}
+.top-in{max-width:1164px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:3px}
+.brand h1{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(24px,5.4vw,34px);
+  text-transform:uppercase;letter-spacing:.035em;line-height:1;color:var(--bone)}
+.brand .geo{font-family:"Noto Serif Georgian",serif;color:var(--red);font-size:13px}
+.brand .sub{font-size:12.5px;color:#A29D93;max-width:62ch}
+.views{display:flex;flex-wrap:wrap;border:1px solid #3B3A36;border-radius:2px;overflow:hidden;flex-shrink:0}
+.views button{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  padding:7px 12px;color:#A29D93;border-inline-end:1px solid #3B3A36}
+.views button:last-child{border-inline-end:0}
+.views button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+.axisbar{background:var(--stone);padding:0 16px 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (min-width:760px){.axisbar{padding:0 28px 8px}}
+.axisbar .lb{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#75716A}
+.axisbar .sw{display:flex;border:1px solid #3B3A36;border-radius:2px;overflow:hidden}
+.axisbar .sw button{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 11px;color:#A29D93;border-inline-end:1px solid #3B3A36}
+.axisbar .sw button:last-child{border-inline-end:0}
+.axisbar .sw button[aria-pressed="true"]{background:#3B3A36;color:#EFEDE6}
+
+.tl-wrap{background:var(--stone);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tl{display:flex;min-width:max-content;padding:0 16px 10px}
+@media (min-width:760px){.tl{padding:0 28px 10px}}
+.tl button{display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:7px 11px;
+  border-inline-end:1px solid #2E2D2A;min-width:124px;text-align:start}
+.tl button:last-child{border-inline-end:0}
+.tl .n{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#75716A}
+.tl .nm{font-family:"Oswald",sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#C9C4B9;line-height:1.15}
+.tl .rg{font-size:10px;color:#75716A;white-space:nowrap}
+.tl button[aria-current="true"]{background:var(--red)}
+.tl button[aria-current="true"] .nm,.tl button[aria-current="true"] .rg{color:#fff}
+.tl button[aria-current="true"] .n{color:rgba(255,255,255,.72)}
+
+.era{padding-block:22px 14px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:9px}
+.era .kicker{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--redink)}
+.era h2{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(26px,5.6vw,40px);text-transform:uppercase;line-height:1.03}
+.era .range{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.era .lead{font-size:16.5px;max-width:66ch;color:var(--ink2)}
+.era .body{display:grid;gap:10px;max-width:74ch;color:var(--ink2);font-size:14.5px}
+@media (min-width:900px){.era .body{display:block;columns:2;column-gap:32px;max-width:none}
+  .era .body p{break-inside:avoid;margin-bottom:10px}}
+.wer{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
+.wer b{font-weight:500;color:var(--ink2)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:20px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1.38fr) minmax(310px,.88fr);gap:26px}
+  .grid.solo{grid-template-columns:minmax(0,1fr)}
+  .grid.solo .panel{max-width:520px}}
+.stage{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{font-size:11.5px;padding:5px 10px;border:1px solid var(--rule2);background:var(--surface);color:var(--ink2);border-radius:2px}
+.chips button[aria-pressed="true"]{background:var(--stone);color:var(--bone);border-color:var(--stone)}
+
+.mapwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px}
+.mapwrap svg{display:block;width:100%;height:auto;max-width:100%}
+.map-note{font-size:10.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--ink2);align-items:center}
+.legend .lg-t{color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend i{width:13px;height:11px;flex:0 0 13px;border:1px solid var(--rule2)}
+.legend i.dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;border:0}
+
+
+.secwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px;display:flex;flex-direction:column;gap:8px}
+.svscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.secwrap svg{display:block;width:100%;min-width:620px;height:auto}
+.sechead{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.sechead b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--stone)}
+.sechead span{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted)}
+
+
+.swall{display:flex;flex-direction:column;gap:14px}
+.sgroup{display:flex;flex-direction:column;gap:7px}
+.sgroup>h4{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:5px}
+.sgroup>h4 em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10px}
+.stiles{display:grid;gap:6px;grid-template-columns:1fr}
+@media (min-width:620px){.stiles{grid-template-columns:1fr 1fr}}
+@media (min-width:1300px){.stiles{grid-template-columns:1fr 1fr 1fr}}
+.stile{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:start;
+  padding:7px 9px;border:1px solid transparent;border-radius:2px;background:var(--surface);min-width:0}
+.stile:hover,.stile:focus-visible{border-color:var(--rule2)}
+.stile[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+.stile.off{opacity:.38}
+.stile b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;line-height:1.14;
+  color:var(--stone);overflow-wrap:anywhere}
+.stile .lat{font-size:10.5px;color:var(--muted);font-style:italic;line-height:1.3}
+.stile .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:1px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:9px;padding:1px 5px;border:1px solid var(--rule2);
+  border-radius:2px;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
+.tag.end{border-color:var(--redink);color:var(--redink)}
+.tag.iu{color:#fff;border:0;padding:2px 6px}
+.tag.iu-LC{background:none;color:var(--muted);border:1px solid var(--rule2);padding:1px 5px}
+.tag.iu-NT{background:var(--iucn-nt);color:#2E2B26}
+.tag.iu-VU{background:var(--iucn-vu);color:#2E2B26}
+.tag.iu-EN{background:var(--iucn-en)}
+.tag.iu-CR{background:var(--iucn-cr)}
+.tag.iu-EX{background:var(--stone);color:var(--bone)}
+.tag.iu-DD{background:none;color:var(--muted);border:1px dashed var(--rule2);padding:1px 5px}
+.empty{font-size:13px;color:var(--muted);background:var(--surface);border:1px dashed var(--rule2);padding:12px;border-radius:2px}
+
+
+.rivlist{display:grid;gap:5px;grid-template-columns:1fr}
+@media (min-width:700px){.rivlist{grid-template-columns:1fr 1fr}}
+.riv{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:9px;align-items:center;
+  padding:6px 9px;border:1px solid transparent;border-radius:2px;text-align:start;background:var(--surface)}
+.riv:hover,.riv:focus-visible{border-color:var(--rule2)}
+.riv[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+.riv .nm{display:flex;flex-direction:column;min-width:0}
+.riv .nm b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;line-height:1.14;color:var(--stone)}
+.riv .nm span{font-size:10.5px;color:var(--muted)}
+.riv .bar{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.riv .track{width:88px;height:6px;background:var(--sink);border-radius:3px;overflow:hidden}
+.riv .track i{display:block;height:6px;border-radius:3px;background:var(--water)}
+.riv .num{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+
+.calwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px;display:flex;flex-direction:column;gap:6px;overflow-x:auto}
+.calgrid{min-width:880px;display:grid;grid-template-columns:104px repeat(12,minmax(0,1fr));gap:3px;align-items:center}
+.calgrid .mh{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);text-align:center;padding-bottom:2px}
+.calgrid .mh.on{color:var(--redink);font-weight:500}
+.calgrid .th{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);grid-column:1;padding-block:6px 2px}
+.calbar{grid-column:var(--c0)/var(--c1);height:24px;border-radius:2px;background:var(--sink);border:1px solid var(--rule2);
+  display:flex;align-items:center;padding-inline:6px;overflow:hidden;text-align:start}
+.calbar b{font-family:"Golos Text",sans-serif;font-weight:500;font-size:10.5px;color:var(--ink2);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.calbar:hover,.calbar:focus-visible{border-color:var(--stone)}
+.calbar[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.calbar[aria-pressed="true"] b{color:#fff}
+.calbar[data-th="bird"]{box-shadow:inset 3px 0 0 var(--w3)}
+.calbar[data-th="flora"]{box-shadow:inset 3px 0 0 var(--c3)}
+.calbar[data-th="mount"]{box-shadow:inset 3px 0 0 var(--ice)}
+.calbar[data-th="human"]{box-shadow:inset 3px 0 0 var(--h3)}
+.calbar[aria-pressed="true"]{box-shadow:none!important}
+.calbar.lbl{grid-column:1;background:none;border:0;padding:0}
+.calspacer{height:2px;grid-column:1/-1}
+.calmonths{display:flex;flex-wrap:wrap;gap:4px}
+.calmonths button{font-family:"JetBrains Mono",monospace;font-size:11px;padding:4px 9px;border:1px solid var(--rule2);
+  background:var(--surface);color:var(--ink2);border-radius:2px}
+.calmonths button[aria-pressed="true"]{background:var(--stone);color:var(--bone);border-color:var(--stone)}
+
+.panel{border:1px solid var(--rule);background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.panel .ptag{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel .ptag.mini{margin-bottom:3px}
+.panel h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;line-height:1.1}
+.panel .sub{font-size:13.5px;color:var(--muted)}
+.panel .hint{font-size:12.5px;color:var(--muted)}
+.redbar{width:40px;height:4px;background:var(--red)}
+.panel p{font-size:14px;color:var(--ink2)}
+.altbox{background:var(--surface2);border:1px solid var(--rule2);padding:10px 12px;display:grid;
+  grid-template-columns:1fr 1fr;gap:4px 12px;align-items:start}
+.altbox .v{font-family:"Oswald",sans-serif;font-size:24px;line-height:1.05;color:var(--stone)}
+.altbox.rng .v{font-size:15px;letter-spacing:.01em}
+.altbox .u{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted)}
+.altbox>span:last-child{text-align:end}
+.back{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--redink);
+  align-self:flex-start;border-bottom:1px solid currentColor;padding-bottom:1px}
+.minilist{display:flex;flex-wrap:wrap;gap:4px}
+.minilist button{font-size:11.5px;padding:4px 8px;border:1px solid var(--rule2);background:var(--bone);border-radius:2px;color:var(--ink2)}
+.minilist button:hover{border-color:var(--stone)}
+dl.kv{display:flex;flex-direction:column;margin:0}
+dl.kv>div{display:flex;justify-content:space-between;gap:12px;padding-block:5px;border-bottom:1px solid var(--rule);font-size:12.5px}
+dl.kv dt{color:var(--muted);flex:0 0 auto;max-width:50%}
+dl.kv dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.wlink{font-size:12px;color:var(--redink);display:inline-flex;gap:6px;align-items:baseline;align-self:flex-start;flex-wrap:wrap}
+.mark{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:var(--red);padding:2px 7px;border-radius:2px;align-self:flex-start}
+.mark.q{background:var(--muted)}
+.note{background:var(--surface2);border-inline-start:3px solid var(--red);padding:9px 11px;font-size:13px;color:var(--ink2)}
+
+.sec{padding-block:22px 0;border-top:1px solid var(--rule);margin-top:22px}
+.sec>h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;gap:9px;align-items:baseline}
+.sec>h3 em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.cards{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--rule);background:var(--surface);padding:11px 12px;display:flex;flex-direction:column;gap:4px;text-align:start}
+.card:hover,.card:focus-visible{border-color:var(--stone)}
+.card .d{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--redink)}
+.card .t{font-family:"Oswald",sans-serif;font-size:15px;text-transform:uppercase;line-height:1.15}
+.card .r{font-size:11.5px;color:var(--muted)}
+.card[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+
+footer.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);max-width:78ch}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+:host{border-bottom:1px solid #45423B}
+nav{display:flex;align-items:center;gap:8px 18px;min-height:52px}
+nav>a{text-decoration:none}
+.home{display:flex;align-items:center;gap:10px;min-height:44px;font:500 19px/1 Oswald,sans-serif}
+.home svg{flex:none}
+.subject{padding-block:12px;color:#CFCABD}
+.home:hover,.subject:hover{text-decoration:underline;text-underline-offset:5px}
+.pair{display:flex;border:1px solid #77736A;border-radius:3px}
+.pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
+.pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
+.pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
+.lang{margin-left:auto;border:1px solid #77736A;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Sakartvelo"><a class="home" href="index.html" aria-label="Sakartvelo"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Sakartvelo</span></a><a class="subject" href="index.html#nature">Nature</a><a class="lang" href="ru/glacier-and-wormwood.html" hreflang="ru" lang="ru">Русский</a></nav></template></div>
+<div id="root"></div>
+
+<script src="assets/react.production.min.js"></script>
+<script src="assets/react-dom.production.min.js"></script>
+<script>
+if (typeof React === "undefined" || typeof ReactDOM === "undefined") {
+  document.getElementById("root").innerHTML =
+    '<div style="padding:28px;max-width:60ch;line-height:1.6">'
+    + '<b>The page did not load: your browser did not get one of the site files.</b><br>'
+    + 'Reload the page. If that does not help, come back later.</div>';
+}
+</script>
+<script>
+
+window.GEO = {
+  viewBox: "0 0 400 232",
+
+  
+  phys: [
+    { id:"kolkh",  pts:"32,54 104,68 152,86 184,100 150,112 96,120 58,106 60,78" },
+    { id:"kolkhf", pts:"104,68 176,64 230,58 224,78 198,94 184,100 152,86" },
+    { id:"guradj", pts:"58,106 96,120 100,142 76,154 44,148" },
+    { id:"bkw",    pts:"32,54 58,18 118,26 186,18 240,16 230,58 176,64 104,68" },
+    { id:"bke",    pts:"240,16 296,24 344,52 338,80 290,74 244,86 230,58" },
+    { id:"likhi",  pts:"230,58 244,86 214,116 196,106 198,94 224,78" },
+    { id:"kartli", pts:"244,86 290,74 296,120 268,126 250,128 214,116" },
+    { id:"alaz",   pts:"290,74 338,80 348,114 304,134 268,126 296,120" },
+    { id:"iori",   pts:"268,126 304,134 318,156 280,162 250,150 250,128" },
+    { id:"shirak", pts:"304,134 348,114 352,142 314,166 280,162 318,156" },
+    { id:"kvemo",  pts:"214,116 250,128 250,150 248,170 196,180 172,166 178,140" },
+    { id:"javakh", pts:"120,142 178,140 172,166 104,172" },
+    { id:"adjtri", pts:"96,120 150,112 184,100 196,106 214,116 178,140 120,142 100,142" }
+  ],
+
+  
+  adm: [
+    { id:"ab", pts:"32,54 58,18 118,26 106,70 60,78" },
+    { id:"sz", pts:"106,70 118,26 186,18 176,64 120,84" },
+    { id:"rl", pts:"176,64 186,18 240,16 232,58" },
+    { id:"mm", pts:"232,58 240,16 296,24 288,74 244,86" },
+    { id:"gu", pts:"60,78 106,70 120,84 100,112 58,106" },
+    { id:"im", pts:"120,84 176,64 232,58 244,86 176,122 124,116" },
+    { id:"sk", pts:"244,86 288,74 296,120 236,126 176,122" },
+    { id:"aj", pts:"58,106 100,112 92,150 44,148" },
+    { id:"sj", pts:"92,150 100,112 124,116 176,122 170,166 104,172" },
+    { id:"kk", pts:"170,166 176,122 236,126 248,170 196,180" },
+    { id:"ke", pts:"236,126 296,120 288,74 296,24 344,52 352,112 312,166 248,170" }
+  ],
+
+  
+  sea:  "0,44 32,54 60,78 58,106 44,148 40,196 0,180",
+  out: [
+    { id:"n",  pts:"0,0 400,0 400,50 344,52 296,24 240,16 186,18 118,26 58,18 32,54 0,44" },
+    { id:"e",  pts:"344,52 400,50 400,200 314,166 352,142 352,112" },
+    { id:"s",  pts:"40,196 44,148 76,154 104,172 172,166 196,180 248,170 314,166 400,200 400,232 0,232 0,180" }
+  ],
+
+  
+  ridge: "M26,40 C96,14 210,12 300,26 C336,32 356,44 372,56",
+  likhiLine: "M232,54 L244,88 L214,120 L196,106",
+  seaLabel: { x:20, y:104, text:"BLACK SEA" },
+  city: { x:239, y:129, r:4.2, label:"TBILISI" }
+};
+
+</script>
+<script>
+
+window.PHYS = [
+{id:"kolkh",name:"Colchis Lowland",ka:"კოლხეთის დაბლობი",wiki:"კოლხეთის დაბლობი",
+ prec:1500,hmid:100,hrange:"0–150 m",precNote:"~1,500 mm",
+ prof:"A triangle: its base lies on the seashore, and its tip is at Zestaponi. The average height is 100–150 m, and in places the land is below sea level.",
+ text:["The Rioni, Enguri, Khobi, Supsa and Chorokhi built up this lowland over the last hundred thousand years and more. There is no other like it in the country: a humid subtropical climate, bogs, and land that keeps sinking.",
+ "The main local rarity is the percolation bog. Its water does not stand still, it seeps slowly through a cushion of sphagnum moss. In Ispani, Imnati, Churia and Nabada the peat is 4–12 m thick. It took 4,000–6,000 years to build up, and its bottom lies below sea level."],
+ facts:[["Rainfall","~1,500 mm"],["Heights","0–150 m"],["Peat","4–12 m"],["Protected","28,940 ha, Kolkheti National Park"]]},
+
+{id:"kolkhf",name:"Colchis foothills and karst",ka:"იმერეთის დაბლობი",wiki:"იმერეთის დაბლობი",
+ prec:1400,hmid:400,hrange:"150–600 m",precNote:"1,360 mm in Kutaisi",
+ prof:"A forest of chestnut, hornbeam and oak with evergreen undergrowth. The main karst belt of the country, a belt of caves in limestone, is here too: Askhi, Migaria, Tskaltubo.",
+ text:["You will not find this name in textbooks: Georgian geographers divide this strip into the Odishi-Guria, Imereti and Kobuleti lowlands. For nature it is one step between the bog and the mountain.",
+ "The limestone here is more than a hundred million years old. Water washed long level galleries with underground rivers through it: Prometheus, Sataplia, Tsutskhvati. There are no deep shafts here."],
+ facts:[["Rainfall","1,360 mm (Kutaisi)"],["Heights","150–600 m"],["Rocks","Lower Cretaceous limestone"]]},
+
+{id:"guradj",name:"Guria-Adjara coastal slope",ka:"მესხეთის ქედი",wiki:"მესხეთის ქედი",
+ prec:2500,hmid:900,hrange:"0–2,850 m",precNote:"2,435 mm in Batumi, 4,520 mm on Mtirala",
+ prof:"The wall of the country that faces the wind. Damp air from the sea runs into the Meskheti Range and falls as rain.",
+ text:["Mount Mtirala gets about 4,500 mm of rain and snow a year. It is the wettest place in the Caucasus, and the name of the mountain fits it: “the weeping one.”",
+ "The belts change fast. Up to 1,200 m there is broadleaf forest, from 1,200 to 1,800 m conifers, and alpine meadows begin above them. About 14% of the Meskheti Range is protected.",
+ "In autumn more than a million birds of prey fly over this slope. The place is called the “Batumi bottleneck.”"],
+ facts:[["Rainfall","2,435–4,520 mm"],["Highest point","Mepistskaro, 2,850 m"],["Length of the range","150 km"],["Protected","~14%"]]},
+
+{id:"bkw",name:"Greater Caucasus, west",ka:"კავკასიონი",wiki:"კავკასიონი",
+ prec:1600,hmid:2200,hrange:"500–5,203 m",precNote:"1,200–2,000 mm",
+ prof:"Svaneti, Racha, Abkhazia. Here you find every belt, from Colchic forest to eternal snow, and almost all the glaciers of the country.",
+ text:["The glaciers stretch from the source of the Bzyb to the Mamisoni Pass. The basin of the Enguri alone holds 42% of Georgia’s glaciers, and almost 63% of their area.",
+ "The cave record of the planet is here too, the Arabika Massif. Its limestone slopes gently to the sea and goes below the water level. From the plateau to the place where the underground water reaches the sea, the drop is more than two kilometers. That is why the caves are so deep."],
+ facts:[["Rainfall","1,200–2,000 mm"],["Highest point","Shkhara, 5,203 m"],["Snow line","2,800–2,900 m"],["Share of the glaciers","Enguri basin, 63% of the area"]]},
+
+{id:"bke",name:"Greater Caucasus, east",ka:"კავკასიონი",wiki:"კავკასიონი",
+ prec:800,hmid:2000,hrange:"400–4,493 m",precNote:"600–900 mm",
+ prof:"Khevi, Khevsureti, Tusheti. The heights are the same as in the west, but it is three times drier here, and the landscape is different.",
+ text:["Instead of dark conifer taiga there are open woods of pine and birch. The snow line is 700–800 m higher, and there are almost no glaciers. The east also lost the most ice: 67% of its area in a century, against 34% in the central part.",
+ "Tusheti has the last untouched home of the bezoar goat in Georgia. Here too, in 2021, a camera trap took a picture of a Persian leopard again."],
+ facts:[["Rainfall","600–900 mm"],["Highest point","Tebulosmta, 4,493 m"],["Snow line","up to 3,600 m"],["Ice loss 1911→2014","−67%"]]},
+
+{id:"likhi",name:"Likhi Range",ka:"ლიხის ქედი",wiki:"ლიხის ქედი",
+ prec:1100,hmid:1200,hrange:"600–2,470 m",precNote:"transition zone",
+ prof:"The key to this whole page. The range runs from north to south, and it alone connects the Greater and the Lesser Caucasus. It divides the country twice: its rivers into those of the Black Sea and those of the Caspian, its climate into wet and dry.",
+ text:["West of the range 1,000–2,000 mm of rain and snow fall a year, east of it 400–800 mm. The whole difference fits into a hundred kilometers.",
+ "Damp air from the Black Sea falls as rain on the western slopes of the Likhi and Meskheti ranges. Eastern Georgia stays in the rain shadow. That is why the east has a different forest, a higher snow line and another order of belts. You can see it on the cross-section of the country.",
+ "The highest point of the range, Ribisi, rises to 2,470 m. The Surami Pass is only 949 m high, and the railroad and the highway go through it."],
+ facts:[["Highest point","Ribisi, 2,470 m"],["Surami Pass","949 m"],["West of the range","1,000–2,000 mm"],["East of the range","400–800 mm"]]},
+
+{id:"kartli",name:"Shida Kartli Plain",ka:"შიდა ქართლის ვაკე",wiki:"შიდა ქართლის ვაკე",
+ prec:560,hmid:600,hrange:"473–800 m",precNote:"563–800 mm",
+ prof:"A plain between the wet west and the dry east. Colchic plants do not grow here any more, but the main orchards of the country do.",
+ text:["The lowest place is by Kaspi, at 473 m: the Ksani flows into the Kura there. Most of the rain falls in May and June.",
+ "The farther from the Likhi Range, the drier and warmer it gets. The average temperature of the year rises from west to east, from 9 to 12 °C."],
+ facts:[["Rainfall","563–800 mm"],["Lowest point","473 m (Kaspi)"],["Average temperature","9 → 12.2 °C from west to east"]]},
+
+{id:"alaz",name:"Alazani Valley",ka:"ალაზნის ვაკე",wiki:"ალაზნის ვაკე",
+ prec:750,hmid:450,hrange:"200–800 m",precNote:"755 mm in Telavi",
+ prof:"It is clearly wetter here than on the Iori Plateau next door. The Greater Caucasus collects rain and snow and gives them to the valley through its rivers.",
+ text:["The Alazani begins at 2,995 m and after 391 km flows into the Mingachevir Reservoir, already at 78 m. The river has a sharp temper: in winter it almost dries up, in spring it floods.",
+ "On the left bank stand tugai, floodplain forests of wingnut and oak. In Georgia this is one of the most vulnerable types of forest."],
+ facts:[["Rainfall","755 mm (Telavi)"],["Alazani","391 km"],["Source → mouth","2,995 m → 78 m"],["Basin","11,455 km²"]]},
+
+{id:"iori",name:"Iori Plateau",ka:"ივრის ზეგანი",wiki:"ივრის ზეგანი",
+ prec:450,hmid:550,hrange:"200–900 m",precNote:"less than 400 mm in the Iori valley",
+ prof:"The land between the Kura and the Alazani, cut through by the Iori. A dry climate, black soils, steppe and semidesert.",
+ text:["This is the best place to see what too many sheep do to a steppe. In 2019, 750 ha were surveyed in the Iori valley, and not one untouched plot was found. Nothing grew on 11% of the area.",
+ "Rain and snow now bring less than 400 mm a year, and the drought lasts 72 days instead of the former 54. The flocks walk 3–4 km a day to the river and trample the woods along its banks."],
+ facts:[["Rainfall","< 400 mm in the Iori valley"],["Heights","200–900 m"],["Soils","mostly black soils"],["Damaged pastures","11% of the land is dead"]]},
+
+{id:"shirak",name:"Shiraki steppe and Vashlovani",ka:"შირაქის ვაკე",wiki:"შირაქის ვაკე",
+ prec:490,hmid:550,hrange:"90–700 m",precNote:"490 mm",
+ prof:"A wide trough filled with young deposits: 35 by 15 km, 500–700 m high. The granary of the country and its winter pasture.",
+ text:["January averages −3.8 °C, July +22.8 °C. The average for the year is about 10 °C. The year brings 490 mm of rain and snow, and no year is like the next.",
+ "From September to April more than 400,000 sheep graze on the 57,000 ha of Shiraki. Farther south, in Vashlovani, the semidesert begins. Pistachio and juniper grow there, water has cut the clay into the “Sharp Walls,” and the mud volcanoes of Takhti-Tepa bubble."],
+ facts:[["Rainfall","490 mm"],["Size","~35 × 15 km"],["Sheep in winter","> 400,000 on 57,000 ha"],["Takhti-Tepa","620 m, natural monument of 9.7 ha"]]},
+
+{id:"kvemo",name:"Kvemo Kartli Plain",ka:"ქვემო ქართლის მხარე",wiki:"ქვემო ქართლის მხარე",
+ prec:500,hmid:550,hrange:"300–900 m",precNote:"~500 mm",
+ prof:"A dry plain along the Kura and the Khrami. There are salt lakes here and pieces of steppe that have survived.",
+ text:["Two of the oldest large hydroelectric stations of the country stand on the Khrami River. Upstream lies the Dashbashi Canyon, 7 km long and about 300 m deep. The other canyons on this map are cut in limestone, and this one in a volcanic plateau.",
+ "Lake Jandari lies on the border with Azerbaijan: 10.6 km² at a height of 291 m."],
+ facts:[["Rainfall","~500 mm"],["Dashbashi","~7 km, ~300 m deep"],["Jandari","10.6 km², 291 m"]]},
+
+{id:"javakh",name:"Javakheti Plateau",ka:"ჯავახეთის ზეგანი",wiki:"ჯავახეთის ზეგანი",
+ prec:565,hmid:2050,hrange:"1,500–3,301 m",precNote:"565 mm in Akhalkalaki",
+ prof:"A volcanic plateau, most of it above 2,000 m. There is almost no forest here: it is too high, the winter is harsh, and the soils are volcanic.",
+ text:["Akhalkalaki, at 1,700 m, gets 565 mm of rain and snow. For such a height that is little, so there is mountain steppe here instead of forest and meadows.",
+ "The highest point of the plateau, the extinct volcano Didi Abuli, rises to 3,301 m. Six of the eight largest lakes of the country lie here: Paravani, Kartsakhi, Tabatskuri, Khanchali, Madatapa, Sagamo. In autumn about 39,000 waterfowl pass through them."],
+ facts:[["Rainfall","565 mm (Akhalkalaki, 1,700 m)"],["Didi Abuli","3,301 m"],["Of the eight largest lakes","6"],["Waterfowl in a season","~39,000"]]},
+
+{id:"adjtri",name:"Adjara-Trialeti Range",ka:"თრიალეთის ქედი",wiki:"თრიალეთის ქედი",
+ prec:1200,hmid:1600,hrange:"600–2,850 m",precNote:"less and less from west to east",
+ prof:"Two ranges of one mountain system: Meskheti in the west, Trialeti in the east. In miniature they show how the Likhi Range divides the climate.",
+ text:["The Trialeti Range is 144 km long and up to 30 km wide. Its highest point, Shaviklde, rises to 2,850 m. The range is built of ancient volcanic rocks, and in the west young lavas covered them.",
+ "In the west fir, spruce and pine grow together with beech and oak. In the center and the east only oak, beech and hornbeam remain. The mountains are one, the forests are two, and water divides them.",
+ "The Borjomi gorge is here too, with its mineral springs and the ancient Sosnowsky’s pine. Twenty disputed kilometers of the Baku–Tbilisi–Ceyhan oil pipeline went through it."],
+ facts:[["Trialeti Range","144 km, Shaviklde 2,850 m"],["Meskheti Range","150 km, Mepistskaro 2,850 m"],["Rocks","ancient volcanic rocks"]]}
+];
+
+window.ADM = [
+{id:"ab",name:"Abkhazia",ka:"აფხაზეთი",wiki:"აფხაზეთი",
+ prof:"The deepest caves of the planet under Arabika, the Bzyb Range, the Pitsunda pine, Lake Ritsa. Almost all the data comes from Soviet times or from expeditions."},
+{id:"sz",name:"Samegrelo-Zemo Svaneti",ka:"სამეგრელოს და ზემო სვანეთის მხარე",wiki:"სამეგრელოს და ზემო სვანეთის მხარე",
+ prof:"From a Colchic bog at sea level to Shkhara, 5,203 m. The largest glaciers of the country and its highest dam are here."},
+{id:"rl",name:"Racha-Lechkhumi",ka:"რაჭა",wiki:"რაჭა",
+ prof:"Nordmann fir cones are gathered here. The Buba glacier, the Shovi mudflow of 2023 and the center of the 1991 earthquake are here too."},
+{id:"mm",name:"Mtskheta-Mtianeti",ka:"მცხეთა-მთიანეთი",wiki:"მცხეთა-მთიანეთი",
+ prof:"Kazbek, the Devdoraki glacier with its collapses, the Zhinvali Reservoir and Pshav-Khevsureti National Park."},
+{id:"gu",name:"Guria",ka:"გურია",wiki:"გურია",
+ prof:"Grigoleti and Imnati: two of the seven areas that UNESCO protects. Peat bogs, alder woods, dunes 2–3 m high."},
+{id:"im",name:"Imereti",ka:"იმერეთი",wiki:"იმერეთი",
+ prof:"The capital of caves: Prometheus, Sataplia with its dinosaur tracks, and the Martvili and Okatse canyons nearby. The ancient zelkova grows in the Ajameti reserve."},
+{id:"sk",name:"Shida Kartli",ka:"შიდა ქართლი",wiki:"შიდა ქართლი",
+ prof:"The flattest and mildest part of the country: a plain of orchards between the foothills of the Greater Caucasus and the Trialeti Range."},
+{id:"aj",name:"Adjara",ka:"აჭარა",wiki:"აჭარა",
+ prof:"Rainy Mtirala, the flight of birds of prey over Batumi, the Colchic cyclamen. From here the box tree moth spread across the country."},
+{id:"sj",name:"Samtskhe-Javakheti",ka:"სამცხე-ჯავახეთი",wiki:"სამცხე-ჯავახეთი",
+ prof:"Borjomi-Kharagauli National Park and a volcanic plateau with lakes. More than 14% of the region is protected."},
+{id:"kk",name:"Kvemo Kartli",ka:"ქვემო ქართლის მხარე",wiki:"ქვემო ქართლის მხარე",
+ prof:"The Dashbashi Canyon in a volcanic plateau, Lake Jandari, Algeti National Park. Spruce and fir go no farther east than this park."},
+{id:"ke",name:"Kakheti",ka:"კახეთი",wiki:"კახეთი",
+ prof:"The whole east at once: Lagodekhi, the yew grove of Batsara, Tusheti, the Shiraki steppe, Vashlovani with its hyena and its leopard tracks."}
+];
+
+</script>
+<script>
+
+window.BELTS = [
+{id:"sea",name:"Sea, lagoon and dune",ka:"შავი ზღვა",wiki:"შავი ზღვა",tag:"0 m",
+ w:"0 m",e:null,bw:[-40,4],be:null,
+ lead:"The country begins not with zero but with a minus: part of Colchis lies below sea level.",
+ text:["Paliastomi was once a bay of the sea. It is a lake of 18 km², about three meters deep, and a narrow channel connects it with the sea. Its water stands some thirty centimeters below sea level. The ridge of dunes along the shore is only 2–3 m high, but it holds all the bogs behind it.",
+ "The Black Sea warms the coast all winter and keeps frost out of the lowland. That is why a forest that froze to death in Europe in the ice age has lived here to our day.",
+ "Everything the country throws into its rivers ends up in the sea. The Black Sea has about twice as much litter as the Mediterranean. On some Georgian beaches up to 95% of it is plastic."],
+ facts:[["Paliastomi","18.2 km², 3.2 m deep"],["Lake level","≈ −0.3 m"],["Ridge of dunes","2–3 m"],["Plastic in beach litter","up to 95%"]]},
+
+{id:"wet",name:"Bog and alder wood",ka:"კოლხეთის ჭაობები",wiki:"კოლხეთის ტროპიკული ტყეები და ჭაობები",tag:"0–100 m",
+ w:"0–100 m",e:null,bw:[4,100],be:null,
+ lead:"The only place in the world where the water in a bog does not stand still but flows through peat.",
+ text:["Such a bog is called a percolation bog, and it has been found nowhere but in Colchis. The cushion of sphagnum moss works like a sponge: water seeps through it and slowly moves sideways. The peat grows upward, in a gentle dome. In Ispani, Imnati, Churia and Nabada it is 4–12 m thick and took 4,000–6,000 years to build up.",
+ "The tree of this belt, the bearded alder, grows right in the water. On July 26, 2021, these forests and bogs were put on the UNESCO list. “Colchic Rainforests and Wetlands” became the first natural site of Georgia on it.",
+ "This is also the belt that people destroyed most stubbornly. From the late 1920s Colchis was drained “from Anaklia to Kobuleti” for tea, mandarins and lemons. Nobody knows how many hectares were lost: we did not find a figure. About 29,000 ha are protected today."],
+ facts:[["Peat","4–12 m, 4,000–6,000 years old"],["UNESCO site","31,253 ha, 7 areas, 2021"],["Ramsar Convention","33,710 ha, 1997"],["Drained","we did not find a figure"]]},
+
+{id:"semi",name:"Semidesert and clay cliffs",ka:"ნახევრადუდაბნო",wiki:"ვაშლოვანის ეროვნული პარკი",tag:"90–600 m · east",
+ w:null,e:"150–600 m",bw:null,be:[0,400],
+ lead:"In the west there is a bog at this height. In the east there are wormwood and saltwort.",
+ text:["The semidesert of Eldari and Vashlovani is the driest belt of the country. Wormwood and saltwort grow here, and water has cut the clay into cliffs called the “Sharp Walls.” Less than 500 mm of rain falls, and no year is like the next.",
+ "The mud volcanoes of Takhti-Tepa work here too. They cover 9.7 ha at a height of 620 m. The largest crater is 3.5–4 m across, and mud, oil and gas come out of it.",
+ "The neighbors in this belt are special: the Levant viper, the striped hyena, the cinereous vulture. In the winter of 2003, after half a century away, the Persian leopard came back here too."],
+ facts:[["Rainfall","< 500 mm"],["Takhti-Tepa","620 m, 9.7 ha"],["Vashlovani National Park","25,114 ha, 2007"],["Reptiles in the park","25 species"]]},
+
+{id:"step",name:"Steppe and dry open woodland",ka:"სტეპი",wiki:"შირაქის ვაკე",tag:"300–800 m · east",
+ w:null,e:"300–800 m",bw:null,be:[400,600],
+ lead:"Beardgrass, pistachio, juniper, and four hundred thousand sheep on top.",
+ text:["The main grass of the steppe is called beardgrass. In the dry open woodland pistachio and juniper join it. This same steppe feeds the country with bread, and in winter it feeds the sheep.",
+ "Since 1990 the number of sheep in Georgia has fallen by 40%, but the pastures suffer more. After the breakup of the USSR the shepherds lost their winter pastures by the Caspian. Now all the flocks spend the winter in Kakheti.",
+ "In Lagodekhi there are from 2.2 to 37.9 sheep per hectare. In Vashlovani 20% of the pastures are destroyed. The forecast for Dedoplistskaro by 2100 is 3 °C warmer and 14% drier. Edible grasses there will give way to saltwort, which sheep do not eat."],
+ facts:[["Pastures in all","1,796,000 ha"],["Shiraki","57,000 ha, > 400,000 sheep"],["Season","September to April"],["Sheep 1990 → 2017","1.62 million → 0.91 million"]]},
+
+{id:"broad",name:"Broadleaf forest",ka:"ფართოფოთლოვანი ტყე",wiki:"ფართოფოთლოვანი ტყე",tag:"0–1,200 m",
+ w:"0–1,000 m",e:"600–1,200 m",bw:[100,600],be:[600,1200],
+ lead:"You know Colchis by its evergreen undergrowth beneath a forest that sheds its leaves. The forests of East Asia are built the same way.",
+ text:["At the top are chestnut, oak, hornbeam, beech and wingnut. Below are rhododendron, cherry laurel, holly, box tree, butcher’s broom, and an ivy whose leaf grows up to 25 cm long. All of them are relicts: the remains of a forest that covered Western Eurasia before the ice ages.",
+ "The likeness to East Asia has been measured. The forests of Adjara and of the Japanese island of Yakushima match by 0.83 out of 1 on the Morisita–Horn index.",
+ "In the east this belt begins 600 m higher. Georgian oak and hornbeam grow there, and there is no evergreen undergrowth."],
+ facts:[["Likeness to Yakushima","index 0.83"],["Vascular plant species in Colchis","2,903"],["Local species on limestone","~70%"],["Forest cover of the country","~40%, ~3 million ha"]]},
+
+{id:"beech",name:"Beech and fir belt",ka:"აღმოსავლური წიფელი",wiki:"აღმოსავლური წიფელი",tag:"600–1,900 m",
+ w:"600–1,300 m",e:"1,200–1,900 m",bw:[600,1300],be:[1200,1900],
+ lead:"Beech and fir grow side by side here. The main forest export of the country comes from here too.",
+ text:["The Nordmann fir grows where more than 1,000 mm of rain and snow fall a year. Its record is 85 m: it is the tallest tree in Europe.",
+ "Every year Europe puts up 75 million Christmas trees, and about 45 million of them are Nordmann firs. Their seeds are gathered in Racha, in the villages around Ambrolauri. In September a picker climbs 40 m up on a rope. In less than an hour he takes about 40 kg of cones from a tree. The usual pay is 21 cents a pound, or 46 cents a kilogram. Pickers die regularly, but nobody counts the dead.",
+ "The largest yew grove in the world, Batsara, is in this belt too. It covers 270 ha, and its trees are more than 30 m tall and from 500 to 2,000 years old."],
+ facts:[["Record for a fir","85 m, the tallest tree in Europe"],["Christmas trees from Nordmann fir","~45 million of 75 million a year"],["Cones in a year","~10 tons → ~1 ton of seeds"],["Yew grove of Batsara","270 ha, trees 500–2,000 years old"]]},
+
+{id:"dark",name:"Dark conifer taiga",ka:"აღმოსავლეთის ნაძვი",wiki:"აღმოსავლეთის ნაძვი",tag:"1,300–1,900 m · west",
+ w:"1,300–1,900 m",e:null,bw:[1300,1900],be:null,
+ lead:"A rain taiga of Nordmann fir and Oriental spruce. The east does not have this belt at all.",
+ text:["This is the best place to see how the Likhi Range divides the country. At the same height in eastern Georgia stand sparse pines and birches, dry, bright, with grass underfoot.",
+ "Spruce and fir got farthest east in Algeti National Park. Beyond it there are none, however high you climb.",
+ "The Mariamjvari reserve was created in 1935 for another tree, the ancient Sosnowsky’s pine."],
+ facts:[["Belt","1,300–1,900 m, west"],["In the east","open woods of pine and birch"],["Algeti","no spruce or fir farther east"],["Mariamjvari","1935, 18.41 km²"]]},
+
+{id:"sub",name:"Subalpine crooked forest",ka:"სუბალპური სარტყელი",wiki:"დეკა (მცენარე)",tag:"1,900–2,500 m",
+ w:"1,900–2,500 m",e:"1,900–2,500 m",bw:[1900,2500],be:[1900,2500],
+ lead:"The upper edge of the forest is not a line but a band of crooked trunks and solid rhododendron.",
+ text:["Here beech and birch creep along the ground, and higher up the thickets of Caucasian rhododendron close in, “dekiani” in Georgian. The Caucasian grouse lives in them, and it lives nowhere else in the world.",
+ "In spring the males court almost without a sound. They jump in silence, turn over in the air and show the white underside of the wing. The common black grouse “mutters” at this time. Here there is silence.",
+ "Sources put the upper edge of the forest anywhere between 1,800 and 2,400 m, and all of them are right. The edge moves up and down. It depends on which way the slope faces, how damp it is, and for how many centuries cattle have grazed there."],
+ facts:[["Edge of the forest","~1,900 m, range 1,800–2,400"],["Caucasian grouse","30,203–63,034 birds (2010)"],["Summer grazing","May to October"],["Tusheti","70,000 ha of alpine meadows"]]},
+
+{id:"alp",name:"Alpine meadow",ka:"ალპური მდელო",wiki:"კავკასიური შურთხი",tag:"2,500–3,100 m",
+ w:"2,500–3,100 m",e:"2,500–3,000 m",bw:[2500,3100],be:[2500,3000],
+ lead:"Both Caucasian turs, wild mountain goats, live here, and nobody has managed to draw a border between them.",
+ text:["The western and the eastern tur live at heights from 800 to 4,000 m, usually around 3,000 m. Near Elbrus there is an intermediate form. Zoologists say plainly that the western limit of the eastern tur is unclear: the lands of the two species overlap. The river that is said to divide them does not exist.",
+ "There are about 35,000 eastern turs, intermediate ones included, and only 3,000–4,000 western ones. The western turs have about 4,500 km² left.",
+ "The Caucasian snowcock lives at 2,000–4,000 m and hardly flies, it only glides down the slope. That is why it has stayed locked in its mountains."],
+ facts:[["Eastern tur","~35,000 animals"],["Western tur","3,000–4,000, endangered"],["Chamois in Georgia","~3,000 animals"],["Snowcock","nests at 2,600–3,500 m"]]},
+
+{id:"niv",name:"The snow line and above",ka:"საქართველოს მყინვარები",wiki:"საქართველოს მყინვარები",tag:"above 3,000 m",
+ w:"3,100–3,600 m and above",e:"3,000–3,500 m and above",bw:[3100,5400],be:[3000,5400],
+ lead:"In the west the snow stays from 2,800–2,900 m up, and in the far east only from 3,600 m.",
+ text:["It is one country, but in the west eternal snow lies 700–800 m lower. The west gets its moisture from the sea, and it does not reach the east.",
+ "The glaciers have been counted more than once, and the numbers are hard to compare: the images kept getting sharper. In 1911 there were 515 glaciers with an area of 613.6 km². In 1960 there were 786 on 563.7 km², and in 2014, 637 on 355.8 km². In 2025 the count was 873 glaciers, but only 313.5 km² of ice was left. The large ones break up into small ones.",
+ "From 1911 to 2014 the area of the glaciers shrank by 42%. Before 1960, 8% was lost, and after that another 37% of what remained. From 2020 to 2025 the ice lost 1.83% of its area a year. It has never melted faster in all the time of observation."],
+ facts:[["Snow line","2,800–2,900 m in the west → 3,600 m in the east"],["Glaciers in 1911","515 glaciers, 613.6 km²"],["Glaciers in 2025","873 glaciers, 313.5 km²"],["1911 → 2014","−42.0 ± 2.0%"],["2020 → 2025","−1.83% a year, a record"]]}
+];
+
+</script>
+<script>
+
+window.ERAS = [
+{id:"t1",name:"A pocket without winter",range:"15–3 million years ago",tag:"Refuge",wiki:"კოლხეთის ტროპიკული ტყეები და ჭაობები",
+ lead:"Mountains close Colchis off on three sides. It is open only to the west, toward a warm sea.",
+ text:["In the north stands the Greater Caucasus, up to five kilometers high. In the south are the Lesser Caucasus and the Meskheti Range, in the east the Likhi Range. There is one way out, to the west.",
+ "Damp air from the sea runs into the mountains and falls as rain: 1,500–2,500 mm a year on average, in places more than 4,000 mm. In winter the sea warms the lowland, and the ranges keep out the cold from the north and east.",
+ "By UNESCO’s estimate, life in this refuge has not been broken off for 10–15 million years. Scientists call such places refugia. The forests of Colchis and the Hyrcanian forests in Talysh are the last pieces of the ancient forest of Western Eurasia."],
+ facts:[["Unbroken for","10–15 million years"],["Rainfall","1,500–2,500 mm, in places > 4,000"],["Least rain for Colchic plants","at least 1,500 mm"],["Average temperature of the lowlands","~13 °C"]]},
+
+{id:"t2",name:"The forest that shrank and came back",range:"115,000–12,000 years ago",tag:"Ice ages",wiki:"კავკასიონი",
+ lead:"Even in the coldest times the glaciers did not come down into the lowland. The forest did not die out, it shrank into patches.",
+ text:["In Europe the mountains run from west to east, and the plants had no way to retreat south. Colchis is open to a warm sea, and here there was somewhere to retreat.",
+ "Climate models promise a mild winter for all of Colchis, but the finds are more modest. In the last ice age the forest held on in a small patch by the southeastern shore, where Georgia and Turkey meet today. In the Western Caucasus scientists suppose three large refuges and several small ones in river valleys.",
+ "That is why the Caucasus has 2,810 endemics: species and subspecies of plants that grow nowhere else. It is a quarter of all the local flora and 17 whole genera. There is no other such place in the temperate belt of the Northern Hemisphere."],
+ facts:[["Endemics of the Caucasus","2,810"],["Endemic genera","17"],["Share of endemics","~¼ of the flora"],["Forest refuges in the Western Caucasus","3 large and small ones in valleys"]]},
+
+{id:"t3",name:"The first clearing",range:"6th millennium BC to 3rd century AD",tag:"Neolithic and antiquity",wiki:"გაუტყეურება",
+ lead:"From their first steps people moved the borders of the belts: they cleared the forest and let their herds onto the meadows above it.",
+ text:["Herders use the mountain as a ladder: winter at the bottom, summer at the top. Even today the way from Shiraki to Tusheti is about 200 km long and goes over the Abano Pass, at a height of 3,000 m.",
+ "Since then nature alone has not drawn the upper edge of the forest. Where herds grazed for centuries, the forest ends lower than the climate allows. That is why sources give now 1,800, now 2,400 m.",
+ "The first written record of nature here tells of a poisoning: Greeks ate too much rhododendron honey. It happened in Pontus, next door, but the plant is the same."],
+ facts:[["Route of the drive","~200 km"],["Abano Pass","~2,900–3,000 m"],["Summer grazing","May to October"],["Winter grazing","September to April"]]},
+
+{id:"t4",name:"The forest as material",range:"4th to 19th century",tag:"Middle Ages",wiki:"საქართველოს ტყეები",
+ lead:"Wood went into fuel, fortresses, ships and props for the vine. Nobody kept count.",
+ text:["Forest was cut for building, for burning lime for churches, for smelting metal and for firewood. How much was cut is unknown: measuring began only in the 20th century.",
+ "There is a trace on the map. The yew grove of Batsara, the zelkova forest of Ajameti and the pines of Mariamjvari survived. They were hard to get to, or the owner forbade cutting.",
+ "Palm Sunday in Georgian is called Bzoba, from the word “bza,” box tree. Branches were cut every spring. Eight hundred years later this would turn into trouble."],
+ facts:[["Forest cover today","~40% of the territory"],["Natural forest","> 90%"],["Ajameti","4,723 ha of oak woods, oaks > 250 years old"],["Batsara","yews 500–2,000 years old"]]},
+
+{id:"t5",name:"Science comes to the mountains",range:"1860–1917",tag:"Inventory",wiki:"ლევან მარუაშვილი",
+ lead:"For the first time the mountains were described, measured and protected.",
+ text:["In 1868 Freshfield, Moore and Tucker were the first to climb Kazbek. In 1887 Freshfield climbed Tetnuldi, and in 1888 Almer and Cockin took Shkhara and North Ushba. On July 26, 1903, the expedition of Rickmers took South Ushba. This climb is still considered the hardest in the Caucasus.",
+ "In 1909 Alexander Kruber began to study the Arabika Massif. World depth records would come from here later.",
+ "From 1889 Ludwik Młokosiewicz asked for the forest at Lagodekhi to be protected. The reserve, the first in the Caucasus, was created in 1912, three years after his death. Today it covers 24,451 ha and rises from 590 to 3,500 m.",
+ "In 1911 the glaciers were counted for the first time: there were 515 of them, with 613.6 km² of ice. All the melting is measured from this figure."],
+ facts:[["Lagodekhi","1912, the first reserve in the Caucasus"],["Inventory of 1911","515 glaciers, 613.6 km²"],["Arabika","work since 1909"],["South Ushba","July 26, 1903"]]},
+
+{id:"t6",name:"The Soviet remaking",range:"1920s to 1980s",tag:"Remaking",wiki:"კოლხეთის დაბლობი",
+ lead:"Bogs were drained, rivers dammed, malaria wiped out, reserves created. All of it at the same time and by the same hands.",
+ text:["In the 1920s about 30% of the people of Georgia had malaria. Colchis was drained for two purposes: to end malaria and to grow Soviet tea, mandarins and lemons. The Rioni canal was dug, and straight streets were laid out in Poti. Eucalyptus trees were planted, because they drink water like pumps.",
+ "Malaria has an exact score: tropical malaria was beaten in 1953, quartan in 1960, tertian in 1970. Nobody kept a score for the bogs.",
+ "Hydroelectric stations were built one after another at the same time: ZAHES (1927), Khrami I (1947), Gumati (1956–1958), Lajanuri (1960), Vartsikhe (1970s–1980s), Enguri (1978–1987), Zhinvali (1985). After Vartsikhe the sturgeons had only the lower 100 km of the Rioni left.",
+ "Reserves were created in the same years. Borjomi opened in 1929, and Vashlovani, Ajameti, Mariamjvari and Sataplia in 1935. The Tbilisi reserve appeared in 1973, and Kazbegi in 1976."],
+ facts:[["Malaria in the 1920s","~30% of the people"],["Enguri Dam","271.5 m, 1,300 MW"],["Open to sturgeons on the Rioni","only the lower 100 km"],["Reserves created in 1935","Vashlovani, Ajameti, Mariamjvari, Sataplia"]]},
+
+{id:"t7",name:"Firewood and collapse",range:"1987–2003",tag:"Fault line",wiki:"რაჭის მიწისძვრა",
+ lead:"Three disasters in a row. And when the electricity ended, the country went back to firewood.",
+ text:["January 1987, Svaneti. After forty-six days of snowfall 330 avalanches came down from January 9 to 31. They killed 105 people. The village of Zhamushi was buried whole, and in places the snow was 16 m deep. More than 2,000 houses were damaged, and about 8,500 people were resettled.",
+ "On April 29, 1991, an earthquake of magnitude 7 struck Racha. It killed 270 people, damaged 700 villages and destroyed 46,000 houses. A landslide covered the village of Khokheti and for a time closed the valley with a wall a hundred meters high.",
+ "On April 25, 2002, a quake of about magnitude 5 shook Tbilisi. Mostly old low houses of brick and stone suffered, and reinforced concrete was hardly touched.",
+ "All this time the forest went into stoves. It can give 300,000–400,000 m³ of firewood a year without harm to itself. In 2018, 1.4 million m³ were burned, and about 75% of it was not recorded anywhere."],
+ facts:[["Avalanches of 1987","330 avalanches, 105 dead"],["Racha earthquake","magnitude 7.0, 270 dead"],["How much the forest can give","300,000–400,000 m³ a year"],["How much was burned in 2018","1.4 million m³"]]},
+
+{id:"t8",name:"Inventory, losses and status",range:"2004–2026",tag:"Now",wiki:"საქართველოს დაცული ტერიტორიები",
+ lead:"The country gains world titles and loses its box trees, ice and sturgeons at the same time.",
+ text:["Titles. In 2004 people went deeper than two kilometers underground for the first time in history, in the Krubera-Voronya cave. On July 26, 2021, the Colchic forests and bogs were put on the UNESCO list. On January 23, 2025, the World Health Organization declared Georgia free of malaria, the forty-sixth country in the world.",
+ "Losses. The box tree moth came with Italian seedlings to the Olympic building site in Sochi. In 2014 it reached Georgia, and in two years it covered the whole west of the country. In Abkhazia it ate 99.9% of the box trees. On May 17, 2014, an avalanche of ice and rock came off the Devdoraki glacier and killed nine people. On August 3, 2023, a mudflow covered Shovi and killed 32 people.",
+ "Disputes. From 2016 about two hundred century-old trees were brought to the park in Shekvetili. For this, roads and piers were built, a river bed was widened and railroad tracks were taken apart. The contractor was fined about 570 dollars. In 2020–2021 the “Guardians of the Rioni” stood in a tent camp for more than two hundred days against the Namakhvani hydroelectric station. The project was canceled, but the country lost the arbitration.",
+ "The count goes on. In 2025 the glaciers were counted again: 313.5 km² were left, and they are melting faster than ever."],
+ facts:[["UNESCO","July 26, 2021, 31,253 ha"],["Malaria","declared free on January 23, 2025"],["The moth in Georgia","since 2014, the whole country in 2 years"],["Trees in Shekvetili","~200 since 2016"]]}
+];
+
+</script>
+<script>
+
+window.PLACES = [
+
+{id:"p_shkhara",name:"Shkhara",ka:"შხარა",wiki:"შხარა",kind:"peak",x:182,y:24,alt:5203,b:"niv",ph:"bkw",t:["t2","t5","t8"],
+ text:["The highest point of Georgia. Sources give 5,193, or 5,201, or 5,203 m. The ten meters of difference have lasted for decades and bother nobody.",
+ "The north wall rises for a kilometer and a half. Almer, Cockin and Roth were the first to reach the top, in 1888. The Enguri flows from here too."],
+ facts:[["Height","5,203 m (disputed: 5,193–5,203)"],["First ascent","1888"],["North wall","1,500 m"],["Prominence","1,357 m"]]},
+{id:"p_jangi",name:"Jangi-Tau",ka:"ჯანღა",wiki:"ჯანღა",kind:"peak",x:188,y:22,alt:5085,b:"niv",ph:"bkw",t:["t5"],
+ text:["Three peaks: the main one 5,085 m, the western 5,059 m, the eastern 5,034 m. The mountain is part of the Bezengi Wall, the highest and longest section of the Greater Caucasus."],
+ facts:[["Main peak","5,085 m"],["Western","5,059 m"],["Eastern","5,034 m"]]},
+{id:"p_kazbek",name:"Kazbek (Mkinvartsveri)",ka:"მყინვარწვერი",wiki:"მყინვარწვერი",kind:"peak",x:292,y:32,alt:5054,b:"niv",ph:"bke",t:["t5","t8"],
+ text:["A sleeping volcano with two peaks. It last erupted around 750 BC.",
+ "In 2019 its height was measured by GPS: 5,053.927 m, to within five millimeters. We usually know our own height less well.",
+ "At a height of 4,000 m hides the cave hermitage of Betlemi. Freshfield, Moore and Tucker were the first to climb the mountain, in 1868. A local man, Iosif Buzurtanov, may have done it eighty years before them."],
+ facts:[["Height","5,054 m (GPS 2019: 5,053.927 ± 0.005)"],["Last eruption","~750 BC"],["Betlemi","hermitage at ~4,000 m"],["Prominence","2,353 m"]]},
+{id:"p_ushba",name:"Ushba",ka:"უშბა",wiki:"უშბა",kind:"peak",x:168,y:32,alt:4710,b:"niv",ph:"bkw",t:["t5"],
+ text:["It is called the “Matterhorn of the Caucasus.” Cockin and Almer took the northern peak in 1888, and the expedition of Rickmers took the southern one on July 26, 1903.",
+ "South Ushba is still called the hardest climb in the Caucasus."],
+ facts:[["South","4,710 m"],["North","4,690 m"],["South climbed","July 26, 1903"]]},
+{id:"p_tetnuldi",name:"Tetnuldi",ka:"თეთნულდი",wiki:"თეთნულდი",kind:"peak",x:176,y:28,alt:4858,b:"niv",ph:"bkw",t:["t5"],
+ text:["Above 3,000 m the mountain lies under ice, and its main glacier is called Adishi. Freshfield was the first to climb it, in 1887."],
+ facts:[["Height","4,858 m"],["Ice","above 3,000 m"],["Main glacier","Adishi"]]},
+{id:"p_tebulo",name:"Tebulosmta",ka:"თებულოსმთა",wiki:"თებულოსმთა",kind:"peak",x:320,y:46,alt:4493,b:"niv",ph:"bke",t:["t8"],
+ text:["The highest point of Tusheti and of the whole eastern Caucasus in Georgia. The mountain is almost 4,500 m high, but it has hardly any glaciers: in the east snow stays only above 3,600 m."],
+ facts:[["Height","4,493 m"],["Snow line here","~3,600 m"]]},
+{id:"p_abuli",name:"Didi Abuli",ka:"დიდი აბული",wiki:"დიდი აბული",kind:"volcano",x:140,y:152,alt:3301,b:"alp",ph:"javakh",t:["t2","t8"],
+ text:["An extinct volcano, the highest point of the Javakheti Plateau and of all southern Georgia.",
+ "A chain of volcanoes, the Abul-Samsari Range, runs around it from north to south."],
+ facts:[["Height","3,301 m"],["Prominence","1,314 m"],["Type","extinct volcano"]]},
+{id:"p_ribisi",name:"Ribisi and the Surami Pass",ka:"ლიხის ქედი",wiki:"ლიხის ქედი",kind:"peak",x:228,y:74,alt:2470,b:"sub",ph:"likhi",t:["t1","t6"],
+ text:["The highest point of the Likhi Range rises to 2,470 m, but the pass matters more. The Surami Pass is only 949 m high, and the railroad with its tunnel and the Zestaponi–Khashuri highway go through it.",
+ "A solid wall with one low passage: that made the range both the border of the climate and the main gate between west and east."],
+ facts:[["Ribisi","2,470 m"],["Surami Pass","949 m"],["Rikoti Pass","~996 m"],["Divide","Black Sea ↔ Caspian Sea"]]},
+{id:"p_mepiskaro",name:"Mepistskaro",ka:"მესხეთის ქედი",wiki:"მესხეთის ქედი",kind:"peak",x:80,y:130,alt:2850,b:"alp",ph:"guradj",t:["t1","t3"],
+ text:["The highest point of the Meskheti Range, the very wall against which the clouds of the Black Sea break. The range is 150 km long, and about 14% of its area is protected."],
+ facts:[["Height","2,850 m"],["Length of the range","150 km"],["Protected","~14%"]]},
+{id:"p_shavikde",name:"Shaviklde",ka:"თრიალეთის ქედი",wiki:"თრიალეთის ქედი",kind:"peak",x:168,y:132,alt:2850,b:"alp",ph:"adjtri",t:["t1","t3"],
+ text:["The highest point of the Trialeti Range, the same height as Mepistskaro in the west. But fir and spruce grow there, and oak and hornbeam grow here. It is all about water."],
+ facts:[["Height","2,850 m"],["Length of the range","144 km"],["Rocks","ancient volcanic rocks"]]},
+
+
+{id:"p_lekhziri",name:"Lekhziri glacier",ka:"ლეხზირი",wiki:"ლეხზირი",kind:"glacier",x:172,y:32,alt:1950,b:"niv",ph:"bkw",t:["t2","t5","t8"],
+ text:["The longest glacier in Georgia: 11.5 km, with an area of 33.4 km². Its tongue comes down to 1,950 m, below the upper edge of the forest.",
+ "It is made of three: Northern, Eastern and Western Lekhziri. Rock covers the ice like armor, and it melts more slowly than its neighbors."],
+ facts:[["Length","11.4–11.5 km"],["Area","33.4 km²"],["End of the tongue","1,950 m"]]},
+{id:"p_tsaneri",name:"Tsaneri glacier",ka:"ცანერი",wiki:"",kind:"glacier",x:180,y:26,alt:2600,b:"niv",ph:"bkw",t:["t2","t5","t8"],
+ text:["In 1887 the glacier, together with neighboring Nageba, covered about 49 km², in 1960, 28 km². By 2014 it had split in two: the southern part is 12.6 km² and the northern 11.5 km².",
+ "It is like this all over the country: large glaciers break up, so there are more and more glaciers and less and less ice."],
+ facts:[["1887","~48.9 km²"],["1960","~28.3 km²"],["2014","split: 12.6 + 11.5 km²"]]},
+{id:"p_devdoraki",name:"Devdoraki glacier",ka:"დევდარაკი",wiki:"დევდარაკი",kind:"glacier",x:294,y:38,alt:2300,b:"niv",ph:"bke",t:["t5","t8"],
+ mark:"clarified",
+ text:["The best-known glacier of the country, and its collapses made it famous. It is 5.5 km long and 7.13 km² in area, and its tongue ends at 2,300 m.",
+ "On May 17, 2014, an avalanche of ice and rock, from 2 to 5 million m³, came down the valleys of the Amilishka and the Kabakhi. It killed nine people. The avalanche destroyed the Transcaucasian gas pipeline, the Dariali hydroelectric station and the Georgian Military Road. A sharp bend at the Dariali Gorge stopped it.",
+ "Researchers insist that it was an avalanche and that the glacier itself did not move. From 1776 to 1876 there were at least six such collapses. The largest, on June 18, 1776, blocked the Terek for three days.",
+ "English Wikipedia gives another date, August 20, 2014, and seven dead. The avalanche was probably confused with a later mudflow in August. We trust the scientific paper: May 17, nine people."],
+ facts:[["Length","5.5 km"],["Area","7.13 km²"],["Collapse","May 17, 2014, 9 dead"],["Volume that broke off","2–5 million m³"],["Collapses in 1776–1876","at least six"]]},
+{id:"p_shovi",name:"Shovi and the Buba glacier",ka:"შოვის ტრაგედია",wiki:"შოვის ტრაგედია",kind:"event",x:206,y:34,alt:1520,b:"beech",ph:"bkw",t:["t8"],
+ text:["On August 3, 2023, at about four in the afternoon, a cliff by the Buba glacier collapsed: from 0.5 to 1 million m³ of rock. It hit the Tbilisa glacier at a height of 3,850 m, and a mudflow of water, mud and rock went down.",
+ "The resort of Shovi went under several meters of mud. It killed 32 people, one is missing, and more than two hundred were taken out.",
+ "Later it turned out that people could have been warned about two hours before."],
+ facts:[["Date","August 3, 2023, ~16:00"],["Volume of the collapse","0.5–1 million m³"],["Dead","32 + 1 missing"],["Possible warning time","~2 hours"]]},
+{id:"p_zhamushi",name:"Avalanches of Svaneti, 1987",ka:"ზვავი",wiki:"ზვავი",kind:"event",x:160,y:38,alt:1400,b:"beech",ph:"bkw",t:["t7"],
+ text:["The snow fell for forty-six days. From January 9 to 31, 1987, 330 avalanches came down.",
+ "They killed 105 people, 26 of them in the village of Zhamushi, which was buried whole. Chuberi, Ushguli, Mulakhi, Kala and Khaishi suffered. In places the snow was 16 m deep.",
+ "The avalanches damaged more than 2,000 houses. About 8,500 people were resettled. The damage was estimated at 300 million dollars."],
+ facts:[["Avalanches","330 in 22 days"],["Dead","105"],["Snow","up to 16 m"],["Resettled","~8,500 people"]]},
+
+
+{id:"p_krubera",name:"Krubera-Voronya",ka:"კრუბერის გამოქვაბული",wiki:"კრუბერის გამოქვაბული",kind:"cave",x:52,y:44,alt:2256,b:"alp",ph:"bkw",t:["t5","t6","t7","t8"],
+ text:["It is 2,224 m deep, and its passages are 16 km long. The main entrance is in the Ortobalagan valley at a height of 2,256 m. There are six entrances in all, and all of them are above the edge of the forest.",
+ "Georgian cavers discovered the cave in 1960, and from 1980 the Ukrainian Speleological Association explored it. In 2001 they reached 1,710 m, and the cave became the deepest in the world. In 2004 people passed two kilometers for the first time: 2,080 m. In 2007 Gennady Samokhin dived into the flooded passages and reached 2,191 m. In 2012 the depth grew to 2,197 m.",
+ "The limestone of Arabika slopes gently to the Black Sea and goes below its level. Water enters it on the plateau and comes out by the sea. The drop between the entrance and the exit is the record itself."],
+ facts:[["Depth","2,224 m"],["Length","16.058 km"],["Entrance","2,256 m"],["The 2,000 m mark","2004, first in the world"]]},
+{id:"p_veryovkina",name:"Veryovkina",ka:"ვერიოვკინის მღვიმე",wiki:"ვერიოვკინის მღვიმე",kind:"cave",x:57,y:40,alt:2285,b:"alp",ph:"bkw",t:["t7","t8"],
+ text:["It is 2,209 m deep, and its passages are 17.5 km long. Cavers from Krasnoyarsk found it in 1968, and in 1982 the Moscow club Perovo discovered it again. In 1986 it was named in memory of Alexander Veryovkin.",
+ "After 2015 the cave grew deeper fast. In February 2017 explorers passed 1,832 m, in August already 2,204 m, and in August 2024, 2,209 m.",
+ "From 2018 to 2024 it was considered the deepest in the world, and after new measurements Krubera is ahead again. The two deepest caves of the planet lie in one massif, and the first place has changed hands several times."],
+ facts:[["Depth","2,209 m"],["Length","17.5 km"],["Named","1986, after A. Veryovkin"],["First place","changed hands several times"]]},
+{id:"p_arabika",name:"Arabika Massif",ka:"არაბიკის მასივი",wiki:"არაბიკის მასივი",kind:"cave",x:62,y:38,alt:2656,b:"alp",ph:"bkw",t:["t2","t5"],
+ text:["Part of the Gagra Range, 13 km long, with the highest point at 2,656 m. Alexander Kruber began to study it in 1909.",
+ "The three deepest caves of the world are here, and by the latest lists, four. There is no other such place on the planet.",
+ "Rocks with caves and hollows, called karst, cover 12,454 km², almost 18% of Georgia. Limestone itself makes up 10.2%. More than fifteen hundred caves are known."],
+ facts:[["Karst in Georgia","12,454 km², 17.9% of the country"],["Of this, limestone","7,120 km², 10.2% of the country"],["Known caves","> 1,500"],["Work began","1909, A. Kruber"]]},
+{id:"p_snezhnaya",name:"Snezhnaya and the Bzyb Massif",ka:"ბზიფის მასივი",wiki:"ბზიფის მასივი",kind:"cave",x:78,y:40,alt:1970,b:"sub",ph:"bkw",t:["t8"],
+ text:["The Bzyb Range is about 50 km long, and its highest point, Khimsa, rises to 3,032 m. Water has eaten through all the limestone here: pits, shafts, caves.",
+ "Snezhnaya is connected with the caves Mezhennogo and Illyuziya. In the former Soviet Union it is considered the hardest to get through, and by depth it is among the ten deepest in the world."],
+ facts:[["Khimsa","3,032 m"],["Length of the range","~50 km"],["Snezhnaya","among the ten deepest in the world"]]},
+{id:"p_afon",name:"New Athos Cave",ka:"ახალი ათონის მღვიმე",wiki:"ახალი ათონის მღვიმე",kind:"cave",x:70,y:54,alt:220,b:"broad",ph:"bkw",t:["t4","t6"],
+ text:["It is 1,900 m long and 183 m deep, with nine large halls. Local people called it the “Bottomless Pit.”",
+ "In 1961 four people went down into it: Zurab Tatashidze, Arsen Okrojanashvili, Boris Gergedava and Givi Smyr. Tourists have been let in since 1975, and the cave’s own underground railroad carries them."],
+ facts:[["Length","1,900 m"],["Depth","183 m"],["Halls","9"],["Opened","1961, for tourists since 1975"]]},
+{id:"p_prometheus",name:"Prometheus Cave",ka:"პრომეთეს მღვიმე",wiki:"პრომეთეს მღვიმე",kind:"cave",x:144,y:78,alt:120,b:"broad",ph:"kolkhf",t:["t7","t8"],
+ text:["Jumber Jishkariani’s group discovered the cave in the early 1980s. It has about 11 km of passages and 22 halls, and six are open to visitors. The underground river has been traced for 30 km.",
+ "The cave was prepared for tourists in 1985–1989, closed in 1990, and opened again on May 26, 2011. The route is 1,800 m long and runs at a depth of about 80 m.",
+ "On Arabika the caves go down, and here they go along: the drop is small."],
+ facts:[["Length","~11 km"],["Halls","22, open to visitors: 6"],["Route","1,800 m at a depth of ~80 m"],["Opened again","May 26, 2011"]]},
+{id:"p_sataplia",name:"Sataplia and the dinosaur tracks",ka:"სათაფლიის კარსტული მღვიმეები",wiki:"სათაფლიის დინოზავრების ნაკვალევი",kind:"cave",x:150,y:82,alt:420,b:"broad",ph:"kolkhf",t:["t4","t5","t6"],
+ text:["An extinct volcano 7 km from Kutaisi. The naturalist and teacher Petre Chabukiani found the tracks in 1933. Leo Gabunia studied them in 1949, and two years later he described a new genus of dinosaurs, Satapliasaurus.",
+ "There are 163 tracks here in two layers of limestone. In the lower layer some thirty dinosaurs of three species left 150 tracks, and in the upper one relatives of Iguanodon walked. The tracks are more than a hundred million years old.",
+ "Sataplia means “place of honey.”"],
+ facts:[["Tracks","163 in two layers"],["In the lower layer","150 tracks, ~30 animals"],["Found","1933, P. Chabukiani"],["Genus described","Sathapliasaurus, 1951"]]},
+{id:"p_martvili",name:"Martvili Canyon",ka:"მარტვილის კანიონი",wiki:"მარტვილის კანიონი",kind:"canyon",x:130,y:76,alt:120,b:"broad",ph:"kolkhf",t:["t8"],
+ text:["It is 2,400 m long, 5–7 m wide and 50–70 m deep. The Abasha River cut the canyon through the limestone of the Askhi Massif. Dinosaur tracks and fossils of the Cretaceous period were found in its walls.",
+ "The Dadiani princes used to bathe here, and their stone staircase of thirty steps has survived. Since October 2010 the canyon has been a natural monument.",
+ "The official site gives other figures: 1,400 m long and 25–30 m deep. They belong to the neighboring Balda Canyon."],
+ facts:[["Length","2,400 m"],["Depth","50–70 m"],["River","Abasha"],["Status","natural monument, 2010"]]},
+{id:"p_okatse",name:"Okatse Canyon",ka:"ოკაცეს კანიონი",wiki:"ოკაცეს კანიონი",kind:"canyon",x:136,y:76,alt:520,b:"broad",ph:"kolkhf",t:["t8"],
+ text:["Paths have been laid along two kilometers out of fourteen. The canyon is 3–6 m wide, in places up to 20 m, and from 20 to 100 m deep.",
+ "A river cut the canyon, and water from caves feeds the river, which is a rare combination. A path 780 m long hangs over the cliff, and 989 steps lead down. The Kinchkha waterfall is nearby."],
+ facts:[["Open to visitors","2 km out of 14"],["Depth","20–100 m"],["Hanging path","780 m"],["Status","natural monument, 2007"]]},
+{id:"p_dashbashi",name:"Dashbashi Canyon",ka:"წალკის კანიონი",wiki:"წალკის კანიონი",kind:"canyon",x:196,y:158,alt:1300,b:"broad",ph:"kvemo",t:["t8"],
+ text:["Seven kilometers long, about 300 m deep, with the Khrami at the bottom. The other canyons on this map are cut in limestone, and this one in a volcanic plateau.",
+ "A natural monument since 2013. In 2022 the “Diamond Bridge” was built over the canyon: 240 m long, 280 m above the bottom."],
+ facts:[["Length","~7 km"],["Average depth","300 m"],["Rock","volcanic plateau, not limestone"],["Bridge","2022, 240 m long, 280 m above the bottom"]]},
+
+
+{id:"p_ritsa",name:"Lake Ritsa",ka:"რიწა",wiki:"რიწა",kind:"lake",x:80,y:44,alt:950,b:"beech",ph:"bkw",t:["t2","t6"],
+ text:["The lake was born when a landslide blocked the valley. Its area is about 1.5 km². Sources argue about the depth and the height: 101 or 116 m deep, 884 or 950 m above sea level.",
+ "Six rivers flow into it, the main one is the Lashipse, and one flows out, the Iupshara."],
+ facts:[["Area","~1.5 km²"],["Depth","101 or 116 m, sources differ"],["Height","884 or 950 m, sources differ"],["Type","a landslide blocked the valley"]]},
+{id:"p_paravani",name:"Lake Paravani",ka:"ფარავანი",wiki:"ფარავანი",kind:"lake",x:134,y:156,alt:2073,b:"alp",ph:"javakh",t:["t3","t8"],
+ text:["The largest lake in Georgia: 37.5 km², and only 3.3 m deep. It lies on the volcanic Javakheti Plateau.",
+ "In winter the ice grows to 47–73 cm. The water leaves by the Paravani River into the Kura and on to the Caspian."],
+ facts:[["Area","37.5 km², the largest"],["Depth","3.3 m"],["Height","2,073 m"],["Winter ice","47–73 cm"]]},
+{id:"p_tabatskuri",name:"Lake Tabatskuri",ka:"ტაბაწყური",wiki:"ტაბაწყური",kind:"lake",x:154,y:148,alt:1991,b:"alp",ph:"javakh",t:["t8"],
+ text:["The deepest of the large lakes of the plateau: up to 40 m, with an area of 14 km². It holds 221 million m³ of water.",
+ "The last velvet scoters of the Caucasus, large black ducks, nest here."],
+ facts:[["Area","14.2 km²"],["Depth","up to 40.2 m"],["Height","1,991 m"],["Velvet scoter","last nests in the Caucasus"]]},
+{id:"p_khanchali",name:"Lake Khanchali",ka:"ხანჩალის ტბა",wiki:"ხანჩალის ტბა",kind:"lake",x:124,y:160,alt:1928,b:"alp",ph:"javakh",t:["t3","t8"],
+ text:["A saucer of a lake: 13 km², and 70 cm deep, and it keeps getting shallower. Of the six lakes of Javakheti where birds are counted, it has the most species.",
+ "Birds are counted every two weeks from the second half of August to early December. In a season about 39,000 waterfowl pass over the plateau."],
+ facts:[["Area","13.3 km²"],["Depth","0.7 m"],["Height","1,928 m"],["Waterfowl in a season (6 lakes)","~39,000"]]},
+{id:"p_paliastomi",name:"Lake Paliastomi",ka:"პალიასტომი",wiki:"პალიასტომი",kind:"lake",x:64,y:94,alt:0,b:"sea",ph:"kolkh",t:["t6","t8"],
+ text:["A lagoon, once a bay of the sea, inside Kolkheti National Park. It has an area of 18 km² and an average depth of about three meters. The water stands some thirty centimeters below sea level, and a narrow channel connects the lake with the sea.",
+ "The water is slightly salty: it holds as much salt as the sea lets in."],
+ facts:[["Area","18.2 km²"],["Depth","3.2 m on average, up to 6 m"],["Level","≈ −0.3 m"],["Type","lagoon"]]},
+{id:"p_jandari",name:"Lake Jandari",ka:"ჯანდარის ტბა",wiki:"ჯანდარის ტბა",kind:"lake",x:232,y:164,alt:291,b:"step",ph:"kvemo",t:["t8"],
+ text:["A lake on the border with Azerbaijan: 10.6 km², 7 m deep. One of the few large bodies of water in the dry southeast."],
+ facts:[["Area","10.6 km²"],["Depth","7.2 m"],["Height","291 m"]]},
+{id:"p_bazaleti",name:"Lake Bazaleti",ka:"ბაზალეთის ტბა",wiki:"ბაზალეთის ტბა",kind:"lake",x:252,y:98,alt:878,b:"broad",ph:"kartli",t:["t8"],
+ mark:"clarified",
+ text:["A small lake whose water goes underground. The handbook gives its depth twice, and differently: 30 m and 7 m."],
+ facts:[["Area","1.22 km²"],["Depth","7 or 30 m, sources differ"],["Height","878 m"]]},
+{id:"p_abudelauri",name:"Abudelauri Lakes",ka:"აბუდელაურის ტბა",wiki:"აბუდელაურის ტბა",kind:"lake",x:274,y:48,alt:2650,b:"alp",ph:"bke",t:["t2","t8"],
+ text:["Three lakes under Mount Chaukhi in Khevsureti: green, blue and white. A glacier piled up a wall of stones, and water gathered behind it. The color depends on the depth and on the rock dust that the glacier left in the water."],
+ facts:[["Lakes","3"],["Type","behind a wall of glacial stones"],["Height","~2,650 m"]]},
+
+
+{id:"p_enguri",name:"Enguri hydroelectric station",ka:"ენგურის ჰიდროელექტროსადგური",wiki:"ენგურის ჰიდროელექტროსადგური",kind:"dam",x:146,y:62,alt:510,b:"broad",ph:"bkw",t:["t6","t7"],
+ text:["The dam is 271.5 m high. Among concrete arch dams it is the fifth highest in the world: China built the four higher ones in the 21st century. The station has a capacity of 1,300 MW and makes about 4.3 TWh a year.",
+ "Construction began in 1961. Part of the station started in 1978, and all of it in 1987. The cascade consists of the dam itself and four stations. Under an agreement of 1992, Abkhazia gets 40% of the power and the rest of Georgia gets 60%. The conflict line divides the station, but the turbines turn.",
+ "The Enguri basin holds 42% of the country’s glaciers and almost 63% of their area. The dam runs on ice, and the ice is running out."],
+ facts:[["Height of the dam","271.5 m, fifth among arch dams"],["Capacity","1,300 MW"],["Started","1978 in part, 1987 in full"],["Division of the power","40% / 60% since 1992"]]},
+{id:"p_zhinvali",name:"Zhinvali Reservoir",ka:"ჟინვალის წყალსაცავი",wiki:"ჟინვალის წყალსაცავი",kind:"dam",x:256,y:74,alt:810,b:"broad",ph:"bke",t:["t6"],
+ text:["The dam is 102 m high, the capacity is 130 MW, and it holds 520 million m³ of water. The station started in 1985, and the reservoir was filled in 1986.",
+ "The water matters more than the electricity: a drinking water main 36.7 km long runs from here to Tbilisi. The fortress of Ananuri still stands on the shore."],
+ facts:[["Height","102 m"],["Capacity","130 MW"],["Volume","0.52 km³"],["Water main to Tbilisi","36.7 km"]]},
+{id:"p_zages",name:"ZAHES",ka:"ზემო ავჭალის ჰიდროელექტროსადგური",wiki:"ზემო ავჭალის ჰიდროელექტროსადგური",kind:"dam",x:243,y:118,alt:430,b:"broad",ph:"kartli",t:["t6"],
+ text:["The Zemo Avchala hydroelectric station of 1927, the firstborn of Soviet power in Transcaucasia. Its low dam stands on the Kura near Mtskheta, where the Aragvi flows into it. The capacity is 38.6 MW.",
+ "The reservoir holds 12 million m³ and takes up 11 km of the river bed. The history of Georgian hydropower begins with this station."],
+ facts:[["Started","1927"],["Capacity","38.6 MW"],["River bed in use","11 km"],["Reservoir","12.0 million m³"]]},
+{id:"p_vartsikhe",name:"Vartsikhe cascade",ka:"ვარციხის ჰიდროელექტროსადგურების კასკადი",wiki:"ვარციხის ჰიდროელექტროსადგურების კასკადი",kind:"dam",x:134,y:92,alt:70,b:"broad",ph:"kolkh",t:["t6","t7","t8"],
+ mark:"clarified",
+ text:["Several stations on the Rioni below Kutaisi. They started either in 1970 or in the 1970s and 1980s. The capacity is given as 184 or 256 MW.",
+ "But the results are known exactly: the sturgeons have only the lower 100 km of the Rioni left. There are six species of sturgeon in the river. One has died out, and the others are on the edge.",
+ "Litter gathers here too: about four pieces per square meter, eight times the European limit."],
+ facts:[["Started","1970 or the 1970s–1980s (disputed)"],["Capacity","184 or 256 MW (disputed)"],["Open to sturgeons","only the lower 100 km of the Rioni"],["Litter","~4 pieces/m², the limit is 0.5"]]},
+{id:"p_khudoni",name:"Khudoni, unfinished",ka:"ხუდონჰესი",wiki:"",kind:"dam",x:152,y:56,alt:650,b:"broad",ph:"bkw",t:["t6","t7","t8"],
+ text:["By the design the dam on the Enguri was to rise to 200.5 m and give 700 MW. The place chosen for it was in Upper Svaneti, which UNESCO has protected since 1996.",
+ "Construction began in 1979 and was abandoned in 1989. In 2005 there was an attempt to revive the project, but it did not move. About 2,000 people would have to be resettled, and the plan for this was never published.",
+ "In March 2018 the Lalkhor, the traditional Svan council, met in Mestia. All seventeen communities of Upper Svaneti came, and they spoke out against some fifty hydropower projects in their mountains."],
+ facts:[["Planned height","200.5 m"],["Capacity","700 MW"],["Construction","1979 → stopped in 1989"],["To be resettled","~2,000 people"]]},
+{id:"p_namakhvani",name:"Namakhvani, canceled",ka:"ნამახვანის ჰიდროელექტროსადგური",wiki:"ნამახვანის ჰიდროელექტროსადგური",kind:"dam",x:170,y:80,alt:220,b:"broad",ph:"kolkhf",t:["t8"],
+ text:["Two hydroelectric stations on the Rioni north of Kutaisi. The Turkish company ENKA was putting 800 million dollars into them. The stations were to cover about 20% of the country’s peak demand.",
+ "In autumn 2020 the “Guardians of the Rioni” set up a tent camp in the gorge and stayed for more than two hundred days. They spoke of poorly studied effects on nature, of earthquakes, and of a contract that tied the country’s hands.",
+ "In June 2021 the sides sat down to talks with the EU as mediator and did not agree. On September 22 ENKA ended the contract. Later the company won the arbitration, and Georgia was ordered to pay about 383 million dollars."],
+ facts:[["Planned capacity","333 + 100 MW (data differ)"],["Protest","> 200 days, 2020–2021"],["Contract ended","September 22, 2021"],["Arbitration","~$383 million from Georgia"]]},
+{id:"p_shuakhevi",name:"Shuakhevi hydroelectric station",ka:"შუახევის ჰიდროელექტროსადგური",wiki:"",kind:"dam",x:84,y:136,alt:520,b:"broad",ph:"guradj",t:["t8"],
+ text:["The station started in April 2021. The capacity is 185 MW, the tunnels are 32.7 km long, and the price was 417 million dollars.",
+ "Water is taken from the Adjaristskali, the Skhalta and the Chirukhistskali and led to the turbines through tunnels. In the rivers themselves 10% of the water remains. The dams are low: Skhalta 22 m, Didachara 39 m."],
+ facts:[["Started","April 2021"],["Capacity","185 MW"],["Tunnels","32.7 km"],["Left in the rivers","10% of the water"]]},
+{id:"p_khrami",name:"Khrami I and the Tsalka Reservoir",ka:"ხრამის ჰიდროელექტროსადგური",wiki:"ხრამი",kind:"dam",x:200,y:154,alt:1450,b:"beech",ph:"kvemo",t:["t6"],
+ text:["Construction began in 1938, and the station started at the end of 1947. Khrami II joined it in 1963. The Tsalka Reservoir holds the water for both.",
+ "The Dashbashi Canyon lies on the same river, below the reservoir. A natural monument and a station of the 1940s fit into 60 km of the Khrami."],
+ facts:[["Khrami I","construction from 1938, started in 1947"],["Khrami II","1963"],["River","Khrami (Ktsia), 220 km"]]},
+
+
+{id:"p_lagodekhi",name:"Lagodekhi",ka:"ლაგოდეხის ნაკრძალი",wiki:"ლაგოდეხი",kind:"reserve",x:332,y:72,alt:1800,b:"beech",ph:"bke",t:["t5","t8"],
+ text:["The first reserve of the Caucasus, founded in 1912. It was the goal of Ludwik Młokosiewicz, a Polish officer. He stayed in Lagodekhi, studied the local plants and animals all his life, and from 1889 asked for the forest to be protected. He died three years before the reserve appeared.",
+ "The reserve covers 24,451 ha and rises from 590 to 3,500 m. Almost the whole height ladder of the east is gathered here in one place.",
+ "A snowdrop that grows only in the Caucasus bears the name of Lagodekhi."],
+ facts:[["Founded","1912, first in the Caucasus"],["Area","24,451 ha"],["Heights","590–3,500 m"],["Asked for by","Ludwik Młokosiewicz, from 1889"]]},
+{id:"p_kolkheti",name:"Kolkheti National Park",ka:"კოლხეთის ეროვნული პარკი",wiki:"კოლხეთის ეროვნული პარკი",kind:"reserve",x:60,y:100,alt:5,b:"wet",ph:"kolkh",t:["t6","t7","t8"],
+ text:["The park was created in 1998–1999 with money from the World Bank and the Global Environment Facility. Its 28,940 ha hold Lake Paliastomi, peat bogs, alder woods and dunes 2–3 m high.",
+ "There are 194 species of birds here, 21 of them migratory. Roe deer live in the forest, otters in the rivers, and dolphins swim by the shore.",
+ "Since February 7, 1997, the Ramsar Convention has protected the wetlands of Central Kolkheti, 33,710 ha. Its own papers list what harms them: tourism, fishing, farming, logging, peat digging, hunting."],
+ facts:[["Area","28,940 ha"],["Created","1998–1999"],["Birds","194 species"],["Ramsar Convention","33,710 ha, 1997"]]},
+{id:"p_vashlovani",name:"Vashlovani",ka:"ვაშლოვანის ეროვნული პარკი",wiki:"ვაშლოვანის ეროვნული პარკი",kind:"reserve",x:322,y:148,alt:400,b:"semi",ph:"shirak",t:["t3","t4","t6","t8"],
+ text:["A reserve since 1935, a national park since 2007, 25,114 ha. Semidesert, dry open woodland, the clay cliffs of the “Sharp Walls,” the floodplain of the Alazani.",
+ "Here live 25 species of snakes, lizards and turtles and 46 species of mammals. There are more than a hundred species of birds, among them the imperial eagle, the cinereous vulture and the black stork.",
+ "In the winter of 2003 leopard tracks were found here for the first time in half a century, and camera traps were set. For almost five years zoologists followed a young male they called Noah. His last track dates from 2009, and in 2019 people looked for the leopard and did not find him."],
+ facts:[["Reserve","1935"],["National park","2007, 25,114 ha"],["Reptiles","25 species"],["Leopard","tracks in 2003, the last in 2009"]]},
+{id:"p_borjomi",name:"Borjomi-Kharagauli",ka:"ბორჯომ-ხარაგაულის ეროვნული პარკი",wiki:"ბორჯომ-ხარაგაულის ეროვნული პარკი",kind:"reserve",x:150,y:130,alt:1300,b:"beech",ph:"adjtri",t:["t4","t5","t6","t8"],
+ text:["The park was created in 1995 and opened in 2001. Inside it lies the old Borjomi reserve of 1929, 23,750 ha.",
+ "Twenty disputed kilometers of the Baku–Tbilisi–Ceyhan oil pipeline went through here too. The permit was given on December 1, 2002, the day after a meeting between BP and Shevardnadze. Ecologists feared for the groundwater of the Bakuriani plateau: both drinking water and mineral water come from it. In a poll 73% of the local people spoke out against the route.",
+ "On August 15, 2008, a fire started here. It spread over more than 950 ha, and 250 ha burned to the ground."],
+ facts:[["National park","1995, opened in 2001"],["Borjomi reserve","1929, 23,750 ha"],["Oil pipeline through the gorge","~20 km, permit of December 1, 2002"],["Fire of 2008","250 ha burned down, 950 ha affected"]]},
+{id:"p_tusheti",name:"Tusheti",ka:"თუშეთის ეროვნული პარკი",wiki:"თუშეთი",kind:"reserve",x:312,y:44,alt:2400,b:"sub",ph:"bke",t:["t3","t8"],
+ text:["A national park since 2003, 83,453 ha. With the reserve and the protected landscape it comes to 113,660 ha. The land here rises from 900 m to almost 4,500 m.",
+ "Where the west has dark taiga, sparse pines and birches grow here. Only in Tusheti does the bezoar goat live on untouched land.",
+ "In 2021 a shepherd said that a beast had killed his alabai, a large sheepdog. On August 25 a camera trap showed who it was: a Persian leopard. In August 2022 it was photographed again.",
+ "The park is still a pasture too: from May to October the flocks of fifty communities come to 70,000 ha of alpine meadows."],
+ facts:[["National park","2003, 83,453 ha"],["The whole complex","113,660 ha"],["Heights","900–4,493 m"],["Leopard","August 25, 2021, and August 2022"]]},
+{id:"p_batsara",name:"Batsara, the yew grove",ka:"ბაცარის ნაკრძალი",wiki:"ურთხელი",kind:"reserve",x:300,y:70,alt:900,b:"broad",ph:"bke",t:["t3","t4","t6"],
+ text:["A gorge in Pankisi, Kakheti. The reserve of 55.48 km² was founded in 1935.",
+ "The yew grove covers 270 ha and is considered the largest in the world. Its trees are more than 30 m tall and from 500 to 2,000 years old.",
+ "The yew grows slowly, and cattle eat the young trees. This grove survived because the gorge was hard to walk in."],
+ facts:[["Area","55.48 km²"],["Yew grove","270 ha"],["Age of the trees","500–2,000 years"],["Height of the trees","> 30 m"]]},
+{id:"p_ajameti",name:"Ajameti reserve",ka:"აჯამეთის აღკვეთილი",wiki:"რცხილაფოთლიანი ძელქვა",kind:"reserve",x:158,y:100,alt:150,b:"broad",ph:"kolkh",t:["t4","t5","t6"],
+ text:["The reserve was founded in 1935 and covers 48.48 km². Two trees of the forest from before the ice ages are protected here at once: the Imeretian oak and the zelkova.",
+ "The oak woods stretch over 4,723 ha, and some oaks are more than 250 years old. The zelkova has survived in two places on the planet: by the Caspian, in Iran and Azerbaijan, and here."],
+ facts:[["Area","48.48 km²"],["Founded","1935"],["Oak woods","4,723 ha"],["Zelkova","vulnerable, two places in the world"]]},
+{id:"p_ispani",name:"Ispani, a percolation bog",ka:"ისპანის ჭაობი",wiki:"კოლხეთის ტროპიკული ტყეები და ჭაობები",kind:"bog",x:62,y:118,alt:2,b:"wet",ph:"guradj",t:["t6","t8"],
+ text:["The Kobuleti reserve of 1998, 5.7 km². This is the best place to see a percolation bog, which exists nowhere but in Colchis.",
+ "One of the seven areas that UNESCO protects. Such bogs show scientists how the earth stores carbon."],
+ facts:[["Reserve","1998, 5.7 km²"],["Type","percolation bog"],["Status","part of the UNESCO site, 2021"]]},
+{id:"p_mtirala",name:"Mtirala",ka:"მტირალას ეროვნული პარკი",wiki:"მტირალას ეროვნული პარკი",kind:"reserve",x:74,y:124,alt:1300,b:"beech",ph:"guradj",t:["t8"],
+ text:["A national park since 2006, 15,698 ha. In a year 4,520 mm of rain and snow fall here, more than anywhere in the Caucasus. The name of the mountain means “the weeping one.”",
+ "In autumn more than a million birds of prey of 35 species fly over the park. Among them is more than half of all the booted eagles and honey buzzards in the world.",
+ "In 2014 the box tree moth was found here for the first time in Georgia."],
+ facts:[["Area","15,698 ha"],["Rainfall","4,520 mm a year"],["Birds of prey flying over","> 1,000,000 in a season"],["Moth","found in 2014"]]},
+{id:"p_kazbegi",name:"Kazbegi National Park",ka:"ყაზბეგის ეროვნული პარკი",wiki:"ყაზბეგის ეროვნული პარკი",kind:"reserve",x:288,y:42,alt:2200,b:"sub",ph:"bke",t:["t6","t8"],
+ text:["The park was created in 1976 and covers about 8,700 ha. English Wikipedia gives it 144,617 ha, seventeen times more.",
+ "Here scientists measured what warming does to the mountains. The alpine meadows have almost half the grass they used to have, and it flowers earlier."],
+ facts:[["Founded","1976"],["Area","≈ 8,700 ha"],["In handbooks","144,617 ha, wrong by 17 times"],["Grass on the alpine meadows","almost half of what it was"]]},
+{id:"p_algeti",name:"Algeti National Park",ka:"ალგეთის ეროვნული პარკი",wiki:"ალგეთის ეროვნული პარკი",kind:"reserve",x:206,y:150,alt:1500,b:"dark",ph:"kvemo",t:["t6"],
+ text:["A reserve since 1965, a national park since 2007, about 6,800 ha. Its highest point, Mount Kldekari, rises to 2,000 m.",
+ "Farther east spruce and fir do not grow at any height: there is not enough water."],
+ facts:[["Reserve","1965, park 2007"],["Area","≈ 6,822 ha"],["Height","up to 2,000 m"],["Importance","eastern limit of spruce and fir"]]},
+{id:"p_mariamjvari",name:"Mariamjvari",ka:"მარიამჯვრის ნაკრძალი",wiki:"სოსნოვსკის ფიჭვი",kind:"reserve",x:296,y:114,alt:1200,b:"beech",ph:"alaz",t:["t6"],
+ text:["This reserve of 18.41 km² was founded in 1935 for one tree, the ancient Sosnowsky’s pine.",
+ "This was often done in the 1930s: Vashlovani, Ajameti and Sataplia appeared in the same year."],
+ facts:[["Founded","1935"],["Area","18.41 km²"],["For what","ancient Sosnowsky’s pine"]]},
+{id:"p_javakheti",name:"Javakheti National Park",ka:"ჯავახეთის ეროვნული პარკი",wiki:"ჯავახეთის ზეგანი",kind:"reserve",x:128,y:166,alt:2000,b:"alp",ph:"javakh",t:["t8"],
+ text:["The park was created in 2011. It includes five protected areas by the water: Kartsakhi, Sulda, Khanchali, Bugdasheni and Madatapa. Three of these lakes are among the eight largest in the country.",
+ "Here you can see the Dalmatian and the great white pelican, storks, the crimson-winged finch and Radde’s accentor. In autumn the birds are counted every two weeks, from the second half of August to early December."],
+ facts:[["Created","2011"],["Areas inside","5"],["Of the eight largest lakes","3 here"],["Waterfowl in a season","~39,000"]]},
+{id:"p_shekvetili",name:"Shekvetili park",ka:"შეკვეთილი",wiki:"შეკვეთილი",kind:"event",x:66,y:108,alt:5,b:"wet",ph:"kolkh",t:["t8"],
+ mark:"debunked",
+ text:["From 2016 about two hundred century-old trees were brought here: eucalyptus, tulip trees, cypresses, magnolias. They came by sea on barges and overland on heavy trucks.",
+ "For this, roads and piers were built, a river bed was widened to let a barge through, and railroad tracks were taken apart. Bidzina Ivanishvili paid for everything with his own money.",
+ "The director of the park says that only one tree died on the way. Ecologists object to something else: “The main ecological problem is the destruction of the topsoil and the landscape.” Where the trees were dug out, craters like those on the moon were left. The contractor was fined about 570 dollars.",
+ "The park opened on July 15, 2020, and in two weeks about 250,000 people visited it. Salomé Jashi made a film about these trees, “Taming the Garden,” which was shown at Sundance in 2021. It has no narration, and the owner of the park never appears in it."],
+ facts:[["Trees","~200 since 2016"],["Opened","July 15, 2020"],["Fine for the contractor","~$570"],["Film","“Taming the Garden,” S. Jashi, 2021"]]},
+{id:"p_takhti",name:"Mud volcanoes of Takhti-Tepa",ka:"ტახტითეფას ტალახის ვულკანები",wiki:"ტახტითეფას ტალახის ვულკანები",kind:"volcano",x:326,y:144,alt:620,b:"semi",ph:"shirak",t:["t8"],
+ text:["A natural monument inside Vashlovani: 9.7 ha at a height of 620 m. The largest crater is 3.5–4 m across.",
+ "The craters never rest: mud, oil and gas come out of them. Only their shape makes them relatives of real volcanoes. Here gas pushes up soaked rock."],
+ facts:[["Area","9.7 ha"],["Height","620 m"],["Largest crater","3.5–4 m"],["Throws out","mud, oil, gas"]]},
+{id:"p_batumi",name:"The Batumi bottleneck",ka:"ფრინველთა მიმოფრენა",wiki:"ფრინველთა მიმოფრენა",kind:"event",x:56,y:128,alt:300,b:"broad",ph:"guradj",t:["t8"],
+ text:["A narrow corridor is left between the sea and the Meskheti Range. In autumn birds of prey fly through it from the north, more than a million in a season, 35 species.",
+ "They are counted from August 12 to October 21 in the villages of Sakhalvasho and Shuamta above Batumi. Test counts were made in 2008–2010, and regular ones since 2011. Since 2012 every season except 2024 has brought a million. The record year was 2025: 1,383,512 birds.",
+ "On the best day more than a hundred thousand birds fly past, on an ordinary September day at least twenty thousand."],
+ facts:[["Birds in a season","> 1,000,000"],["Species","35"],["Counting days","August 12 to October 21"],["Record","1,383,512 birds in 2025"]]}
+];
+
+</script>
+<script>
+
+window.SPECIES = [
+
+{id:"s_buxus",name:"Colchic box tree",lat:"Buxus colchica",ka:"კოლხური ბზა",wiki:"კოლხური ბზა",
+ grp:"tree",b:"broad",alt:400,end:"Colchis",iucn:"NT",t:["t1","t3","t4","t8"],
+ note:"An evergreen tree of the forest from before the ice ages. In Abkhazia the moth ate 99.9% of the box trees in two years. The survivors are about a hundred years old and only a little taller than a person: the box tree grows very slowly.",
+ facts:[["Belt","0–1,000 m"],["Losses in Abkhazia","99.9% in two years"],["Georgian Palm Sunday","ბზობა, from ბზა, box tree"]]},
+{id:"s_taxus",name:"Common yew",lat:"Taxus baccata",ka:"ურთხელი",wiki:"ურთხელი",
+ grp:"tree",b:"broad",alt:900,end:"—",iucn:"LC",t:["t2","t4","t6","t7"],
+ note:"A tree of shady gorges. The Batsara grove covers 270 ha and is considered the largest in the world. Its trees are more than 30 m tall and from 500 to 2,000 years old.",
+ facts:[["Belt","500–1,500 m"],["Batsara","270 ha"],["Age","500–2,000 years"]]},
+{id:"s_laurocerasus",name:"Cherry laurel",lat:"Prunus laurocerasus",ka:"წყავი",wiki:"წყავი",
+ grp:"tree",b:"broad",alt:500,end:"—",iucn:"LC",t:["t1"],
+ note:"It grows in the evergreen undergrowth by which you know a Colchic forest. UNESCO and handbooks call it a relict of the Tertiary period, the time before the ice ages.",
+ facts:[["Belt","0–1,200 m"],["Type","evergreen undergrowth"]]},
+{id:"s_rhodo_pont",name:"Pontic rhododendron",lat:"Rhododendron ponticum",ka:"შქერი",wiki:"შქერი",
+ grp:"tree",b:"broad",alt:800,end:"—",iucn:"LC",t:["t1","t3"],
+ note:"Its nectar gives “mad honey” with the poison grayanotoxin. Xenophon’s Greeks were poisoned by it in Pontus, outside today’s Georgia, but the plant is the same and acts the same way.",
+ facts:[["Belt","up to ~1,800 m"],["Toxins","grayanotoxins in the nectar"]]},
+{id:"s_rhodo_cauc",name:"Caucasian rhododendron",lat:"Rhododendron caucasicum",ka:"დეკა",wiki:"დეკა (მცენარე)",
+ grp:"tree",b:"sub",alt:2200,end:"Caucasus",iucn:"LC",t:["t1","t2","t8"],
+ note:"Above the edge of the forest it grows in solid thickets, “dekiani” in Georgian. The Caucasian grouse lives in them: where there is no rhododendron, there is no grouse.",
+ facts:[["Belt","1,800–3,000 m"],["Role","home of the Caucasian grouse"]]},
+{id:"s_ilex",name:"Colchic holly",lat:"Ilex colchica",ka:"კოლხური ბაძგი",wiki:"კოლხური ბაძგი",
+ grp:"tree",b:"broad",alt:600,end:"Colchis",iucn:"",t:["t1","t2"],
+ note:"An evergreen of the undergrowth. In Georgian it is called now ბაძგი, now ხეჭრელი, and even handbooks mix them up.",
+ facts:[["Belt","evergreen undergrowth"],["Found only in","Colchis"]]},
+{id:"s_zelkova",name:"Caucasian zelkova",lat:"Zelkova carpinifolia",ka:"რცხილაფოთლიანი ძელქვა",wiki:"რცხილაფოთლიანი ძელქვა",
+ grp:"tree",b:"broad",alt:150,end:"—",iucn:"VU",t:["t1","t2","t4","t6"],
+ note:"A tree of the forest from before the ice ages. It has survived in two places on the planet: by the Caspian, in Iran and Azerbaijan, and here, in the Ajameti reserve. It is 20–35 m tall, with a trunk up to two meters across.",
+ facts:[["Places in the world","2"],["Height","20–35 m"],["Status","vulnerable (2018)"]]},
+{id:"s_quercus_im",name:"Imeretian oak",lat:"Quercus imeretina",ka:"იმერული მუხა",wiki:"",
+ grp:"tree",b:"broad",alt:150,end:"Georgia",iucn:"",t:["t4","t6"],
+ note:"It grows only in Georgia, in the lowlands of Imereti, and has done since before the ice ages. It is protected in the Ajameti reserve together with the zelkova: 4,723 ha of oak woods, and some trees are more than 250 years old.",
+ facts:[["Found only in","Georgia"],["Oak woods in Ajameti","4,723 ha"]]},
+{id:"s_quercus_hart",name:"Hartwiss’s oak",lat:"Quercus hartwissiana",ka:"ჰარტვისის მუხა",wiki:"",
+ grp:"tree",b:"broad",alt:300,end:"Colchis",iucn:"DD",t:["t1"],
+ note:"The world Red List says “data deficient” about it. In the Georgian one it is vulnerable. People at home know more about it.",
+ facts:[["In the world","data deficient"],["In Georgia","vulnerable"]]},
+{id:"s_abies",name:"Nordmann fir",lat:"Abies nordmanniana",ka:"კავკასიური სოჭი",wiki:"კავკასიური სოჭი",
+ grp:"tree",b:"dark",alt:1600,end:"Caucasus",iucn:"LC",t:["t6","t7","t8"],
+ note:"The tallest tree in Europe: its record is 85 m. And the main Christmas tree: of the 75 million that Europe puts up, about 45 million are Nordmann firs. Their seeds are gathered in Racha.",
+ facts:[["Record height","85 m"],["Belt","900–2,200 m"],["Christmas trees a year","~45 million of 75 million"],["Pay for the picker","~21 cents a pound (0.45 kg)"]]},
+{id:"s_picea",name:"Oriental spruce",lat:"Picea orientalis",ka:"აღმოსავლეთის ნაძვი",wiki:"აღმოსავლეთის ნაძვი",
+ grp:"tree",b:"dark",alt:1800,end:"Caucasus",iucn:"LC",t:["t6"],
+ note:"Together with fir it makes up the “rain taiga” of western Georgia. It got farthest east in Algeti National Park, and it is protected there.",
+ facts:[["Belt","1,500–2,200 m"],["Eastern limit","Algeti National Park"]]},
+{id:"s_fagus",name:"Oriental beech",lat:"Fagus orientalis",ka:"აღმოსავლური წიფელი",wiki:"აღმოსავლური წიფელი",
+ grp:"tree",b:"beech",alt:1200,end:"—",iucn:"LC",t:["t4","t7"],
+ note:"The main forest tree of the country. UNESCO protects the forests of beech and spruce at about 1,600 m.",
+ facts:[["Belt","1,000–1,500 m"],["Role","main forest tree"]]},
+{id:"s_castanea",name:"Sweet chestnut",lat:"Castanea sativa",ka:"წაბლი",wiki:"წაბლი",
+ grp:"tree",b:"broad",alt:700,end:"—",iucn:"LC",t:["t2","t4","t7"],
+ note:"In the world nothing threatens it, and in Georgia it is vulnerable. It lived through the ice age here, in the Colchic refuge.",
+ facts:[["Belt","300–1,200 m"],["In the world","least concern"],["In Georgia","vulnerable"]]},
+{id:"s_pterocarya",name:"Caucasian wingnut",lat:"Pterocarya pterocarpa",ka:"ლაფანი",wiki:"ლაფანი",
+ grp:"tree",b:"broad",alt:300,end:"—",iucn:"VU",t:["t1","t2","t8"],
+ note:"A tree up to 30 m tall, with a leaf more than 60 cm long made of 7–27 leaflets. It grows only by rivers, on deep damp soil, so it is the first to suffer from dams.",
+ facts:[["Height","up to 30 m"],["Leaf","> 60 cm"],["Status","vulnerable"]]},
+{id:"s_alnus",name:"Bearded alder",lat:"Alnus barbata",ka:"მურყანი",wiki:"მურყანი",
+ grp:"tree",b:"wet",alt:30,end:"Colchis",iucn:"",t:["t1","t6"],
+ note:"The main tree of the Colchic bogs, it grows right in the water. When Colchis was drained, such forests were destroyed most stubbornly of all.",
+ facts:[["Belt","0–600 m"],["Type of forest","flooded alder wood"]]},
+{id:"s_pinus_sosn",name:"Sosnowsky’s pine",lat:"Pinus sosnowskyi",ka:"სოსნოვსკის ფიჭვი",wiki:"სოსნოვსკის ფიჭვი",
+ grp:"tree",b:"beech",alt:1400,end:"Caucasus",iucn:"",t:["t6"],
+ note:"An ancient pine of the Borjomi gorge and the Gombori Range. The Mariamjvari reserve was founded for it in 1935.",
+ facts:[["Belt","1,000–2,000 m"],["Reserve","Mariamjvari, 1935"]]},
+{id:"s_pinus_pit",name:"Pitsunda pine",lat:"Pinus pityusa",ka:"ბიჭვინთის ფიჭვი",wiki:"",
+ grp:"tree",b:"sea",alt:40,end:"Colchis",iucn:"",t:["t1","t6"],
+ note:"An ancient pine of the seashore. The Bichvinta-Miusera reserve was created in 1965, and its Pitsunda part covers 1,296 ha. Almost nothing is known about the state of the pine today.",
+ facts:[["Belt","terraces by the sea"],["Reserve","1965, 75.33 km²"]]},
+{id:"s_staphylea",name:"Colchic bladdernut",lat:"Staphylea colchica",ka:"კოლხური ჯონჯოლი",wiki:"კოლხური ჯონჯოლი",
+ grp:"tree",b:"broad",alt:500,end:"Colchis",iucn:"",t:["t1","t4"],
+ note:"This is the famous jonjoli: its flower clusters are pickled and served as a starter. It grows only in Colchis, and it is on the table every day.",
+ facts:[["Belt","Colchic undergrowth"],["Use","pickled flower clusters"]]},
+{id:"s_betula_megr",name:"Mingrelian birch",lat:"Betula megrelica",ka:"",wiki:"",
+ grp:"tree",b:"sub",alt:2000,end:"Georgia",iucn:"EN",t:["t2","t8"],
+ note:"It grows on the limestone of the Migaria Massif and nowhere else. Its relative, Medwediew’s birch, lives nearby, and in Georgia it is vulnerable.",
+ facts:[["Range","Migaria Massif"],["Status","endangered"]]},
+{id:"s_hedera",name:"Colchic ivy",lat:"Hedera colchica",ka:"კოლხური სურო",wiki:"",
+ grp:"tree",b:"broad",alt:400,end:"Colchis",iucn:"",t:["t1"],
+ note:"The ivy with the largest leaves, up to 25 cm. It grows only in Colchis.",
+ facts:[["Leaf","up to 25 cm"],["Found only in","Colchis"]]},
+{id:"s_smilax",name:"Tall greenbrier",lat:"Smilax excelsa",ka:"ეკალღიჭი",wiki:"ეკალღიჭი",
+ grp:"tree",b:"broad",alt:200,end:"—",iucn:"",t:["t1"],
+ note:"A thorny climber. Together with ivy and blackberry it turns the Colchic forest into the jungle that all travelers write about.",
+ facts:[["Belt","lowlands and floodplains"],["Form","climber"]]},
+{id:"s_ruscus",name:"Colchic butcher’s broom",lat:"Ruscus colchicus",ka:"ძმერხლი",wiki:"ძმერხლი",
+ grp:"tree",b:"broad",alt:400,end:"Colchis",iucn:"",t:["t1"],
+ note:"A small evergreen shrub of the undergrowth. In Georgian butcher’s broom is ძმერხლი, and ბაძგი, with which people confuse it, is holly.",
+ facts:[["Belt","evergreen undergrowth"],["Found only in","Colchis"]]},
+{id:"s_epigaea",name:"Caucasian epigaea",lat:"Epigaea gaultherioides",ka:"კეწერა",wiki:"",
+ grp:"tree",b:"broad",alt:800,end:"—",iucn:"",t:["t1","t2"],
+ note:"An evergreen shrub up to half a meter tall, with leathery leaves and pink flowers like small funnels. It grows only in Transcaucasia and neighboring Turkey.",
+ facts:[["Height","up to 0.5 m"],["Leaf","60–110 mm"]]},
+{id:"s_diospyros",name:"Caucasian persimmon",lat:"Diospyros lotus",ka:"ჩვეულებრივი ხურმა",wiki:"ჩვეულებრივი ხურმა",
+ grp:"tree",b:"broad",alt:300,end:"—",iucn:"",t:["t1","t4"],
+ note:"The wild relative of the garden persimmon: the garden one is grafted onto it. It lived through the glaciers and lived to work in the garden.",
+ facts:[["Belt","lowlands up to 600 m"]]},
+{id:"s_corylus",name:"Colchic hazel",lat:"Corylus colchica",ka:"კოლხური თხილი",wiki:"კოლხური თხილი",
+ grp:"tree",b:"broad",alt:800,end:"Colchis",iucn:"",t:["t1"],
+ note:"It grows in the undergrowth of middle mountains, only in Colchis. Its relative, the cultivated hazelnut, pushed out a good part of the vineyards in western Georgia.",
+ facts:[["Belt","undergrowth of the middle mountains"]]},
+
+
+{id:"s_cyclamen",name:"Colchic cyclamen",lat:"Cyclamen colchicum",ka:"კოლხური ყოჩივარდა",wiki:"კოლხური ყოჩივარდა",
+ grp:"herb",b:"broad",alt:550,end:"Georgia",iucn:"",t:["t1","t8"],
+ note:"It grows only in Adjara, on shady limestone, at 300–800 m. Its nearest relative is 1,900 km away.",
+ facts:[["Range","only Adjara"],["Heights","300–800 m"],["To the nearest relative","~1,900 km"]]},
+{id:"s_galanthus_wor",name:"Woronow’s snowdrop",lat:"Galanthus woronowii",ka:"ვორონოვის თეთრყვავილა",wiki:"ვორონოვის თეთრყვავილა",
+ grp:"herb",b:"broad",alt:300,end:"Colchis",iucn:"",t:["t8"],
+ note:"Since 1990 the international convention CITES has limited its export. Georgia is allowed to sell 15 million wild bulbs a year and another 3–7 million cultivated ones. A picker gets about one lari for 250 bulbs, or about a dollar and a half for a thousand.",
+ facts:[["CITES","export limited since 1990"],["Quota","15 million wild bulbs a year"],["Pay","≈ $1.60 for 1,000 bulbs"],["Population","stable: surveys of 2009, 2014 and 2018"]]},
+{id:"s_galanthus_lag",name:"Snowdrops of the Caucasus",lat:"Galanthus lagodechianus and others",ka:"ენძელა",wiki:"ენძელა",
+ grp:"herb",b:"broad",alt:800,end:"Caucasus",iucn:"",t:["t3","t5"],
+ note:"The Lagodekhi, Krasnov’s and broad-leaved snowdrops grow only in the Caucasus. The first is named after Lagodekhi, where the first reserve of the Caucasus appeared in 1912.",
+ facts:[["Endemic species","several"],["Belt","forest"]]},
+{id:"s_lilium",name:"Kesselring’s lily",lat:"Lilium kesselringianum",ka:"კესელრინგის შროშანი",wiki:"კესელრინგის შროშანი",
+ grp:"herb",b:"sub",alt:2000,end:"Caucasus",iucn:"",t:["t1"],
+ note:"It grows on mountain meadows and forest edges of western Georgia. Two more local lilies live nearby, the Georgian and the Caucasian mountain lily.",
+ facts:[["Belt","mountain meadows of the west"]]},
+{id:"s_erythronium",name:"Caucasian dogtooth violet",lat:"Erythronium caucasicum",ka:"კაბაჭრელა",wiki:"კაბაჭრელა",
+ grp:"herb",b:"broad",alt:900,end:"Caucasus",iucn:"",t:["t1"],
+ note:"It flowers in February and March in the melting snow, while the leaves have not opened and the forest is bright. Its whole year fits into six weeks.",
+ facts:[["Belt","300–1,800 m"],["Flowering","February and March"]]},
+{id:"s_heracleum",name:"Sosnowsky’s hogweed",lat:"Heracleum sosnowskyi",ka:"სოსნოვსკის დიყი",wiki:"დიყი",
+ grp:"herb",b:"sub",alt:2100,end:"Caucasus",iucn:"",t:["t6","t8"],mark:"clarified",
+ note:"At home, on the mountain meadows of the Caucasus, it is an ordinary plant. Its sap makes skin burn in the sun. It became a monster where it was brought in the 1940s–1970s as cattle feed.",
+ facts:[["In the Caucasus","native"],["Outside it","the main invasive weed"],["How it got there","brought as cattle feed"]]},
+{id:"s_dioscorea",name:"Caucasian yam",lat:"Dioscorea caucasica",ka:"",wiki:"",
+ grp:"herb",b:"broad",alt:600,end:"Colchis",iucn:"",t:["t6"],
+ note:"It grows only in Colchic forests. It gives diosgenin, the raw material for hormone drugs, so in the USSR it was dug up on an industrial scale.",
+ facts:[["Range","Abkhazia and nearby districts"],["Why it is declining","dug up as raw material"]]},
+
+
+{id:"s_tur_w",name:"West Caucasian tur",lat:"Capra caucasica",ka:"დასავლეთკავკასიური ჯიხვი",wiki:"დასავლეთკავკასიური ჯიხვი",
+ grp:"mammal",b:"alp",alt:2800,end:"Caucasus",iucn:"EN",t:["t2","t5","t8"],
+ note:"Only 3,000–4,000 turs are left on about 4,500 km². Most of them live across the border, in the Caucasus reserve in Russia.",
+ facts:[["Number","3,000–4,000"],["Range","~4,500 km²"],["Status","endangered"]]},
+{id:"s_tur_e",name:"East Caucasian tur",lat:"Capra cylindricornis",ka:"აღმოსავლეთკავკასიური ჯიხვი",wiki:"აღმოსავლეთკავკასიური ჯიხვი",
+ grp:"mammal",b:"alp",alt:3000,end:"Caucasus",iucn:"NT",t:["t5","t8"],mark:"clarified",
+ note:"There are about 35,000 eastern and intermediate turs, and only 3,000–4,000 western ones. People often write that a river divides the species. In fact their lands overlap near Elbrus, and nobody has drawn an exact border.",
+ facts:[["Number","~35,000"],["Density in reserves","5–16 per km²"],["Border with the western one","the lands overlap, there is no line"]]},
+{id:"s_chamois",name:"Caucasian chamois",lat:"Rupicapra rupicapra caucasica",ka:"კავკასიური არჩვი",wiki:"კავკასიური არჩვი",
+ grp:"mammal",b:"sub",alt:2200,end:"Caucasus",iucn:"LC",t:["t5"],
+ note:"There are about 3,000 chamois in the Georgian part of the Greater Caucasus. They stay at the border of forest and cliffs, and this band is the first to suffer from grazing.",
+ facts:[["In Georgia","~3,000 animals"],["Belt","1,000–3,000 m"]]},
+{id:"s_bezoar",name:"Bezoar goat",lat:"Capra aegagrus",ka:"ნიამორი",wiki:"ნიამორი",
+ grp:"mammal",b:"alp",alt:2600,end:"region",iucn:"NT",t:["t8"],
+ note:"There are no more than three hundred of these goats in Georgia, all in Tusheti and Khevsureti. Only in Tusheti is their land still untouched.",
+ facts:[["In Georgia","up to ~300 animals"],["Where","Tusheti and Khevsureti"]]},
+{id:"s_bear",name:"Brown bear",lat:"Ursus arctos",ka:"მურა დათვი",wiki:"მურა დათვი",
+ grp:"mammal",b:"beech",alt:1400,end:"—",iucn:"LC",t:["t4","t7","t8"],
+ note:"It lives at any height from 300 to 2,500 m, so it uses the whole ladder. UNESCO considers it one of the main animals of the Colchic forest.",
+ facts:[["Belt","300–2,500 m"],["Status","least concern"]]},
+{id:"s_leopard",name:"Persian leopard",lat:"Panthera pardus tulliana",ka:"ჯიქი",wiki:"ჯიქი",
+ grp:"mammal",b:"semi",alt:500,end:"region",iucn:"EN",t:["t8"],
+ note:"From 1954 it was considered wiped out. In the winter of 2003 tracks were found in Vashlovani, and then a young male was photographed and called Noah. He was followed for almost five years, but after 2009 no tracks were seen there. On August 25, 2021, a camera trap took a picture of a leopard in Tusheti, at the other end of Kakheti, and in August 2022 again.",
+ facts:[["Status","endangered, < 1,100 adults in the world"],["In the Greater Caucasus","fewer than 15 animals"],["Return","2003 Vashlovani, 2021 Tusheti"]]},
+{id:"s_hyena",name:"Striped hyena",lat:"Hyaena hyaena",ka:"ზოლებიანი აფთარი",wiki:"ზოლებიანი აფთარი",
+ grp:"mammal",b:"semi",alt:350,end:"—",iucn:"NT",t:["t8"],
+ note:"It lives in the semideserts of the Iori Plateau and Vashlovani. Nobody has counted how many there are in Georgia.",
+ facts:[["Belt","150–600 m"],["Number in Georgia","not established"]]},
+{id:"s_lynx",name:"Caucasian lynx",lat:"Lynx lynx dinniki",ka:"ფოცხვერი",wiki:"ფოცხვერი",
+ grp:"mammal",b:"beech",alt:1500,end:"Caucasus",iucn:"LC",t:["t8"],
+ note:"The smallest and southernmost subspecies of lynx. In Chachuna a camera trap caught it for the first time when the flocks were left only narrow passages to the river.",
+ facts:[["Subspecies","the southernmost, dinniki"],["Belt","500–2,500 m"]]},
+{id:"s_deer",name:"Red deer",lat:"Cervus elaphus",ka:"კეთილშობილი ირემი",wiki:"კეთილშობილი ირემი",
+ grp:"mammal",b:"beech",alt:1200,end:"—",iucn:"LC",t:["t4","t7","t8"],
+ note:"There are many red deer in the world, and almost none are left in Georgia. They live in Borjomi-Kharagauli, Lagodekhi and Tusheti, and there is no exact number.",
+ facts:[["Status","least concern"],["In Georgia","almost gone"]]},
+{id:"s_otter",name:"Otter",lat:"Lutra lutra",ka:"წავი",wiki:"წავი",
+ grp:"mammal",b:"broad",alt:400,end:"—",iucn:"NT",t:["t8"],
+ note:"It lives in rivers at any height, so it is the first to feel the dams: the water behind them rises and falls every day.",
+ facts:[["Status","near threatened"],["Where","rivers of all belts"]]},
+{id:"s_bats",name:"Bats of the underground",lat:"Chiroptera",ka:"ღამურა",wiki:"ღამურა",
+ grp:"mammal",b:"broad",alt:300,end:"—",iucn:"",t:["t8"],
+ note:"Georgia has thirty species of bats, and twenty of them have been found underground. There are about two thousand caves and hollows in the country, and about 15% have been explored. Most of the creatures of the caves simply have not been discovered yet.",
+ facts:[["Species in the country","30"],["Found in caves","20"],["Hollows explored","~15% of ~2,000"]]},
+{id:"s_gazelle",name:"Goitered gazelle",lat:"Gazella subgutturosa",ka:"ქურციკი",wiki:"",
+ grp:"mammal",b:"step",alt:450,end:"—",iucn:"VU",t:["t8"],
+ note:"It disappeared and came back. Since 2014 gazelles have been released again in Vashlovani and on the Shiraki steppe, and by 2020 the sixth generation was born.",
+ facts:[["Program","since 2014"],["By 2020","sixth generation"]]},
+{id:"s_tiger",name:"Caspian tiger",lat:"Panthera tigris virgata",ka:"ვეფხვი",wiki:"ვეფხვი",
+ grp:"mammal",b:"step",alt:300,end:"extinct",iucn:"EX",t:["t5"],
+ note:"The last tiger in Georgia was killed near Tbilisi in 1922, after it had killed some cattle. In Azerbaijan the last one was killed in 1932.",
+ facts:[["The last in Georgia","1922, near Tbilisi"],["In Azerbaijan","1932"]]},
+{id:"s_lion",name:"The lion and others now gone",lat:"Panthera leo and others",ka:"ლომი",wiki:"ლომი",
+ grp:"mammal",b:"step",alt:300,end:"extinct",iucn:"",t:["t3","t4"],
+ note:"The lion, the onager, the Caucasian bison, the Asiatic cheetah, the moose, the tarpan, the monk seal and the European mink are gone from Georgia. When exactly, we do not know for almost any of them: nobody wrote it down.",
+ facts:[["Species gone","at least eight"],["Dates","mostly unknown"]]},
+
+
+{id:"s_grouse",name:"Caucasian grouse",lat:"Lyrurus mlokosiewiczi",ka:"კავკასიური როჭო",wiki:"კავკასიური როჭო",
+ grp:"bird",b:"sub",alt:2200,end:"Caucasus",iucn:"NT",t:["t5","t8"],
+ note:"Its Latin name honors Ludwik Młokosiewicz, who asked for a reserve in Lagodekhi. The males court almost without a sound: they jump in silence, turn over in the air and show the white underside of the wing.",
+ facts:[["World population","30,203–63,034 (2010)"],["Habitat","rhododendron thickets"],["Courtship","silent"]]},
+{id:"s_snowcock",name:"Caucasian snowcock",lat:"Tetraogallus caucasicus",ka:"კავკასიური შურთხი",wiki:"კავკასიური შურთხი",
+ grp:"bird",b:"alp",alt:3000,end:"Caucasus",iucn:"LC",t:["t5"],
+ note:"A bird of 50–60 cm that can hardly fly, it only glides down the slope. That is why the snowcock has stayed locked in its mountains: it has to walk back up.",
+ facts:[["Belt","2,000–4,000 m"],["Nests at","2,600–3,500 m"],["Length","50–60 cm"]]},
+{id:"s_bearded",name:"Bearded vulture",lat:"Gypaetus barbatus",ka:"ბატკანძერი",wiki:"ბატკანძერი",
+ grp:"bird",b:"alp",alt:2500,end:"—",iucn:"NT",t:["t8"],
+ note:"The only bird in the world that lives on bones: it drops them on rocks to crack them and eats the marrow.",
+ facts:[["Belt","1,500–3,500 m"],["Food","bones"]]},
+{id:"s_vulture",name:"Cinereous vulture",lat:"Aegypius monachus",ka:"სვავი",wiki:"სვავი",
+ grp:"bird",b:"semi",alt:500,end:"—",iucn:"NT",t:["t8"],
+ note:"Vashlovani has one of the few nesting colonies in the region. The vultures keep close to the flocks: the semidesert feeds them with dead cattle.",
+ facts:[["Where","Vashlovani, Iori Plateau"],["Status","near threatened"]]},
+{id:"s_pheasant",name:"Pheasant of Colchis",lat:"Phasianus colchicus colchicus",ka:"კოლხური ხოხობი",wiki:"კოლხური ხოხობი",
+ grp:"bird",b:"wet",alt:60,end:"—",iucn:"LC",t:["t3","t4","t8"],
+ note:"In Latin the pheasant is Phasianus colchicus, “the Colchian from the Phasis,” and Phasis was the Greek name of the Rioni. The species was described from birds of this place, so by their papers all the pheasants of the world come from Colchis. The pheasant was brought to Britain around 1059, and to North America from 1773.",
+ facts:[["Name","from the river Phasis (Rioni)"],["In Britain","from ~1059"],["In North America","from 1773"]]},
+{id:"s_cormorant",name:"Pygmy cormorant",lat:"Microcarbo pygmaeus",ka:"მცირე ჩვამა",wiki:"მცირე ჩვამა",
+ grp:"bird",b:"wet",alt:10,end:"—",iucn:"LC",t:["t8"],
+ note:"Good news: it used to be considered vulnerable, and since 2019 nothing has threatened it. There are 85,000–180,000 pygmy cormorants in the world, and most of them live in Europe.",
+ facts:[["Status","least concern since 2019, vulnerable before"],["Population","85,000–180,000"]]},
+{id:"s_bustard",name:"Great bustard and little bustard",lat:"Otis tarda, Tetrax tetrax",ka:"გარიელი",wiki:"გარიელი",
+ grp:"bird",b:"step",alt:500,end:"—",iucn:"VU",t:["t8"],
+ note:"Nobody can guess how many little bustards will come to spend the winter in Samukhi and by the Iori. In the winter of 2020/21 there were about 10,000, in 2022/23 from 20,000 to 70,000, in 2023/24 only one or two thousand. The fine for killing one is 400 lari.",
+ facts:[["Winter of 2022/23","20,000–70,000"],["Winter of 2023/24","1000–2000"],["Fine","400 lari"]]},
+{id:"s_raptors",name:"The river of raptors",lat:"Accipitriformes",ka:"მტაცებელი ფრინველები",wiki:"მტაცებელი ფრინველები",
+ grp:"bird",b:"broad",alt:300,end:"—",iucn:"",t:["t8"],
+ note:"In autumn more than a million birds of prey of 35 species fly over Batumi. In late August and early September up to 98% of them are honey buzzards. The harriers come in early September, and the steppe buzzards from September 25 to October 2.",
+ facts:[["In a season","> 1,000,000 birds"],["Species","35"],["Peak of the honey buzzard","August 28 to September 4"],["Peak of the steppe buzzard","September 25 to October 2"]]},
+
+
+{id:"s_salamander",name:"Caucasian salamander",lat:"Mertensiella caucasica",ka:"კავკასიური სალამანდრა",wiki:"კავკასიური სალამანდრა",
+ grp:"cold",b:"beech",alt:1400,end:"Georgia",iucn:"NT",t:["t1","t2","t8"],mark:"clarified",
+ note:"It lives only in Georgia and Turkey, in fast streams, up to 2,400 m. The Black Sea and the Borjomi salamanders parted before the ice ages and lived through the glaciers separately.",
+ facts:[["Found only in","Georgia and Turkey"],["Up to a height of","2,400 m"],["The lines parted","before the ice ages"],["Status","near threatened, UNESCO calls it vulnerable"]]},
+{id:"s_pelodytes",name:"Caucasian parsley frog",lat:"Pelodytes caucasicus",ka:"ჯვრიანა",wiki:"ჯვრიანა",
+ grp:"cold",b:"broad",alt:900,end:"Caucasus",iucn:"NT",t:["t1"],
+ note:"In summer this frog hides in caves, usually in those where bats live. The insects in their droppings probably attract it.",
+ facts:[["Where in summer","limestone caves"],["Why there","insects in bat droppings"]]},
+{id:"s_vipera_din",name:"Dinnik’s viper",lat:"Vipera dinniki",ka:"დინიკის გველგესლა",wiki:"დინიკის გველგესლა",
+ grp:"cold",b:"alp",alt:2200,end:"Caucasus",iucn:"VU",t:["t8"],
+ note:"A snake of the high mountains, it lives at 1,500–2,800 m. The species was described from snakes of Svaneti, caught at 2,134 m. Its lands are scattered in pieces, less than 20,000 km² in all.",
+ facts:[["Belt","1,500–2,800 m"],["Range","< 20,000 km²"],["Size","males ~41 cm, females ~49 cm"]]},
+{id:"s_vipera_kaz",name:"Kaznakov’s viper",lat:"Vipera kaznakovi",ka:"კავკასიური გველგესლა",wiki:"კავკასიური გველგესლა",
+ grp:"cold",b:"broad",alt:600,end:"Colchis",iucn:"",t:["t1"],
+ note:"It lives only in the low mountains of Colchis and nowhere else. One of the four “calling cards” of the Colchic refuge.",
+ facts:[["Found only in","Colchis"],["Belt","low mountains"]]},
+{id:"s_gyurza",name:"Levant viper",lat:"Macrovipera lebetina obtusa",ka:"გიურზა",wiki:"გიურზა",
+ grp:"cold",b:"semi",alt:400,end:"—",iucn:"LC",t:["t8"],
+ note:"The largest and most dangerous snake in Georgia. It lives in the dry open woodland and clay cliffs of Vashlovani, next door to the hyena and the vulture.",
+ facts:[["Belt","150–800 m"],["Where","Vashlovani, clay cliffs"]]},
+{id:"s_sturgeon",name:"Colchic sturgeon",lat:"Acipenser colchicus",ka:"ზუთხი",wiki:"ზუთხი",
+ grp:"cold",b:"sea",alt:0,end:"—",iucn:"CR",t:["t6","t8"],
+ note:"The Rioni is one of the last rivers in the world where sturgeons spawn by themselves. After the Vartsikhe dams only the lower 100 km are open to them. Georgia has six species of sturgeon, and all are on the Red List. The Atlantic sturgeon is considered extinct in the Black Sea: the last one was caught in 2002.",
+ facts:[["Status","critically endangered"],["River open to it","100 km of 327"],["Species of sturgeon","6, all on the Red List"],["Atlantic sturgeon","extinct, the last caught in 2002"]]},
+{id:"s_beluga",name:"Beluga sturgeon",lat:"Huso huso",ka:"თართი",wiki:"თართი",
+ grp:"cold",b:"sea",alt:0,end:"—",iucn:"CR",t:["t6","t8"],
+ note:"A fish up to seven meters long and a ton and a half in weight, it lives for more than a hundred years. It swims up the Rioni. Swam. The dams closed its road faster than a new generation could grow up.",
+ facts:[["Size","up to 1.5 tons and 7 m"],["Age","> 100 years"],["Status","critically endangered"]]},
+{id:"s_trout",name:"Brown trout",lat:"Salmo labrax, S. caspius and others",ka:"მდინარის კალმახი",wiki:"მდინარის კალმახი",
+ grp:"cold",b:"beech",alt:1200,end:"—",iucn:"VU",t:["t7","t8"],mark:"clarified",
+ note:"Several species live under this name, and scientists still divide them. One is in the rivers of the Black Sea, another in the Kura, a third in the Terek. A fourth was recently found in the Rioni. Science does not confirm the popular name “Eichwald’s trout.”",
+ facts:[["Belt","500–2,500 m"],["Status in Georgia","vulnerable (2014)"],["Threats","poaching, small hydroelectric stations"]]},
+
+
+{id:"s_cydalima",name:"Box tree moth",lat:"Cydalima perspectalis",ka:"",wiki:"",
+ grp:"newcomer",b:"broad",alt:400,end:"invasive",iucn:"",t:["t8"],mark:"debunked",
+ note:"The moth got to Europe in 2006, first to Germany. In September 2012 the biologist Natalia Shiryaeva found it in Sochi, on box trees from Italy that had been brought for the Olympic building site. In 2014 it appeared in Adjara, in the summer of 2015 in Samegrelo and Guria, in autumn in Imereti. Two years were enough for the whole country.",
+ facts:[["In Georgia","since 2014, Adjara"],["Generations a year","2–3, in Sochi up to 4"],["Eggs from one female","> 200"],["Losses in Abkhazia","99.9% of the box trees"]]},
+{id:"s_hyphantria",name:"Fall webworm",lat:"Hyphantria cunea",ka:"ამერიკული თეთრი პეპელა",wiki:"ამერიკული თეთრი პეპელა",
+ grp:"newcomer",b:"broad",alt:200,end:"invasive",iucn:"",t:["t6","t8"],
+ note:"It was brought to Europe in 1939–1940, and it appeared in the USSR, in Transcarpathia, in 1952. It eats the leaves of 230 species of plants and gives two generations a year in the south. An ideal pest for orchards and mulberry trees.",
+ facts:[["Food plants","up to 230 species"],["Generations","2 a year in the south"]]},
+{id:"s_raccoon",name:"Raccoon",lat:"Procyon lotor",ka:"ენოტი",wiki:"ენოტი",
+ grp:"newcomer",b:"broad",alt:500,end:"invasive",iucn:"LC",t:["t8"],
+ note:"In the USSR raccoons were released on purpose, in Azerbaijan too. From there they came to Georgia in the second half of the 20th century. The first scientific paper about them rests on amateur camera traps and posts on social networks, and its title asks: “The beginning of the invasion?” Near Tbilisi raccoons already breed.",
+ facts:[["Where from","released in the USSR"],["Where","floodplains of eastern Georgia, around Tbilisi"]]},
+{id:"s_jackal",name:"Jackal",lat:"Canis aureus",ka:"ტურა",wiki:"ტურა",
+ grp:"newcomer",b:"step",alt:300,end:"—",iucn:"LC",t:["t8"],mark:"clarified",
+ note:"In Georgia the jackal is no newcomer, it is at home here. In Central Europe its spread is called an “invasion”: there it really did arrive recently.",
+ facts:[["In Georgia","native"],["In Europe","new settler"]]}
+];
+
+</script>
+<script>
+
+window.RIVERS = [
+
+{id:"r_rioni",name:"Rioni",ka:"რიონი",wiki:"რიონი",bas:"b",len:327,area:13400,
+ pts:"214,42 200,56 186,70 162,80 132,88 98,90 74,91 58,92",
+ note:"It begins at 2,960 m, on the southern slope of the Greater Caucasus, and flows into the sea north of Poti. It is 327 or 333 km long: it depends on which handbook you open.",
+ facts:[["Length","327 or 333 km"],["Basin","13,400 km²"],["Source","2,960 m"],["Open to sturgeons","the lower 100 km"]]},
+{id:"r_enguri",name:"Enguri",ka:"ენგური",wiki:"ენგური",bas:"b",len:213,area:4080,
+ pts:"180,26 168,38 150,50 124,62 96,72 74,76 59,78",
+ note:"It begins at Shkhara, the highest point of the country, and ends at Anaklia. Its basin holds 42% of Georgia’s glaciers and almost 63% of their area. The fifth highest arch dam in the world stands on it too.",
+ facts:[["Length","213 or 206 km"],["Basin","~4,080 km²"],["Source","the glaciers of Shkhara"],["Glaciers in the basin","42% of all in the country"]]},
+{id:"r_kvirila",name:"Kvirila",ka:"ყვირილა",wiki:"ყვირილა",bas:"b",len:152,area:3600,
+ pts:"238,80 224,84 198,84 176,83 162,80",
+ note:"A left tributary of the Rioni, it flows along the foot of the Likhi Range. Litter was counted on these two rivers. The Kvirila has 1.77 pieces per square meter on average, three and a half times the European limit.",
+ facts:[["Length","152 km"],["Basin","3,600 km²"],["Litter","1.77 pieces/m², the limit is ~0.5"]]},
+{id:"r_tskhenis",name:"Tskhenistskali",ka:"ცხენისწყალი",wiki:"ცხენისწყალი (მდინარე)",bas:"b",len:184,area:2100,
+ pts:"196,32 188,48 178,62 168,74 162,80",
+ note:"A right tributary of the Rioni, it flows from Lechkhumi. On its tributary, the Lajanuri, one of the first high dams in the country was built in 1960.",
+ facts:[["Length","184 km"],["Basin","2,100 km²"],["Lajanuri station","1960, dam 69 m"]]},
+{id:"r_kodori",name:"Kodori",ka:"კოდორი",wiki:"კოდორი",bas:"b",len:110,area:2000,
+ pts:"142,28 122,40 100,50 76,57 58,60",
+ note:"A river in Abkhazia, it is born where the Sakeni and the Chkhalta meet. Its basin holds almost 23% of all the glaciers of the country, and only the Enguri has more.",
+ facts:[["Length","110 km"],["Basin","2,000 km²"],["Glaciers","22.76% of all"]]},
+{id:"r_bzyp",name:"Bzyb",ka:"ბზიფი",wiki:"ბზიფი",bas:"b",len:110,area:1500,
+ pts:"100,30 84,38 66,44 46,50",
+ note:"It flows down from the Bzyb Range, with the Snezhnaya cave beneath it. The water first gathers in underground hollows, so the river flows unusually evenly.",
+ facts:[["Length","110 km"],["Basin","1,500 km²"],["Fed by","largely caves"]]},
+{id:"r_chorokhi",name:"Chorokhi",ka:"ჭოროხი",wiki:"ჭოროხი",bas:"b",len:438,area:22100,
+ pts:"74,172 66,158 58,146 50,136 46,130",
+ note:"It is 438 km long, and only 26 km are in Georgia. The river is almost all Turkish, and its mouth is Georgian. Its basin is 22,100 km², more than that of the Rioni.",
+ facts:[["Length","438 km, 26 km in Georgia"],["Basin","22,100 km²"],["Source","Mescit Mountains, Turkey"]]},
+{id:"r_adjaris",name:"Adjaristskali",ka:"აჭარისწყალი",wiki:"აჭარისწყალი (მდინარე)",bas:"b",len:90,area:1500,
+ pts:"96,144 84,138 68,136 50,134",
+ note:"A tributary of the Chorokhi with the Shuakhevi station on it. The water is led away into tunnels, and a tenth of it stays in the bed.",
+ facts:[["Length","90 km"],["Basin","1,500 km²"],["Left in the bed","10% of the water"]]},
+{id:"r_khobi",name:"Khobi",ka:"ხობისწყალი",wiki:"ხობისწყალი",bas:"b",len:150,area:1340,
+ pts:"126,70 106,78 84,83 59,85",
+ note:"One of the rivers that built up the Colchis Lowland. Along its lower course lie the very bogs and alder woods that were drained from the late 1920s.",
+ facts:[["Length","150 km"],["Basin","1,340 km²"]]},
+{id:"r_supsa",name:"Supsa",ka:"სუფსა",wiki:"სუფსა",bas:"b",len:117,area:1100,
+ pts:"110,104 94,102 78,100 59,99",
+ note:"It gave its name to an oil terminal: the Baku–Supsa pipeline reaches the sea here.",
+ facts:[["Length","117 km"],["Basin","1,100 km²"]]},
+
+
+{id:"r_mtkvari",name:"Kura (Mtkvari)",ka:"მტკვარი",wiki:"მტკვარი",bas:"c",len:1515,area:198300,
+ pts:"118,170 144,158 170,144 194,134 220,124 240,126 258,134 278,142 300,152 318,160",
+ note:"It is 1,515 km long, from its source in Turkey to the Caspian. The handbook has not decided how much of it is in Georgia. Its table says 351 km, and the text of the same article says 435 km.",
+ facts:[["Length","1,515 km"],["In Georgia","351 or 435 km"],["Source","2,740 m, Turkey"],["Mouth","−26.5 m, Caspian"]]},
+{id:"r_alazani",name:"Alazani",ka:"ალაზანი",wiki:"ალაზანი",bas:"c",len:391,area:11455,
+ pts:"278,42 292,58 306,76 320,94 334,112 346,128",
+ note:"It begins at 2,995 m and flows into the Mingachevir Reservoir at 78 m. In winter it almost dries up, in spring it floods.",
+ facts:[["Length","391 km"],["Basin","11,455 km²"],["Source → mouth","2,995 m → 78 m"]]},
+{id:"r_iori",name:"Iori",ka:"იორი",wiki:"იორი",bas:"c",len:320,area:4700,
+ pts:"264,54 274,74 284,94 294,114 304,134 314,152",
+ note:"It is 320 km long, 183 km of it in Georgia. The driest part of the country has almost no other water. That is why the flocks walk 3–4 km a day to the river and trample the woods on its banks.",
+ facts:[["Length","320 km, 183 km in Georgia"],["Basin","4,700 km²"],["Rainfall in the valley","< 400 mm"]]},
+{id:"r_khrami",name:"Khrami",ka:"ხრამი",wiki:"ხრამი",bas:"c",len:220,area:8300,
+ pts:"162,176 184,170 206,163 228,157 250,151 272,140",
+ note:"It is 220 km long, 187 km of it in Georgia. One river has room for the Tsalka Reservoir, the Dashbashi Canyon and two stations, of the 1940s and the 1960s.",
+ facts:[["Length","220 km, 187 km in Georgia"],["Basin","8,300 km²"],["Khrami I","started in 1947"]]},
+{id:"r_aragvi",name:"Aragvi",ka:"არაგვი",wiki:"არაგვი",bas:"c",len:112,area:2740,
+ pts:"272,38 266,58 258,82 248,104 240,126",
+ note:"It is made of the White and the Black Aragvi at 1,045 m, and lower down the Pshavi and the Khevsureti Aragvi join them. It flows into the Kura in Mtskheta, at 445 m. Zhinvali stands on the Aragvi, and Tbilisi drinks its water.",
+ facts:[["Length","112 km"],["Basin","2,740 km²"],["Source → mouth","1,045 m → 445 m"],["Zhinvali","102 m, 130 MW"]]},
+{id:"r_ksani",name:"Ksani",ka:"ქსანი",wiki:"ქსანი",bas:"c",len:84,area:885,
+ pts:"250,46 248,68 244,90 240,110 236,125",
+ note:"A left tributary of the Kura. Where they meet, by Kaspi, is the lowest place of the Shida Kartli Plain, 473 m.",
+ facts:[["Length","84 km"],["Basin","885 km²"]]},
+{id:"r_liakhvi",name:"Great Liakhvi",ka:"ლიახვი",wiki:"ლიახვი",bas:"c",len:115,area:2311,
+ pts:"226,40 228,62 230,86 228,106 224,123",
+ note:"A left tributary of the Kura, it joins it at Gori. Together with the Little Liakhvi it collects water from the driest southern slopes of the Greater Caucasus.",
+ facts:[["Length","115 km"],["Basin","2,311 km²"]]},
+{id:"r_tergi",name:"Terek (Tergi)",ka:"თერგი",wiki:"თერგი",bas:"c",len:623,area:43200,
+ pts:"294,38 297,28 299,18 300,8",
+ note:"The only large river of the country that flows north. It leaves for Russia and only there turns toward the Caspian. Its valley is the Dariali Gorge, where the avalanches of Devdoraki come down.",
+ facts:[["Length","623 km"],["Basin","43,200 km²"],["Direction","north, around the Caucasus"]]}
+];
+
+</script>
+<script>
+
+window.MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+window.THEMES = [
+  {id:"bird",name:"Birds"},
+  {id:"flora",name:"Flowers and leaves"},
+  {id:"mount",name:"Mountains and water"},
+  {id:"human",name:"People"}
+];
+window.CALEVENTS = [
+
+{id:"c_batumi",th:"bird",m0:8,m1:10,name:"The Batumi bottleneck",sub:"August 12 to October 21",
+ text:["More than a million birds of prey of 35 species in a season. They are counted in the villages of Sakhalvasho and Shuamta above Batumi, regularly since 2011.",
+ "Since 2012 every season except 2024 has brought a million. The record of 2025 is 1,383,512 birds. On the best day more than a hundred thousand fly past, on an ordinary September day at least twenty thousand."],
+ facts:[["Counting days","August 12 to October 21"],["Species","35"],["Record","1,383,512 birds in 2025"]],pl:["p_batumi"],sp:["s_raptors"]},
+{id:"c_honey",th:"bird",m0:8,m1:9,name:"Peak of the honey buzzard",sub:"August 28 to September 4",
+ text:["At the end of August honey buzzards make up about 98% of the flow: one species takes up the whole sky. More than half of the honey buzzards of the world fly over Batumi."],
+ facts:[["Peak","August 28 to September 4"],["Share of the flow","~98%"]],sp:["s_raptors"]},
+{id:"c_buzzard",th:"bird",m0:9,m1:10,name:"Peak of the steppe buzzard",sub:"September 25 to October 2",
+ text:["A month after the honey buzzards comes the second wave, the steppe buzzards. The order does not change from year to year: each species has its own week."],
+ facts:[["Peak","September 25 to October 2"],["Snake eagles in a season","~2,500 birds"]],sp:["s_raptors"]},
+{id:"c_spring",th:"bird",m0:4,m1:5,name:"Spring flight",sub:"April and May",
+ text:["In spring the birds fly back north, already in their breeding colors. In Batumi only the autumn flow is counted, so much less is known about the spring."],
+ facts:[["Dates","April and May"],["Count","no regular one"]]},
+{id:"c_waterfowl",th:"bird",m0:8,m1:12,name:"Waterfowl in Javakheti",sub:"second half of August to early December",
+ text:["Birds are counted every two weeks on six lakes: Madatapa, Bugdasheni, Khanchali, Sagamo, Paravani, Kartsakhi. A season brings about 39,000.",
+ "The number of birds grows from the end of August to the second half of October and then holds until early December. Khanchali has the most species."],
+ facts:[["Lakes counted","6"],["Birds in a season","~39,000"],["Most common species","coot, ruddy shelduck, shoveler, mallard"]],pl:["p_khanchali","p_paravani","p_javakheti"]},
+
+
+{id:"c_ephemer",th:"flora",m0:2,m1:3,name:"Flowers in the melting snow",sub:"February and March",
+ text:["The Caucasian dogtooth violet and the snowdrops flower before the leaves open. Their whole year fits into a few weeks, while the forest is still bright."],
+ facts:[["Dogtooth violet","February and March"],["Belt","300–1,800 m"]],sp:["s_erythronium","s_galanthus_wor"]},
+{id:"c_orchard",th:"flora",m0:3,m1:4,name:"Orchards of the lowlands",sub:"March and April",
+ text:["Cherry, plum and peach flower in the lowlands and on the Udabno plain: winter ends there first."],
+ facts:[["Dates","March and April"]]},
+{id:"c_orchid",th:"flora",m0:4,m1:5,name:"Orchids, peonies, water lilies",sub:"April and May",
+ text:["In April and May wild orchids, peonies and mullein flower in Bakuriani. At the same time buttercups and water lilies open in Kolkheti National Park near Poti."],
+ facts:[["Orchids","Bakuriani, April and May"],["Kolkheti","buttercups and water lilies"]],pl:["p_kolkheti"]},
+{id:"c_poppy",th:"flora",m0:5,m1:6,name:"Poppies, sage and thyme",sub:"May and June",
+ text:["In May poppies flower in Marneuli. From late May through June chamomile, sage and thyme flower in Algeti National Park. The flowering climbs the mountains by about 600 m a month."],
+ facts:[["Poppies","Marneuli, May"],["Algeti","late May and June"]],pl:["p_algeti"]},
+{id:"c_rhodo",th:"flora",m0:6,m1:8,name:"Rhododendrons and alpine meadows",sub:"June to August",
+ text:["In Tusheti the rhododendrons begin to flower in June and last until August. In late June and in July come the yellow azalea and the anemones of Upper Svaneti. The gentians, primroses and bellflowers of Kazbegi and Juta flower then too.",
+ "The high meadows of Javakheti, Upper Adjara and Lagodekhi are a month behind: their best time is July and August."],
+ facts:[["Tusheti","from June"],["Svaneti and Kazbegi","late June and July"],["Javakheti and Lagodekhi","July and August"]],
+ pl:["p_tusheti","p_kazbegi","p_lagodekhi"],sp:["s_rhodo_cauc"]},
+{id:"c_colchicum",th:"flora",m0:8,m1:9,name:"Autumn crocus",sub:"August and September",
+ text:["It flowers without leaves, when everything else is over. Its Latin name is Colchicum, from the word “Colchis.”"],
+ facts:[["Dates","August and September"],["Name of the genus","from Colchis"]]},
+
+
+{id:"c_avalanche",th:"mount",m0:12,m1:4,name:"Avalanche season",sub:"December to April",mark:"clarified",
+ text:["We did not find exact limits of the season in the sources, and these months are known from experience. The worst case is known exactly: from January 9 to 31, 1987, 330 avalanches came down in Svaneti and killed 105 people.",
+ "The country has an avalanche service. The Gudauri–Kobi section of the Georgian Military Road is watched separately."],
+ facts:[["January 1987","330 avalanches, 105 dead"],["Snow","up to 16 m"]],pl:["p_zhamushi"]},
+{id:"c_melt",th:"mount",m0:7,m1:8,name:"High water from the glaciers",sub:"July and August",mark:"clarified",
+ text:["Rivers fed by a glacier are fullest in July and August. By day there is more water in them, by night less, because the ice melts in the sun. The rivers of the west live on rain and snow and flood in spring and early summer.",
+ "This is what textbooks say, but we did not find numbers for Georgian rivers."],
+ facts:[["Glacier rivers","fullest in July and August"],["Rain-fed rivers","spring and early summer"]]},
+{id:"c_debris",th:"mount",m0:5,m1:8,name:"Mudflows and collapses",sub:"May to August",
+ text:["Both great disasters of recent years fell in these months. On May 17, 2014, an avalanche of ice and rock came down from Devdoraki and killed nine people. On August 3, 2023, a mudflow covered Shovi and killed 32 people.",
+ "In summer meltwater and heavy rain soak the slope, and it slides down."],
+ facts:[["Devdoraki","May 17, 2014, 9 dead"],["Shovi","August 3, 2023, 32 dead"]],pl:["p_devdoraki","p_shovi"]},
+{id:"c_fire",th:"mount",m0:7,m1:8,name:"Fire season",sub:"July and August",
+ text:["July and August are the most dangerous. People start about nine fires out of ten. Burning what is left of the harvest was banned in 2015, but the ban is poorly watched.",
+ "In Samtskhe-Javakheti 34 fires in fifteen years went over 2,425 ha, about 2% of the forests of the region."],
+ facts:[["Peak","July and August"],["Caused by people","~90%"],["Borjomi, 2008","250 ha burned down, 950 affected"]],pl:["p_borjomi"]},
+
+
+{id:"c_up",th:"human",m0:5,m1:6,name:"The drive up: Shiraki → Tusheti",sub:"late May and June",
+ text:["About 200 km over the Abano Pass, at a height of 3,000 m. A flock usually has 1,200 sheep or more and eight shepherd dogs, and it covers up to 50 km a day.",
+ "The pass itself is the most dangerous part: 70 km of dirt road, sudden snow, rockfalls, thick fog. In 2022 nine sheep and a dog were lost in the fog."],
+ facts:[["Route","~200 km"],["Abano Pass","~2,900–3,000 m"],["Flock","1,200 sheep or more"]],pl:["p_tusheti"]},
+{id:"c_alpine",th:"human",m0:5,m1:10,name:"Summer grazing on alpine meadows",sub:"May to October",
+ text:["The flocks go to 70,000 ha of alpine meadows in Tusheti and to 10,700 ha in Borjomi-Kharagauli National Park. That is about a quarter of the park.",
+ "Because of grazing the forest ends lower than the climate allows: for centuries cattle ate the young trees."],
+ facts:[["Tusheti","70,000 ha"],["Borjomi-Kharagauli","10,700 ha ≈ ¼ of the park"],["Season","May to October"]],pl:["p_tusheti","p_borjomi"]},
+{id:"c_cones",th:"human",m0:9,m1:9,name:"Fir cone harvest",sub:"September",
+ text:["Racha, the villages around Ambrolauri. A picker climbs up to 40 m on a rope and twists off the cones by hand. One tree gives about 40 kg in less than an hour.",
+ "One company gathers about 10 tons of cones a year, and they give a little more than a ton of seeds. The seeds travel more than three thousand kilometers to the nurseries of Europe. The usual pay for a pound of cones is 21 cents. Fair trade programs give 90 cents, a rope, a helmet and insurance. Pickers die regularly, but nobody counts the dead."],
+ facts:[["Season","September"],["From one tree","~40 kg in an hour"],["Cones in a year","~10 tons → ~1 ton of seeds"],["Pay","21 cents a pound, 90 at Fair Trees"]],sp:["s_abies"]},
+{id:"c_down",th:"human",m0:9,m1:10,name:"The drive down",sub:"September and October",
+ text:["The flocks go back to the winter pastures by Vashlovani. After the USSR the number of sheep in Tusheti fell to a quarter, from 200,000 to 50,000. The slopes still crumble and slide: nobody manages the drive."],
+ facts:[["Dates","September and October"],["Tusheti","200,000 → 50,000 sheep"]],pl:["p_vashlovani"]},
+{id:"c_winter",th:"human",m0:9,m1:4,name:"Winter grazing in Shiraki",sub:"September to April",
+ text:["More than 400,000 sheep live on 57,000 ha for over seven months. The Dedoplistskaro district takes about 50,000 of them for the winter.",
+ "The results have been measured. In 2019, 750 ha were surveyed in the Iori valley, and not one untouched plot was found. Nothing grew on 11% of the area."],
+ facts:[["Shiraki","57,000 ha, > 400,000 sheep"],["Season","September to April"],["Dead ground","11%"]],pl:["p_vashlovani","p_takhti"]},
+{id:"c_bzoba",th:"human",m0:4,m1:4,name:"Bzoba",sub:"Palm Sunday",
+ text:["Palm Sunday in Georgian is Bzoba, from the word ბზა, box tree. People carry box tree branches to church, and so it has been for centuries.",
+ "After the invasion of the moth people are asked to buy a box tree in a pot instead of cut branches. The custom has outlived everything, and the tree may not."],
+ facts:[["Name","ბზობა, from ბზა, box tree"],["Now","people are asked to buy it in a pot"]],sp:["s_buxus","s_cydalima"]}
+];
+
+</script>
+<script>
+
+window.SECTIONS = [
+{id:"west",name:"Wet west",sub:"Poti → Colchis → Svaneti → Shkhara",len:180,side:"w",
+ snow:2850,tree:2050,prec:"1,500–4,500 mm",
+ from:"Black Sea, 0 m",to:"Shkhara, 5,203 m",
+ prof:[[0,0],[6,2],[14,6],[26,40],[40,110],[52,180],[62,420],[72,560],[84,820],[96,1240],
+       [108,1660],[118,1880],[126,1450],[134,1520],[144,2120],[152,2560],[160,3080],
+       [168,3820],[174,4500],[180,5203]],
+ marks:[
+  {km:4,alt:2,t:"Ispani: a percolation bog",pl:"p_ispani"},
+  {km:22,alt:0,t:"Paliastomi, −0.3 m",pl:"p_paliastomi"},
+  {km:62,alt:420,t:"Karst: Prometheus Cave",pl:"p_prometheus"},
+  {km:84,alt:820,t:"Colchic forest with evergreen undergrowth",sp:"s_buxus"},
+  {km:108,alt:1660,t:"Dark conifer taiga",sp:"s_abies"},
+  {km:126,alt:1450,t:"The Enguri and its 271.5 m dam",pl:"p_enguri"},
+  {km:144,alt:2120,t:"Ushguli, upper edge of the forest"},
+  {km:158,alt:2900,t:"Alpine meadow, tur",sp:"s_tur_w"},
+  {km:167,alt:3700,t:"Lekhziri glacier, tongue at 1,950 m",pl:"p_lekhziri"},
+  {km:180,alt:5203,t:"Shkhara",pl:"p_shkhara"}
+ ]},
+{id:"east",name:"Dry east",sub:"Shiraki steppe → Iori → Alazani → Tebulosmta",len:155,side:"e",
+ snow:3600,tree:1900,prec:"400–900 mm",
+ from:"Shiraki steppe, 550 m",to:"Tebulosmta, 4,493 m",
+ prof:[[0,560],[8,600],[14,430],[22,290],[28,360],[36,720],[44,1500],[50,1700],
+       [58,900],[66,420],[74,310],[82,480],[92,880],[102,1480],[112,2000],
+       [122,2560],[132,3100],[142,3800],[150,4200],[155,4493]],
+ marks:[
+  {km:2,alt:560,t:"Steppe: beardgrass, pistachio, juniper",sp:"s_bustard"},
+  {km:20,alt:290,t:"Cliffs of the Iori, hyena and Levant viper",sp:"s_hyena"},
+  {km:48,alt:1690,t:"Gombori Range, Sosnowsky’s pine",sp:"s_pinus_sosn"},
+  {km:72,alt:310,t:"Alazani Valley, wingnut",sp:"s_pterocarya"},
+  {km:92,alt:880,t:"Lagodekhi: the first reserve of the Caucasus, 1912",pl:"p_lagodekhi"},
+  {km:104,alt:1520,t:"Beech forest, yew of Batsara",sp:"s_taxus"},
+  {km:116,alt:2200,t:"Mountain meadow: rhododendron and grouse",sp:"s_grouse"},
+  {km:130,alt:3050,t:"Alpine meadow: bezoar goat",sp:"s_bezoar"},
+  {km:142,alt:3800,t:"The snow line here is at 3,600 m"},
+  {km:155,alt:4493,t:"Tebulosmta",pl:"p_tebulo"}
+ ]}
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+var h = React.createElement, useState = React.useState, useMemo = React.useMemo,
+    useCallback = React.useCallback;
+
+function wikiUrl(t){ return "https://ka.wikipedia.org/wiki/" + encodeURIComponent(String(t).replace(/ /g,"_")); }
+function WikiLink(p){ return p.title ? h("a",{className:"wlink",href:wikiUrl(p.title),target:"_blank",rel:"noopener noreferrer"},
+  h("span",null,"ka.wikipedia"), h("span",{className:"ka"},p.title)) : null; }
+function KV(p){ return (!p.rows||!p.rows.length) ? null : h("dl",{className:"kv"}, p.rows.map(function(r,i){
+  return h("div",{key:i}, h("dt",null,r[0]), h("dd",null,r[1])); })); }
+var idx = function(a){ var m={}; a.forEach(function(x){m[x.id]=x;}); return m; };
+var PH = idx(window.PHYS), AD = idx(window.ADM), BL = idx(window.BELTS),
+    ER = idx(window.ERAS), PL = idx(window.PLACES), SP = idx(window.SPECIES),
+    RV = idx(window.RIVERS), CE = idx(window.CALEVENTS);
+function nfmt(n){ return n==null ? "—" : Number(n).toLocaleString("en-US"); }
+
+
+window.PLACE_ADM = (function(){
+  function parse(s){ return s.trim().split(/\s+/).map(function(t){ var a=t.split(","); return [+a[0],+a[1]]; }); }
+  function inside(x,y,poly){ var ok=false;
+    for(var i=0,j=poly.length-1;i<poly.length;j=i++){
+      var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+      if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) ok=!ok; }
+    return ok; }
+  var polys = window.GEO.adm.map(function(g){ return {id:g.id,p:parse(g.pts)}; });
+  var out = {};
+  window.PLACES.forEach(function(pl){
+    for(var i=0;i<polys.length;i++) if(inside(pl.x,pl.y,polys[i].p)){ out[pl.id]=polys[i].id; return; }
+  });
+  return out;
+})();
+
+
+function stepPlaces(axis, cur){
+  return window.PLACES.filter(function(p){
+    return axis==="alt" ? p.b===cur.id : (p.t||[]).indexOf(cur.id)>=0; });
+}
+function stepSpecies(axis, cur){
+  return window.SPECIES.filter(function(s){
+    return axis==="alt" ? s.b===cur.id : (s.t||[]).indexOf(cur.id)>=0; });
+}
+
+var KINDICON = {"peak":"tri","glacier":"tri","volcano":"tri","cave":"sq","canyon":"sq",
+  "lake":"dot","bog":"dot","dam":"bar","reserve":"ring","event":"x"};
+
+var PLBL = {
+  kolkh:{x:96,y:92,l:["COLCHIS","LOWLAND"]}, kolkhf:{x:166,y:80,l:["FOOTHILLS","AND KARST"],small:true},
+  guradj:{x:72,y:134,l:["GURIA","AND ADJARA"],small:true}, bkw:{x:120,y:44,l:["GREATER CAUCASUS, WEST"]},
+  bke:{x:292,y:52,l:["GREATER CAUCASUS","EAST"],small:true}, likhi:{x:222,y:96,l:["LIKHI"],small:true},
+  kartli:{x:262,y:104,l:["SHIDA","KARTLI"],small:true}, alaz:{x:318,y:104,l:["ALAZANI","VALLEY"],small:true},
+  iori:{x:280,y:142,l:["IORI","PLATEAU"],small:true}, shirak:{x:326,y:134,l:["SHIRAKI"],small:true},
+  kvemo:{x:214,y:158,l:["KVEMO KARTLI"],small:true}, javakh:{x:140,y:156,l:["JAVAKHETI"],small:true},
+  adjtri:{x:158,y:124,l:["ADJARA-TRIALETI RANGE"],small:true}
+};
+var ALBL = {
+  ab:{x:73,y:48,l:["ABKHAZIA"]}, sz:{x:142,y:50,l:["SAMEGRELO"]}, rl:{x:210,y:30,l:["RACHA"]},
+  mm:{x:264,y:46,l:["MTSKHETA-","MTIANETI"]}, gu:{x:82,y:84,l:["GURIA"]}, im:{x:180,y:76,l:["IMERETI"]},
+  sk:{x:238,y:94,l:["SHIDA","KARTLI"]}, aj:{x:74,y:114,l:["ADJARA"]},
+  sj:{x:132,y:160,l:["SAMTSKHE-","JAVAKHETI"]}, kk:{x:206,y:172,l:["KVEMO","KARTLI"]}, ke:{x:330,y:92,l:["KAKHETI"]}
+};
+
+var METRICS = {
+  prec:{name:"Rainfall",unit:"mm a year",pre:"w",
+    bands:[[500,"< 500"],[800,"500–800"],[1300,"800–1,300"],[2000,"1,300–2,000"],[1e9,"> 2,000"]],
+    val:function(a){ return a.prec; }},
+  alt:{name:"Height",unit:"m",pre:"h",
+    bands:[[300,"< 300"],[700,"300–700"],[1500,"700–1,500"],[2100,"1,500–2,100"],[1e9,"> 2,100"]],
+    val:function(a){ return a.hmid; }},
+  count:{name:"Places here",unit:"pcs.",pre:"c",
+    bands:[[1,"0"],[2,"1"],[4,"2–3"],[7,"4–6"],[1e9,"7+"]],
+    val:null}
+};
+function bandIndex(m, v){
+  if(v==null) return 0;
+  for(var i=0;i<m.bands.length;i++) if(v < m.bands[i][0]) return i;
+  return 4;
+}
+
+
+function MapView(props){
+  var grid = props.grid, metric = props.grid==="adm" ? "count" : props.metric,
+      sel = props.sel, places = props.places;
+  var M = METRICS[metric];
+  var counts = useMemo(function(){
+    var c={}; places.forEach(function(p){
+      var k = grid==="phys" ? p.ph : window.PLACE_ADM[p.id];
+      if(k) c[k] = (c[k]||0)+1; });
+    return c;
+  },[places,grid]);
+  function fillOf(id){
+    var v = metric==="count" ? (counts[id]||0) : M.val(grid==="phys"?PH[id]:AD[id]);
+    return "var(--"+M.pre+bandIndex(M,v)+")";
+  }
+  var shapes = grid==="phys" ? window.GEO.phys : window.GEO.adm;
+  var store  = grid==="phys" ? PH : AD;
+  var LBL    = grid==="phys" ? PLBL : ALBL;
+  function poly(g){
+    var isSel = sel && sel.t==="area" && sel.id===g.id, nm = store[g.id] ? store[g.id].name : g.id;
+    var n = counts[g.id]||0;
+    var title = nm + (metric==="count" ? ", places: "+n
+      : metric==="prec" ? ", rainfall " + nfmt(PH[g.id]?PH[g.id].prec:null) + " mm a year"
+      : ", typical height " + nfmt(PH[g.id]?PH[g.id].hmid:null) + " m");
+    return h("polygon",{key:g.id,points:g.pts,fill:fillOf(g.id),
+      stroke:isSel?"var(--stone)":"var(--surface2)",strokeWidth:isSel?2.6:1.6,
+      tabIndex:0,role:"button","aria-pressed":!!isSel,"aria-label":title,
+      style:{cursor:"pointer",outline:"none"},
+      onClick:function(){ props.onArea(g.id); },
+      onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onArea(g.id);} }},
+      h("title",null,title));
+  }
+  var labels = Object.keys(LBL).map(function(id){
+    var L=LBL[id], fs=L.small?5.6:7.2;
+    return h("text",{key:"t"+id,x:L.x,y:L.y,textAnchor:"middle",fontFamily:"Oswald, sans-serif",
+      fontSize:fs,letterSpacing:"0.06em",fill:"#F6F4EE",stroke:"rgba(20,18,14,.55)",strokeWidth:1.5,
+      paintOrder:"stroke",style:{pointerEvents:"none"}},
+      L.l.map(function(x,i){ return h("tspan",{key:i,x:L.x,dy:i===0?0:fs+1},x); }));
+  });
+  function marker(p){
+    var on = sel && sel.t==="place" && sel.id===p.id;
+    var col = on ? "var(--red)" : "var(--stone)", k = KINDICON[p.kind]||"dot", s = on?1.35:1;
+    var shape = k==="tri" ? h("polygon",{points:(p.x)+","+(p.y-4.6*s)+" "+(p.x+4.2*s)+","+(p.y+3*s)+" "+(p.x-4.2*s)+","+(p.y+3*s),fill:col})
+      : k==="sq" ? h("rect",{x:p.x-3.1*s,y:p.y-3.1*s,width:6.2*s,height:6.2*s,fill:col})
+      : k==="bar" ? h("rect",{x:p.x-4.4*s,y:p.y-1.8*s,width:8.8*s,height:3.6*s,fill:col})
+      : k==="ring"? h("circle",{cx:p.x,cy:p.y,r:3.6*s,fill:"none",stroke:col,strokeWidth:2})
+      : k==="x"   ? h("g",null,h("line",{x1:p.x-3.6*s,y1:p.y-3.6*s,x2:p.x+3.6*s,y2:p.y+3.6*s,stroke:col,strokeWidth:2}),
+                                h("line",{x1:p.x-3.6*s,y1:p.y+3.6*s,x2:p.x+3.6*s,y2:p.y-3.6*s,stroke:col,strokeWidth:2}))
+      : h("circle",{cx:p.x,cy:p.y,r:3.4*s,fill:col});
+    return h("g",{key:p.id,style:{cursor:"pointer"},tabIndex:0,role:"button","aria-label":p.name+", "+p.kind,
+        onClick:function(){props.onPlace(p.id);},
+        onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onPlace(p.id);} }},
+      h("title",null,p.name+" · "+p.kind+(p.alt!=null?" · "+nfmt(p.alt)+" m":"")),
+      h("circle",{cx:p.x,cy:p.y,r:6.2,fill:"var(--surface2)",opacity:.85}), shape);
+  }
+  return h("div",{className:"mapwrap"},
+    h("svg",{viewBox:window.GEO.viewBox,role:"img","aria-label":"Schematic map: "+(grid==="phys"?"natural regions":"regions")},
+      h("polygon",{points:window.GEO.sea,fill:"var(--w1)",opacity:.55}),
+      window.GEO.out.map(function(g){ return h("polygon",{key:g.id,points:g.pts,fill:"var(--sink)",opacity:.75}); }),
+      shapes.map(poly),
+      h("path",{d:window.GEO.ridge,fill:"none",stroke:"var(--ice)",strokeWidth:1.3,strokeDasharray:"4 3",opacity:.9}),
+      grid==="phys" ? h("path",{d:window.GEO.likhiLine,fill:"none",stroke:"var(--red)",strokeWidth:2,
+        strokeDasharray:"5 3",opacity:.95}) : null,
+      labels,
+      h("text",{x:window.GEO.seaLabel.x,y:window.GEO.seaLabel.y,fontFamily:"Oswald, sans-serif",fontSize:6,
+        fill:"var(--muted)",letterSpacing:"0.14em",textAnchor:"middle",
+        transform:"rotate(-90 "+window.GEO.seaLabel.x+" "+window.GEO.seaLabel.y+")",
+        style:{pointerEvents:"none"}}, window.GEO.seaLabel.text),
+      places.map(marker)
+    ),
+    h("div",{className:"legend"},
+      h("span",{className:"lg-t"}, M.name + (metric==="count" ? "" : ", "+M.unit) + ":"),
+      M.bands.map(function(b,i){ return h("span",{key:i}, h("i",{style:{background:"var(--"+M.pre+i+")"}}), b[1]); })),
+    h("div",{className:"legend"},
+      h("span",{className:"lg-t"},"Symbols:"),
+      [["tri","peak, glacier"],["sq","cave, canyon"],["dot","lake, bog"],
+       ["bar","dam"],["ring","protected area"],["x","event"]].map(function(k,i){
+        return h("span",{key:i},
+          h("svg",{width:13,height:13,"aria-hidden":"true"},
+            k[0]==="tri" ? h("polygon",{points:"6.5,2 11,11 2,11",fill:"var(--stone)"})
+            : k[0]==="sq" ? h("rect",{x:3,y:3,width:7,height:7,fill:"var(--stone)"})
+            : k[0]==="bar"? h("rect",{x:1.5,y:5,width:10,height:3.5,fill:"var(--stone)"})
+            : k[0]==="ring"?h("circle",{cx:6.5,cy:6.5,r:4,fill:"none",stroke:"var(--stone)",strokeWidth:2})
+            : k[0]==="x"  ? h("g",null,h("line",{x1:3,y1:3,x2:10,y2:10,stroke:"var(--stone)",strokeWidth:2}),
+                                       h("line",{x1:3,y1:10,x2:10,y2:3,stroke:"var(--stone)",strokeWidth:2}))
+            : h("circle",{cx:6.5,cy:6.5,r:3.4,fill:"var(--stone)"})), k[1]); }),
+      grid==="phys" ? h("span",null,
+        h("svg",{width:15,height:13,"aria-hidden":"true"},
+          h("line",{x1:1,y1:11,x2:13,y2:2,stroke:"var(--red)",strokeWidth:2,strokeDasharray:"4 2"})),"Likhi divide") : null),
+    h("div",{className:"map-note"}, grid==="phys"
+      ? "This is a diagram and not a geographic map: it shows which lands touch. The borders of the regions follow general descriptions. Rainfall and height are rounded for the colors, and the exact figures are on the card of each region."
+      : "This is a diagram and not a geographic map: the outlines of the regions are approximate. The region of each place was taken from its point on this diagram.")
+  );
+}
+
+
+var SEC_W = 720, SEC_H = 196, SEC_L = 40, SEC_R = 16, SEC_TOP = 10, SEC_BOT = 22, ALT_MAX = 5400;
+function SectionView(props){
+  var sel = props.sel;
+  function panel(sc, oy){
+    var pw = SEC_W - SEC_L - SEC_R, ph = SEC_H - SEC_TOP - SEC_BOT;
+    function X(km){ return SEC_L + km/sc.len*pw; }
+    function Y(m){ return oy + SEC_TOP + (1 - Math.max(0,m)/ALT_MAX)*ph; }
+    var bands = [], bandLbl = [];
+    window.BELTS.forEach(function(b,i){
+      var r = sc.side==="w" ? b.bw : b.be; if(!r) return;
+      var y0 = Y(Math.min(r[1],ALT_MAX)), y1 = Y(Math.max(r[0],0));
+      bands.push(h("rect",{key:b.id,x:SEC_L,y:y0,width:pw,height:Math.max(1,y1-y0),
+        fill:"var(--h"+Math.min(4,Math.round(i*4/9))+")",opacity:.55}));
+      if((y1-y0) > 10) bandLbl.push(h("text",{key:b.id,x:SEC_W-SEC_R-4,y:(y0+y1)/2+3,textAnchor:"end",
+        fontFamily:"Oswald, sans-serif",fontSize:8,letterSpacing:"0.06em",fill:"var(--ink2)",
+        stroke:"var(--surface2)",strokeWidth:2.4,paintOrder:"stroke",
+        style:{pointerEvents:"none"}}, b.name));
+    });
+    var d = "M"+X(0)+","+Y(sc.prof[0][1]);
+    sc.prof.forEach(function(p,i){ if(i) d += " L"+X(p[0])+","+Y(p[1]); });
+    var fill = d + " L"+X(sc.len)+","+Y(0)+" L"+X(0)+","+Y(0)+" Z";
+    var ticks = [0,1000,2000,3000,4000,5000].map(function(m){
+      return h("g",{key:m},
+        h("line",{x1:SEC_L,y1:Y(m),x2:SEC_W-SEC_R,y2:Y(m),stroke:"var(--rule2)",strokeWidth:.5,opacity:.55}),
+        h("text",{x:SEC_L-5,y:Y(m)+3,textAnchor:"end",fontFamily:"JetBrains Mono, monospace",
+          fontSize:7.5,fill:"var(--muted)"}, m===0?"0":nfmt(m)));
+    });
+    var marks = sc.marks.map(function(mk,i){
+      var id = mk.pl || mk.sp, on = sel && (sel.t==="place"||sel.t==="species") && sel.id===id;
+      var cx = X(mk.km), cy = Y(mk.alt);
+      return h("g",{key:i,style:{cursor:id?"pointer":"default"},
+          tabIndex:id?0:-1,role:id?"button":null,"aria-label":mk.t,
+          onClick:function(){ if(mk.pl) props.onPlace(mk.pl); else if(mk.sp) props.onSpecies(mk.sp); },
+          onKeyDown:function(e){ if(id&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); mk.pl?props.onPlace(mk.pl):props.onSpecies(mk.sp);} }},
+        h("title",null,mk.t),
+        h("circle",{cx:cx,cy:cy,r:on?8:7,fill:on?"var(--red)":"var(--stone)"}),
+        h("text",{x:cx,y:cy+3,textAnchor:"middle",fontFamily:"JetBrains Mono, monospace",
+          fontSize:8,fill:on?"#fff":"var(--bone)",style:{pointerEvents:"none"}}, String(i+1)));
+    });
+    return h("g",{key:sc.id},
+      h("rect",{x:SEC_L,y:oy+SEC_TOP,width:pw,height:ph,fill:"var(--surface)"}),
+      bands, ticks,
+      h("path",{d:fill,fill:"var(--stone)",opacity:.88}),
+      h("path",{d:d,fill:"none",stroke:"var(--stone)",strokeWidth:1.6}),
+      h("line",{x1:SEC_L,y1:Y(sc.snow),x2:SEC_W-SEC_R,y2:Y(sc.snow),stroke:"var(--ice)",strokeWidth:1.8,strokeDasharray:"6 3"}),
+      h("line",{x1:SEC_L,y1:Y(sc.tree),x2:SEC_W-SEC_R,y2:Y(sc.tree),stroke:"var(--red)",strokeWidth:1.3,strokeDasharray:"3 3",opacity:.85}),
+      bandLbl,
+      h("text",{x:SEC_L+4,y:Y(sc.snow)-4,fontFamily:"JetBrains Mono, monospace",fontSize:8,fill:"var(--ice)",
+        stroke:"var(--surface2)",strokeWidth:2.6,paintOrder:"stroke"},
+        "snow line "+nfmt(sc.snow)+" m"),
+      h("text",{x:SEC_L+4,y:Y(sc.tree)-4,fontFamily:"JetBrains Mono, monospace",fontSize:8,fill:"var(--redink)",
+        stroke:"var(--surface2)",strokeWidth:2.6,paintOrder:"stroke"},
+        "edge of the forest ~"+nfmt(sc.tree)+" m"),
+      marks,
+      h("text",{x:SEC_L,y:oy+SEC_H-6,fontFamily:"JetBrains Mono, monospace",fontSize:8,fill:"var(--muted)"}, sc.from),
+      h("text",{x:SEC_W-SEC_R,y:oy+SEC_H-6,textAnchor:"end",fontFamily:"JetBrains Mono, monospace",fontSize:8,fill:"var(--muted)"},
+        sc.to + " · " + sc.len + " km")
+    );
+  }
+  return h("div",{className:"secwrap"},
+    window.SECTIONS.map(function(sc,i){
+      return h("div",{key:sc.id,style:{display:"flex",flexDirection:"column",gap:"6px"}},
+        h("div",{className:"sechead"},
+          h("b",null, sc.name), h("span",null, sc.sub), h("span",null, "rainfall " + sc.prec)),
+        h("div",{className:"svscroll"},
+          h("svg",{viewBox:"0 0 "+SEC_W+" "+SEC_H,role:"img","aria-label":"Cross-section: "+sc.name}, panel(sc,0))),
+        h("div",{className:"legend"}, sc.marks.map(function(mk,j){
+          var id = mk.pl || mk.sp;
+          return h("span",{key:j},
+            h("b",{style:{fontFamily:"JetBrains Mono, monospace",fontSize:"10px",color:"var(--muted)",fontWeight:400}}, (j+1)+"."),
+            id ? h("button",{style:{fontSize:"11px",color:"var(--redink)",textAlign:"start",padding:0},
+                  onClick:function(){ mk.pl?props.onPlace(mk.pl):props.onSpecies(mk.sp); }}, mk.t)
+               : h("span",{style:{fontSize:"11px",color:"var(--ink2)"}}, mk.t));
+        })));
+    }),
+    h("div",{className:"map-note"},"Height has the same scale on both cross-sections, and each has its own length. The outline is simplified: it shows the order of the belts and the drop in height. The belts follow the book “The Vegetation of Georgia.” In the east semidesert and steppe are added at the bottom, which the west does not have. The snow line there runs 700–800 m higher.")
+  );
+}
+
+
+var GROUPS = [
+  {id:"tree",name:"Trees, shrubs and climbers"},
+  {id:"herb",name:"Herbs and bulbs"},
+  {id:"mammal",name:"Mammals"},
+  {id:"bird",name:"Birds"},
+  {id:"cold",name:"Amphibians, reptiles, fish"},
+  {id:"newcomer",name:"Newcomers and disputed cases"}
+];
+var IUCN = {LC:"least concern",NT:"near threatened",VU:"vulnerable",EN:"endangered",CR:"critically endangered",EX:"extinct",DD:"data deficient"}; var ENDNAME = {"Georgia":"only in Georgia","Colchis":"only in Colchis","Caucasus":"only in the Caucasus",
+  "region":"only in the region","extinct":"gone from Georgia","invasive":"invasive species"};
+function Wall(props){
+  var sel = props.sel, cur = props.cur, axis = props.axis, scope = props.scope,
+      end = props.end, thr = props.thr;
+  var here = useMemo(function(){
+    var m = {}; stepSpecies(axis,cur).forEach(function(s){ m[s.id]=1; }); return m;
+  },[axis,cur]);
+  var list = useMemo(function(){
+    return window.SPECIES.filter(function(s){
+      if(scope==="step" && !here[s.id]) return false;
+      if(end==="end" && (s.end==="—"||s.end==="invasive")) return false;
+      if(end==="colch" && s.end!=="Colchis") return false;
+      if(thr==="thr" && ["VU","EN","CR"].indexOf(s.iucn)<0) return false;
+      return true;
+    });
+  },[scope,end,thr,here]);
+  var byGrp = {}, nHere = 0;
+  list.forEach(function(s){ (byGrp[s.grp] = byGrp[s.grp] || []).push(s); if(here[s.id]) nHere++; });
+  if(!list.length) return h("div",{className:"empty"},
+    "No species match these filters. For the belt of eternal snow this is how it should be: almost nobody lives above the snow line.");
+  return h("div",{className:"swall"},
+    (nHere===0 && scope==="all") ? h("div",{className:"empty"},
+      axis==="alt"
+        ? "This belt has no species at all: almost nobody lives above the snow line. All the species are shown in pale below."
+        : "No species is linked with this era. All of them are shown in pale below.") : null,
+    GROUPS.map(function(g){
+    var arr = byGrp[g.id]; if(!arr||!arr.length) return null;
+    return h("section",{key:g.id,className:"sgroup"},
+      h("h4",null, g.name, h("em",null,String(arr.length))),
+      h("div",{className:"stiles"}, arr.map(function(s){
+        var on = sel && sel.t==="species" && sel.id===s.id;
+        var dim = scope==="all" && !here[s.id];
+        return h("button",{key:s.id,className:"stile"+(dim?" off":""),"aria-pressed":!!on,
+            onClick:function(){ props.onSpecies(s.id); }},
+          h("b",null,s.name),
+          h("span",{className:"lat"}, s.lat),
+          h("span",{className:"row"},
+            s.iucn ? h("span",{className:"tag iu iu-"+s.iucn}, IUCN[s.iucn]) : null,
+            s.end!=="—" ? h("span",{className:"tag end"}, ENDNAME[s.end]||s.end) : null,
+            h("span",{className:"tag"}, BL[s.b] ? BL[s.b].name : s.b)));
+      })));
+  }));
+}
+
+
+var LENMAX = 1515;
+function WaterView(props){
+  var sel = props.sel, bas = props.bas;
+  var rivers = window.RIVERS.filter(function(r){ return bas==="all" || r.bas===bas; });
+  var dams = window.PLACES.filter(function(p){ return p.kind==="dam"; });
+  function riverPath(r){
+    var on = sel && sel.t==="river" && sel.id===r.id;
+    var w = Math.max(1, Math.min(4.2, Math.sqrt(r.area)/42));
+    return h("g",{key:r.id,style:{cursor:"pointer"},tabIndex:0,role:"button","aria-label":r.name,
+        onClick:function(){ props.onRiver(r.id); },
+        onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onRiver(r.id);} }},
+      h("title",null,r.name+" · "+r.len+" km · basin "+nfmt(r.area)+" km²"),
+      h("polyline",{points:r.pts,fill:"none",stroke:"transparent",strokeWidth:8}),
+      h("polyline",{points:r.pts,fill:"none",stroke:on?"var(--red)":"var(--water)",
+        strokeWidth:on?w+1.6:w,strokeLinecap:"round",strokeLinejoin:"round",opacity:on?1:.92}));
+  }
+  return h("div",{style:{display:"flex",flexDirection:"column",gap:"10px"}},
+    h("div",{className:"mapwrap"},
+      h("svg",{viewBox:window.GEO.viewBox,role:"img","aria-label":"Rivers and basins"},
+        h("polygon",{points:window.GEO.sea,fill:"var(--w2)",opacity:.6}),
+        window.GEO.out.map(function(g){ return h("polygon",{key:g.id,points:g.pts,fill:"var(--sink)",opacity:.75}); }),
+        window.GEO.phys.map(function(g){
+          var side = ["kolkh","kolkhf","guradj","bkw"].indexOf(g.id)>=0 ? "b"
+                   : g.id==="adjtri" ? "both" : "c";
+          var dimmed = bas!=="all" && side!==bas && side!=="both";
+          return h("polygon",{key:g.id,points:g.pts,
+            fill:side==="b"?"var(--w0)":side==="c"?"var(--h0)":"var(--sink)",
+            opacity:dimmed?.35:1,stroke:"var(--surface2)",strokeWidth:1.4});
+        }),
+        h("path",{d:window.GEO.likhiLine,fill:"none",stroke:"var(--red)",strokeWidth:2,strokeDasharray:"5 3"}),
+        rivers.map(riverPath),
+        dams.map(function(p){
+          var on = sel && sel.t==="place" && sel.id===p.id;
+          return h("g",{key:p.id,style:{cursor:"pointer"},tabIndex:0,role:"button","aria-label":p.name,
+              onClick:function(){ props.onPlace(p.id); },
+              onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onPlace(p.id);} }},
+            h("title",null,p.name),
+            h("circle",{cx:p.x,cy:p.y,r:6,fill:"var(--surface2)",opacity:.9}),
+            h("rect",{x:p.x-4.6,y:p.y-2,width:9.2,height:4,fill:on?"var(--red)":"var(--stone)"}));
+        }),
+        h("text",{x:110,y:56,textAnchor:"middle",fontFamily:"Oswald, sans-serif",fontSize:7,
+          letterSpacing:"0.1em",fill:"#F6F4EE",stroke:"rgba(20,18,14,.55)",strokeWidth:1.5,paintOrder:"stroke",
+          style:{pointerEvents:"none"}},"BLACK SEA BASIN"),
+        h("text",{x:296,y:100,textAnchor:"middle",fontFamily:"Oswald, sans-serif",fontSize:7,
+          letterSpacing:"0.1em",fill:"#F6F4EE",stroke:"rgba(20,18,14,.55)",strokeWidth:1.5,paintOrder:"stroke",
+          style:{pointerEvents:"none"}},"CASPIAN BASIN")),
+      h("div",{className:"legend"},
+        h("span",null,h("i",{style:{background:"var(--w0)"}}),"flows to the Black Sea"),
+        h("span",null,h("i",{style:{background:"var(--h0)"}}),"flows to the Caspian"),
+        h("span",null,h("i",{style:{background:"var(--sink)"}}),"both sides"),
+        h("span",null,h("svg",{width:15,height:13,"aria-hidden":"true"},
+          h("line",{x1:1,y1:11,x2:13,y2:2,stroke:"var(--red)",strokeWidth:2,strokeDasharray:"4 2"})),"Likhi divide"),
+        h("span",null,h("svg",{width:13,height:13,"aria-hidden":"true"},
+          h("rect",{x:1.5,y:5,width:10,height:3.5,fill:"var(--stone)"})),"dam")),
+      h("div",{className:"map-note"},"The larger the basin of a river, the thicker the line. The amount of water in the rivers is not shown: we found such data only for the Kura below the Araks. From the Adjara-Trialeti Range water flows both ways: from the western half into the Black Sea, from the eastern half into the Kura.")),
+    h("div",{className:"rivlist"}, rivers.slice().sort(function(a,b){ return b.len-a.len; }).map(function(r){
+      var on = sel && sel.t==="river" && sel.id===r.id;
+      return h("button",{key:r.id,className:"riv","aria-pressed":!!on,onClick:function(){ props.onRiver(r.id); }},
+        h("span",{className:"nm"}, h("b",null,r.name),
+          h("span",null, (r.bas==="b"?"Black Sea":"Caspian") + " · basin " + nfmt(r.area) + " km²")),
+        h("span",{className:"bar"},
+          h("span",{className:"track"}, h("i",{style:{width:Math.max(4, r.len/LENMAX*100)+"%"}})),
+          h("span",{className:"num"}, nfmt(r.len)+" km")));
+    }))
+  );
+}
+
+
+function YearView(props){
+  var sel = props.sel, mon = props.mon;
+  var rows = [], r = 2;
+  window.THEMES.forEach(function(th){
+    var evs = window.CALEVENTS.filter(function(e){ return e.th===th.id; });
+    evs.forEach(function(e,i){
+      var on = sel && sel.t==="cal" && sel.id===e.id, row = r++;
+      if(i===0) rows.push(h("div",{key:"L"+th.id,className:"th",style:{gridRow:row}}, th.name));
+      function bar(a,b,k){
+        return h("button",{key:e.id+k,className:"calbar","aria-pressed":!!on,"data-th":e.th,
+          title:e.name+": "+e.sub,"aria-label":e.name+", "+e.sub,
+          style:{gridRow:row,gridColumn:(a+1)+" / "+(b+2)},
+          onClick:function(){ props.onCal(e.id); }},
+          h("b",null, e.name));
+      }
+      if(e.m0 <= e.m1) rows.push(bar(e.m0,e.m1,0));
+      else { rows.push(bar(e.m0,12,0)); rows.push(bar(1,e.m1,1)); }
+    });
+    rows.push(h("div",{key:"S"+th.id,className:"calspacer",style:{gridRow:r++}}));
+  });
+  var monthEv = window.CALEVENTS.filter(function(e){
+    return e.m0<=e.m1 ? (mon>=e.m0 && mon<=e.m1) : (mon>=e.m0 || mon<=e.m1); });
+  return h("div",{style:{display:"flex",flexDirection:"column",gap:"10px"}},
+    h("div",{className:"calwrap"},
+      h("div",{className:"calgrid"},
+        window.MONTHS.map(function(m,i){
+          return h("div",{key:"h"+i,className:"mh"+(mon===i+1?" on":""),style:{gridRow:1,gridColumn:i+2}}, m); }),
+        rows),
+      h("div",{className:"map-note"},"The band shows the approximate time. Where sources give exact dates, they are on the card. Where the time is known only from experience, there is the mark “clarified.”")),
+    h("div",{className:"calmonths",role:"group","aria-label":"Month"},
+      window.MONTHS.map(function(m,i){
+        return h("button",{key:i,"aria-pressed":mon===i+1,onClick:function(){ props.onMon(i+1); }}, m); })),
+    h("div",{className:"cards"}, monthEv.map(function(e){
+      var on = sel && sel.t==="cal" && sel.id===e.id;
+      return h("button",{key:e.id,className:"card","aria-pressed":!!on,onClick:function(){ props.onCal(e.id); }},
+        h("span",{className:"d"}, e.sub),
+        h("span",{className:"t"}, e.name),
+        h("span",{className:"r"}, (window.THEMES.filter(function(t){return t.id===e.th;})[0]||{}).name));
+    }))
+  );
+}
+
+
+function StepPanel(p){
+  var c = p.cur, alt = p.axis==="alt";
+  return h("div",{className:"panel"},
+    h("div",{className:"ptag"}, alt ? "Height belt" : "Era"),
+    h("h3",null,c.name), c.ka?h("div",{className:"ka sub"},c.ka):null, h("div",{className:"redbar"}),
+    alt ? h("div",{className:"altbox rng"},
+      h("span",null, h("div",{className:"u"},"Wet west"), h("div",{className:"v"}, c.w || "no such belt")),
+      h("span",null, h("div",{className:"u"},"Dry east"), h("div",{className:"v"}, c.e || "no such belt"))) : null,
+    h("p",null,c.lead),
+    h(KV,{rows:[["Places on the map",String(p.np)],["Species here",String(p.ns)]].concat(c.facts||[])}),
+    h("p",{className:"hint"},"Choose a region on the map, a place, a species or an event: its card will open here."),
+    h(WikiLink,{title:c.wiki}));
+}
+function AreaPanel(p){
+  var a = p.grid==="phys" ? PH[p.id] : AD[p.id]; if(!a) return null;
+  var here = p.places.filter(function(x){ return p.grid==="phys" ? x.ph===p.id : window.PLACE_ADM[x.id]===p.id; });
+  var all  = window.PLACES.filter(function(x){ return p.grid==="phys" ? x.ph===p.id : window.PLACE_ADM[x.id]===p.id; });
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← back"),
+    h("div",{className:"ptag"}, p.grid==="phys" ? "Natural region" : "Region"),
+    h("h3",null,a.name), a.ka?h("div",{className:"ka sub"},a.ka):null, h("div",{className:"redbar"}),
+    h("p",null,a.prof),
+    (a.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    a.hrange ? h(KV,{rows:[["Heights",a.hrange],["Rainfall",a.precNote||"—"]].concat(a.facts||[])})
+             : h(KV,{rows:[["Places on the map",String(all.length)]]}),
+    all.length ? h("div",null, h("div",{className:"ptag mini"}, here.length ? "Places marked here" : "Places of the region"),
+      h("div",{className:"minilist"}, (here.length?here:all).map(function(x){
+        return h("button",{key:x.id,onClick:function(){ p.onPlace(x.id); }}, x.name); }))) : null,
+    h(WikiLink,{title:a.wiki}));
+}
+function PlacePanel(p){
+  var x = PL[p.id]; if(!x) return null;
+  var ph = PH[x.ph];
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← back"),
+    h("div",{className:"ptag"}, x.kind), h("h3",null,x.name),
+    x.ka?h("div",{className:"ka sub"},x.ka):null, h("div",{className:"redbar"}),
+    x.mark ? h("span",{className:"mark"+(x.mark==="clarified"?" q":"")}, x.mark) : null,
+    x.alt!=null ? h("div",{className:"altbox"},
+      h("span",null, h("div",{className:"u"},"Height"), h("div",{className:"v"}, nfmt(x.alt)+" m")),
+      h("span",null, h("div",{className:"u"},"Belt"),
+        h("div",{style:{fontSize:"13px"}}, BL[x.b]?BL[x.b].name:x.b))) : null,
+    (x.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    h(KV,{rows:(x.facts||[]).concat(ph?[["Region",ph.name]]:[])}),
+    h(WikiLink,{title:x.wiki}));
+}
+function SpeciesPanel(p){
+  var s = SP[p.id]; if(!s) return null;
+  var inSec = [];
+  window.SECTIONS.forEach(function(sc){ sc.marks.forEach(function(m){ if(m.sp===s.id) inSec.push(sc.name); }); });
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← back"),
+    h("div",{className:"ptag"}, (GROUPS.filter(function(g){return g.id===s.grp;})[0]||{}).name || s.grp),
+    h("h3",null,s.name),
+    h("div",{className:"sub",style:{fontStyle:"italic"}}, s.lat),
+    s.ka?h("div",{className:"ka sub"},s.ka):null, h("div",{className:"redbar"}),
+    s.mark ? h("span",{className:"mark"+(s.mark==="clarified"?" q":"")}, s.mark) : null,
+    h("span",{className:"row",style:{display:"flex",flexWrap:"wrap",gap:"4px"}},
+      s.iucn ? h("span",{className:"tag iu iu-"+s.iucn}, IUCN[s.iucn]) : null,
+      s.end!=="—" ? h("span",{className:"tag end"}, ENDNAME[s.end]||s.end) : null),
+    h("p",null,s.note),
+    h(KV,{rows:[["Belt", BL[s.b]?BL[s.b].name:s.b]].concat(s.facts||[])
+      .concat(inSec.length?[["On the cross-section", inSec.join(", ")]]:[])}),
+    h(WikiLink,{title:s.wiki}));
+}
+function RiverPanel(p){
+  var r = RV[p.id]; if(!r) return null;
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← back"),
+    h("div",{className:"ptag"}, r.bas==="b" ? "Black Sea basin" : "Caspian basin"),
+    h("h3",null,r.name), r.ka?h("div",{className:"ka sub"},r.ka):null, h("div",{className:"redbar"}),
+    h("div",{className:"altbox"},
+      h("span",null, h("div",{className:"u"},"Length"), h("div",{className:"v"}, nfmt(r.len)+" km")),
+      h("span",null, h("div",{className:"u"},"Basin"), h("div",{className:"v"}, nfmt(r.area)))),
+    h("p",null,r.note),
+    h(KV,{rows:r.facts}),
+    h(WikiLink,{title:r.wiki}));
+}
+function CalPanel(p){
+  var e = CE[p.id]; if(!e) return null;
+  var th = (window.THEMES.filter(function(t){return t.id===e.th;})[0]||{}).name;
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← back"),
+    h("div",{className:"ptag"}, th), h("h3",null,e.name),
+    h("div",{className:"sub"}, e.sub), h("div",{className:"redbar"}),
+    e.mark ? h("span",{className:"mark q"}, e.mark) : null,
+    (e.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    h(KV,{rows:e.facts}),
+    (e.pl&&e.pl.length) ? h("div",null, h("div",{className:"ptag mini"},"Places"),
+      h("div",{className:"minilist"}, e.pl.map(function(id){
+        var x = PL[id]; return x ? h("button",{key:id,onClick:function(){p.onPlace(id);}}, x.name) : null; }))) : null,
+    (e.sp&&e.sp.length) ? h("div",null, h("div",{className:"ptag mini"},"Species"),
+      h("div",{className:"minilist"}, e.sp.map(function(id){
+        var s = SP[id]; return s ? h("button",{key:id,onClick:function(){p.onSpecies(id);}}, s.name) : null; }))) : null);
+}
+
+function CardList(p){
+  if(!p.items || !p.items.length) return null;
+  return h("section",{className:"sec"},
+    h("h3",null, p.title, h("em",null,String(p.items.length))),
+    h("div",{className:"cards"}, p.items.map(function(it){
+      var on = p.sel && p.sel.t===p.t && p.sel.id===it.id;
+      return h("button",{key:it.id,className:"card","aria-pressed":!!on,onClick:function(){ p.onOpen(p.t,it.id); }},
+        h("span",{className:"d"}, p.top(it)),
+        h("span",{className:"t"}, it.name),
+        h("span",{className:"r"}, p.bot(it)));
+    })));
+}
+
+
+var VIEWS = [["map","Map"],["cut","Cross-section"],["wall","Species"],["water","Water"],["year","Year"]];
+function App(){
+  var a=useState("alt"), axis=a[0], setAxis=a[1];
+  var b=useState(4), bi=b[0], setBi=b[1];
+  var c=useState(7), ei=c[0], setEi=c[1];
+  var d=useState("map"), view=d[0], setView=d[1];
+  var tlRef = React.useRef(null);
+  var e=useState("phys"), grid=e[0], setGrid=e[1];
+  var f=useState("prec"), metric=f[0], setMetric=f[1];
+  var g=useState("all"), scope=g[0], setScope=g[1];
+  var i2=useState("all"), end=i2[0], setEnd=i2[1];
+  var j=useState("all"), thr=j[0], setThr=j[1];
+  var k=useState("all"), bas=k[0], setBas=k[1];
+  var l=useState(9), mon=l[0], setMon=l[1];
+  var m=useState(null), sel=m[0], setSel=m[1];
+
+  var cur = axis==="alt" ? window.BELTS[bi] : window.ERAS[ei];
+  React.useEffect(function(){
+    var el = tlRef.current; if(!el) return;
+    var btn = el.querySelector('[aria-current="true"]');
+    if(btn && btn.scrollIntoView) btn.scrollIntoView({block:"nearest",inline:"center"});
+  },[axis]);
+  var places  = useMemo(function(){ return stepPlaces(axis,cur); },[axis,cur]);
+  var species = useMemo(function(){ return stepSpecies(axis,cur); },[axis,cur]);
+
+  var jump = useCallback(function(){
+    if(window.innerWidth<980){ var el=document.getElementById("panelTop"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+  },[]);
+  function toggler(t){ return function(id){ setSel(function(s){ return (s&&s.t===t&&s.id===id)?null:{t:t,id:id}; }); jump(); }; }
+  var onArea = useCallback(toggler("area"),[jump]);
+  var onPlace = useCallback(toggler("place"),[jump]);
+  var onSpecies = useCallback(toggler("species"),[jump]);
+  var onRiver = useCallback(toggler("river"),[jump]);
+  var onCal = useCallback(toggler("cal"),[jump]);
+  var back = useCallback(function(){ setSel(null); },[]);
+  var open = useCallback(function(t,id){ setSel({t:t,id:id}); jump(); },[jump]);
+
+  var panel = !sel ? h(StepPanel,{cur:cur,axis:axis,np:places.length,ns:species.length})
+    : sel.t==="area"   ? h(AreaPanel,{id:sel.id,grid:grid,places:places,onBack:back,onPlace:onPlace})
+    : sel.t==="place"  ? h(PlacePanel,{id:sel.id,onBack:back})
+    : sel.t==="species"? h(SpeciesPanel,{id:sel.id,onBack:back})
+    : sel.t==="river"  ? h(RiverPanel,{id:sel.id,onBack:back})
+    : h(CalPanel,{id:sel.id,onBack:back,onPlace:onPlace,onSpecies:onSpecies});
+
+  var steps = axis==="alt" ? window.BELTS : window.ERAS;
+  var curIdx = axis==="alt" ? bi : ei;
+
+  var bar = view==="map" ? h(React.Fragment,null,
+        h("div",{className:"chips",role:"group","aria-label":"Kind of regions"},
+          [["phys","Natural regions"],["adm","Official regions"]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":grid===v[0],
+              onClick:function(){ setGrid(v[0]); setSel(null); }}, v[1]); })),
+        grid==="phys" ? h("div",{className:"chips",role:"group","aria-label":"What the color shows"},
+          [["prec","Rainfall"],["alt","Height"],["count","Places here"]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":metric===v[0],onClick:function(){ setMetric(v[0]); }}, v[1]); })) : null)
+    : view==="wall" ? h(React.Fragment,null,
+        h("div",{className:"chips",role:"group","aria-label":"What to show"},
+          [["all","All species"],["step","Only this "+(axis==="alt"?"belt":"era")]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":scope===v[0],onClick:function(){ setScope(v[0]); }}, v[1]); })),
+        h("div",{className:"chips",role:"group","aria-label":"Found only here"},
+          [["all","Any"],["end","Only endemics"],["colch","Colchic"]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":end===v[0],onClick:function(){ setEnd(v[0]); }}, v[1]); })),
+        h("div",{className:"chips",role:"group","aria-label":"Threat"},
+          [["all","Any status"],["thr","Threatened"]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":thr===v[0],onClick:function(){ setThr(v[0]); }}, v[1]); })))
+    : view==="water" ? h("div",{className:"chips",role:"group","aria-label":"Basin"},
+        [["all","Both basins"],["b","Black Sea"],["c","Caspian"]].map(function(v){
+          return h("button",{key:v[0],"aria-pressed":bas===v[0],onClick:function(){ setBas(v[0]); }}, v[1]); }))
+    : null;
+
+  var stage = view==="map" ? h(MapView,{grid:grid,metric:metric,sel:sel,places:places,onArea:onArea,onPlace:onPlace})
+    : view==="cut"  ? h(SectionView,{sel:sel,onPlace:onPlace,onSpecies:onSpecies})
+    : view==="wall" ? h(Wall,{sel:sel,cur:cur,axis:axis,scope:scope,end:end,thr:thr,onSpecies:onSpecies})
+    : view==="water"? h(WaterView,{sel:sel,bas:bas,onRiver:onRiver,onPlace:onPlace})
+    : h(YearView,{sel:sel,mon:mon,onCal:onCal,onMon:setMon});
+
+  return h(React.Fragment,null,
+    h("header",{className:"top"}, h("div",{className:"top-in"},
+      h("div",{className:"brand"},
+        h("h1",null,"Glacier and Wormwood"),
+        h("div",{className:"geo"},"მყინვარიდან ველამდე"),
+        h("div",{className:"sub"},"The nature of Georgia up the height ladder, from a bog below sea level to eternal snow. Two maps, a cross-section of the country, a wall of species, rivers and a calendar of the year.")),
+      h("div",{className:"views",role:"group","aria-label":"View"},
+        VIEWS.map(function(v){
+          return h("button",{key:v[0],"aria-pressed":view===v[0],onClick:function(){ setView(v[0]); }}, v[1]); })))),
+    h("div",{className:"axisbar"},
+      h("span",{className:"lb"},"Axis"),
+      h("div",{className:"sw",role:"group","aria-label":"Main axis"},
+        [["alt","By height"],["time","By time"]].map(function(v){
+          return h("button",{key:v[0],"aria-pressed":axis===v[0],
+            onClick:function(){ setAxis(v[0]); setSel(null); }}, v[1]); })),
+      h("span",{className:"lb"}, axis==="alt" ? "ten belts from bottom to top" : "eight eras of one ladder")),
+    h("nav",{className:"tl-wrap","aria-label":axis==="alt"?"Height belts":"Eras"},
+      h("div",{className:"tl",ref:tlRef}, steps.map(function(s,i){
+        return h("button",{key:s.id,"aria-current":i===curIdx,
+            onClick:function(ev){ axis==="alt"?setBi(i):setEi(i); setSel(null);
+              var t=ev.currentTarget; if(t&&t.scrollIntoView) t.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}); }},
+          h("span",{className:"n"},String(i+1).padStart(2,"0")),
+          h("span",{className:"nm"},s.name),
+          h("span",{className:"rg"}, axis==="alt" ? s.tag : s.range)); }))),
+    h("div",{className:"shell"},
+      h("section",{className:"era"},
+        h("div",{className:"kicker"}, axis==="alt" ? "Height belt" : cur.tag),
+        h("h2",null,cur.name),
+        h("div",{className:"range"}, axis==="alt" ? cur.tag : cur.range),
+        axis==="alt" ? h("div",{className:"wer"},
+          h("span",null,"Wet west: ", h("b",null, cur.w || "no such belt")),
+          h("span",null,"Dry east: ", h("b",null, cur.e || "no such belt"))) : null,
+        h("p",{className:"lead"},cur.lead),
+        h("div",{className:"body"}, cur.text.map(function(t,i){ return h("p",{key:i},t); })),
+        h(WikiLink,{title:cur.wiki})),
+      h("div",{className:"grid"+(view==="year"?" solo":"")},
+        h("div",{className:"stage"},
+          bar ? h("div",{className:"stage-bar"}, bar) : null,
+          stage),
+        h("div",{id:"panelTop"}, panel)),
+      h(CardList,{title:axis==="alt"?"Places of this belt":"Places of this era",items:places,t:"place",sel:sel,onOpen:open,
+        top:function(x){ return x.kind; },
+        bot:function(x){ return (x.alt!=null ? nfmt(x.alt)+" m · " : "") + (PH[x.ph]?PH[x.ph].name:""); }}),
+      h(CardList,{title:axis==="alt"?"Species of this belt":"Species of this era",items:species,t:"species",sel:sel,onOpen:open,
+        top:function(s){ return (s.iucn ? s.iucn+" · " : "") + (s.end!=="—" ? (ENDNAME[s.end]||s.end) : s.grp); },
+        bot:function(s){ return s.lat; }}),
+      h("footer",{className:"foot"},
+        h("p",null,"The height belts come from Nakhutsrishvili’s book “The Vegetation of Georgia (South Caucasus),” with added data on the snow line and the glaciers. The glaciers follow the works of Tielidze and his co-authors: 1911, 1960, 2000, 2014, 2020 and 2025. These numbers cannot be compared directly, because the images kept getting sharper."),
+        h("p",null,"The areas of reserves and parks come from official sources: the tables of Wikipedia give figures 5–17 times too high. Sometimes sources argue: about the height of Shkhara, the depth of Bazaleti, the year Vartsikhe started, the number of dead at Devdoraki. Then the page gives both figures."),
+        h("p",null,"If a well-known claim is not confirmed, the card carries the mark “debunked” or “clarified.” If there is no figure at all, the card says so."),
+        h("p",null,"Other pages of the series: ",
+          h("a",{href:"stone-and-plan.html"},"Stone and Plan"),
+          ", on architecture, and ",
+          h("a",{href:"vine-and-table.html"},"Vine and Table"),
+          ", on food and wine. Books: ",
+          h("a",{href:"how-it-stands.html"},"Standing Costs"),
+          " and ",
+          h("a",{href:"golden-fleece.html"},"The Golden Fleece and the Hippo"),
+          "."))
+  ));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+
+</script>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+.next{display:block;text-decoration:none;color:var(--c);background:var(--b);padding-block:clamp(30px,4vw,52px)}
+.next span{display:block;font-size:16px;line-height:1.5}
+.next b{display:block;margin:4px 0 8px;font:600 clamp(32px,4.4vw,56px)/1.06 Oswald,sans-serif;text-transform:uppercase;text-wrap:balance}
+.next .d{max-width:62ch;font-size:17px}
+.next:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.all{padding-block:40px 44px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+h2{margin:0 0 6px;font:500 19px/1.2 Oswald,sans-serif}
+.cols a,.cols p{display:block;margin:0;padding-block:5px;color:#CFCABD;text-underline-offset:3px}
+.cols [aria-current]{color:#EFEDE6;text-decoration:none;border-left:4px solid #CB2B26;padding-left:9px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:14px;border-top:1px solid #45423B}
+.foot a{padding-block:12px;text-underline-offset:3px}
+@media(max-width:900px){.in{padding-inline:max(16px,3.2vw)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols a,.cols p{padding-block:12px}}</style><a class="next" style="--b:#CB2B26;--c:#FFFFFF" href="tbilisi.html"><div class="in"><span>Next</span><b>Tbilisi: How the City Grew</b><span class="d">Fourteen periods of streets and walls. The city is called ancient, but nine tenths of it was built in the 20th century.</span></div></a><div class="in all"><nav class="cols" aria-label="All pages"><div><h2>History</h2><a href="through-time.html">Sakartvelo Through Time</a><a href="golden-fleece.html">The Golden Fleece and the Hippo</a></div><div><h2>Architecture</h2><a href="stone-and-plan.html">Stone and Plan</a><a href="how-it-stands.html">Standing Costs</a></div><div><h2>Food and wine</h2><a href="vine-and-table.html">Vine and Table</a><a href="cloth-and-horn.html">The Cloth and the Horn</a></div><div><h2>Nature</h2><p aria-current="page">Glacier and Wormwood</p></div><div><h2>Tbilisi</h2><a href="tbilisi.html">Tbilisi: How the City Grew</a></div></nav><div class="foot"><a href="index.html">Back to the cover</a><a href="ru/glacier-and-wormwood.html" hreflang="ru" lang="ru">Русский</a></div></div></template></div>
+</body>
+</html>

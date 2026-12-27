@@ -1,0 +1,1771 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vine and Table</title>
+<meta name="description" content="What was cooked when, where each wine comes from, and a wall of grape varieties ranked by vineyard area.">
+<meta name="theme-color" content="#1A1A18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CB2B26'/%3E%3Cpath d='M4 27 L15 8 L20 16 L23 12 L29 27 Z' fill='%231A1A18'/%3E%3Cpath d='M15 8 L11.5 14 L15 12.6 L17.6 12.2 Z' fill='%23F8F7F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Georgian:wght@400&display=swap">
+<style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+:root{
+  --bone:#EFEDE6; --surface:#F8F7F2; --surface2:#E7E4DA; --sink:#E2DED2; --stone:#1A1A18;
+  --ink:#2E2B26; --ink2:#4E4A42; --muted:#6E6C66; --rule:#D6D2C6; --rule2:#C2BDAE;
+  --red:#CB2B26; --redink:#A8211D; --focus:#CB2B26;
+  --s0:#E4E0D4; --s1:#E0D6BA; --s2:#D2C093; --s3:#C0A868; --s4:#A98C44;
+  --b-w:#9A7A16; --b-r:#8E52B8; --b-k:#A83428;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bone:#131311; --surface:#1C1B18; --surface2:#232120; --sink:#201F1B; --stone:#EDEAE1;
+  --ink:#DCD8CE; --ink2:#BFBAAF; --muted:#918C82; --rule:#312E28; --rule2:#433F37;
+  --red:#E2554F; --redink:#E8746D; --focus:#E2554F;
+  --s0:#242219; --s1:#332E20; --s2:#453D27; --s3:#5B4E30; --s4:#75633B;
+  --b-w:#A9862A; --b-r:#AE7ACE; --b-k:#BE4C3C;
+}}
+:root[data-theme="dark"]{
+  --bone:#131311; --surface:#1C1B18; --surface2:#232120; --sink:#201F1B; --stone:#EDEAE1;
+  --ink:#DCD8CE; --ink2:#BFBAAF; --muted:#918C82; --rule:#312E28; --rule2:#433F37;
+  --red:#E2554F; --redink:#E8746D; --focus:#E2554F;
+  --s0:#242219; --s1:#332E20; --s2:#453D27; --s3:#5B4E30; --s4:#75633B;
+  --b-w:#A9862A; --b-r:#AE7ACE; --b-k:#BE4C3C;
+}
+*{box-sizing:border-box}
+body{background:var(--bone);color:var(--ink);font-family:"Golos Text",system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.58;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;text-wrap:balance;color:var(--stone)}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--redink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ka{font-family:"Noto Serif Georgian",Georgia,serif}
+
+.shell{max-width:1220px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+@media (min-width:760px){.shell{padding-inline:28px}}
+.top{background:var(--stone);color:var(--bone);padding:18px 16px 16px}
+@media (min-width:760px){.top{padding:22px 28px 18px}}
+.top-in{max-width:1164px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:3px}
+.brand h1{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(24px,5.4vw,34px);
+  text-transform:uppercase;letter-spacing:.035em;line-height:1;color:var(--bone)}
+.brand .geo{font-family:"Noto Serif Georgian",serif;color:var(--red);font-size:13px}
+.brand .sub{font-size:12.5px;color:#A29D93;max-width:60ch}
+.views{display:flex;border:1px solid #3B3A36;border-radius:2px;overflow:hidden;flex-shrink:0}
+.views button{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  padding:7px 13px;color:#A29D93;border-inline-end:1px solid #3B3A36}
+.views button:last-child{border-inline-end:0}
+.views button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+.tl-wrap{background:var(--stone);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tl{display:flex;min-width:max-content;padding:0 16px 10px}
+@media (min-width:760px){.tl{padding:0 28px 10px}}
+.tl button{display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:7px 11px;
+  border-inline-end:1px solid #2E2D2A;min-width:118px;text-align:start}
+.tl button:last-child{border-inline-end:0}
+.tl .n{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#75716A}
+.tl .nm{font-family:"Oswald",sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#C9C4B9;line-height:1.15}
+.tl .rg{font-size:10px;color:#75716A;white-space:nowrap}
+.tl button[aria-current="true"]{background:var(--red)}
+.tl button[aria-current="true"] .nm,.tl button[aria-current="true"] .rg{color:#fff}
+.tl button[aria-current="true"] .n{color:rgba(255,255,255,.72)}
+
+.era{padding-block:22px 14px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:9px}
+.era .kicker{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--redink)}
+.era h2{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(26px,5.6vw,40px);text-transform:uppercase;line-height:1.03}
+.era .range{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.era .lead{font-size:16.5px;max-width:66ch;color:var(--ink2)}
+.era .body{display:grid;gap:10px;max-width:74ch;color:var(--ink2);font-size:14.5px}
+@media (min-width:900px){.era .body{grid-template-columns:1fr 1fr;gap:10px 30px;max-width:none}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:20px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(310px,.9fr);gap:26px}}
+.stage{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{font-size:11.5px;padding:5px 10px;border:1px solid var(--rule2);background:var(--surface);color:var(--ink2);border-radius:2px}
+.chips button[aria-pressed="true"]{background:var(--stone);color:var(--bone);border-color:var(--stone)}
+
+.mapwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px}
+.mapwrap svg{display:block;width:100%;height:auto;max-width:100%}
+.map-note{font-size:10.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--ink2);align-items:center}
+.legend .lg-t{color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend i{width:13px;height:11px;flex:0 0 13px;border:1px solid var(--rule2)}
+
+.wall{background:var(--surface2);border:1px solid var(--rule2);padding:12px;display:flex;flex-direction:column;gap:12px}
+.wall-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.scalebar{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted)}
+.scalebar .sb-line{height:1px;background:var(--muted);position:relative;display:inline-block}
+.scalebar .sb-line::before,.scalebar .sb-line::after{content:"";position:absolute;top:-3px;width:1px;height:7px;background:var(--muted)}
+.scalebar .sb-line::before{left:0}.scalebar .sb-line::after{right:0}
+.wall-note{font-size:10.5px;color:var(--muted);max-width:56ch}
+.tiles{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:flex-end}
+.tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:start;padding:6px;border:1px solid transparent;border-radius:2px;opacity:.42}
+.tile.cur{opacity:1}
+.tile:hover,.tile:focus-visible{border-color:var(--rule2);opacity:1}
+.tile.on{border-color:var(--stone);background:var(--surface)}
+.tile-plan{display:flex;align-items:flex-end;min-height:20px}
+.tile-cap{display:flex;flex-direction:column;gap:1px;max-width:190px}
+.tile-cap b{font-family:"Oswald",sans-serif;font-weight:500;font-size:12.5px;text-transform:uppercase;line-height:1.15;color:var(--stone)}
+.tile-cap .d,.tile-cap .dm{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted)}
+.tile-cap .dm em{font-style:normal;color:var(--redink)}
+.wall-sub{border-top:1px solid var(--rule2);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.wall-sub h4{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.empty{font-size:13px;color:var(--muted)}
+svg.plan{display:block;overflow:visible} .planbox svg.plan{max-width:100%;height:auto}
+
+.panel{border:1px solid var(--rule);background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.panel .ptag{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel .ptag.mini{margin-bottom:3px}
+.panel h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;line-height:1.1}
+.panel .sub{font-size:13.5px;color:var(--muted)}
+.panel .role{font-size:13px;color:var(--muted)}
+.panel .hint{font-size:12.5px;color:var(--muted)}
+.redbar{width:40px;height:4px;background:var(--red)}
+.panel p{font-size:14px;color:var(--ink2)}
+.planbox{background:var(--surface2);border:1px solid var(--rule2);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;overflow-x:auto}
+.plan-cap{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);text-align:center}
+.back{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--redink);align-self:flex-start;border-bottom:1px solid currentColor;padding-bottom:1px}
+.minilist{display:flex;flex-wrap:wrap;gap:4px}
+.minilist button{font-size:11.5px;padding:4px 8px;border:1px solid var(--rule2);background:var(--bone);border-radius:2px;color:var(--ink2)}
+.minilist button:hover{border-color:var(--stone)}
+dl.kv{display:flex;flex-direction:column;margin:0}
+dl.kv>div{display:flex;justify-content:space-between;gap:12px;padding-block:5px;border-bottom:1px solid var(--rule);font-size:12.5px}
+dl.kv dt{color:var(--muted);flex:0 0 auto}
+dl.kv dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.wlink{font-size:12px;color:var(--redink);display:inline-flex;gap:6px;align-items:baseline;align-self:flex-start;flex-wrap:wrap}
+
+.sec{padding-block:22px 0;border-top:1px solid var(--rule);margin-top:22px}
+.sec>h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;gap:9px;align-items:baseline}
+.sec>h3 em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.cards{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--rule);background:var(--surface);padding:11px 12px;display:flex;flex-direction:column;gap:4px;text-align:start}
+.card:hover,.card:focus-visible{border-color:var(--stone)}
+.card .d{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--redink)}
+.card .t{font-family:"Oswald",sans-serif;font-size:15px;text-transform:uppercase;line-height:1.15}
+.card .r{font-size:11.5px;color:var(--muted)}
+.card[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+
+footer.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);max-width:78ch}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+.gwall{display:grid;gap:10px}
+.gscale{display:flex;align-items:flex-end;gap:10px;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);flex-wrap:wrap}
+.gscale svg{display:block}
+.gtiles{display:grid;gap:6px;grid-template-columns:1fr}
+@media (min-width:640px){.gtiles{grid-template-columns:1fr 1fr}}
+@media (min-width:1460px){.gtiles{grid-template-columns:1fr 1fr 1fr}}
+.gt{display:grid;grid-template-columns:14px minmax(0,1fr) 74px;gap:8px;align-items:center;
+  padding:6px 8px;border:1px solid transparent;border-radius:2px;text-align:start;background:var(--surface)}
+.gt:hover,.gt:focus-visible{border-color:var(--rule2)}
+.gt[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+.gt.off{opacity:.4}
+.gt .dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.gt .nm{display:flex;flex-direction:column;gap:0;min-width:0}
+.gt .nm b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;line-height:1.12;
+  color:var(--stone);white-space:normal;overflow-wrap:anywhere}
+.gt .nm span{font-size:10.5px;color:var(--muted);line-height:1.3}
+.gt .bar{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.gt .track{width:66px;height:6px;background:var(--sink);border-radius:3px;overflow:hidden}
+.gt .track i{display:block;height:6px;border-radius:3px}
+.gt .track.nd{background:none;border:1px dashed var(--rule2);height:6px;border-radius:3px}
+.gt .ha{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.glegend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11px;color:var(--ink2);align-items:center}
+.glegend span{display:inline-flex;align-items:center;gap:5px}
+.glegend i.d{width:11px;height:11px;border-radius:50%;flex:0 0 11px}
+
+.st{font-family:"JetBrains Mono",monospace;font-size:9.5px;padding:1px 5px;border:1px solid var(--rule2);
+  border-radius:2px;color:var(--muted);white-space:nowrap}
+.st.rare{border-color:var(--redink);color:var(--redink)}
+.mark{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:var(--red);padding:2px 7px;border-radius:2px;align-self:flex-start}
+.mark.q{background:var(--muted)}
+.note{background:var(--surface2);border-inline-start:3px solid var(--red);padding:9px 11px;font-size:13px;color:var(--ink2)}
+.zkind{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+:host{border-bottom:1px solid #45423B}
+nav{display:flex;align-items:center;gap:8px 18px;min-height:52px}
+nav>a{text-decoration:none}
+.home{display:flex;align-items:center;gap:10px;min-height:44px;font:500 19px/1 Oswald,sans-serif}
+.home svg{flex:none}
+.subject{padding-block:12px;color:#CFCABD}
+.home:hover,.subject:hover{text-decoration:underline;text-underline-offset:5px}
+.pair{display:flex;border:1px solid #77736A;border-radius:3px}
+.pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
+.pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
+.pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
+.lang{margin-left:auto;border:1px solid #77736A;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Sakartvelo"><a class="home" href="index.html" aria-label="Sakartvelo"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Sakartvelo</span></a><a class="subject" href="index.html#food">Food and wine</a><div class="pair"><a href="vine-and-table.html" aria-current=page>Interactive</a><a href="cloth-and-horn.html">Book</a></div><a class="lang" href="ru/vine-and-table.html" hreflang="ru" lang="ru">Русский</a></nav></template></div>
+<div id="root"></div>
+
+<script src="assets/react.production.min.js"></script>
+<script src="assets/react-dom.production.min.js"></script>
+<script>
+if (typeof React === "undefined" || typeof ReactDOM === "undefined") {
+  document.getElementById("root").innerHTML =
+    '<div style="padding:28px;max-width:60ch;line-height:1.6">'
+    + '<b>The page did not load: your browser did not get one of the site files.</b><br>'
+    + 'Reload the page. If that does not help, come back later.</div>';
+}
+</script>
+<script>
+
+window.GEO = {
+  viewBox: "0 0 400 232",
+
+  core: [
+    { id:"ab", pts:"32,54 58,18 118,26 106,70 60,78" },
+    { id:"sz", pts:"106,70 118,26 186,18 176,64 120,84" },
+    { id:"rl", pts:"176,64 186,18 240,16 232,58" },
+    { id:"mm", pts:"232,58 240,16 296,24 288,74 244,86" },
+    { id:"gu", pts:"60,78 106,70 120,84 100,112 58,106" },
+    { id:"im", pts:"120,84 176,64 232,58 244,86 176,122 124,116" },
+    { id:"sk", pts:"244,86 288,74 296,120 236,126 176,122" },
+    { id:"aj", pts:"58,106 100,112 92,150 44,148" },
+    { id:"sj", pts:"92,150 100,112 124,116 176,122 170,166 104,172" },
+    { id:"kk", pts:"170,166 176,122 236,126 248,170 196,180" },
+    { id:"ke", pts:"236,126 296,120 288,74 296,24 344,52 352,112 312,166 248,170" }
+  ],
+
+  outer: [
+    { id:"tao", pts:"44,148 92,150 104,172 96,206 40,196" },
+    { id:"laz", pts:"6,132 44,148 40,196 2,180" },
+    { id:"her", pts:"312,166 352,112 392,140 356,192" },
+    { id:"shi", pts:"352,112 344,52 396,74 392,140" },
+    { id:"nca", pts:"20,34 58,18 118,26 186,18 240,16 296,24 344,52 368,28 232,0 48,4" },
+    { id:"sou", pts:"96,206 104,172 170,166 196,180 192,216 108,222" }
+  ],
+  city: { x:239, y:129, r:4.4, label:"TBILISI" },
+  seaLabel: { x:22, y:104, text:"BLACK SEA" },
+
+  ridge: "M26,40 C96,14 210,12 300,26 C336,32 356,44 372,56"
+};
+
+</script>
+<script>
+
+window.PERIODS = [
+{id:"p1",name:"The first qvevri",range:"6000–4000 BC",tag:"Neolithic",wiki:"ქვევრი",
+ lead:"Wine does not begin with a vineyard. It begins with the clay pot that outlived it.",
+ text:["In 2017 the journal PNAS published a paper by Patrick McGovern and Stephen Batiuk. Eight shards from the hills of Gadachrili Gora and Shulaveri Gora, 50 km south of Tbilisi, held tartaric, malic, succinic and citric acids. The shards are about eight thousand years old: 6000–5800 BC. The old world record moved back by 600–1,000 years at one stroke.",
+ "This proves less than it seems. No vine, no seeds and no vineyard were found, only a stain in the wall of a vessel. Georgia’s world record rests on a residue.",
+ "The shape of the vessel has hardly changed since then: an egg buried in the ground, where the temperature is even all year round. From here on a winemaker either repeats this solution or gives it up."],
+ zones:["z_gadachrili"],grapes:["g_sylvestris"],items:["i_kvevri","i_marani"]},
+
+{id:"p2",name:"Millet, not corn",range:"4th to 2nd millennium BC",tag:"Bronze Age",wiki:"მევენახეობა",
+ lead:"The main porridge of the country was cooked from millet. It would be called ghomi for another five thousand years.",
+ text:["Before corn the main grain of western Georgia was foxtail millet. The porridge made of it, ghomi, took the place of bread, and in rites it meant plenty. There are more local forms of millet here than anywhere else in the country.",
+ "The darbazi took shape at the same time, a house under a stepped vault with a smoke hole at the top. The hearth in the middle warms, feeds and serves as an altar. Here the kitchen and the house are one room.",
+ "By this time winemaking had long been routine: qvevri were buried, and the vine was led up trees."],
+ zones:["z_gomi","z_mchadi"],grapes:[],items:["i_gomi","i_darbazi","i_ketsi"]},
+
+{id:"p3",name:"Colchis: gold and mad honey",range:"8th century BC to 3rd century AD",tag:"Antiquity",wiki:"კოლხეთი",
+ lead:"The first written record of local food tells of a mass poisoning.",
+ text:["In 401 BC the army of Xenophon ate its fill of local honey near Trebizond. The “Anabasis” describes what came next. The soldiers lost their minds, vomited and had diarrhea, and nobody could stand, as after a lost battle. Nobody died, and a day later, at the same hour, all of them came to their senses. The culprit is grayanotoxin, a poison from the nectar of the rhododendron.",
+ "In 65 BC Pompey was marching through the mountains of Pontus after Mithridates VI. The Heptacometae, a mountain people, put bowls of the same honey on the road. The Romans drank it and lost their senses, and the highlanders, Strabo says, cut down three maniples. First a curiosity, then a weapon.",
+ "Meanwhile in Vani a bronze figure was cast, a man with a wine horn. It would be named “The Tamada” twenty-six centuries later."],
+ zones:["z_madhoney","z_vani"],grapes:[],items:["i_kantsi"]},
+
+{id:"p4",name:"Zedashe: wine enters the liturgy",range:"4th to 7th century",tag:"Conversion",wiki:"ზედაშე",
+ lead:"Christianity made wine compulsory. From now on winemaking would outlive any change of power.",
+ text:["With Christianity wine stopped being just a drink: the church needed it at every service. Zedashe appeared, wine for the church. It is set aside at the harvest, kept in a separate qvevri and not touched without need.",
+ "The calendar of fasts took shape at the same time, and it changed the kitchen more than any ruler did. Lent, the Dormition fast, Wednesdays and Fridays: almost half a year without meat and milk. That is why Georgian cooking rests on the walnut. Ground walnut replaces fat in pkhali, lobio, badrijani and satsivi.",
+ "The Dormition fast falls on August 14–28, when there are the most vegetables. The strictest days matched the most generous month."],
+ zones:[],grapes:["g_rkatsiteli","g_saperavi"],items:["i_zedashe","i_markhva","i_pkhali","i_lobio"]},
+
+{id:"p5",name:"The monastery marani",range:"8th to 11th century",tag:"Monasteries",wiki:"მარანი",
+ lead:"Wine became an economy: the monastery had land, workers and a count of its barrels.",
+ text:["In Alaverdi wine was made from the 10th century, and perhaps from the 8th. In the 11th century the monastery produced 2,000–4,000 liters a year. Today its bottles say “since 1011,” although winemaking began again only in 2006, when the old qvevri were dug out.",
+ "Under David IV Ikalto became an academy. Legend says that Rustaveli studied here. The monastery has a marani, a wine cellar: a school and a winery inside one wall.",
+ "The marani is still considered the holiest place in the house. Even the official UNESCO description says so."],
+ zones:["z_alaverdi","z_ikalto"],grapes:["g_rkatsiteli","g_mtsvane","g_khikhvi"],items:["i_marani","i_zedashe"]},
+
+{id:"p6",name:"The golden age: spice as money",range:"11th to 13th century",tag:"At its height",wiki:"რთველი",
+ lead:"A trade route ran through the country, and things that do not grow nearby appeared in the kitchen.",
+ text:["Utskho suneli means “foreign spice.” Blue fenugreek took root long ago, and the name stayed. Imeretian saffron is made from marigold: the real one was too expensive, and it was replaced by a flower that gives the same yellow.",
+ "Walnut sauce, pomegranate, coriander, cinnamon in sweet bread: this set shows where the trade route ran. Persian, Byzantine and local things lie in Georgian cooking in layers.",
+ "The rtveli took shape at the same time, the common grape harvest. The grapes are picked and pressed in a satsnakheli, the juice is poured into qvevri, and in the evening everybody sits down at the table."],
+ zones:["z_utskho","z_shafran","z_imeruli_kveli"],grapes:["g_saperavi","g_tsolikouri","g_aleksandrouli"],items:["i_rtveli","i_satsnakheli","i_churchkhela","i_nigvzi","i_satsivi"]},
+
+{id:"p7",name:"Invasions: cooking that keeps",range:"13th to 15th century",tag:"Destruction",wiki:"ჩურჩხელა",
+ lead:"When food can be taken away at any moment, the most precious thing is what does not spoil.",
+ text:["Churchkhela is born from what is left of the rtveli. Grape juice is boiled down with flour, nuts on a thread are dipped into it, and it is dried. In the east the flour is wheat, and the thick juice is called tatara. In the west it is corn, and this is already pelamushi. Churchkhela keeps for months.",
+ "Kalti, a salted curd cheese, is dried in the sun until it is as hard as stone. It keeps for years, and it is grated into soup and onto ghomi. Guda cheese ripens in the skin of a lamb turned inside out. Dambalkhacho in the Aragvi gorge matures for two or three months under mold in closed clay pots.",
+ "People say that Queen Tamar’s warriors ate churchkhela on campaign. There are no documents about this. There is something else: in 2015 Kakhetian churchkhela was put on the national heritage list."],
+ zones:["z_kalti","z_guda","z_dambal","z_tenili","z_svanuri_marili","z_kubdari"],grapes:[],items:["i_churchkhela"]},
+
+{id:"p8",name:"Barley above the vine",range:"14th to 17th century",tag:"Mountains",wiki:"ლუდი",
+ lead:"Where grapes do not grow, beer becomes the holy drink. It is brewed in the shrine.",
+ text:["In Khevsureti, Tusheti, Pshavi and Mtiuleti, above the limit of the vine, people brew barley beer, aludi, instead of wine. They begin a week before the feast. In Khevsureti this is called “setting the cauldrons,” in Tusheti “hanging the cauldrons.”",
+ "The beer is brewed in the shrine itself, the khati. It is blessed, and only then is it brought out to the people. In Tusheti the beer hut, the salude, is closed to women. The khevisberi, an elder and priest, leads the rite. There is no clergyman here.",
+ "People drink from a silver bowl with coins, on their knees, without touching it with their hands. It is not like a Kakhetian feast: here people make a sacrifice, and they eat as part of it."],
+ zones:["z_aludi","z_khinkali"],grapes:[],items:["i_atengenoba","i_khash"]},
+
+{id:"p9",name:"Corn rewrites the west",range:"17th to 18th century",tag:"New World",wiki:"მჭადი",
+ lead:"One plant from America divided the country into a wheat east and a corn west.",
+ text:["Corn came in the 17th century and pushed millet out almost completely. The name stayed: ghomi is still ghomi, only made of corn. So mchadi, chvishtari and elarji appeared in the west, and in the east wheat shoti from the tone oven remained.",
+ "This division turned out to be stronger than any border. The line between corn and wheat runs along the Likhi Range. Almost all the habits of west and east part along it too, down to what people eat with and what they drink.",
+ "Meanwhile rice, sugar and eggplant came from the Ottomans in the south. Baths and coffee houses opened in Samtskhe."],
+ zones:["z_mchadi","z_elarji","z_shoti","z_sulguni","z_naduği"],grapes:["g_chinuri","g_tsitska"],items:["i_gomi","i_ketsi","i_lobio"]},
+
+{id:"p10",name:"Empire: Tsinandali and Borjomi",range:"1801–1880",tag:"19th century",wiki:"ბორჯომი (წყალი)",
+ lead:"A winery in the European way appeared, and so did bottled mineral water and, strange as it sounds, the supra.",
+ text:["In the 1830s Alexander Chavchavadze, a godson of Catherine II, built a winery in Tsinandali where the French method met the Georgian one. In 1846 he died: boiling water was splashed over him at full gallop, he could not hold the horse, and he was killed.",
+ "In 1829 the Kherson Grenadier Regiment found Borjomi. In 1841 General Golovin, the chief commander in the Caucasus, brought his daughter Yekaterina here for treatment. He named the spring Yekaterininsky. In 1854 the first 1,350 bottles were filled.",
+ "In the same century the supra as we know it took shape. The word “supra” is Persian and means tablecloth, and the word “tamada” is Circassian. “Sadgegrdzelo,” a toast, first appears in the work of Grigol Orbeliani in the middle of the 19th century. The tradition that people call the oldest is younger than the first winery."],
+ zones:["z_tsinandali","z_borjomi","z_likani","z_chai_ozurgeti","z_lagidze"],grapes:["g_rkatsiteli","g_mtsvane","g_saperavi","g_cabernet"],items:["i_supra","i_tamada","i_alaverdi_word","i_chavchavadze","i_tsinandali_raid"]},
+
+{id:"p11",name:"Phylloxera and grafting",range:"1880–1914",tag:"Disaster",wiki:"ქართული ჩაი",
+ lead:"The country lost most of its vineyards, and in the same years it got tea.",
+ text:["Phylloxera, the vine louse, came across the Black Sea in the early 1880s. In ten years 71,000 ha of vineyards shrank to 12,000 ha, and Imereti suffered most. Many varieties were never planted again: nobody forgot them, they simply stopped paying.",
+ "In 1893 the agronomist Vladimir Staroselsky brought American vines from France, which phylloxera does not harm. Georgian varieties were grafted onto their roots. By 1895–1897 nurseries were handing out seedlings and teaching people to graft. Grafting has been compulsory ever since, and the present law on vine and wine says so too.",
+ "In the same year, 1893, thirteen Chinese masters led by Lao Jin Jao came to Chakvi. In 1900 their tea won a gold medal at the World’s Fair in Paris. In 1925 Soviet power asked the master to go. His slippers and work hat stayed in the museum in Batumi."],
+ zones:["z_chakvi","z_sakara","z_khvanchkara","z_salkhino","z_silk"],grapes:["g_ojaleshi","g_aleksandrouli","g_mujuretuli","g_usakhelouri"],items:["i_phylloxera","i_murat"]},
+
+{id:"p12",name:"Samtrest: a plan in tons",range:"1921–1955",tag:"Early USSR",wiki:"ქართული ღვინო",
+ lead:"The vineyard and the winery ended up in different account books, and the link between them broke.",
+ text:["From 1924 Samtrest ran Georgian wine. There were more vineyards, but the grower had a plan in tons, and the winemaker did not choose what to make wine from. Quality was given up on purpose. In answer people drank homemade wine instead of factory wine, and this was considered patriotism.",
+ "In 1930 Kipiani’s wine from Racha was given the name of its place: Khvanchkara. Later people would say of almost every famous brand that Stalin loved it. The documents say something else: in 1943 the wine was confiscated from the family.",
+ "In 1938 Beria opened the restaurant Aragvi in Moscow, and Georgian cooking got onto the table of the Soviet elite. Stalin himself invented the dish “Aragvi,” mutton with eggplant and potatoes. It was served at the Kuntsevo dinners, where the tamada was often Beria."],
+ zones:["z_khvanchkara","z_tvishi","z_atenuri","z_lagidze"],grapes:["g_aleksandrouli","g_mujuretuli","g_tsolikouri","g_chinuri"],items:["i_samtresti","i_aragvi","i_beria"]},
+
+{id:"p13",name:"The subtropical industry",range:"1955–1985",tag:"Late USSR",wiki:"საირმე (წყალი)",
+ lead:"Tea, mineral water, mandarins and bay leaf: this is what Georgia answered for before the Soviet Union.",
+ text:["By 1985 tea grew on almost 70,000 ha, and about 180,000 people picked it. The harvest was 152,000 tons: about 95% of the tea of the USSR and fourth place in the world.",
+ "In the 1980s 400 million bottles of Borjomi were filled a year, and it was one of the three best-known Soviet brands. Sairme has been bottled since 1945, Nabeghlavi since 1958. People came to Tskaltubo for treatment from the whole Soviet Union.",
+ "There were 112,000 ha of vineyards, twice as many as in 1914. But the varieties were disappearing: by 2004 there would be 1 ha of Khikhvi, 10 ha of Shavkapito and 20 ha of Kisi. The larger the scale, the fewer different wines."],
+ zones:["z_sairme","z_nabeghlavi","z_tskaltubo","z_chai_samegrelo","z_jara","z_khamsa","z_rioni"],grapes:["g_rkatsiteli","g_saperavi","g_tsolikouri"],items:["i_samtresti","i_chacha"]},
+
+{id:"p14",name:"Uprooting and collapse",range:"1985–2005",tag:"Crisis",wiki:"საქართველოს მევენახეობა და მეღვინეობა",
+ lead:"First came the anti-alcohol campaign, then the country fell apart. Only a few percent of the old trades were left.",
+ text:["The campaign of 1985–1988 destroyed thousands of hectares of vines across the Soviet Union. Nobody knows how much was uprooted in Georgia: we found no open data. In 1985 there were 112,000 ha of vineyards, and by 2006 about 36,000 ha were left. The campaign is not the only culprit. The country fell apart, and the peasants planted their land with what feeds a family more cheaply.",
+ "Tea fell even harder: from 152,000 tons to 1,500 tons. By 2015 about 11,000 ha of plantations were left, and tea was picked on only 1,700 ha.",
+ "But in these years varieties were saved one by one. In 1992 Tamaz Konchoshvili took cuttings of Kakhuri Mtsvivani from a former schoolteacher’s vine. Since 2009 Giorgi Natenadze has been looking for wild vines in the forests near the Turkish border."],
+ zones:["z_jigaura","z_meskhuri"],grapes:["g_mtsvivani","g_kisi","g_shavkapito","g_danakharuli"],items:["i_sukhoi","i_konchoshvili"]},
+
+{id:"p15",name:"The embargo and the return of the qvevri",range:"2006 to today",tag:"Today",wiki:"ქართული ვაზის ჯიშები",
+ lead:"A ban on the main market cured winemaking, and an ancient pot became an export.",
+ text:["At the end of March 2006 Russia banned Georgian wine, and Russia took 80% of the sales. In May it also banned Borjomi and Nabeghlavi. In the same month Georgia’s defense minister, Irakli Okruashvili, admitted aloud that many really had been sending fakes. After inspections seven wineries were closed.",
+ "In 2013 qvevri winemaking was put on the UNESCO list. A foundation set up by three metropolitans and the people of seventeen Kakhetian villages helped to prepare the nomination. And yet qvevri wine makes up about 3% of the country’s wine: the symbol of the nation is a rounding error.",
+ "The winemakers Josko Gravner, Elisabetta Foradori and Bernhard Ott and a cider maker from Virginia buy qvevri for 8,000–14,000 dollars. Five masters over sixty make them, in five villages, ninety days for each vessel."],
+ zones:["z_shrosha","z_vardisubani","z_atsana","z_kindzmarauli","z_mukuzani","z_tsarapi","z_zegaani","z_sazano","z_okureshi","z_khashmi","z_pomegranate","z_acharuli"],
+ grapes:["g_kisi","g_khikhvi","g_shavkapito","g_tavkveri","g_otskhanuri","g_aladasturi","g_chkhaveri","g_krakhuna"],
+ items:["i_embargo","i_unesco","i_kvevri_export","i_khachapuri_index","i_mars","i_chakhokhbili","i_gozinaki"]}
+];
+
+</script>
+<script>
+
+window.REGIONS = [
+{id:"ke",name:"Kakheti",ka:"კახეთი",wiki:"კახეთი",kind:"core",
+ prof:"70% of the country’s wine is made here, and almost all industrial qvevri wine. Nineteen wines of Kakheti have an appellation, a protected name. Bread is baked from wheat, in the tone oven.",
+ note:"The border of two worlds is here too. Rkatsiteli and Saperavi grow in the valley. Two hours up the road, in Tusheti, there is guda cheese and dry kalti instead of wine."},
+{id:"sk",name:"Shida Kartli",ka:"შიდა ქართლი",wiki:"შიდა ქართლი",kind:"core",
+ prof:"The driest wine zone of the country with the coldest winter: the Ateni valley. Wine from Chinuri and Goruli Mtsvane starts to sparkle by itself here.",
+ note:"In 2004 the Kartlian varieties Shavkapito, Tavkveri and Danakharuli survived on a few hectares. One or two farms brought almost all of them back to life."},
+{id:"kk",name:"Kvemo Kartli",ka:"ქვემო ქართლი",wiki:"ქვემო ქართლის მხარე",kind:"core",
+ prof:"The oldest wine in the world was found here. In the 19th century Swabian colonists planted their own vineyards here too.",
+ note:"Gadachrili Gora and Asureti lie side by side. Eight thousand years lie between them, and the task is the same."},
+{id:"im",name:"Imereti",ka:"იმერეთი",wiki:"იმერეთი",kind:"core",
+ prof:"Corn bread, Imeretian cheese and a qvevri wine of its own. Less pomace, the skins and seeds, goes into it than in Kakheti.",
+ note:"Phylloxera hit Imereti hardest. Most of the varieties marked “almost lost” come from here."},
+{id:"rl",name:"Racha-Lechkhumi",ka:"რაჭა-ლეჩხუმი",wiki:"რაჭა",kind:"core",
+ prof:"Semi-sweet mountain wines: Khvanchkara, Tvishi, Usakhelouri. Warm days give sugar, cold nights keep the acid, and the fermentation stops by itself.",
+ note:"Three appellations on tiny vineyards. Okureshis Usakhelouri makes about a thousand bottles a year for the whole planet."},
+{id:"sz",name:"Samegrelo-Zemo Svaneti",ka:"სამეგრელო-ზემო სვანეთი",wiki:"სამეგრელოს და ზემო სვანეთის მხარე",kind:"core",
+ prof:"Sulguni, elarji, Ojaleshi vines on trees. In the mountains there is quite another world: Svan salt and kubdari with chopped meat.",
+ note:"The wettest wine zone of the country is here too: Salkhino gets 1,810 mm of rain. Ojaleshi is picked there in November and December."},
+{id:"gu",name:"Guria",ka:"გურია",wiki:"გურია",kind:"core",
+ prof:"The home of Georgian tea and of Nabeghlavi water. The potters’ village of Atsana still makes qvevri.",
+ note:"Grapes gave way to tea and mandarins almost completely. The varieties Jani, Sakmiela and Skhilatubani went with the vineyards."},
+{id:"aj",name:"Adjara",ka:"აჭარა",wiki:"აჭარა",kind:"core",
+ prof:"Chakvi and its Chinese masters, jara honey in linden logs, boat-shaped khachapuri and Black Sea anchovy.",
+ note:"Grapes were grown here, but Adjara has not one appellation."},
+{id:"sj",name:"Samtskhe-Javakheti",ka:"სამცხე-ჯავახეთი",wiki:"სამცხე-ჯავახეთი",kind:"core",
+ prof:"Borjomi and Likani, the Meskhetian cheese tenili. The vineyards here died after 1578, and since 2009 people have been bringing them back.",
+ note:"Only here are varieties looked for in the forest: wild vines grow at heights from 1,000 to 1,650 m."},
+{id:"mm",name:"Mtskheta-Mtianeti",ka:"მცხეთა-მთიანეთი",wiki:"მცხეთა-მთიანეთი",kind:"core",
+ prof:"The national grape collection in Jighaura, dambalkhacho in the Aragvi gorge, and khinkali, the food of shepherds.",
+ note:"The vine ends here. Higher up the holy drink is barley beer, brewed in the shrine."},
+{id:"ab",name:"Abkhazia",ka:"აფხაზეთი",wiki:"აფხაზეთი",kind:"core",
+ prof:"Dozens of local varieties are described in old books, but there is almost no fresh data.",
+ note:"The variety Avasirkhva, by its genome, is not related to the European ones. The farms here are outside the control of the central government."},
+{id:"tb",name:"Tbilisi",ka:"თბილისი",wiki:"თბილისი",kind:"city",
+ prof:"The shop window of Georgian cooking: Laghidze waters, the Silk Museum, and khashi houses that open at five in the morning. From the restaurants here this cooking spread around the world.",
+ note:"In the 19th century the supra took shape here, and later it would be called ancient."},
+{id:"tao",name:"Tao-Klarjeti",ka:"ტაო-კლარჯეთი",wiki:"ტაო-კლარჯეთი",kind:"outer",
+ prof:"A historical region, now in Turkey. Some of the Meskhetian varieties come from here.",note:""},
+{id:"laz",name:"Lazeti",ka:"ლაზეთი",wiki:"ლაზეთი",kind:"outer",
+ prof:"The Black Sea coast south of Adjara. The boat of Adjarian khachapuri may have come from here.",note:""},
+{id:"her",name:"Hereti",ka:"ჰერეთი",wiki:"ჰერეთი",kind:"outer",prof:"The left bank of the Alazani, now the northwest of Azerbaijan.",note:""},
+{id:"shi",name:"Shirvan",ka:"შირვანი",wiki:"",kind:"outer",prof:"A region by the Caspian.",note:""},
+{id:"nca",name:"North Caucasus",ka:"ჩრდილოეთ კავკასია",wiki:"",kind:"outer",
+ prof:"The word “tamada” came from here. For the Circassians it means an elder, a host, a chairman.",note:""},
+{id:"sou",name:"Armenian Highlands",ka:"სომხეთი",wiki:"",kind:"outer",prof:"A neighboring wine tradition with an antiquity of its own.",note:""}
+];
+
+</script>
+<script>
+
+window.ZONES = [
+
+
+{id:"z_kindzmarauli",name:"Kindzmarauli",ka:"ქინძმარაული",wiki:"ქინძმარაული",kind:"wine",reg:"ke",x:316,y:66,r:7,
+ per:["p15"],grapes:["g_saperavi"],dims:"250–550 m",src:"s",
+ facts:[["Registered","No. 787, March 30, 2006"],["Grape","Saperavi"],["Type","naturally semi-sweet"],["Rainfall","1,070 mm"]],
+ text:["Kvareli municipality, the southern and southwestern slopes of a spur of the Caucasus. The slope is only two or three degrees, the height is 250–550 m.",
+ "Water decides everything: 1,070 mm of rain against 845 mm on the right bank of the Alazani. The Caucasus covers the zone from the north, and the grapes gather sugar without losing acid. Cold stops the fermentation when 18–45 g of sugar are left in a liter. That is how the wine comes out semi-sweet."]},
+
+{id:"z_kvareli",name:"Kvareli",ka:"ყვარელი",wiki:"ყვარელი (ღვინო)",kind:"wine",reg:"ke",x:324,y:76,r:6,
+ per:["p15"],grapes:["g_saperavi"],dims:"250–550 m",src:"s",
+ facts:[["Registered","No. 798, October 12, 2007"],["Grape","Saperavi"],["Type","dry red"],["Soils","14 kinds"]],
+ text:["The same land as Kindzmarauli and the same single grape, but the wine is dry.",
+ "Two different wines are made from one grape on one land, and each has its own name. The appellation protects the place, the grape and the winemaker’s decision."]},
+
+{id:"z_napareuli",name:"Napareuli",ka:"ნაფარეული",wiki:"ნაფარეული (ღვინო)",kind:"wine",reg:"ke",x:303,y:58,r:6,
+ per:["p15"],grapes:["g_rkatsiteli","g_saperavi"],dims:"400–750 m",src:"s",
+ facts:[["Registered","No. 790, October 12, 2007"],["Bank","left, upper Alazani"],["Type","dry white and red"]],
+ text:["Of the classic zones of Kakheti only this one lies on the left bank of the upper Alazani. Tsinandali, Mukuzani and Vazisubani are on the right.",
+ "The vineyards sit on gentle deposits that rivers carried down from the Caucasus. There are eight kinds of soil here, from slightly acid to alkaline: pH from 6.4 to 8.2."]},
+
+{id:"z_tsinandali",name:"Tsinandali",ka:"წინანდალი",wiki:"წინანდალი (ღვინო)",kind:"wine",reg:"ke",x:305,y:84,r:7,
+ per:["p10","p15"],grapes:["g_rkatsiteli","g_mtsvane"],dims:"350–700 m",src:"s",
+ facts:[["Registered","No. 3, August 30, 2005"],["Villages in the zone","15"],["Blend","Rkatsiteli from 85% and Mtsvane"],["Sun","more than 2,300 hours"]],
+ text:["Fifteen villages of Telavi municipality on the northeastern slope of the Tsiv-Gombori Range. The slope catches the morning sun, and the ridge shades it from the heat of the day. That is why the wine keeps the acidity it is valued for.",
+ "The vine grows for 208 days a year, and 845 mm of rain falls. The Chavchavadze estate stands here too, where the first winery in the European way in the country appeared in the 1830s."]},
+
+{id:"z_teliani",name:"Teliani",ka:"თელიანი",wiki:"თელიანი (ღვინო)",kind:"wine",reg:"ke",x:313,y:90,r:5,
+ per:["p10","p15"],grapes:["g_cabernet"],dims:"350–600 m",src:"s",
+ facts:[["Registered","No. 791, October 12, 2007"],["Villages in the zone","2"],["Grape","Cabernet Sauvignon"],["Since","1897"]],
+ text:["The smallest zone of Kakheti: only the villages of Tsinandali and Kondoli. And the only Georgian appellation for an imported grape.",
+ "Cabernet Sauvignon was brought at the end of the 19th century, and the wine has been made since 1897. Here the appellation protects a successful experiment and not antiquity."]},
+
+{id:"z_vazisubani",name:"Vazisubani",ka:"ვაზისუბანი",wiki:"ვაზისუბანი (ღვინო)",kind:"wine",reg:"ke",x:317,y:98,r:5,
+ per:["p15"],grapes:["g_rkatsiteli","g_mtsvane"],dims:"500–600 m",src:"s",
+ facts:[["Registered","No. 794, October 12, 2007"],["Height","a narrow band, 500–600 m"],["Type","dry white"]],
+ text:["Four villages on the upper terraces of the northeastern slope of Tsiv-Gombori. The band is very narrow: only a hundred meters from bottom to top.",
+ "There are nine kinds of soil here: brown forest soils at the top, meadow soils below, limestone deposits at the foot."]},
+
+{id:"z_mukuzani",name:"Mukuzani",ka:"მუკუზანი",wiki:"მუკუზანი (ღვინო)",kind:"wine",reg:"ke",x:322,y:106,r:6,
+ per:["p15"],grapes:["g_saperavi"],dims:"350–700 m",src:"s",
+ facts:[["Registered","No. 2, August 30, 2005"],["Villages in the zone","10"],["Grape","only Saperavi"],["Sugar at harvest","at least 19%"]],
+ text:["Ten villages on the right bank of the Alazani and nine kinds of soil, 60 to 130 cm deep.",
+ "The rules set the place, the grape and even the ripeness: Saperavi goes to the winery when it has at least 19% sugar."]},
+
+{id:"z_akhasheni",name:"Akhasheni",ka:"ახაშენი",wiki:"ახაშენი (ღვინო)",kind:"wine",reg:"ke",x:328,y:112,r:5,
+ per:["p15"],grapes:["g_saperavi"],dims:"350–700 m",src:"s",
+ facts:[["Registered","No. 4, August 30, 2005"],["Soil pH","7,5–8,6"],["Type","naturally semi-sweet"],["Winery","Zegaani, since 1958"]],
+ text:["Four villages on the middle Alazani. The main thing here is the soil: limestone and very alkaline, pH from 7.5 to 8.6.",
+ "Lime softens tannin, the grip of a wine, and tasters recognize Akhasheni blind by this softness. It has been made semi-sweet since 1958."]},
+
+{id:"z_gurjaani",name:"Gurjaani",ka:"გურჯაანი",wiki:"გურჯაანი (ღვინო)",kind:"wine",reg:"ke",x:314,y:116,r:7,
+ per:["p15"],grapes:["g_rkatsiteli","g_mtsvane"],dims:"350–700 m",src:"s",
+ facts:[["Registered","No. 5, August 30, 2005"],["Soils","15 types"],["Type","dry white"]],
+ text:["The widest zone of Kakheti: eighteen villages and fifteen kinds of soil.",
+ "The wider the appellation, the more even and the less personal the wine. Gurjaani is a reliable middle. You will not find the character of a single slope in it."]},
+
+{id:"z_kotekhi",name:"Kotekhi",ka:"კოტეხი",wiki:"კოტეხი (ღვინო)",kind:"wine",reg:"ke",x:323,y:120,r:4,
+ per:["p15"],grapes:["g_rkatsiteli","g_saperavi"],dims:"≈14 km²",src:"s",
+ facts:[["Registered","No. 799, October 12, 2007"],["Area","about 14 km²"],["Type","dry white and red"]],
+ text:["One of the smallest zones in the country: about 14 km².",
+ "The soils are brown, with lime and a little salt. The fertile layer is 50–80 cm."]},
+
+{id:"z_kardenakhi",name:"Kardenakhi",ka:"კარდენახი",wiki:"კარდენახი (ღვინო)",kind:"wine",reg:"ke",x:330,y:127,r:5,
+ per:["p15"],grapes:["g_rkatsiteli","g_khikhvi","g_mtsvane"],dims:"350–750 m",src:"s",
+ facts:[["Registered","No. 795, October 12, 2007"],["Type","fortified white and dry red"]],
+ text:["Only here do the rules allow a fortified white wine. The village has long been famous for exactly that.",
+ "Khikhvi comes from here, a variety of which one hectare was left in the whole country in 2004."]},
+
+{id:"z_tsarapi",name:"Tsarapi",ka:"წარაფი",wiki:"",kind:"wine",reg:"ke",x:336,y:132,r:4,
+ per:["p15"],grapes:["g_rkatsiteli","g_mtsvane"],dims:"350–550 m",src:"s",
+ facts:[["Registered","No. 978, May 11, 2020"],["Type","amber, only in qvevri"],["Time on the skins","at least 3 months"]],
+ text:["The same village, Kardenakhi, but a separate appellation for another method. The wine ferments in qvevri with its stems, skins and seeds and stays on them for at least three months.",
+ "In 2020 the state took under protection a method that until the 2000s was considered a village relic."]},
+
+{id:"z_tibaani",name:"Tibaani",ka:"ტიბაანი",wiki:"ტიბაანი (ღვინო)",kind:"wine",reg:"ke",x:328,y:142,r:5,
+ per:["p15"],grapes:["g_rkatsiteli","g_mtsvane","g_khikhvi"],dims:"350–550 m",src:"s",
+ facts:[["Registered","No. 796, October 12, 2007"],["Sum of temperatures","4,100°"],["Frost-free days","212"],["Type","dry amber"]],
+ text:["The hottest and sunniest zone of Kakheti: 212 days without frost and 2,200–2,300 hours of sun. Add up the average temperature of all the warm days, and you get 4,100 degrees.",
+ "The southeastern slopes of Tsiv-Gombori go down to the Alazani, and the soil here is heavy and full of clay. The wine comes out dense and amber, with the strongest grip in Kakheti."]},
+
+{id:"z_zegaani",name:"Zegaani",ka:"ზეგაანი",wiki:"ზეგაანი (ღვინო)",kind:"wine",reg:"ke",x:334,y:118,r:4,
+ per:["p15"],grapes:["g_saperavi"],dims:"400–550 m",src:"s",
+ facts:[["Registered","No. 982, August 30, 2022"],["Soil pH","8,4–8,7"],["Aging","at least 20 months"],["Type","red, organic, in qvevri"]],
+ text:["The most alkaline soils of Kakheti: pH 8.4–8.7. There is little nitrogen and phosphorus and much potassium.",
+ "By the rules the wine has to ferment completely in qvevri and age for at least twenty months. The appellation of 2022 is stricter than those that appeared in 2005."]},
+
+{id:"z_manavi",name:"Manavi",ka:"მანავი",wiki:"მანავი (ღვინო)",kind:"wine",reg:"ke",x:272,y:136,r:6,
+ per:["p15"],grapes:["g_mtsvane"],dims:"450–800 m",src:"s",
+ facts:[["Registered","No. 788, August 21, 2006"],["Height","450–800 m"],["Growing season","190–200 days"],["Grape","only Kakhuri Mtsvane"]],
+ text:["The highest of the classic zones of Kakheti. Only here is wine made from Kakhuri Mtsvane alone, without Rkatsiteli.",
+ "The southern foothills of Tsiv-Gombori, on the side of Outer Kakheti. The vine grows for only 190–200 days, less than by the Alazani, and the cool air protects its aroma."]},
+
+{id:"z_khashmi",name:"Khashmi Saperavi",ka:"ხაშმი",wiki:"",kind:"wine",reg:"ke",x:261,y:143,r:5,
+ per:["p15"],grapes:["g_saperavi"],dims:"730–800 m, 887 ha",src:"s",
+ facts:[["Registered","No. 975, April 6, 2018"],["Height","730–800 m"],["Average temperature","+11.4 °C"],["Basin","the Iori, not the Alazani"]],
+ text:["The highest appellation of Kakheti. It alone lies on the other side of the Tsiv-Gombori Range, by the Iori River.",
+ "The average for the year is +11.4 °C here and +12.5 °C in the valley. One ridge, a difference of a degree, and Saperavi is already another wine."]},
+
+{id:"z_akhmeta",name:"Akhmeta",ka:"ახმეტა",wiki:"",kind:"wine",reg:"ke",x:300,y:42,r:5,
+ per:["p15"],grapes:["g_mtsvane"],dims:"upper Alazani",src:"s",
+ facts:[["Registered","No. 979, May 11, 2020"],["Grape","Kakhuri Mtsvane"],["Type","dry and amber"]],
+ text:["The upper Alazani, only Kakhuri Mtsvane, dry and amber.",
+ "The only road to Tusheti runs through Akhmeta, and guda cheese and dry kalti come down it."]},
+
+{id:"z_kisi_magraani",name:"Magraani Kisi",ka:"მაღრაანის ქისი",wiki:"",kind:"wine",reg:"ke",x:299,y:50,r:4,
+ per:["p15"],grapes:["g_kisi"],dims:"Magraani microzone",src:"s",
+ facts:[["Registered","No. 981, May 31, 2021"],["Grape","Kisi"],["Type","white and amber"]],
+ text:["A wine from the Kisi grape. In 2004 it covered 20 ha, and the National Wine Agency wrote of it: “almost extinct by 2000.”",
+ "Twenty years later it has a protected zone of its own. No Georgian variety has come back from oblivion to the register faster."]},
+
+{id:"z_akhoebi",name:"Akhoebi",ka:"ახოები",wiki:"",kind:"wine",reg:"ke",x:310,y:100,r:4,
+ per:["p15"],grapes:["g_saperavi"],dims:"Kakheti",src:"e",
+ facts:[["Registered","No. 980, May 29, 2020"],["Grape","Saperavi"],["Type","dry red"]],
+ text:["One of the new appellations of Kakheti, 2020, Saperavi.",
+ "No description of the zone has been published. Less is known about it than about its neighbors, which are more than a century old."]},
+
+
+{id:"z_atenuri",name:"Atenuri",ka:"ატენური",wiki:"ატენური",kind:"wine",reg:"sk",x:238,y:110,r:6,
+ per:["p12","p15"],grapes:["g_chinuri","g_goruli"],dims:"580–750 m",src:"s",
+ facts:[["Registered","No. 792, October 12, 2007"],["Rainfall","560 mm, the lowest in the country"],["January","−1.5 °C"],["Type","sparkling and dry white"]],
+ text:["The valley of the Tana River south of Gori, the northern slopes of the Trialeti Range. It is the driest wine zone in Georgia with the coldest winter: 560 mm of rain, and an average of −1.5 °C in January.",
+ "Chinuri and Goruli Mtsvane keep their acidity here, and the wine begins to sparkle by itself. Sparkling Atenuri was made here long before today’s fashion."]},
+
+{id:"z_okami",name:"Okami",ka:"ოკამი",wiki:"",kind:"wine",reg:"sk",x:252,y:100,r:4,
+ per:["p15"],grapes:["g_shavkapito","g_chinuri","g_goruli"],dims:"Shida Kartli",src:"e",
+ facts:[["Registered","No. 985, December 12, 2022"],["Grapes","Shavkapito, Chinuri, Goruli Mtsvane"]],
+ text:["An appellation of 2022 for three Kartlian varieties. In 2004 two of them were still listed as almost lost.",
+ "Shavkapito covered ten hectares in the whole country then."]},
+
+{id:"z_bolnisi",name:"Bolnisi",ka:"ბოლნისი",wiki:"ბოლნისი (ღვინო)",kind:"wine",reg:"kk",x:206,y:158,r:6,
+ per:["p15"],grapes:["g_rkatsiteli","g_saperavi","g_shavkapito","g_tavkveri"],dims:"Kvemo Kartli",src:"e",
+ facts:[["Application","No. 1533/06, July 19, 2018"],["Type","white, red, amber"],["History","German colonies of the 19th century"]],
+ text:["In the 19th century German colonists planted vineyards here. People know Bolnisi for the oldest church in the country, and winemakers remember the Swabians and their methods.",
+ "Asureti nearby used to be the colony of Elisabethtal. In the 1830s the colonist Otto Schall raised a local variety from a wild vine, and it is called both Asuretuli Shavi and Shala."]},
+
+{id:"z_asureti",name:"Asuretuli Shala",ka:"ასურეთი",wiki:"",kind:"wine",reg:"kk",x:217,y:150,r:4,
+ per:["p15"],grapes:["g_asuretuli"],dims:"Asureti",src:"e",
+ facts:[["Registered","No. 984, November 24, 2022"],["Grape","Asuretuli Shavi"],["Named after","the colonist Otto Schall"]],
+ text:["Shala is the family name of the colonist Otto Schall, pronounced in Georgian. He raised the variety from a wild vine in the 1830s.",
+ "The variety is so fruitful that its growth has to be held back by pruning."]},
+
+{id:"z_gadachrili",name:"Gadachrili Gora",ka:"გადაჭრილი გორა",wiki:"",kind:"place",reg:"kk",x:219,y:165,r:5,
+ per:["p1"],grapes:["g_sylvestris"],dims:"6000–5800 BC",src:"s",
+ facts:[["Find","tartaric acid on 8 shards"],["Date","6000–5800 BC"],["Published","PNAS, November 13, 2017"],["Record","the oldest wine in the world"]],
+ text:["A hill where people lived in the Stone Age, 50 km south of Tbilisi. Here and on Shulaveri Gora nearby, archaeologists found shards with tartaric, malic, succinic and citric acids.",
+ "Patrick McGovern of the Penn Museum led the work, together with Stephen Batiuk of Toronto. The find moved the world record back by 600–1,000 years."]},
+
+
+{id:"z_sviri",name:"Sviri",ka:"სვირი",wiki:"სვირი (ღვინო)",kind:"wine",reg:"im",x:186,y:98,r:6,
+ per:["p15"],grapes:["g_tsolikouri","g_tsitska","g_krakhuna"],dims:"≈220 m",src:"s",
+ facts:[["Registered","No. 793, October 12, 2007"],["Height","≈220 m, the lowest in the country"],["Soil pH","5,8–7,6"],["Type","dry white"]],
+ text:["The lowest wine zone in Georgia: about 220 m, the left bank of the Kvirila.",
+ "The soils here are different from those in the east: pH 5.8–7.6 against the limestone 7.4–8.6 of Kakheti. Another land, another wine."]},
+
+{id:"z_obcha",name:"Obcha",ka:"ობჩა",wiki:"",kind:"wine",reg:"im",x:176,y:104,r:4,
+ per:["p15"],grapes:["g_tsitska","g_tsolikouri"],dims:"Baghdati municipality",src:"e",
+ facts:[["Status","an application without a number, in progress"],["Grapes","Tsitska, Tsolikouri"]],
+ text:["The application was filed together with Racha and Lechkhumi, but none of the three has a number in the register yet.",
+ "Obchuri Tsitska comes from here, and it is considered a separate form of the variety."]},
+
+{id:"z_sazano",name:"Sazano Otskhanuri",ka:"საზანო",wiki:"",kind:"wine",reg:"im",x:193,y:92,r:4,
+ per:["p15"],grapes:["g_otskhanuri"],dims:"Terjola municipality",src:"e",
+ facts:[["Registered","No. 990, September 30, 2025"],["Grape","Otskhanuri Sapere"],["Status","the newest in the country"]],
+ text:["The newest appellation in Georgia, September 2025. In 2004 five hectares of this variety were left.",
+ "The juice of Otskhanuri Sapere is red, it has grip and acid to spare, and the wine opens up in 10–15 years. The appellation protects something you cannot drink at once."]},
+
+{id:"z_shrosha",name:"Shrosha: qvevri potters",ka:"შროშა",wiki:"შროშა",kind:"craft",reg:"im",x:197,y:86,r:5,
+ per:["p6","p7","p15"],grapes:[],dims:"qvevri of 100–10,000 liters",src:"s",
+ facts:[["Dynasty","Bozhadze, 5th generation"],["Firing","up to 900 °C, 5–6 days"],["A large qvevri","90 days to build"],["Carried to the kiln by","six people"]],
+ text:["The wall is built up in bands of 15–20 cm, each is dried for a day, and there is no template. A large vessel takes ninety days.",
+ "The hot vessel is coated inside with beeswax, with a rag on a long stick. Outside goes a layer of lime mortar 10–25 cm thick.",
+ "A broken qvevri is not repaired. A whole one serves for centuries: vessels of the 19th century still work in industrial marani."]},
+
+{id:"z_sakara",name:"Sakara: the first rootstock nursery",ka:"საქარა",wiki:"",kind:"place",reg:"im",x:197,y:100,r:4,
+ per:["p11"],grapes:[],dims:"since 1893",src:"e",
+ facts:[["Planted","1893, V. Staroselsky"],["Brought","rootstocks from France"],["By 1895–1897","a network of nurseries"]],
+ text:["Neither smoke nor poison worked against phylloxera. The agronomist Vladimir Staroselsky went to France and came back with American vines, on whose roots it does not live.",
+ "The nurseries began here, which handed out seedlings and taught people to graft. Grafting has been compulsory by law ever since. Roots of three American species are allowed."]},
+
+{id:"z_imeruli_kveli",name:"Imeruli kveli",ka:"იმერული ყველი",wiki:"",kind:"cheese",reg:"im",x:166,y:96,r:5,
+ per:["p9","p15"],grapes:[],dims:"cow’s milk",src:"s",
+ facts:[["Status","protected name, in the UK register since December 31, 2020"],["Ripening","2–3 days"],["Role","the base of khachapuri imeruli"]],
+ text:["Fresh curds are salted in brine, and the cheese is ready in two or three days. It is soft, slightly sour and full of small holes.",
+ "Stretch the curd, and you get sulguni. The two best-known Georgian cheeses begin in the same way."]},
+
+{id:"z_utskho",name:"Utskho suneli and khmeli suneli",ka:"ულუმბო",wiki:"ულუმბო",kind:"spices",reg:"im",x:180,y:92,r:5,
+ per:["p6","p15"],grapes:[],dims:"blue fenugreek",src:"s",
+ facts:[["Botanical name","Trigonella caerulea"],["Name","“foreign spice”"],["In the mix","up to nine herbs"]],
+ text:["Blue fenugreek is called utskho suneli, “foreign spice.” It took root a thousand years ago, but the language remembers that it is an import.",
+ "The dry mix khmeli suneli has no single recipe. It takes utskho suneli, coriander, Imeretian saffron, dill, celery, basil, mint, bay leaf and hot pepper. Each family decides how much of each."]},
+
+{id:"z_shafran",name:"Imeretian saffron",ka:"ხავერდა",wiki:"ხავერდა",kind:"spices",reg:"im",x:172,y:88,r:4,
+ per:["p6","p15"],grapes:[],dims:"marigold",src:"s",
+ facts:[["Botanical name","marigold"],["Often confused with","crocus, the real saffron"],["Gives","a yellow color and a lemony, earthy tone"]],
+ text:["Imeretian saffron is made from dried marigold. The real one, from the crocus, was too expensive, and Georgian cooking hardly has it.",
+ "The color is the same yellow, and the taste has lemon and earth in it. There is no satsivi and no walnut sauce without it: a classic rests on a substitute."]},
+
+{id:"z_sairme",name:"Sairme",ka:"საირმე",wiki:"საირმე (წყალი)",kind:"water",reg:"im",x:164,y:108,r:5,
+ per:["p13","p15"],grapes:[],dims:"915 m",src:"s",
+ facts:[["Studied","from 1912, Dr. Kelenjeradze"],["Bottled","since 1945"],["Minerals","1.6–9.5 g/l"],["Height","915 m"]],
+ text:["The springs rise in the gorge of the Tsablaristskali, 55 km from Kutaisi. The water has been known since the 1890s, and in 1912 samples were sent to the military academy in Saint Petersburg.",
+ "The water is different in different wells: a liter holds from 1.6 to 9.5 g of salts. They have only the name in common."]},
+
+{id:"z_tskaltubo",name:"Tskaltubo",ka:"წყალტუბო",wiki:"წყალტუბო",kind:"water",reg:"im",x:150,y:100,r:5,
+ per:["p13","p14","p15"],grapes:[],dims:"radon springs",src:"e",
+ facts:[["At its height","1940s to 1950s"],["After 1993","housing for refugees"],["Today","partly restored"]],
+ text:["A resort on radon springs. After the war sanatoriums with porticoes and rotundas were built here, and people came for treatment from the whole Soviet Union.",
+ "After 1993 refugees from Abkhazia took over the buildings. Some of them served as housing for a quarter of a century, with broken windows but with people inside."]},
+
+{id:"z_rioni",name:"Sturgeons of the Rioni",ka:"რიონი",wiki:"რიონი",kind:"fish",reg:"im",x:146,y:96,r:5,
+ per:["p13","p15"],grapes:[],dims:"6 species of sturgeon",src:"s",
+ facts:[["Species","6, one of them found only in Colchis"],["Vartsikhe dam","1987, cut off >80% of the spawning grounds"],["Fit for spawning","16% of the river"]],
+ text:["The Rioni is one of two rivers of the Black Sea where sturgeons still spawn. There are six species here, and the Colchic sturgeon is found nowhere else in the world.",
+ "In 1987 the Vartsikhe dam cut off more than 80% of the spawning grounds. In twenty years the number of sturgeons fell by more than half. 16% of the river is fit for spawning."]},
+
+{id:"z_vani",name:"Vani: the bronze “Tamada”",ka:"ვანი",wiki:"ვანი",kind:"place",reg:"im",x:152,y:104,r:4,
+ per:["p3"],grapes:[],dims:"7th century BC",src:"s",
+ facts:[["Find","a bronze figure with a horn"],["Date","7th century BC"],["Got its name","in the 20th century"]],
+ text:["A bronze figure of a man with a horn was found in the excavations of Vani. A copy stands on Shardeni Street in Tbilisi, and everybody calls it “The Tamada.”",
+ "But the word “tamada” came from the Circassians only in the 19th century, and the custom itself took shape at the same time. The statuette is twenty-six centuries older than its name."]},
+
+{id:"z_gomi",name:"Ghomi: millet that became corn",ka:"ღომი",wiki:"",kind:"bread",reg:"im",x:140,y:88,r:5,
+ per:["p1","p2","p9"],grapes:[],dims:"Setaria italica → Zea mays",src:"s",
+ facts:[["Originally","foxtail millet, Setaria italica"],["Changed","17th century, corn"],["Name","has not changed"]],
+ text:["Until the 17th century ghomi was cooked from foxtail millet. The porridge took the place of bread, and in rites it meant plenty.",
+ "Corn pushed millet out almost completely, but the name stayed. Today ghomi is corn porridge under the name of a millet one."]},
+
+{id:"z_mchadi",name:"Mchadi and ketsi",ka:"მჭადი",wiki:"მჭადი",kind:"bread",reg:"im",x:160,y:112,r:4,
+ per:["p9","p15"],grapes:[],dims:"corn flat bread",src:"e",
+ facts:[["Base","corn flour"],["Pan","the ketsi, a clay pan"],["Where","western Georgia"]],
+ text:["A plain corn flat bread from a clay pan, the ketsi. No yeast, no oven: bread cannot be simpler.",
+ "That is why the west stayed with corn: mchadi can be baked on any hearth, and shoti needs an oven sunk in the ground."]},
+
+
+{id:"z_khvanchkara",name:"Khvanchkara",ka:"ხვანჭკარა",wiki:"ხვანჭკარა (ღვინო)",kind:"wine",reg:"rl",x:208,y:38,r:7,
+ per:["p11","p12","p15"],grapes:["g_aleksandrouli","g_mujuretuli"],dims:"450–750 m, 903 ha",src:"s",
+ facts:[["Registered","No. 1, the first entry in the register"],["Height","450–750 m"],["Sugar at harvest","at least 24%"],["Grapes","Aleksandrouli + Mujuretuli"]],
+ text:["The slopes of the Lechkhumi and Racha ranges along the Rioni. The mountain covers the valley from the north wind, the valley stores warmth by day, and the height gives cold nights. The grapes gather sugar and do not lose acid, and the fermentation stops by itself.",
+ "The Kipiani were making this wine for themselves at the end of the 19th century. In 1907 it won the Grand Prix in Belgium, and in 1930 it was renamed after the place. In about 1943 the wine was confiscated from the family.",
+ "People say of almost every famous Georgian brand that Stalin loved it. The only document is about the confiscation."]},
+
+{id:"z_tvishi",name:"Tvishi",ka:"ტვიში",wiki:"ტვიში (ღვინო)",kind:"wine",reg:"rl",x:196,y:47,r:5,
+ per:["p12","p15"],grapes:["g_tsolikouri"],dims:"400–600 m",src:"s",
+ facts:[["Registered","No. 797, October 12, 2007"],["Villages in the zone","2"],["Grape","only Tsolikouri"],["Type","semi-sweet white"]],
+ text:["Only two villages, Tvishi and Alpana, on the right bank of the Rioni. The height is 400–600 m.",
+ "All over western Georgia Tsolikouri gives a dry wine, and here it gives a semi-sweet one. The grape is the same, and the difference is two hundred meters of height."]},
+
+{id:"z_okureshi",name:"Okureshis Usakhelouri",ka:"ოყურეში",wiki:"",kind:"wine",reg:"rl",x:190,y:53,r:4,
+ per:["p15"],grapes:["g_usakhelouri"],dims:"3 tons a year",src:"s",
+ facts:[["Registered","No. 983, August 30, 2022"],["Villages in the zone","3"],["Harvest","about 3 tons a year"],["Bottles","about 1,000"]],
+ text:["Three villages of Tsageri municipality and about three tons of grapes a year, some thousand bottles. The smallest appellation in the country.",
+ "Usakhelouri means “nameless”: there are no words for such a wine. A grape for which nobody found a name got a protected designation of origin."]},
+
+
+{id:"z_salkhino",name:"Salkhino: Ojaleshi",ka:"სალხინო",wiki:"",kind:"wine",reg:"sz",x:146,y:58,r:6,
+ per:["p11","p15"],grapes:["g_ojaleshi"],dims:"≈250 m",src:"s",
+ facts:[["Registered","No. 977, March 30, 2020"],["Rainfall","1,810 mm, the most in the country"],["Harvest","November and December"],["Yield","no more than 7 t/ha"]],
+ text:["The warmest and wettest wine zone in Georgia: an average of +14 °C over the year and 1,810 mm of rain. Ojaleshi ripens so late that it is picked in November and December.",
+ "The vine used to be led up living trees, in Salkhino up persimmons. The historian Ivane Javakhishvili believed that the name of the grape comes from this: “oja” means tree.",
+ "Prince Achille Murat, the husband of Salome Dadiani, moved the vine from trees into rows. His grandmother Caroline Bonaparte was Napoleon’s younger sister."]},
+
+{id:"z_sulguni",name:"Sulguni",ka:"სულგუნი",wiki:"სულგუნი",kind:"cheese",reg:"sz",x:134,y:70,r:6,
+ per:["p6","p9","p15"],grapes:[],dims:"pasta filata",src:"s",
+ facts:[["GI","No. 10, January 24, 2012"],["Zone in the rules","the whole of Georgia"],["Ripening","1–2 days"],["Local names","selegini, gvajila"]],
+ text:["Milk is warmed to 32–39 °C and curdled with rennet, and the curd is cut into grains the size of a nut. The mass ripens for 2 to 24 hours, and then it is kneaded and stretched in hot water. Mozzarella is made in the same way.",
+ "Everybody thinks of sulguni as Mingrelian, and by law it can be made all over Georgia. Mingrelian and Svan sulguni are entered in the register separately."]},
+
+{id:"z_elarji",name:"Elarji",ka:"ელარჯი",wiki:"",kind:"bread",reg:"sz",x:126,y:76,r:4,
+ per:["p9","p15"],grapes:[],dims:"ghomi and sulguni",src:"e",
+ facts:[["Made of","corn porridge and sulguni"],["Where","Samegrelo"],["Property","stretches in threads"]],
+ text:["Ghomi is kneaded with sulguni until the porridge stretches in threads. Two inventions of the west on one plate: corn porridge and stretched cheese.",
+ "Only Samegrelo has the two together."]},
+
+{id:"z_naduği",name:"Nadughi",ka:"ნადუღი",wiki:"",kind:"cheese",reg:"gu",x:108,y:98,r:4,
+ per:["p15"],grapes:[],dims:"from whey",src:"e",
+ facts:[["Name","“the second boiling”"],["Raw material","whey left after sulguni"],["Served","in a sheet of sulguni, with mint"]],
+ text:["Nadughi is made from the whey that is left after sulguni: it is heated, and the flakes that float up are taken off. There is almost no fat in them.",
+ "It is served in a thin sheet of sulguni, with mint, chili and pomegranate. The waste of a dairy became a restaurant dish."]},
+
+{id:"z_svanuri_marili",name:"Svan salt",ka:"სვანური მარილი",wiki:"სვანური მარილი",kind:"spices",reg:"sz",x:166,y:40,r:5,
+ per:["p7","p15"],grapes:[],dims:"herbs from 1,800–2,400 m",src:"s",
+ facts:[["Made of","salt and 6–7 herbs"],["Herbs","from heights of 1,800–2,400 m"],["Heritage","national list, 2015"],["Reason","shortage of salt in the mountains"]],
+ text:["Salt was brought to the mountains from far away, and it was expensive. It was “stretched”: people mixed in garlic, coriander, dill, blue fenugreek, red pepper, marigold and caraway.",
+ "The herbs are picked in Upper Svaneti at heights from 1,800 to 2,400 m. In Svan the mix is called “lushnu jim.” In 2015 it was put on the national heritage list.",
+ "Georgia’s best-known salt was invented because there was not enough salt."]},
+
+{id:"z_kubdari",name:"Kubdari",ka:"კუბდარი",wiki:"კუბდარი",kind:"bread",reg:"sz",x:158,y:36,r:4,
+ per:["p7","p15"],grapes:[],dims:"Svaneti",src:"e",
+ facts:[["Meat","chopped, not ground"],["Goes in","raw"],["Spices","Svan salt, utskho suneli"]],
+ text:["A Svan pie with meat. The meat is chopped with a knife, not ground, and it goes in raw.",
+ "It used to be game. In the mountains the oven is rarely lit, so the bread and the filling are baked in one go."]},
+
+{id:"z_chai_samegrelo",name:"Tea of Samegrelo",ka:"ქართული ჩაი",wiki:"ქართული ჩაი",kind:"tea",reg:"sz",x:140,y:76,r:4,
+ per:["p13","p14"],grapes:[],dims:"Tsalenjikha, Chkhorotsku",src:"e",
+ facts:[["Peak of the industry","1985, 152,000 tons"],["Share in the USSR","about 95%"],["By 2015","1,700 ha in production"]],
+ text:["One of the four tea zones of the country, together with Guria, Adjara and lowland Imereti.",
+ "In 1985 tea grew in Georgia on almost 70,000 ha, and 180,000 people picked it. By 2015, 1,700 ha were still in work."]},
+
+
+{id:"z_nabeghlavi",name:"Nabeghlavi",ka:"ნაბეღლავი",wiki:"ნაბეღლავი (წყალი)",kind:"water",reg:"gu",x:94,y:98,r:5,
+ per:["p13","p15"],grapes:[],dims:"2,000–3,000 m deep",src:"s",
+ facts:[["Spring found","1905"],["Analyzed by","Roberts Kupcis, 1921"],["Bottled","since 1958"],["Minerals","3.5–5.9 g/l"]],
+ text:["Chokhatauri municipality. The spring was found in 1905, and in 1921 the Latvian scientist Roberts Kupcis studied the water. Bottling began only in 1958, half a century later.",
+ "The water rises from a depth of 2–3 km and comes out already with gas."]},
+
+{id:"z_chai_ozurgeti",name:"Tea of Ozurgeti",ka:"მეჩაიეობა",wiki:"",kind:"tea",reg:"gu",x:84,y:92,r:5,
+ per:["p10","p11"],grapes:[],dims:"first plantation 1847",src:"e",
+ facts:[["1809","first bushes, as ornament"],["1830s","M. Eristavi’s seeds from China"],["1847","first commercial plantation"],["1864","exhibition in Saint Petersburg"]],
+ text:["Georgian tea began as a garden ornament: Prince Mamia V Gurieli planted the first bushes in about 1809.",
+ "In the 1830s Prince Mikheil Eristavi brought seeds from China, although it was forbidden to take them out. In 1847 the first real plantation was laid out here, and in 1864 the tea was shown at an exhibition in Saint Petersburg."]},
+
+{id:"z_atsana",name:"Atsana: qvevri potters",ka:"აცანა",wiki:"აცანა",kind:"craft",reg:"gu",x:100,y:102,r:4,
+ per:["p15"],grapes:[],dims:"one of five villages",src:"s",
+ facts:[["Villages with the craft","five in the whole country"],["Masters","about five, all over 60"],["Price of a qvevri","$8,000–14,000"]],
+ text:["One of the five villages where qvevri are still made. In Imereti they are Shrosha, Tkemlovani and Chkhiroula, in Kakheti Vardisubani, in Guria Atsana.",
+ "The fashion for qvevri wine has spread around the world, and five elderly masters make the vessels. A qvevri of the “hand through the neck” size costs about 8,000 dollars, ten times more than an oak barrel."]},
+
+{id:"z_chakvi",name:"Chakvi: Chinese tea",ka:"ჩაქვი",wiki:"ჩაქვი",kind:"tea",reg:"aj",x:72,y:124,r:6,
+ per:["p11"],grapes:[],dims:"≈300 ha since 1892",src:"s",
+ facts:[["1892","K. Popov plants ≈300 ha"],["1893","13 Chinese masters arrive"],["1900","gold at the World’s Fair"],["1925","Lao Jin Jao is sent away"]],
+ text:["In 1892 the merchant Konstantin Popov planted about 300 ha of tea near Batumi. A year later he invited thirteen Chinese masters led by Lao Jin Jao.",
+ "In 1900 their tea won a gold medal at the World’s Fair in Paris. The museum says that it came with this praise: “Caucasian tea is the best in the world.”",
+ "Soviet power asked the master to go. In 1925 he left his house and his things, and he left the country. His slippers, work hat and tea set are in the museum in Batumi."]},
+
+{id:"z_acharuli",name:"Khachapuri adjaruli",ka:"აჭარული ხაჭაპური",wiki:"აჭარული ხაჭაპური",kind:"bread",reg:"aj",x:60,y:132,r:5,
+ per:["p15"],grapes:[],dims:"a “boat” with egg",src:"e",
+ facts:[["Heritage","national list, January 22, 2019"],["Khachapuri Day","February 27"],["Age of the form","not established"]],
+ text:["People say that it is a boat of Black Sea fishermen, and that the yolk in it is the sun. It is beautiful, and nothing confirms it.",
+ "Nobody knows when the boat appeared. It is more likely a relative of Turkish pide and Laz cooking, and the legend was invented later.",
+ "Chechili is made here too: the cheese is pulled into threads, braided and kept in brine."]},
+
+{id:"z_jara",name:"Jara: honey in a log",ka:"ჯარა",wiki:"ჯარა",kind:"honey",reg:"aj",x:68,y:140,r:5,
+ per:["p2","p3","p13","p15"],grapes:[],dims:"a log of 80–120 cm",src:"s",
+ facts:[["Hive","a linden log, no nails"],["Hung at","about 1,200 m"],["Harvest","once a year, in early autumn"],["Heritage","national list, 2021"]],
+ text:["The hive is hollowed out of a linden log and sawn in two, without a single nail. It is 80–120 cm long, and the bees fly in through a hole of one centimeter.",
+ "The logs were hung in the mountains at a height of about 1,200 m, on trees and cliffs, so that bears could not reach them. The bees build the combs themselves.",
+ "The honey is taken once a year, in early autumn, usually by two people. In 2021 jara honey was put on Georgia’s heritage list."]},
+
+{id:"z_khamsa",name:"Black Sea anchovy",ka:"ქაფშია",wiki:"ქაფშია",kind:"fish",reg:"aj",x:52,y:141,r:4,
+ per:["p3","p13","p14"],grapes:[],dims:"catch 80,000 t → 2,000 t",src:"s",
+ facts:[["1980s","about 80,000 tons a year"],["1990s","2,000–7,000 tons"],["Total catch, peak in 1980","211,889 tons"],["1995","3,800 tons"]],
+ text:["Georgian fishing rested on the Black Sea anchovy: in the 1980s about 80,000 tons were caught a year.",
+ "The whole catch of the country fell from 212,000 tons in 1980 to 3,800 tons in 1995. Hardly any other Georgian trade fell so sharply."]},
+
+
+{id:"z_borjomi",name:"Borjomi",ka:"ბორჯომი",wiki:"ბორჯომი (წყალი)",kind:"water",reg:"sj",x:150,y:128,r:6,
+ per:["p10","p13","p15"],grapes:[],dims:"20 km², 8–10 km deep",src:"s",
+ facts:[["Name","No. 824, February 22, 2012"],["Territory","20 km²"],["Comes out","warm, 34–41 °C"],["1854 → 1980s","1,350 → 400 million bottles"]],
+ text:["The water rises from a depth of 8–10 km, pushed by carbon dioxide. It has no time to cool on the way and comes out warm, at 34–41 °C.",
+ "The Kherson Grenadier Regiment found the springs in 1829, and Colonel Popov had the water bottled for the army. In 1841 the chief commander in the Caucasus, General Yevgeny Golovin, brought his daughter Yekaterina for treatment. He named the first spring Yekaterininsky after her, and the second Yevgenyevsky after himself.",
+ "In 1854, 1,350 bottles were filled, in 1905, 320,000, in 1913, more than 9 million. In the 1980s it was 400 million bottles a year, three hundred thousand times more than at the start."]},
+
+{id:"z_likani",name:"Likani",ka:"ლიკანი",wiki:"ლიკანი",kind:"water",reg:"sj",x:142,y:131,r:4,
+ per:["p10","p13"],grapes:[],dims:"≈1,500 m deep",src:"e",
+ facts:[["Section","western, of the same deposit"],["Palace","1895–1898, architect Leon Benois"],["Power station","1898, to light the palace"]],
+ text:["A village west of Borjomi. The water is the same, and the summer palace of the Romanovs stands beside it. Leon Benois built it for Grand Duke Nicholas Mikhailovich.",
+ "To light the palace, a hydroelectric station of its own was built in 1898. The Romanovs came here for treatment. Not far away, in Abastumani, lived Grand Duke George Alexandrovich, who was ill with tuberculosis."]},
+
+{id:"z_tenili",name:"Tenili",ka:"ტენილი ყველი",wiki:"ტენილი ყველი",kind:"cheese",reg:"sj",x:120,y:142,r:5,
+ per:["p7","p15"],grapes:[],dims:"Meskheti",src:"s",
+ facts:[["Milk","sheep’s, sometimes cow’s"],["Stretching","up to 25 minutes"],["Final ripening","in a clay jug, about 2 months"],["Work","women’s"]],
+ text:["For up to 25 minutes the cheese is pulled into the finest threads and dipped all the time into hot whey. Then the threads are kept in salt water, hung up, and hidden in a clay jug for two months.",
+ "The work is so hard that the cheese almost disappeared. It has been put on Georgia’s national heritage list. In spite of rumors, it is not on any UNESCO list."]},
+
+{id:"z_meskhuri",name:"Meskhetian vines",ka:"მესხეთი",wiki:"",kind:"place",reg:"sj",x:112,y:151,r:5,
+ per:["p14","p15"],grapes:["g_meskhuri_mtsvane"],dims:"wild vines at 1,000–1,650 m",src:"e",
+ facts:[["Searching","Giorgi Natenadze, since 2009"],["Found","about 40 varieties"],["Identified","24"],["Oldest vine","more than 400 years by his estimate"]],
+ text:["After the Turkish conquest of 1578 the vineyards of Meskheti died. Since 2009 Giorgi Natenadze has been looking for wild vines in the forests near the Turkish border, at heights from 1,000 to 1,650 m.",
+ "He has found about forty rare varieties and identified twenty-four. Some of the vines are a hundred years old, and one, by his estimate, is more than four hundred.",
+ "Since 2015 he has been restoring the 12th-century vine terraces near Vardzia. About five vines of Meskhuri Mtsvane are left in the world."]},
+
+
+{id:"z_jigaura",name:"The collection in Jighaura",ka:"ჯიღაურა",wiki:"",kind:"place",reg:"mm",x:242,y:80,r:5,
+ per:["p14","p15"],grapes:[],dims:"932 samples, 550 m",src:"s",
+ facts:[["Founded","2008"],["Collection code","GEO 038"],["Old local varieties","425"],["Wild vine","since 2014, 114 samples"]],
+ text:["The national grape collection in the village of Jighaura near Mtskheta. It was founded in 2008: 932 samples, 425 of them old local varieties.",
+ "Wild vines have been collected here too since 2014, and by 2018 there were 114 samples.",
+ "Here you can see how a described variety differs from a living one. About 525 varieties have been described, 425–440 grow in the collection, and wine for sale is made from about forty."]},
+
+{id:"z_dambal",name:"Dambalkhacho",ka:"დამბალხაჭო",wiki:"დამბალხაჭო",kind:"cheese",reg:"mm",x:256,y:48,r:5,
+ per:["p7","p15"],grapes:[],dims:"Pshavi and Mtiuleti",src:"s",
+ facts:[["GI","in the UK register since December 31, 2020"],["Raw material","skimmed curds from buttermilk"],["Ripening","2–3 months in closed pots"],["Feature","mold"]],
+ text:["The curds are salted, rolled into balls and dried by the fire. Then they are kept for two or three months in closed clay pots until mold grows. The cheese is sharp, half soft and lean.",
+ "It is made in Pshavi, Mtiuleti, the Aragvi gorge and Tianeti. Tourist sites often credit dambalkhacho to Tusheti, but that is a mistake."]},
+
+{id:"z_aludi",name:"Aludi: beer in the shrine",ka:"ლუდი",wiki:"ლუდი",kind:"drink",reg:"mm",x:262,y:31,r:5,
+ per:["p8","p15"],grapes:[],dims:"Khevsureti, Tusheti, Pshavi",src:"e",
+ facts:[["Preparation","7–8 days before the feast"],["Brewed","inside the shrine, the khati"],["Beer hut","the salude, closed to women"],["Rite led by","the khevisberi"]],
+ text:["Where the vine ends, barley beer becomes the holy drink. People prepare for a week. In Khevsureti this is called “setting the cauldrons,” in Tusheti “hanging the cauldrons.”",
+ "The beer is brewed in the shrine itself, blessed, and only then brought out to the people. The khevisberi, an elder and priest, leads the rite.",
+ "People drink from a silver bowl with coins and chains, on their knees, without touching it with their hands."]},
+
+{id:"z_khinkali",name:"Khinkali",ka:"ხინკალი",wiki:"ხინკალი",kind:"bread",reg:"mm",x:270,y:37,r:5,
+ per:["p8","p15"],grapes:[],dims:"Khevi, Pshavi, Mtiuleti",src:"s",
+ facts:[["Home","the mountains of eastern Georgia"],["Tail","kudi, not eaten"],["Why","to count how many you have eaten"],["Originally","mutton, food of shepherds"]],
+ text:["The tied top is called kudi, “tail.” It is hard, and people put it on the plate. The tails show who has eaten how many.",
+ "At first this was food for shepherds, with mutton. Coriander and parsley were added in the city, and mushrooms and potatoes were invented for fast days.",
+ "People say that the Mongols brought khinkali in the 13th century. There are no documents about this."]},
+
+
+{id:"z_guda",name:"Guda",ka:"თუშური გუდა",wiki:"",kind:"cheese",reg:"ke",x:300,y:31,r:4,
+ per:["p7","p8","p15"],grapes:[],dims:"Tusheti",src:"s",
+ facts:[["Milk","sheep’s"],["Container","a lamb’s skin turned inside out"],["Turned over","3 times a day"],["Ripening","about 60 days"]],
+ text:["The milk is strained through a sieve with herbs. The curds go into linen bags and then into the skin of a lamb turned inside out. That skin is called a guda.",
+ "The cheese is sprinkled with salt, and for about two months the skin is turned over three times a day. For the winter the flocks of Tusheti go to the Shiraki steppe, and the cheese travels with them."]},
+
+{id:"z_kalti",name:"Kalti",ka:"კალტი",wiki:"კალტი",kind:"cheese",reg:"ke",x:307,y:37,r:4,
+ per:["p7","p8"],grapes:[],dims:"Tusheti, Khevsureti, Pshavi",src:"e",
+ facts:[["Raw material","skimmed matsoni or buttermilk"],["Dried","in the sun, until hard as stone"],["Storage","for years"],["Use","grated into soup and onto ghomi"]],
+ text:["Salted curds that are dried in the sun until they turn to stone. They keep for years and need neither a cellar nor cold.",
+ "A shepherd takes them for the whole summer and grates them into soup or onto porridge."]},
+
+{id:"z_vardisubani",name:"Vardisubani: qvevri potters",ka:"ვარდისუბანი",wiki:"ვარდისუბანი (თელავის მუნიციპალიტეტი)",kind:"craft",reg:"ke",x:299,y:78,r:5,
+ per:["p5","p6","p15"],grapes:[],dims:"≈50 qvevri a year",src:"s",
+ facts:[["Dynasty","Kbilashvili, 4th generation"],["Output","about 50 qvevri a year"],["Firing","1200–1300 °C"],["Waiting time","up to two years"]],
+ text:["Zaza Kbilashvili’s workshop makes about fifty qvevri a year. They are fired for several days, in shifts, at 1,200–1,300 °C.",
+ "The UNESCO nomination lists the potters by name. From Vardisubani they are Gocha and Remi Kbilashvili, and Iemal, Davit, Kakha and Robert Kharaulashvili. From Gavazi they are Zaal Chidrashvili, Amiran Kurtanidze and Zakhro Kikilashvili."]},
+
+{id:"z_alaverdi",name:"The marani of Alaverdi",ka:"ალავერდი",wiki:"ალავერდის ეპარქია",kind:"place",reg:"ke",x:301,y:92,r:5,
+ per:["p4","p5","p15"],grapes:["g_rkatsiteli","g_mtsvane"],dims:"cellar of the 10th to 12th centuries",src:"s",
+ facts:[["Wine made","from the 10th century, perhaps from the 8th"],["In the 11th century","2,000–4,000 liters a year"],["On the label","since 1011"],["Began again","2006"]],
+ text:["A monastery cellar of the 10th to 12th centuries. In the 11th century between 2,000 and 4,000 liters of wine a year were made here.",
+ "In 2006 the old qvevri were dug out, and winemaking began again. Since then five monks have released hundreds of thousands of bottles. Here the church is the winemaker."]},
+
+{id:"z_ikalto",name:"Ikalto: an academy and a marani",ka:"იყალთო",wiki:"იყალთოს მონასტერი",kind:"place",reg:"ke",x:300,y:104,r:4,
+ per:["p4","p5","p6"],grapes:[],dims:"academy of the 12th century",src:"e",
+ facts:[["Founded","6th century, Zenon of Ikalto"],["Academy","12th century"],["Legend","Rustaveli studied here"],["At the monastery","a wine farm"]],
+ text:["The second academy of the country after Gelati, where Arsen of Ikalto taught. Legend says that Shota Rustaveli studied here, but there is no way to check it.",
+ "Rooms that are thought to be classrooms have survived, though, and so has the monastery winery. A school and wine inside one wall: for the 12th century that was usual."]},
+
+{id:"z_shoti",name:"Tone and shoti",ka:"თონე",wiki:"თონე",kind:"bread",reg:"ke",x:295,y:112,r:5,
+ per:["p4","p6","p9","p15"],grapes:[],dims:"an oven ≈1 m deep",src:"s",
+ facts:[["Temperature","350–400 °C"],["Baking","5–8 minutes"],["Form","a “boat”"],["Heritage","UNESCO, 2025, wheat culture"]],
+ text:["A clay oven sunk into the ground, about a meter deep. The dough is stuck right onto the hot wall. At 350–400 °C a shoti bakes in 5–8 minutes.",
+ "The east stayed with wheat because it has the tone. In 2025 “Georgian wheat culture: traditions and rituals” was put on the UNESCO list."]},
+
+{id:"z_pomegranate",name:"Pomegranates of Dedoplistskaro",ka:"ბროწეული",wiki:"ბროწეული",kind:"fruit",reg:"ke",x:316,y:152,r:4,
+ per:["p15"],grapes:[],dims:"dry eastern Georgia",src:"e",
+ facts:[["Where","Dedoplistskaro, Sighnaghi"],["In dishes","satsivi, nadughi, lobio"],["PDO","none"]],
+ text:["Pomegranates for sale are grown in the driest part of eastern Georgia. The seeds and the thick juice, narsharab, give walnut dishes their acid.",
+ "Georgian cooking hardly knows vinegar: pomegranate, tkemali, unripe grapes and cornel give the acid."]},
+
+
+{id:"z_lagidze",name:"Laghidze waters",ka:"ლაღიძის წყლები",wiki:"",kind:"drink",reg:"tb",x:228,y:135,r:4,
+ per:["p12","p13"],grapes:[],dims:"since 1887",src:"s",
+ facts:[["1887","syrups instead of essences"],["1900","a factory in Kutaisi"],["1906","a shop on Rustaveli Avenue"],["Heritage","national list, 2014"]],
+ text:["Mitrofan Laghidze came to work in a pharmacy in Kutaisi as a teenager. In 1887 he thought of making lemonade with natural syrups and without imported essences.",
+ "The bottles came from France, and the label carried a portrait of his mother. The waters were served in the Kremlin. People say that in the early 1950s Laghidze was told to create a rival to Coca-Cola. There is a documentary film about this, but there are no documents."]},
+
+{id:"z_silk",name:"Silk Museum",ka:"აბრეშუმის სახელმწიფო მუზეუმი",wiki:"აბრეშუმის სახელმწიფო მუზეუმი",kind:"craft",reg:"tb",x:245,y:134,r:4,
+ per:["p11","p12"],grapes:[],dims:"a station of 23 buildings",src:"s",
+ facts:[["Founded","1887, Nikolai Shavrov"],["Buildings in the complex","23"],["Architect","Aleksander Szymkiewicz"],["1981","almost given to the Dinamo stadium"]],
+ text:["The biologist Nikolai Shavrov founded the Caucasian Silk Station in 1887. It had 23 buildings, a museum and a library, and it worked for the whole Caucasus. In the villages Shavrov was called “the general of the silk cocoon.”",
+ "In 1981 the building was given to the Dinamo stadium, and the museum almost disappeared: the public saved it. In October 2024 it opened again after four years of restoration."]},
+
+{id:"z_madhoney",name:"The mad honey of Colchis",ka:"მათრობელა",wiki:"",kind:"honey",reg:"gu",x:110,y:95,r:5,
+ per:["p3"],grapes:[],dims:"rhododendron",src:"s",
+ facts:[["Toxin","grayanotoxins"],["Plants","Rhododendron ponticum and luteum"],["401 BC","the army of Xenophon"],["65 BC","Pompey’s three maniples"]],
+ text:["The nectar of the rhododendron holds a poison, grayanotoxin. It lowers blood pressure and brings nausea, dizziness and visions.",
+ "Xenophon’s soldiers who ate the combs could not stand on their feet and came to their senses a day later, at the same hour. More than three centuries later the highlanders of Pontus put bowls of such honey in Pompey’s way. Strabo writes that the drunken soldiers were cut down: three maniples.",
+ "Both times it happened on the Pontic coast, in what is now Turkey. It is called “the honey of Colchis” out of habit."]}
+];
+
+</script>
+<script>
+
+window.GRAPES = [
+
+
+{id:"g_rkatsiteli",name:"Rkatsiteli",ka:"რქაწითელი",wiki:"რქაწითელი",color:"w",reg:"ke",ha:20000,haYear:2014,
+ status:"common",use:"dry, amber qvevri, blend, fortified",
+ zones:["z_tsinandali","z_gurjaani","z_vazisubani","z_kardenakhi","z_napareuli","z_kotekhi","z_tibaani","z_tsarapi"],per:["p4","p5","p10","p13"],
+ note:"43% of all the vineyards in the country. The name means “red vine”: its stem is red, and its berry is white."},
+
+{id:"g_saperavi",name:"Saperavi",ka:"საფერავი",wiki:"საფერავი",color:"r",reg:"ke",ha:3704,
+ status:"common",use:"dry, semi-sweet, fortified, qvevri",
+ zones:["z_kindzmarauli","z_mukuzani","z_akhasheni","z_kvareli","z_khashmi","z_zegaani","z_napareuli","z_akhoebi"],per:["p4","p6","p13","p15"],
+ note:"It has color both in the skin and in the flesh, so even the juice is red. The name means “dyer.”"},
+
+{id:"g_mtsvane",name:"Mtsvane Kakhuri",ka:"მწვანე კახური",wiki:"მწვანე კახური",color:"w",reg:"ke",ha:249,
+ status:"rare",use:"dry, amber qvevri, blend with Rkatsiteli",
+ zones:["z_manavi","z_tsinandali","z_akhmeta","z_vazisubani"],per:["p5","p10","p15"],
+ note:"One of six different “mtsvane.” In Tsinandali it is added to Rkatsiteli, and in Manavi wine is made from it alone."},
+
+{id:"g_kisi",name:"Kisi",ka:"ქისი",wiki:"ქისი",color:"w",reg:"ke",ha:20,
+ status:"revived",use:"amber qvevri, dry",
+ zones:["z_kisi_magraani","z_akhmeta"],per:["p14","p15"],
+ note:"The National Wine Agency wrote of it: “almost extinct by 2000.” Twenty years later the variety has an appellation of its own."},
+
+{id:"g_khikhvi",name:"Khikhvi",ka:"ხიხვი",wiki:"ხიხვი",color:"w",reg:"ke",ha:1,
+ status:"almost lost",use:"dry, dessert, fortified, qvevri",
+ zones:["z_kardenakhi","z_tibaani"],per:["p5","p15"],
+ note:"One hectare in the whole country in 2004."},
+
+{id:"g_mtsvivani",name:"Kakhuri Mtsvivani",ka:"კახური მცვივანი",wiki:"",color:"w",reg:"ke",ha:null,
+ status:"revived",use:"dry, qvevri",
+ zones:["z_kvareli"],per:["p14"],
+ note:"The name means “the one that drops.” Before phylloxera it covered 10–15% of the vineyards of Kvareli. In 1992 Tamaz Konchoshvili took cuttings from a former schoolteacher’s vine."},
+
+{id:"g_rkatsiteli_v",name:"Rkatsiteli Vardisperi",ka:"რქაწითელი ვარდისფერი",wiki:"რქაწითელი ვარდისფერი",color:"p",reg:"ke",ha:null,
+ status:"rare",use:"dry, amber",zones:[],per:["p15"],
+ note:"A Rkatsiteli that turned pink by itself: the skin is thicker, it ripens later, and birds peck it less. Vasil Loladze described it in 1948."},
+
+{id:"g_rkatsiteli_m",name:"Muscat Rkatsiteli",ka:"რქაწითელი მუსკატური",wiki:"რქაწითელი მუსკატური",color:"w",reg:"ke",ha:null,
+ status:"almost lost",use:"aromatic dry wines",zones:[],per:["p15"],
+ note:"The same Rkatsiteli, but with a muscat aroma. Three forms of the variety have been described in all."},
+
+{id:"g_saperavi_b",name:"Saperavi Budeshurisebri",ka:"საფერავი ბუდეშურისებრი",wiki:"",color:"r",reg:"ke",ha:null,
+ status:"almost lost",use:"dry, qvevri",zones:["z_kindzmarauli"],per:["p15"],
+ note:"A relative of Saperavi with a large, long berry. In Kindzmarauli it is allowed on equal terms with Saperavi itself."},
+
+{id:"g_jgia",name:"Jghia",ka:"ჯღია",wiki:"",color:"r",reg:"ke",ha:null,
+ status:"rare",use:"light dry",zones:[],per:["p15"],
+ note:"Lighter and softer than Saperavi: cherry, berries, black pepper."},
+
+{id:"g_grdzelmtevana",name:"Grdzelmtevana",ka:"გრძელმტევანა",wiki:"",color:"w",reg:"ke",ha:null,
+ status:"almost lost",use:"test batches",zones:[],per:["p15"],
+ note:"The name means “long-bunched.” The variety is on the list of those that experts advise reviving."},
+
+{id:"g_chitisvala",name:"Chitistvala",ka:"ჩიტისვალა",wiki:"",color:"w",reg:"ke",ha:null,
+ status:"almost lost",use:"test batches",zones:[],per:["p15"],
+ note:"“Bird’s eye.” Georgians love to name grapes after what the berry looks like."},
+
+{id:"g_grubela",name:"Grubela Kakhuri",ka:"ღრუბელა კახური",wiki:"ღრუბელა კახური",color:"p",reg:"ke",ha:null,
+ status:"collection only",use:"collection",zones:[],per:["p15"],
+ note:"“Cloudy”: the berries have a gray-blue bloom. There are Imeretian and Kartlian Grubela too."},
+
+{id:"g_mzhavela",name:"Mzhavela",ka:"მჟაველა",wiki:"მჟაველა (ვაზის ჯიში)",color:"w",reg:"ke",ha:null,
+ status:"collection only",use:"collection",zones:[],per:["p15"],
+ note:"“Sour one,” and it really is very sour. Such varieties are the first to leave the wineries and the last to come back."},
+
+{id:"g_tita",name:"Tita Kakhuri",ka:"თითა კახური",wiki:"თითა კახური",color:"w",reg:"ke",ha:null,
+ status:"rare",use:"table grape",zones:[],per:["p15"],
+ note:"“Finger-shaped”: the berry is long like a finger. Of the fifty varieties that experts advise growing, thirteen are table grapes."},
+
+
+{id:"g_chinuri",name:"Chinuri",ka:"ჩინური",wiki:"ჩინური (ვაზის ჯიში)",color:"w",reg:"sk",ha:955,
+ status:"common",use:"sparkling, dry, qvevri, table grape",
+ zones:["z_atenuri","z_okami","z_bolnisi"],per:["p9","p12","p15"],
+ note:"The main white variety of Kartli. The name comes from the word “chinebuli,” excellent. It has plenty of acidity, and fungus and phylloxera hardly touch it."},
+
+{id:"g_goruli",name:"Goruli Mtsvane",ka:"გორული მწვანე",wiki:"გორული მწვანე",color:"w",reg:"sk",ha:224,
+ status:"revived",use:"sparkling, dry, qvevri blends",
+ zones:["z_atenuri","z_okami","z_bolnisi"],per:["p12","p15"],
+ note:"It is not related to Mtsvane Kakhuri. It is planted next to Tavkveri as a pollinator, because Tavkveri has only female flowers."},
+
+{id:"g_tavkveri",name:"Tavkveri",ka:"თავკვერი",wiki:"თავკვერი",color:"r",reg:"sk",ha:29,
+ status:"rare",use:"dry, rosé, sparkling, dessert",
+ zones:["z_bolnisi","z_asureti"],per:["p15"],
+ note:"It does not pollinate itself and needs a neighbor. It got the nickname “hammerhead” from the flat top of the berry."},
+
+{id:"g_shavkapito",name:"Shavkapito",ka:"შავკაპიტო",wiki:"შავკაპიტო",color:"r",reg:"sk",ha:10,
+ status:"revived",use:"dry, qvevri, rosé, sparkling",
+ zones:["z_okami","z_bolnisi"],per:["p14","p15"],
+ note:"In 2004 there were ten hectares in the whole country. Plantings of 2003–2004 pulled it out of oblivion, and then other farms took it up."},
+
+{id:"g_asuretuli",name:"Asuretuli Shavi",ka:"ასურეთული შავი",wiki:"ასურეთული შავი",color:"r",reg:"kk",ha:null,
+ status:"rare",use:"dry, blend",
+ zones:["z_asureti","z_bolnisi"],per:["p15"],
+ note:"The colonist Otto Schall raised it from a wild vine in the 1830s, and so it is also called Shala. It is so fruitful that its growth has to be held back."},
+
+{id:"g_danakharuli",name:"Danakharuli",ka:"დანახარული",wiki:"",color:"r",reg:"sk",ha:null,
+ status:"almost lost",use:"test batches",zones:[],per:["p14","p15"],
+ note:"It was known only in a few villages of Shida Kartli. Today a test plot covers about 0.17 ha. It may be the same variety as the Meskhetian Tamaris Vazi, but the DNA has not been checked yet."},
+
+{id:"g_chitiskvertskha",name:"Chitiskvertskha",ka:"ჩიტისკვერცხა",wiki:"",color:"w",reg:"sk",ha:null,
+ status:"collection only",use:"test row",zones:[],per:["p15"],
+ note:"“Bird’s egg.” Only one row grows on a test plot."},
+
+{id:"g_budeshuri",name:"Budeshuri Tetri",ka:"ბუდეშური თეთრი",wiki:"ბუდეშური თეთრი",color:"w",reg:"sk",ha:null,
+ status:"revived",use:"table grape, test wines",zones:[],per:["p15"],
+ note:"A large, long berry gave its name to a whole family of varieties in different parts of Georgia."},
+
+{id:"g_cabernet",name:"Cabernet Sauvignon",ka:"კაბერნე-სოვინიონი",wiki:"",color:"r",reg:"ke",ha:null,
+ status:"rare",use:"dry red",
+ zones:["z_teliani"],per:["p10","p15"],
+ note:"The only imported variety with a Georgian appellation of its own: Teliani, since 1897."},
+
+
+{id:"g_tsolikouri",name:"Tsolikouri",ka:"ცოლიკოური",wiki:"ცოლიკოური",color:"w",reg:"im",ha:6161,
+ status:"common",use:"dry, semi-sweet, qvevri, sparkling",
+ zones:["z_sviri","z_tvishi","z_obcha"],per:["p6","p12","p13"],
+ note:"The second white variety of the country. It gives a dry wine in Sviri and a semi-sweet one in Tvishi: two hundred meters of height are to blame."},
+
+{id:"g_tsitska",name:"Tsitska",ka:"ციცქა",wiki:"ციცქა",color:"w",reg:"im",ha:2839,
+ status:"common",use:"dry, qvevri, sparkling",
+ zones:["z_sviri","z_obcha"],per:["p9","p15"],
+ note:"The best Georgian variety for sparkling wine. It has long been fermented together with Tsolikouri and not blended with it later."},
+
+{id:"g_krakhuna",name:"Krakhuna",ka:"კრახუნა",wiki:"კრახუნა",color:"w",reg:"im",ha:36,
+ status:"revived",use:"full-bodied dry, amber qvevri",
+ zones:["z_sviri"],per:["p15"],
+ note:"“Crunchy”: the berry is firm. It flowers late, and the wine is strong and smells of apricot and honey."},
+
+{id:"g_otskhanuri",name:"Otskhanuri Sapere",ka:"ოცხანური საფერე",wiki:"ოცხანური საფერე",color:"r",reg:"im",ha:5,
+ status:"revived",use:"dry for long aging, qvevri",
+ zones:["z_sazano"],per:["p15"],
+ note:"Five hectares in 2004. The juice is red, the wine is sour with a strong grip, and it opens up in 10–15 years. It is not related to Saperavi."},
+
+{id:"g_dzelshavi",name:"Dzelshavi",ka:"ძელშავი",wiki:"ძელშავი",color:"r",reg:"im",ha:685,
+ status:"rare",use:"light dry, rosé, blend",
+ zones:[],per:["p15"],
+ note:"685 ha, over a hundred times more than its neighbor Otskhanuri Sapere. The skin is thin, the wine is light. It is called one of the oldest varieties in the country."},
+
+{id:"g_aladasturi",name:"Aladasturi",ka:"ალადასტური",wiki:"ალადასტური",color:"r",reg:"im",ha:44,
+ status:"revived",use:"light dry, rosé, qvevri",
+ zones:[],per:["p15"],
+ note:"The wine is pale ruby, with black cherry and pepper, and good when young. In the 2010s winemakers who work without additives brought it back."},
+
+{id:"g_mgaloblishvili",name:"Mgaloblishvili",ka:"",wiki:"",color:"r",reg:"im",ha:null,
+ status:"rare",use:"dry, but more important for breeding",
+ zones:[],per:["p15"],
+ note:"The only known variety of the European vine that copes by itself with downy mildew, a fungus on the leaves. It suffers three times less than Pinot Noir. In 2025 its genome was read, and the regions that protect it were found."},
+
+{id:"g_rko",name:"Rko Shavi",ka:"რკო შავი",wiki:"რკო შავი",color:"r",reg:"im",ha:null,
+ status:"almost lost",use:"dry, blend",zones:[],per:["p15"],
+ note:"“Black acorn” from near Sachkhere. There is a white one too, Rko Tetri."},
+
+{id:"g_kvishkhuri",name:"Kvishkhuri",ka:"ქვიშხური",wiki:"",color:"w",reg:"im",ha:null,
+ status:"almost lost",use:"dry",zones:[],per:["p15"],
+ note:"A variety from Sachkhere. In Imereti almost every variety has a local form with a name of its own."},
+
+{id:"g_argvetula",name:"Argvetula Sapere",ka:"არგვეთულა საფერე",wiki:"არგვეთულა საფერე",color:"r",reg:"im",ha:null,
+ status:"collection only",use:"collection",zones:[],per:["p15"],
+ note:"It is named after the old region of Argveti. It lives only in the collection in Jighaura."},
+
+{id:"g_kolkhuri",name:"Kolkhuri Tetri",ka:"კოლხური თეთრი",wiki:"კოლხური თეთრი",color:"w",reg:"im",ha:null,
+ status:"collection only",use:"collection",zones:[],per:["p15"],
+ note:"A variety of the Colchis Lowland that has survived only in the national collection."},
+
+
+{id:"g_aleksandrouli",name:"Aleksandrouli",ka:"ალექსანდროული",wiki:"ალექსანდროული",color:"r",reg:"rl",ha:null,
+ status:"rare",use:"the base of Khvanchkara, dry, qvevri",
+ zones:["z_khvanchkara"],per:["p6","p11","p12"],
+ note:"The Wine Agency does not say how much of it is grown: on its website it is only one half of Khvanchkara. The wine is soft, with raspberry and black cherry."},
+
+{id:"g_mujuretuli",name:"Mujuretuli",ka:"მუჯურეთული",wiki:"მუჯურეთული",color:"r",reg:"rl",ha:58,
+ status:"rare",use:"the other half of Khvanchkara, rosé",
+ zones:["z_khvanchkara"],per:["p11","p12"],
+ note:"It grows mixed with Aleksandrouli in one vineyard: the two varieties are blended while still on the vine. It ripens late and gathers a great deal of sugar."},
+
+{id:"g_usakhelouri",name:"Usakhelouri",ka:"უსახელოური",wiki:"უსახელოური",color:"r",reg:"rl",ha:57,
+ status:"almost lost",use:"naturally semi-sweet, dry, qvevri",
+ zones:["z_okureshi"],per:["p11","p15"],
+ note:"In 2004 there were 57 ha of it, but only 8 ha grew in its native Tsageri district, and the rest were in Gurjaani. The variety exists, but not in its own place."},
+
+{id:"g_tetra",name:"Rachuli (Tsulukidzis) Tetra",ka:"რაჭული (წულუკიძის) თეთრა",wiki:"რაჭული (წულუკიძის) თეთრა",color:"w",reg:"rl",ha:195,haYear:2016,
+ status:"revived",use:"naturally semi-sweet, dry",zones:[],per:["p15"],
+ note:"It smells of linden honey. In 2013 DNA suggested that it is a child of two European varieties, but the authors themselves consider the data incomplete."},
+
+{id:"g_orbeluri",name:"Orbeluri Ojaleshi",ka:"ორბელური ოჯალეში",wiki:"",color:"r",reg:"rl",ha:null,
+ status:"almost lost",use:"semi-sweet, dry",zones:[],per:["p15"],
+ note:"The name deceives: this is a separate variety from Lechkhumi and no relative of the Mingrelian Ojaleshi. It smells sharply of roses."},
+
+{id:"g_aleksandrouli_t",name:"Aleksandrouli Tetri",ka:"ალექსანდროული თეთრი",wiki:"ალექსანდროული თეთრი",color:"w",reg:"rl",ha:null,
+ status:"collection only",use:"collection",zones:[],per:["p15"],
+ note:"A white form of Aleksandrouli, described as a separate variety."},
+
+
+{id:"g_ojaleshi",name:"Ojaleshi",ka:"ოჯალეში",wiki:"ოჯალეში",color:"r",reg:"sz",ha:141,
+ status:"revived",use:"semi-sweet, sweet, dry",
+ zones:["z_salkhino"],per:["p11","p15"],
+ note:"Of 141 ha, 137 belong to families, and there are almost no large plantings. According to Ivane Javakhishvili, the name comes from “oja,” tree: the vine was led up trees."},
+
+{id:"g_chvitiluri",name:"Chvitiluri",ka:"ჭვიტილური",wiki:"ჭვიტილური",color:"r",reg:"sz",ha:null,
+ status:"almost lost",use:"dry",zones:[],per:["p15"],
+ note:"A Mingrelian variety from the list of those that will stand the new climate. Experts advise reviving it."},
+
+{id:"g_chkhaveri",name:"Chkhaveri",ka:"ჩხავერი",wiki:"ჩხავერი",color:"p",reg:"gu",ha:20,
+ status:"revived",use:"rosé, light red, sparkling",
+ zones:[],per:["p15"],
+ note:"It ripens until November. The skin is thin and the berries rot easily, so the vine was led up trees and planted on southern slopes where the wind blows."},
+
+{id:"g_jani",name:"Jani",ka:"ჯანი",wiki:"ჯანი (ვაზის ჯიში)",color:"r",reg:"gu",ha:1,
+ status:"almost lost",use:"dry, table grape",zones:[],per:["p15"],
+ note:"One hectare in 2004. Since 2014 the state has been handing out seedlings to bring the variety back."},
+
+{id:"g_skhilatubani",name:"Skhilatubani",ka:"სხილათუბანი",wiki:"სხილათუბანი",color:"r",reg:"gu",ha:null,
+ status:"almost lost",use:"strong aromatic reds",zones:[],per:["p15"],
+ note:"A variety from Sajavakho, in Guria. It will stand the new climate, and experts advise reviving it."},
+
+{id:"g_sakmiela",name:"Sakmiela",ka:"საკმიელა",wiki:"საკმიელა",color:"w",reg:"gu",ha:null,
+ status:"almost lost",use:"juicy aromatic dry wines",zones:[],per:["p15"],
+ note:"The wine is greenish straw in color, with an unusual aroma. Guria went over to tea and mandarins almost completely, and the varieties went with the vineyards."},
+
+{id:"g_satsuravi",name:"Satsuravi",ka:"საცურავი",wiki:"",color:"r",reg:"aj",ha:null,
+ status:"almost lost",use:"under study",zones:[],per:["p15"],
+ note:"An Adjarian variety. Grapes were grown in Adjara, but it has not one appellation."},
+
+
+{id:"g_meskhuri_mtsvane",name:"Meskhuri Mtsvane",ka:"მესხური მწვანე",wiki:"მესხური მწვანე",color:"w",reg:"sj",ha:null,
+ status:"almost lost",use:"dry",
+ zones:["z_meskhuri"],per:["p14","p15"],
+ note:"About five vines are left. The vineyards of Meskheti died after the Turkish conquest of 1578."},
+
+{id:"g_akhaltsikhuri",name:"Akhaltsikhuri Tetri",ka:"ახალციხური თეთრი",wiki:"",color:"w",reg:"sj",ha:null,
+ status:"revived",use:"dry",zones:["z_meskhuri"],per:["p15"],
+ note:"It was found growing wild in the forest near the Turkish border and brought back to the vineyard."},
+
+{id:"g_tskhenisdzudzu",name:"Tskhenisdzudzu",ka:"ცხენისძუძუ",wiki:"",color:"w",reg:"sj",ha:null,
+ status:"almost lost",use:"table grape, dry",zones:["z_meskhuri"],per:["p15"],
+ note:"“Mare’s teat”: that is the shape of the berry. It can be white or red."},
+
+{id:"g_tamaris_vazi",name:"Tamaris Vazi",ka:"თამარის ვაზი",wiki:"",color:"r",reg:"sj",ha:null,
+ status:"almost lost",use:"dry",zones:["z_meskhuri"],per:["p15"],
+ note:"“Tamar’s vine.” It may be the Kartlian Danakharuli, but the DNA has not been checked yet."},
+
+{id:"g_rokitula",name:"Roketula",ka:"როკეტულა",wiki:"",color:"r",reg:"sj",ha:null,
+ status:"almost lost",use:"dark, with a strong grip",zones:["z_meskhuri"],per:["p15"],
+ note:"One of the twenty-four Meskhetian varieties that were identified after 2009."},
+
+
+{id:"g_kachichi",name:"Kachichi",ka:"კაჭიჭი",wiki:"კაჭიჭი",color:"r",reg:"ab",ha:null,
+ status:"almost lost",use:"dark reds, table grape",zones:[],per:["p15"],
+ note:"It ripens very late and suffers from powdery mildew. In 2016 no plantings of any size were found."},
+
+{id:"g_avasirkhva",name:"Avasirkhva",ka:"ავასირხვა",wiki:"",color:"w",reg:"ab",ha:null,
+ status:"almost lost",use:"strong naturally sweet wines",zones:[],per:["p15"],
+ note:"By its genome it is not related to the European varieties, and neither are Tsolikouri and Usakhelouri."},
+
+{id:"g_sylvestris",name:"Wild vine",ka:"ველური ვაზი",wiki:"",color:"r",reg:"kk",ha:null,
+ status:"collection only",use:"ancestor of the cultivated vine",
+ zones:["z_gadachrili","z_jigaura"],per:["p1","p2","p3","p4","p15"],
+ note:"The ancestor of all garden varieties. Wild vines have been collected in Jighaura since 2014. By 2018 there were 114 samples, and 28 of them have been described."}
+];
+
+</script>
+<script>
+
+window.ITEMS = [
+
+
+{id:"i_kvevri",kind:"craft",name:"Qvevri",ka:"ქვევრი",wiki:"ქვევრი",per:["p1","p4","p5","p6","p15"],
+ facts:[["Form","an egg buried in the ground"],["Volume","from 20 to 10,000 liters, usually 800"],["Fermentation","5–6 months"],["UNESCO","2013, decision 8.COM 8.13"]],
+ text:["The juice is poured into the vessel with its skins, stems and seeds, and the vessel is sealed. The wine ferments for five or six months at the even temperature of the ground.",
+ "A hot qvevri is coated with beeswax inside and with lime mortar outside. A broken one is not repaired, and a whole one serves for centuries.",
+ "On the UNESCO list it is entered as “Ancient Georgian traditional Qvevri wine-making method.” The entry also says that the wine cellar is considered the holiest place in the house."]},
+
+{id:"i_marani",kind:"term",name:"Marani",ka:"მარანი",wiki:"მარანი",per:["p1","p4","p5","p6","p15"],
+ facts:[["What it is","a wine cellar with buried qvevri"],["Status","the holiest place in the house"],["Second meaning","marani is also the name of a vessel"]],
+ text:["The marani is the wine cellar and the center of the house. Qvevri are buried in its floor up to the neck, covered with a stone and sealed with clay.",
+ "The same word names a drinking vessel, which has an article of its own in the Georgian encyclopedia."]},
+
+{id:"i_satsnakheli",kind:"craft",name:"Satsnakheli",ka:"საწნახელი",wiki:"საწნახელი",per:["p1","p4","p6","p15"],
+ facts:[["What it is","a hollowed wine press"],["Material","one whole log"],["Drains","into the qvevri"]],
+ text:["The press is hollowed out of one log and set at a slope, so that the juice runs straight into the qvevri.",
+ "No pump and no machine: the whole technology rests on gravity and on the vessel that stands below the press."]},
+
+{id:"i_kantsi",kind:"term",name:"Kantsi, the horn",ka:"ყანწი",wiki:"ყანწი",per:["p3","p8","p10","p15"],
+ facts:[["What it is","a drinking horn of a tur or a bull"],["Mount","silver or nickel silver"],["Rule","you cannot put it down"]],
+ text:["A horn has no base, and you cannot stand it on the table. This is where the custom of drinking to the end comes from.",
+ "Nobody wrote down where the rule came from: it is a living custom without a written history. But there is a bronze figure with a horn from Vani, 7th century BC."]},
+
+{id:"i_ketsi",kind:"craft",name:"Ketsi",ka:"",wiki:"",per:["p2","p9"],
+ facts:[["What it is","a clay pan"],["Used for","mchadi, khachapuri"],["Made in","Shrosha and other potters’ villages"]],
+ text:["A flat clay pan in which mchadi and khachapuri are baked right on the coals.",
+ "The clay and the kiln are the same as for qvevri: a potters’ village served both the winery and the kitchen."]},
+
+{id:"i_darbazi",kind:"term",name:"Darbazi",ka:"დარბაზი",wiki:"",per:["p2"],
+ facts:[["Vault","false, stepped"],["Top","a smoke hole"],["Hearth","in the center"]],
+ text:["A house under a stepped vault: the logs meet at a smoke hole. The hearth in the middle warms, feeds and serves as an altar.",
+ "The clay domes of the 6th millennium BC were built in the same way. No Georgian building method has lived longer."]},
+
+
+{id:"i_zedashe",kind:"rite",name:"Zedashe",ka:"ზედაშე",wiki:"ზედაშე",per:["p4","p5"],
+ facts:[["What it is","wine dedicated to the church"],["Storage","a separate qvevri"],["Set aside","at the rtveli"]],
+ text:["Part of the harvest is set aside at once for the church or the shrine. The wine from it is kept in a separate qvevri and not touched without need.",
+ "As long as services are held, the winemaker has a faithful customer, and neither the market nor the government can tell him what to do."]},
+
+{id:"i_markhva",kind:"rite",name:"Fast",ka:"მარხვა",wiki:"მარხვა",per:["p4","p15"],
+ facts:[["Lent","40 days"],["Dormition fast","August 14–28"],["Plus","Wednesdays and Fridays"],["Effect","a kitchen built on the walnut"]],
+ text:["Fasts take up almost half the year and change the kitchen more than any ruler does: ground walnut replaces fat.",
+ "The Dormition fast falls in August, when there are the most vegetables. The strictest days matched the most generous month.",
+ "People often write about 180–200 fast days. We found nothing to confirm this figure. Only the dates of the separate fasts are known exactly.",],
+ mark:"clarified"},
+
+{id:"i_pkhali",kind:"dish",name:"Pkhali",ka:"",wiki:"",per:["p4","p15"],
+ facts:[["Base","ground walnut"],["Greens","spinach, beet, cabbage, nettle"],["Finish","pomegranate"]],
+ text:["Boiled greens are squeezed, chopped and mixed with ground walnut, garlic, coriander and utskho suneli.",
+ "It was born as a dish for fast days and became a starter. There is one recipe and any greens: what grew in the garden is in the bowl."]},
+
+{id:"i_lobio",kind:"dish",name:"Lobio",ka:"ლობიო",wiki:"ლობიო (კერძი)",per:["p4","p9","p15"],
+ facts:[["Base","beans"],["Before beans","pulses of the Old World"],["Relative","lobiani"]],
+ text:["Beans came from America and rebuilt the table of fast days.",
+ "Lobiani is lobio in dough. It is baked on December 17, on the feast of Barbaroba."]},
+
+{id:"i_nigvzi",kind:"term",name:"The walnut as a base",ka:"ნიგოზი",wiki:"",per:["p6","p15"],
+ facts:[["Found in","satsivi, bazhe, satsebeli, pkhali"],["Function","takes the place of animal fat"],["Grown for sale","Samegrelo, Imereti, Kakheti"]],
+ text:["Here the walnut holds the whole dish: it thickens, gives fat and binds the sauce.",
+ "That is why walnut sauces grew out of the fasts. Take the walnut away, and half of the dishes disappear."]},
+
+
+{id:"i_rtveli",kind:"rite",name:"Rtveli",ka:"რთველი",wiki:"რთველი",per:["p6","p15"],
+ facts:[["East","end of September"],["West","middle of October"],["By-product","churchkhela"],["End of the day","a feast"]],
+ text:["Everybody picks the grapes together, from early morning until the feast in the evening. The rtveli has songs of its own.",
+ "The west begins two or three weeks later: grapes take longer to ripen there. In Salkhino Ojaleshi is picked as late as November and December."]},
+
+{id:"i_churchkhela",kind:"dish",name:"Churchkhela",ka:"ჩურჩხელა",wiki:"ჩურჩხელა",per:["p6","p7","p15"],
+ facts:[["Thickener, east","tatara, wheat flour"],["Thickener, west","pelamushi, corn flour"],["Heritage","national list, 2015"],["“Warrior’s ration”","not confirmed"]],
+ text:["Grape juice is boiled down with flour, nuts on a thread are dipped into it, and it is dried. Churchkhela keeps for months.",
+ "People love to call it “the first energy bar” and the ration of Queen Tamar’s army. Neither encyclopedias nor scholarly works confirm this.",
+ "Something else is confirmed: in 2015 Kakhetian churchkhela was put on the national heritage list."],
+ mark:"debunked"},
+
+{id:"i_supra",kind:"rite",name:"Supra",ka:"ქართული სუფრა",wiki:"ქართული სუფრა",per:["p10","p15"],
+ facts:[["Word","“tablecloth,” from Persian sofre"],["Festive","keipi, toasts are sadgegrdzelo"],["Funeral","kelekhi, toasts are shesandobari"],["Heritage","national list, 2017"]],
+ text:["Medieval books, even “The Knight in the Panther’s Skin,” have feasts and wine, but no tamada and no toasts of today’s kind. The word “supra” itself meant a tablecloth.",
+ "The historian John Perry traces the custom to Safavid Iran: Georgian courtiers took over Persian feasts with a master. The philologist Levan Bregadze dates today’s supra to the early 19th century. The word “sadgegrdzelo,” a toast, first appears in the middle of the same century in the work of Grigol Orbeliani.",
+ "The language of the toasts tells a festive supra from a funeral one. At one people say sadgegrdzelo, “to a long life,” at the other shesandobari, “to the memory.”"],
+ mark:"debunked"},
+
+{id:"i_tamada",kind:"rite",name:"Tamada",ka:"თამადა",wiki:"თამადა",per:["p10","p15"],
+ facts:[["Word","Circassian"],["In Adyghe","tkhamate, “elder”"],["In Georgian","recorded since the 19th century"],["Demand","drink much and not get drunk"]],
+ text:["The word came from the Circassians, who use it for a village elder, a chief, a host. People say that in Georgian it means “head of the table.” Scholars call this a folk etymology: it was invented later.",
+ "A tamada has to speak beautifully, know songs, and drink much without getting drunk. A man who cannot speak at the table is considered unmanly.",
+ "The bronze statuette with a horn from Vani is called “The Tamada.” It was cast in the 7th century BC, and the word appeared twenty-six centuries later."],
+ mark:"debunked"},
+
+{id:"i_alaverdi_word",kind:"rite",name:"Alaverdi",ka:"ალავერდი",wiki:"",per:["p10","p15"],
+ facts:[["Word","Turkish"],["Monastery of Alaverdi","no link"],["What it does","hands over the right to speak"],["Why","to bring a guest back into the circle"]],
+ text:["The tamada hands his right to speak to another guest, who becomes tamada for a while.",
+ "This is done in two cases. Sometimes the toast matters most to that very person. Sometimes a guest has withdrawn into himself and has to be brought back into the circle.",
+ "The word is Turkish. It has no link with the monastery of Alaverdi in Kakheti, although the coincidence sounds convincing."],
+ mark:"debunked"},
+
+{id:"i_atengenoba",kind:"holiday",name:"Atengenoba",ka:"ათენგენობა",wiki:"ათენგენობა",per:["p8","p15"],
+ facts:[["When","about a hundred days after Easter"],["Where","Tusheti and Khevsureti"],["What","sacrificed sheep, holy beer"],["Led by","the khevisberi"]],
+ text:["A mountain feast at the shrine: people make a sacrifice and drink holy beer. The one in charge is called the shulta, and the one who performs the rites is the khelosani.",
+ "The beer is brewed in the shrine itself, blessed, and only then brought out to the people. The beer hut is closed to women."]},
+
+{id:"i_khash",kind:"dish",name:"Khashi",ka:"ხაში",wiki:"ხაში",per:["p12","p15"],
+ facts:[["Made from","feet, tripe, head"],["When","early in the morning, in winter"],["With","garlic, chacha"],["Mentioned","in a medical treatise of 1184"]],
+ text:["A soup eaten at dawn in winter, with garlic and chacha. People go to khashi houses for it, and they open at five or six in the morning.",
+ "Popular opinion calls it a hangover cure, and a medical treatise of 1184 recommends it for fever. Few dishes are eaten at such a strictly fixed hour."]},
+
+{id:"i_satsivi",kind:"dish",name:"Satsivi",ka:"საცივი",wiki:"საცივი",per:["p6","p15"],
+ facts:[["Name","from tsivi, “cold”"],["Base","walnut, Imeretian saffron"],["When","the New Year table"]],
+ text:["The name means “for cold”: the dish is served when it has cooled. It says nothing about the taste. It is an instruction for the person who sets the table.",
+ "Imeretian saffron, which is marigold, gives the yellow color. Without walnut and marigold there is no satsivi."]},
+
+{id:"i_chakhokhbili",kind:"dish",name:"Chakhokhbili",ka:"ჩახოხბილი",wiki:"",per:["p15"],
+ facts:[["Name","from khokhobi, “pheasant”"],["Made","of chicken"],["Base","tomato, herbs"]],
+ text:["The name comes from the word “khokhobi,” pheasant. Today chakhokhbili is almost always made of chicken.",
+ "The dish bears the name of a bird that has flown out of it. In the same way ghomi bears the name of a millet that is not in it."],
+ mark:"debunked"},
+
+{id:"i_gomi",kind:"dish",name:"Ghomi",ka:"ღომი",wiki:"",per:["p2","p9"],
+ facts:[["Originally","foxtail millet, Setaria italica"],["From the 17th century","corn"],["Name","has not changed"],["In rites","a sign of plenty"]],
+ text:["Until the 17th century ghomi was cooked from foxtail millet, and the porridge took the place of bread. The west had more local forms of millet than anywhere else in the country.",
+ "Corn pushed millet out, and the name stayed. Since then the west of the country has been corn and the east wheat. Almost all the differences between the two kitchens run along this line."]},
+
+{id:"i_chacha",kind:"drink",name:"Chacha",ka:"ჭაჭა",wiki:"ჭაჭა",per:["p15"],
+ facts:[["Raw material","grape pomace"],["Strength","40% on sale, up to 85% at home"],["Geographical indication","December 13, 2011"]],
+ text:["It is distilled from grape pomace, and from unripe and wild grapes. It is infused with figs, mandarins, mulberries or tarragon.",
+ "Like nadughi, chacha is made of waste, and it became a thing in its own right with a protected name."]},
+
+{id:"i_gozinaki",kind:"dish",name:"Gozinaki",ka:"გოზინაყი",wiki:"გოზინაყი",per:["p15"],
+ facts:[["Made of","walnut in honey"],["When","the New Year table"]],
+ text:["Walnut boiled in honey is a New Year sweet. Two products, and both are local: walnut and honey.",
+ "The whole New Year table is built this way: satsivi, gozinaki, churchkhela. Nothing is imported, and everything was put by in autumn."]},
+
+
+{id:"i_chavchavadze",kind:"person",name:"Alexander Chavchavadze",ka:"ალექსანდრე ჭავჭავაძე",wiki:"ალექსანდრე ჭავჭავაძე",per:["p10"],
+ facts:[["Born","1786, Saint Petersburg"],["Godmother","Catherine II"],["Winery","Tsinandali, 1830s"],["Died","1846"]],
+ text:["He was born in Saint Petersburg, where his father was the envoy of King Erekle II. Catherine II herself became his godmother.",
+ "In 1832 the empress’s godson joined a plot against Russia. To give the investigators no evidence, he burned most of his poems. He was sentenced to exile but pardoned: a good soldier was needed.",
+ "In the 1830s he built a winery in the European way in Tsinandali. In 1846 he died: boiling water was splashed over him at full gallop, he could not hold the horse, and he was killed."]},
+
+{id:"i_tsinandali_raid",kind:"event",name:"The raid on Tsinandali, 1854",ka:"წინანდალი",wiki:"წინანდალი",per:["p10"],
+ facts:[["July 2, 1854","Gazi-Muhammad’s force"],["Kidnapped","princesses and children"],["March 22, 1855","exchange"],["Price","Shamil’s son and 40,000 rubles"]],
+ text:["The force of Shamil’s son looted Tsinandali: it was revenge on the Chavchavadze family for helping the Russians. They carried off Prince David’s wife, her widowed sister, the children and relatives, all of them granddaughters of King Giorgi XII.",
+ "Eight months later they were exchanged for Jamaluddin, the imam’s captive son, and 40,000 silver rubles.",
+ "The ransom ruined the family. After Prince David’s death the estate passed to the imperial family for debts. The creators of the first Georgian wine brand lost it because of a raid."]},
+
+{id:"i_murat",kind:"person",name:"Achille Murat in Samegrelo",ka:"სალომე დადიანი",wiki:"",per:["p11"],
+ facts:[["May 13, 1868","wedding at the Tuileries"],["He","grandson of Caroline Bonaparte"],["She","Salome Dadiani"],["What he did","moved Ojaleshi from trees into rows"]],
+ text:["Salome Dadiani was the daughter of the ruler of Samegrelo. At the Tuileries she married Prince Achille Murat, the grandson of Caroline Bonaparte, Napoleon’s sister. Napoleon III and Empress Eugénie were at the wedding.",
+ "After the Franco-Prussian War they moved to Samegrelo, and an heir of the Bonapartes became a winemaker. He moved Ojaleshi from trees into rows and began to sell the wine to Europe.",
+ "Their son served in the French army and then in the Russian one, and he rose to major general. After the Bolsheviks came he returned to France and worked as a translator in Nice."]},
+
+{id:"i_phylloxera",kind:"event",name:"Phylloxera",ka:"",wiki:"",per:["p11"],
+ facts:[["Came","early 1880s"],["Losses","from 71,000 to 12,000 ha"],["Solution","grafting onto American rootstock"],["Law","grafting still compulsory"]],
+ text:["The vine louse came across the Black Sea and emptied the vineyards in ten years, and Imereti suffered most. Many varieties were never planted again: nobody forgot them, they simply stopped paying.",
+ "In 1893 the agronomist Vladimir Staroselsky brought American vines from France, which the louse does not harm, and planted them in Sakara. By 1895–1897 nurseries were handing out seedlings and teaching people to graft.",
+ "Grafting became compulsory, and under the present law on vine and wine it still is."]},
+
+{id:"i_samtresti",kind:"event",name:"Samtrest: a plan in tons",ka:"",wiki:"",per:["p12","p13"],
+ facts:[["Since","1924"],["Vineyards","50,000 ha (1914) → 112,000 (1985)"],["Wineries","more than 100"],["Effect","quality was sacrificed"]],
+ text:["The grower and the winemaker ended up in different account books. One had a plan in tons, and the other did not choose what to make wine from.",
+ "In answer people drank homemade wine instead of factory wine, and this was considered patriotism.",
+ "There were more vineyards and fewer varieties: by 2004 there would be 1 ha of Khikhvi and 5 ha of Otskhanuri Sapere."]},
+
+{id:"i_aragvi",kind:"event",name:"Aragvi, 1938",ka:"",wiki:"",per:["p12"],
+ facts:[["Opened","1938, on Beria’s initiative"],["Where","the former Dresden hotel"],["Under the building","finds of the 17th century"],["Closed","February 11, 2019"]],
+ text:["Through this Moscow restaurant Georgian cooking got onto the table of the Soviet elite. The prices and the doorman kept ordinary people out.",
+ "In the early 2000s repairs uncovered remains of 17th-century buildings under the restaurant, and the opening was put off.",
+ "Stalin himself invented the dish “Aragvi”: mutton with eggplant, tomatoes and potatoes in a hot sauce. It was served at the Kuntsevo dinners."]},
+
+{id:"i_beria",kind:"rite",name:"The feast as questioning",ka:"",wiki:"",per:["p12"],
+ facts:[["Tamada","often Beria"],["Mikoyan","“he made us drink to loosen our tongues”"],["Penalties","for a mistake in the temperature"],["November 8, 1932","Nadezhda Alliluyeva’s last dinner"]],
+ text:["At the Kuntsevo dinners the tamada was often Beria. They played for penalties: they guessed the temperature, and three degrees out meant three vodkas. Mikoyan and his comrades tried to bribe the staff to pour them colored water.",
+ "The custom was invented to unite people at a table. Here it helped to find out who would say what when drunk.",
+ "At a holiday dinner on November 8, 1932, the tamada was probably Ordzhonikidze. Stalin threw bread balls at an actress and called out to his wife: “Why are you not drinking?” Nadezhda answered “My name is not ‘hey’!” and left. That same night she shot herself."]},
+
+{id:"i_sukhoi",kind:"event",name:"The campaign of 1985–1988",ka:"",wiki:"",per:["p14"],
+ facts:[["Peak in 1985","≈112,000 ha"],["2006","≈36,000 ha"],["Exact figure","unknown"]],
+ text:["The anti-alcohol campaign destroyed thousands of hectares of vines across the Soviet Union. Nobody knows how much was uprooted in Georgia: we found no open data.",
+ "We know what there was in 1985, 112,000 ha, and what was left by 2006, 36,000 ha. But three things came together here: the campaign, the breakup of the country, and the choice of the peasants. They planted their land with what feeds a family more cheaply."],
+ mark:"clarified"},
+
+{id:"i_konchoshvili",kind:"person",name:"A variety saved from one vine",ka:"",wiki:"",per:["p14"],
+ facts:[["1992","cuttings from one vine"],["By 1994","vineyard planted"],["Grape","Kakhuri Mtsvivani"],["Before phylloxera","10–15% of the vineyards of Kvareli"]],
+ text:["In 1992 Tamaz Konchoshvili took cuttings of Kakhuri Mtsvivani from a former schoolteacher, and by 1994 he had planted a vineyard.",
+ "Before phylloxera the variety covered a tenth of the vineyards of Kvareli, and it survived on one vine. This is how varieties are saved: one person, one bush."]},
+
+{id:"i_embargo",kind:"event",name:"The embargo of 2006",ka:"",wiki:"",per:["p15"],
+ facts:[["Introduced","end of March 2006"],["Russia’s share","80% of sales"],["May 2006","Borjomi and Nabeghlavi banned"],["Admission","the defense minister, May 2006"]],
+ text:["Russia banned Georgian wine: by its figures heavy metals and pesticides had been found in it. Russia took 80% of the sales. A month and a half later mineral water was banned too.",
+ "A few weeks after that Georgia’s defense minister, Irakli Okruashvili, admitted aloud that many really had been sending fakes. After inspections seven wineries were closed.",
+ "The winemakers themselves believe that the ban did them good: they had to think about quality and not about tons. When the ban was lifted, Russia’s share of exports fell from 90 to 60%."]},
+
+{id:"i_unesco",kind:"event",name:"UNESCO, 2013",ka:"",wiki:"",per:["p15"],
+ facts:[["Decision","8.COM 8.13"],["Prepared by","the foundation of three metropolitans and 17 villages"],["Villagers who signed","757"],["Share of qvevri wine","about 3%"]],
+ text:["The full name on the list is “Ancient Georgian traditional Qvevri wine-making method.” The nomination came from the National Agency for Cultural Heritage and a foundation for traditional wine that three metropolitans had set up. A qvevri foundation and the people of seventeen villages of Kakheti joined them.",
+ "It was signed by 757 people, all of them by name, the potters included.",
+ "And yet qvevri wine makes up no more than 3% of the country’s wine."]},
+
+{id:"i_kvevri_export",kind:"craft",name:"Qvevri for export",ka:"",wiki:"",per:["p15"],
+ facts:[["Masters","about five, all over 60"],["Price","$8,000–14,000"],["First qvevri wine outside Georgia","Josko Gravner, 2000"],["Buyers","Italy, Austria, USA, Australia"]],
+ text:["A qvevri of the “hand through the neck” size costs about 8,000 dollars, ten times more than an oak barrel. The “climb inside” size comes to about 14,000.",
+ "The buyers are Josko Gravner and Elisabetta Foradori from Italy, Bernhard Ott from Austria, a cider maker from Virginia, and winemakers in California and Australia.",
+ "And five elderly masters in five villages make the qvevri, and an order can take up to two years."]},
+
+{id:"i_khachapuri_index",kind:"term",name:"The khachapuri index",ka:"",wiki:"",per:["p15"],
+ facts:[["Calculated by","the ISET-PI institute"],["Dish","Imeretian khachapuri"],["In the basket","flour, cheese, yeast, milk, eggs, butter, gas, electricity"]],
+ text:["Georgia’s answer to the Big Mac index: what it costs to bake one portion of Imeretian khachapuri, gas and electricity included.",
+ "One dish that everyone understands, instead of a complicated consumer basket. An economic indicator that has a recipe."]},
+
+{id:"i_mars",kind:"event",name:"Wine for Mars",ka:"",wiki:"",per:["p15"],
+ facts:[["Project","IX Millennium, since 2019"],["Who","Business and Technology University and a space agency"],["Hypothesis","white varieties resist radiation better"]],
+ text:["Since 2019 scientists have been looking for varieties that will stand Martian radiation. So far they think that white ones are tougher: their skin may reflect the rays.",
+ "The project is called IX Millennium: Georgian winemaking is living its ninth thousand years. A country whose record rests on a stain eight thousand years old is preparing the next one on another planet.",
+ "The wine that really did spend a year on the International Space Station was French."]}
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+var h = React.createElement, useState = React.useState, useMemo = React.useMemo,
+    useCallback = React.useCallback, useEffect = React.useEffect;
+
+function wikiUrl(t){ return "https://ka.wikipedia.org/wiki/" + encodeURIComponent(String(t).replace(/ /g,"_")); }
+function WikiLink(p){ return p.title ? h("a",{className:"wlink",href:wikiUrl(p.title),target:"_blank",rel:"noopener noreferrer"},
+  h("span",null,"ka.wikipedia"), h("span",{className:"ka"},p.title)) : null; }
+function KV(p){ return (!p.rows||!p.rows.length) ? null : h("dl",{className:"kv"}, p.rows.map(function(r,i){
+  return h("div",{key:i}, h("dt",null,r[0]), h("dd",null,r[1])); })); }
+var idx = function(a){ var m={}; a.forEach(function(x){m[x.id]=x;}); return m; };
+var REG = idx(window.REGIONS), ZON = idx(window.ZONES), GRP = idx(window.GRAPES), ITM = idx(window.ITEMS);
+
+
+function ofPeriod(all, per, key){
+  var pri = {}; (per[key]||[]).forEach(function(id,i){ pri[id] = i; });
+  return all.filter(function(x){ return (x.per||[]).indexOf(per.id)>=0; })
+    .sort(function(a,b){
+      var pa = pri[a.id]===undefined ? 999 : pri[a.id], pb = pri[b.id]===undefined ? 999 : pri[b.id];
+      return pa-pb;
+    }).map(function(x){ return x.id; });
+}
+
+
+var FAMS = [{id:"all",name:"All"},{id:"wine",name:"Wine and vine"},{id:"food",name:"Food and water"},{id:"craft",name:"Crafts"}];
+var FOOD = {"cheese":1,"bread":1,"spices":1,"fruit":1,"fish":1,"honey":1,"drink":1,"water":1,"tea":1};
+function fam(k){ if(k==="wine"||k==="place") return "wine"; if(k==="craft") return "craft"; return FOOD[k]?"food":"food"; }
+var BCOL = {"w":"var(--b-w)","p":"var(--b-r)","r":"var(--b-k)"};
+var BNAME = {"w":"white","p":"pink","r":"red"};
+
+var MAPLBL = {
+  ab:{x:73,y:48,l:["ABKHAZIA"]}, sz:{x:142,y:50,l:["SAMEGRELO"]}, rl:{x:210,y:30,l:["RACHA"]},
+  mm:{x:264,y:46,l:["MTSKHETA-","MTIANETI"]}, gu:{x:82,y:84,l:["GURIA"]}, im:{x:180,y:76,l:["IMERETI"]},
+  sk:{x:238,y:94,l:["SHIDA","KARTLI"]}, aj:{x:74,y:114,l:["ADJARA"]},
+  sj:{x:132,y:160,l:["SAMTSKHE-","JAVAKHETI"]}, kk:{x:206,y:172,l:["KVEMO","KARTLI"]},
+  ke:{x:330,y:92,l:["KAKHETI"]},
+  tao:{x:74,y:192,l:["TAO-","KLARJETI"],small:true}, laz:{x:22,y:166,l:["LAZETI"],small:true},
+  her:{x:355,y:152,l:["HERETI"],small:true}, shi:{x:371,y:96,l:["SHIRVAN"],small:true},
+  nca:{x:150,y:13,l:["NORTH CAUCASUS"],small:true}, sou:{x:150,y:200,l:["ARMENIAN HIGHLANDS"],small:true}
+};
+
+
+function MapView(props){
+  var per = props.period, sel = props.sel, f = props.fam;
+  var zones = useMemo(function(){
+    return window.ZONES.filter(function(z){
+      return z.per.indexOf(per.id)>=0 && (f==="all" || fam(z.kind)===f);
+    });
+  },[per,f]);
+  var counts = useMemo(function(){
+    var c={}; zones.forEach(function(z){ c[z.reg]=(c[z.reg]||0)+1; }); return c;
+  },[zones]);
+  function fill(id){
+    var n = counts[id]||0;
+    return n===0 ? "var(--s0)" : n<=2 ? "var(--s1)" : n<=5 ? "var(--s2)" : n<=10 ? "var(--s3)" : "var(--s4)";
+  }
+  function poly(g, outer){
+    var isSel = sel && sel.t==="reg" && sel.id===g.id, n = counts[g.id]||0;
+    var title = (REG[g.id]?REG[g.id].name:g.id) + ", places in this period: " + n;
+    return h("polygon",{key:g.id, points:g.pts, fill:fill(g.id),
+      stroke: isSel?"var(--stone)":"var(--surface2)", strokeWidth: isSel?2.6:1.8,
+      opacity: outer?.8:1, tabIndex:0, role:"button", "aria-pressed":!!isSel, "aria-label":title,
+      style:{cursor:"pointer",outline:"none"},
+      onClick:function(){ props.onReg(g.id); },
+      onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onReg(g.id);} }},
+      h("title",null,title));
+  }
+  var labels = Object.keys(MAPLBL).map(function(id){
+    var L=MAPLBL[id], fs=L.small?6.2:7.8;
+    return h("text",{key:"t"+id,x:L.x,y:L.y,textAnchor:"middle",fontFamily:"Oswald, sans-serif",
+      fontSize:fs,letterSpacing:"0.06em",fill:"#F6F4EE",stroke:"rgba(20,18,14,.5)",strokeWidth:1.6,
+      paintOrder:"stroke",style:{pointerEvents:"none",textTransform:"uppercase"}},
+      L.l.map(function(x,i){ return h("tspan",{key:i,x:L.x,dy:i===0?0:fs+1},x); }));
+  });
+  var selZone = sel && sel.t==="zone" ? sel.id : null;
+  return h("div",{className:"mapwrap"},
+    h("svg",{viewBox:window.GEO.viewBox,role:"img","aria-label":"Schematic map: "+per.name},
+      h("path",{d:window.GEO.ridge,fill:"none",stroke:"var(--rule2)",strokeWidth:.9,strokeDasharray:"3 3"}),
+      window.GEO.outer.map(function(g){return poly(g,true);}),
+      window.GEO.core.map(function(g){return poly(g,false);}),
+      labels,
+      h("text",{x:window.GEO.seaLabel.x,y:window.GEO.seaLabel.y,fontFamily:"Oswald, sans-serif",fontSize:6,
+        fill:"var(--muted)",letterSpacing:"0.14em",textAnchor:"middle",
+        transform:"rotate(-90 "+window.GEO.seaLabel.x+" "+window.GEO.seaLabel.y+")",
+        style:{pointerEvents:"none"}}, window.GEO.seaLabel.text),
+      h("g",{style:{cursor:"pointer"},tabIndex:0,role:"button","aria-label":"Tbilisi",
+          onClick:function(){props.onReg("tb");},
+          onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onReg("tb");} }},
+        h("title",null,"Tbilisi, places in this period: "+(counts["tb"]||0)),
+        h("ellipse",{cx:237,cy:126,rx:13,ry:12,fill:fill("tb"),
+          stroke:(sel&&sel.t==="reg"&&sel.id==="tb")?"var(--stone)":"var(--surface2)",
+          strokeWidth:(sel&&sel.t==="reg"&&sel.id==="tb")?2.4:1.6}),
+        h("text",{x:222,y:117,fontFamily:"Oswald, sans-serif",fontSize:7,fill:"#F6F4EE",
+          stroke:"rgba(20,18,14,.5)",strokeWidth:1.6,paintOrder:"stroke",letterSpacing:"0.07em",
+          textAnchor:"end",style:{pointerEvents:"none"}},"TBILISI")),
+      zones.map(function(z){
+        var on = selZone===z.id, area = (z.kind==="wine");
+        var stroke = on ? "var(--red)" : "var(--stone)";
+        return h("g",{key:z.id,style:{cursor:"pointer"},tabIndex:0,role:"button",
+            "aria-label":z.name+", "+z.kind,
+            onClick:function(){props.onZone(z.id);},
+            onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onZone(z.id);} }},
+          h("title",null,z.name+" · "+z.kind),
+          area
+            ? h("ellipse",{cx:z.x,cy:z.y,rx:z.r,ry:z.r*0.72,fill:on?"var(--red)":"var(--stone)",
+                fillOpacity:on?.30:.16,stroke:stroke,strokeWidth:on?1.6:1})
+            : null,
+          h("circle",{cx:z.x,cy:z.y,r:on?4.6:3.4,fill:"var(--surface2)"}),
+          area
+            ? h("circle",{cx:z.x,cy:z.y,r:on?3.1:2.0,fill:stroke})
+            : h("rect",{x:z.x-(on?2.6:1.9),y:z.y-(on?2.6:1.9),width:on?5.2:3.8,height:on?5.2:3.8,fill:stroke}));
+      })
+    ),
+    h("div",{className:"legend"},
+      h("span",{className:"lg-t"},"Places in this period: "),
+      [["var(--s0)","0"],["var(--s1)","1–2"],["var(--s2)","3–5"],["var(--s3)","6–10"],["var(--s4)","11+"]].map(function(s,i){
+        return h("span",{key:i}, h("i",{style:{background:s[0]}}), s[1]);
+      }),
+      h("span",{style:{marginInlineStart:"6px"}},
+        h("svg",{width:13,height:13,"aria-hidden":"true"},h("circle",{cx:6.5,cy:6.5,r:3,fill:"var(--stone)"})),"appellation"),
+      h("span",null,
+        h("svg",{width:13,height:13,"aria-hidden":"true"},h("rect",{x:4,y:4,width:5,height:5,fill:"var(--stone)"})),"food and drink")),
+    h("div",{className:"map-note"},"This is a diagram and not a geographic map: it shows which lands touch. The exact borders of the appellations are described in their rules.")
+  );
+}
+
+
+var HAMAX = 20000;
+function barFrac(ha){ return Math.max(0.04, Math.log10(ha+1)/Math.log10(HAMAX+1)); }
+function haText(g){
+  if(g.ha==null) return "no data";
+  return g.ha.toLocaleString("en-US")+" ha" + (g.haYear && g.haYear!==2004 ? " ("+g.haYear+")" : "");
+}
+var STATUS_ORDER = {"common":0,"rare":1,"revived":2,"almost lost":3,"collection only":4};
+
+function Wall(props){
+  var per = props.period, sel = props.sel, col = props.col, st = props.st, mode = props.mode;
+  var list = useMemo(function(){
+    var a = window.GRAPES.slice();
+    if(col!=="all") a = a.filter(function(g){ return g.color===col; });
+    if(st!=="all")  a = a.filter(function(g){ return g.status===st; });
+    a.sort(function(x,y){
+      var hx = x.ha==null?-1:x.ha, hy = y.ha==null?-1:y.ha;
+      if(hy!==hx) return hy-hx;
+      return (STATUS_ORDER[x.status]||9)-(STATUS_ORDER[y.status]||9);
+    });
+    return a;
+  },[col,st]);
+  var shown = mode==="all" ? list : list.filter(function(g){ return g.per.indexOf(per.id)>=0; });
+  var AXW = 200;
+  var axis = h("svg",{width:AXW,height:24,role:"img","aria-label":"Logarithmic scale of areas from 1 to 10,000 hectares"},
+    h("line",{x1:0,y1:11,x2:AXW,y2:11,stroke:"var(--rule2)",strokeWidth:1}),
+    [0,1,2,3,4].map(function(k){
+      var x = Math.min(AXW-1, barFrac(Math.pow(10,k))*AXW);
+      return h("g",{key:k},
+        h("line",{x1:x,y1:7,x2:x,y2:12,stroke:"var(--rule2)",strokeWidth:1}),
+        (k===0||k===2||k===4) ? h("text",{x:x,y:22,fontFamily:"JetBrains Mono, monospace",fontSize:8.5,
+          fill:"var(--muted)",textAnchor:k===0?"start":(k===4?"end":"middle")},
+          k===4?"10,000":String(Math.pow(10,k))) : null);
+    }));
+  return h("div",{className:"wall"},
+    h("div",{className:"wall-head"},
+      h("div",{className:"gscale"},
+        h("span",null,"area, hectares:"),
+        axis,
+        h("span",null,"the scale is logarithmic")),
+      h("div",{className:"wall-note"},
+        mode==="all" ? "All varieties in order of area. Those linked with the chosen period are highlighted."
+                     : "Varieties linked with the chosen period.")),
+    h("div",{className:"glegend"},
+      h("span",{className:"lg-t",style:{color:"var(--muted)"}},"berry color:"),
+      ["w","p","r"].map(function(c){
+        return h("span",{key:c}, h("i",{className:"d",style:{background:BCOL[c]}}), BNAME[c]); })),
+    shown.length ? h("div",{className:"gtiles"}, shown.map(function(g){
+      var on = sel && sel.t==="grape" && sel.id===g.id;
+      var cur = g.per.indexOf(per.id)>=0;
+      return h("button",{key:g.id,className:"gt"+(mode==="all"&&!cur?" off":""),"aria-pressed":!!on,
+          onClick:function(){ props.onGrape(g.id); }},
+        h("span",{className:"dot",style:{background:BCOL[g.color]}}),
+        h("span",{className:"nm"}, h("b",null,g.name),
+          h("span",null, (REG[g.reg]?REG[g.reg].name:g.reg) + " · " + g.status)),
+        h("span",{className:"bar"},
+          g.ha==null
+            ? h("span",{className:"track nd"})
+            : h("span",{className:"track"}, h("i",{style:{width:(barFrac(g.ha)*100)+"%",background:BCOL[g.color]}})),
+          h("span",{className:"ha"}, g.ha==null ? "n/a" : g.ha.toLocaleString("en-US"))));
+    })) : h("p",{className:"empty"},"No varieties match this filter."),
+    h("div",{className:"wall-note"},
+      "Areas come from the census of 2004: the National Wine Agency has published nothing more recent by variety. For Rkatsiteli there is data for 2014. Since then there are many times more revived varieties, and for some varieties there is no data at all."));
+}
+
+
+function PeriodPanel(p){
+  var per = p.period;
+  return h("div",{className:"panel"},
+    h("div",{className:"ptag"},"Period"), h("h3",null,per.name), h("div",{className:"redbar"}),
+    h("p",null,per.lead),
+    h(KV,{rows:[["Years",per.range],["Places",String(p.nz)],
+      ["Varieties",String(p.ng)],["Stories",String(p.ni)]]}),
+    h("p",{className:"hint"},"Choose a place on the map, a region or a variety."),
+    h(WikiLink,{title:per.wiki}));
+}
+function RegionPanel(p){
+  var r = REG[p.id], per = p.period; if(!r) return null;
+  var here = window.ZONES.filter(function(z){ return z.reg===r.id && z.per.indexOf(per.id)>=0; });
+  var vines = window.GRAPES.filter(function(g){ return g.reg===r.id; });
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← to the period"),
+    h("div",{className:"ptag"}, r.kind==="outer"?"Historical land":(r.kind==="city"?"City":"Region")),
+    h("h3",null,r.name), r.ka?h("div",{className:"ka sub"},r.ka):null, h("div",{className:"redbar"}),
+    h("p",null,r.prof), r.note?h("p",null,r.note):null,
+    here.length ? h("div",null, h("div",{className:"ptag mini"},"Places of this period"),
+      h("div",{className:"minilist"}, here.map(function(z){
+        return h("button",{key:z.id,onClick:function(){p.onZone(z.id);}}, z.name); }))) : null,
+    vines.length ? h("div",null, h("div",{className:"ptag mini"},"Varieties of the region"),
+      h("div",{className:"minilist"}, vines.slice(0,14).map(function(g){
+        return h("button",{key:g.id,onClick:function(){p.onGrape(g.id);}}, g.name); }))) : null,
+    h(WikiLink,{title:r.wiki}));
+}
+function ZonePanel(p){
+  var z = ZON[p.id]; if(!z) return null;
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← back"),
+    h("div",{className:"ptag"}, z.kind), h("h3",null,z.name),
+    z.ka?h("div",{className:"ka sub"},z.ka):null, h("div",{className:"redbar"}),
+    (z.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    h(KV,{rows:[["Region",REG[z.reg]?REG[z.reg].name:z.reg],
+      ["Figure",z.dims||"—"],
+      ["Data",z.src==="s"?"from the source":"grounded estimate"]].concat(z.facts||[])}),
+    (z.grapes&&z.grapes.length) ? h("div",null, h("div",{className:"ptag mini"},"Varieties of the zone"),
+      h("div",{className:"minilist"}, z.grapes.map(function(id){
+        var g = GRP[id]; return g ? h("button",{key:id,onClick:function(){p.onGrape(id);}}, g.name) : null; }))) : null,
+    h(WikiLink,{title:z.wiki}));
+}
+function GrapePanel(p){
+  var g = GRP[p.id]; if(!g) return null;
+  var inZones = window.ZONES.filter(function(z){ return (z.grapes||[]).indexOf(g.id)>=0; });
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← back"),
+    h("div",{className:"ptag"},"Grape variety"),
+    h("h3",null,g.name), g.ka?h("div",{className:"ka sub"},g.ka):null, h("div",{className:"redbar"}),
+    h("div",{className:"planbox"},
+      h("svg",{width:120,height:56,role:"img","aria-label":"Berry color: "+BNAME[g.color]},
+        h("circle",{cx:26,cy:28,r:13,fill:BCOL[g.color]}),
+        h("text",{x:48,y:25,fontFamily:"Oswald, sans-serif",fontSize:11,fill:"var(--ink2)"},BNAME[g.color]),
+        h("text",{x:48,y:39,fontFamily:"JetBrains Mono, monospace",fontSize:9.5,fill:"var(--muted)"},
+          g.ha==null?"area n/a":haText(g))),
+      h("div",{className:"plan-cap"}, g.status)),
+    h("p",null,g.note),
+    h(KV,{rows:[["Berry color",BNAME[g.color]],["Native zone",REG[g.reg]?REG[g.reg].name:g.reg],
+      ["Area",haText(g)],["Status",g.status],["Made into",g.use]]}),
+    inZones.length ? h("div",null, h("div",{className:"ptag mini"},"Appellations and zones"),
+      h("div",{className:"minilist"}, inZones.map(function(z){
+        return h("button",{key:z.id,onClick:function(){p.onZone(z.id);}}, z.name); }))) : null,
+    h(WikiLink,{title:g.wiki}));
+}
+function ItemPanel(p){
+  var it = ITM[p.id]; if(!it) return null;
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← back"),
+    h("div",{className:"ptag"}, it.kind), h("h3",null,it.name),
+    it.ka?h("div",{className:"ka sub"},it.ka):null, h("div",{className:"redbar"}),
+    it.mark ? h("span",{className:"mark"+(it.mark==="clarified"?" q":"")}, it.mark) : null,
+    (it.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    h(KV,{rows:it.facts}),
+    h(WikiLink,{title:it.wiki}));
+}
+
+function CardList(p){
+  if(!p.ids || !p.ids.length) return null;
+  return h("section",{className:"sec"},
+    h("h3",null, p.title, h("em",null,String(p.ids.length))),
+    h("div",{className:"cards"}, p.ids.map(function(id){
+      var it = p.store[id]; if(!it) return null;
+      var on = p.sel && p.sel.t===p.t && p.sel.id===id;
+      var top = p.t==="zone" ? it.kind : p.t==="grape" ? it.status : it.kind;
+      var bot = p.t==="zone" ? (REG[it.reg]?REG[it.reg].name:"")
+              : p.t==="grape" ? (REG[it.reg]?REG[it.reg].name:"")+" · "+haText(it)
+              : (it.mark || "");
+      return h("button",{key:id,className:"card","aria-pressed":!!on,onClick:function(){p.onOpen(p.t,id);}},
+        h("span",{className:"d"}, top),
+        h("span",{className:"t"}, it.name),
+        h("span",{className:"r"}, bot));
+    })));
+}
+
+
+function App(){
+  var a=useState(14), pi=a[0], setPi=a[1];
+  var b=useState("map"), view=b[0], setView=b[1];
+  var c=useState("all"), f=c[0], setF=c[1];
+  var d=useState("all"), wallMode=d[0], setWallMode=d[1];
+  var e=useState("all"), col=e[0], setCol=e[1];
+  var s2=useState("all"), st=s2[0], setSt=s2[1];
+  var g=useState({t:"zone",id:"z_kindzmarauli"}), sel=g[0], setSel=g[1];
+  var per = window.PERIODS[pi];
+
+  var open = useCallback(function(t,id){
+    setSel({t:t,id:id});
+    if(window.innerWidth<980){ var el=document.getElementById("panelTop"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+  },[]);
+  var toggleZone = useCallback(function(id){ setSel(function(s){ return (s&&s.t==="zone"&&s.id===id)?null:{t:"zone",id:id}; }); },[]);
+  var toggleReg  = useCallback(function(id){ setSel(function(s){ return (s&&s.t==="reg"&&s.id===id)?null:{t:"reg",id:id}; }); },[]);
+  var toggleGrape= useCallback(function(id){ setSel(function(s){ return (s&&s.t==="grape"&&s.id===id)?null:{t:"grape",id:id}; }); },[]);
+  var back = useCallback(function(){ setSel(null); },[]);
+
+  var zIds = useMemo(function(){ return ofPeriod(window.ZONES, per, "zones"); },[per]);
+  var gIds = useMemo(function(){ return ofPeriod(window.GRAPES, per, "grapes"); },[per]);
+  var iIds = useMemo(function(){ return ofPeriod(window.ITEMS, per, "items"); },[per]);
+
+  var panel = !sel ? h(PeriodPanel,{period:per,nz:zIds.length,ng:gIds.length,ni:iIds.length})
+    : sel.t==="reg"   ? h(RegionPanel,{id:sel.id,period:per,onBack:back,onZone:toggleZone,onGrape:toggleGrape})
+    : sel.t==="zone"  ? h(ZonePanel,{id:sel.id,onBack:back,onGrape:toggleGrape})
+    : sel.t==="grape" ? h(GrapePanel,{id:sel.id,onBack:back,onZone:toggleZone})
+    : h(ItemPanel,{id:sel.id,onBack:back});
+
+  return h(React.Fragment,null,
+    h("header",{className:"top"}, h("div",{className:"top-in"},
+      h("div",{className:"brand"},
+        h("h1",null,"Vine and Table"),
+        h("div",{className:"geo"},"ქართული ღვინო და სუფრა"),
+        h("div",{className:"sub"},"What people in Georgia ate and drank, from the first qvevri to the embargo and the return of the clay vessel. A map of places, a wall of grape varieties, rites, feasts and trades.")),
+      h("div",{className:"views",role:"group","aria-label":"View"},
+        [["map","Map"],["wall","Wall of varieties"]].map(function(v){
+          return h("button",{key:v[0],"aria-pressed":view===v[0],onClick:function(){setView(v[0]);}}, v[1]); })))),
+    h("nav",{className:"tl-wrap","aria-label":"Periods"},
+      h("div",{className:"tl"}, window.PERIODS.map(function(p,i){
+        return h("button",{key:p.id,"aria-current":i===pi,
+            onClick:function(ev){ setPi(i); setSel(null);
+              var t=ev.currentTarget; if(t&&t.scrollIntoView) t.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}); }},
+          h("span",{className:"n"},String(i+1).padStart(2,"0")),
+          h("span",{className:"nm"},p.name),
+          h("span",{className:"rg"},p.range)); }))),
+    h("div",{className:"shell"},
+      h("section",{className:"era"},
+        h("div",{className:"kicker"},per.tag),
+        h("h2",null,per.name),
+        h("div",{className:"range"},per.range),
+        h("p",{className:"lead"},per.lead),
+        h("div",{className:"body"}, per.text.map(function(t,i){ return h("p",{key:i},t); })),
+        h(WikiLink,{title:per.wiki})),
+      h("div",{className:"grid"},
+        h("div",{className:"stage"},
+          h("div",{className:"stage-bar"},
+            view==="map"
+              ? h("div",{className:"chips",role:"group","aria-label":"What to show"}, FAMS.map(function(k){
+                  return h("button",{key:k.id,"aria-pressed":f===k.id,onClick:function(){setF(k.id);}}, k.name); }))
+              : h(React.Fragment,null,
+                  h("div",{className:"chips",role:"group","aria-label":"What the wall covers"},
+                    [["all","All varieties"],["per","Only this period"]].map(function(w){
+                      return h("button",{key:w[0],"aria-pressed":wallMode===w[0],onClick:function(){setWallMode(w[0]);}}, w[1]); })),
+                  h("div",{className:"chips",role:"group","aria-label":"Berry color"},
+                    [["all","Any color"],["w","White"],["p","Pink"],["r","Red"]].map(function(w){
+                      return h("button",{key:w[0],"aria-pressed":col===w[0],onClick:function(){setCol(w[0]);}}, w[1]); })),
+                  h("div",{className:"chips",role:"group","aria-label":"Status"},
+                    [["all","Any status"],["common","Common"],["revived","Revived"],["almost lost","Almost lost"]].map(function(w){
+                      return h("button",{key:w[0],"aria-pressed":st===w[0],onClick:function(){setSt(w[0]);}}, w[1]); })))),
+          view==="map"
+            ? h(MapView,{period:per,sel:sel,fam:f,onZone:toggleZone,onReg:toggleReg})
+            : h(Wall,{period:per,sel:sel,col:col,st:st,mode:wallMode,onGrape:toggleGrape})),
+        h("div",{id:"panelTop"}, panel)),
+      h(CardList,{title:"Places of the period",ids:zIds,store:ZON,t:"zone",onOpen:open,sel:sel}),
+      h(CardList,{title:"Varieties of the period",ids:gIds,store:GRP,t:"grape",onOpen:open,sel:sel}),
+      h(CardList,{title:"Rites, dishes, people and events",ids:iIds,store:ITM,t:"item",onOpen:open,sel:sel}),
+      h("footer",{className:"foot"},
+        h("p",null,"Areas by variety come from the census of 2004, for Rkatsiteli from 2014: the National Wine Agency has published nothing more recent. The rules of the appellations come from the official register. Where there is no data, the card says so."),
+        h("p",null,"The main source is Georgian Wikipedia. Data on appellations, varieties and heritage comes from official rules, UNESCO documents and scientific papers. The map is schematic and does not show real borders."),
+        h("p",null,"If a well-known claim is not confirmed, the card carries the mark “debunked” or “clarified.”"),
+        h("p",null,"Other pages of the series: ",
+          h("a",{href:"stone-and-plan.html"},"Stone and Plan"),
+          ", on architecture, and two books, ",
+          h("a",{href:"how-it-stands.html"},"Standing Costs"),
+          " and ",
+          h("a",{href:"golden-fleece.html"},"The Golden Fleece and the Hippo"),
+          " ."))
+  ));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+
+</script>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+.next{display:block;text-decoration:none;color:var(--c);background:var(--b);padding-block:clamp(30px,4vw,52px)}
+.next span{display:block;font-size:16px;line-height:1.5}
+.next b{display:block;margin:4px 0 8px;font:600 clamp(32px,4.4vw,56px)/1.06 Oswald,sans-serif;text-transform:uppercase;text-wrap:balance}
+.next .d{max-width:62ch;font-size:17px}
+.next:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.all{padding-block:40px 44px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+h2{margin:0 0 6px;font:500 19px/1.2 Oswald,sans-serif}
+.cols a,.cols p{display:block;margin:0;padding-block:5px;color:#CFCABD;text-underline-offset:3px}
+.cols [aria-current]{color:#EFEDE6;text-decoration:none;border-left:4px solid #CB2B26;padding-left:9px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:14px;border-top:1px solid #45423B}
+.foot a{padding-block:12px;text-underline-offset:3px}
+@media(max-width:900px){.in{padding-inline:max(16px,3.2vw)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols a,.cols p{padding-block:12px}}</style><a class="next" style="--b:#F0D27C;--c:#1A1A18" href="cloth-and-horn.html"><div class="in"><span>Next</span><b>The Cloth and the Horn</b><span class="d">One feast in fifteen stations, with the same question at each: how old is this dish, and how do we know?</span></div></a><div class="in all"><nav class="cols" aria-label="All pages"><div><h2>History</h2><a href="through-time.html">Sakartvelo Through Time</a><a href="golden-fleece.html">The Golden Fleece and the Hippo</a></div><div><h2>Architecture</h2><a href="stone-and-plan.html">Stone and Plan</a><a href="how-it-stands.html">Standing Costs</a></div><div><h2>Food and wine</h2><p aria-current="page">Vine and Table</p><a href="cloth-and-horn.html">The Cloth and the Horn</a></div><div><h2>Nature</h2><a href="glacier-and-wormwood.html">Glacier and Wormwood</a></div><div><h2>Tbilisi</h2><a href="tbilisi.html">Tbilisi: How the City Grew</a></div></nav><div class="foot"><a href="index.html">Back to the cover</a><a href="ru/vine-and-table.html" hreflang="ru" lang="ru">Русский</a></div></div></template></div>
+</body>
+</html>
