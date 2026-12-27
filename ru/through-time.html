@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сакартвело во времени</title>
+<meta name="description" content="Границы, народы, языки и вера за пятнадцать периодов: от первых людей в Дманиси до наших дней.">
+<meta name="theme-color" content="#1A1A18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CB2B26'/%3E%3Cpath d='M4 27 L15 8 L20 16 L23 12 L29 27 Z' fill='%231A1A18'/%3E%3Cpath d='M15 8 L11.5 14 L15 12.6 L17.6 12.2 Z' fill='%23F8F7F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Georgian:wght@400;600&display=swap">
+<style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+:root{
+  --bone:#EFEDE6; --surface:#F8F7F2; --surface2:#E7E4DA; --stone:#1A1A18;
+  --ink2:#494740; --muted:#6E6C66; --rule:#D6D2C6; --rule2:#C4BFB1;
+  --red:#CB2B26; --red-ink:#A8211D; --focus:#CB2B26;
+  --h1:#C62828; --h2:#2F6F9F; --h3:#B03A6E; --h4:#C98A17; --h5:#2E8B57; --h6:#7B4EA8; --h7:#9A5A20;
+  --h5b:#5AA87E; --h5c:#8CC4A6; --hn:#A9A296;
+  --shadow:0 1px 0 rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bone:#131311; --surface:#1C1B18; --surface2:#1E1D1A; --stone:#EDEAE1;
+  --ink2:#C3BEB3; --muted:#918C82; --rule:#312E28; --rule2:#403C34;
+  --red:#E2554F; --red-ink:#E8746D; --focus:#E2554F;
+  --h1:#DE5A54; --h2:#3B8FCE; --h3:#CF5588; --h4:#B5861B; --h5:#2BA46A; --h6:#9468D8; --h7:#A6672C;
+  --h5b:#59BE97; --h5c:#8ED4B4; --hn:#6B665D;
+  --shadow:0 1px 0 rgba(0,0,0,.3);
+}}
+:root[data-theme="dark"]{
+  --bone:#131311; --surface:#1C1B18; --surface2:#1E1D1A; --stone:#EDEAE1;
+  --ink2:#C3BEB3; --muted:#918C82; --rule:#312E28; --rule2:#403C34;
+  --red:#E2554F; --red-ink:#E8746D; --focus:#E2554F;
+  --h1:#DE5A54; --h2:#3B8FCE; --h3:#CF5588; --h4:#B5861B; --h5:#2BA46A; --h6:#9468D8; --h7:#A6672C;
+  --h5b:#59BE97; --h5c:#8ED4B4; --hn:#6B665D;
+  --shadow:0 1px 0 rgba(0,0,0,.3);
+}
+
+*{box-sizing:border-box}
+body{background:var(--bone);color:var(--stone);font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--red-ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.ka{font-family:"Noto Serif Georgian",Georgia,serif}
+.osw{font-family:"Oswald","Golos Text",sans-serif}
+
+/* ---------- каркас ---------- */
+.shell{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+@media (min-width:760px){.shell{padding-inline:28px}}
+
+.top{background:var(--stone);color:var(--bone);padding:18px 16px 16px}
+@media (min-width:760px){.top{padding:22px 28px 18px}}
+.top-in{max-width:1124px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:3px}
+.brand h1{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(24px,5.4vw,34px);text-transform:uppercase;letter-spacing:.035em;line-height:1}
+.brand .sub{font-size:12.5px;color:#A29D93;max-width:52ch}
+.brand .geo{font-family:"Noto Serif Georgian",serif;color:var(--red);font-size:14px}
+
+/* переключатель слоёв */
+.layers{display:flex;gap:0;border:1px solid #3B3A36;border-radius:2px;overflow:hidden;flex-shrink:0}
+.layers button{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;padding:7px 11px;color:#A29D93;border-inline-end:1px solid #3B3A36}
+.layers button:last-child{border-inline-end:0}
+.layers button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+/* лента периодов */
+.tl-wrap{background:var(--stone);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tl{display:flex;min-width:max-content;padding:0 16px 10px}
+@media (min-width:760px){.tl{padding:0 28px 10px}}
+.tl button{display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:7px 11px;border-inline-end:1px solid #2E2D2A;min-width:112px;text-align:start}
+.tl button:last-child{border-inline-end:0}
+.tl .n{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#75716A}
+.tl .nm{font-family:"Oswald",sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#C9C4B9;line-height:1.15}
+.tl .rg{font-size:10px;color:#75716A;white-space:nowrap}
+.tl button[aria-current="true"]{background:var(--red)}
+.tl button[aria-current="true"] .nm,.tl button[aria-current="true"] .n,.tl button[aria-current="true"] .rg{color:#fff}
+.tl button[aria-current="true"] .n{color:rgba(255,255,255,.72)}
+
+/* заголовок периода */
+.era{padding-block:22px 14px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:9px}
+.era .kicker{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink)}
+.era h2{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(26px,5.6vw,40px);text-transform:uppercase;letter-spacing:.01em;line-height:1.03}
+.era .range{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.era .lead{font-size:16.5px;max-width:66ch;color:var(--ink2)}
+.era .body{display:grid;gap:10px;max-width:74ch;color:var(--ink2);font-size:14.5px}
+@media (min-width:860px){.era .body{grid-template-columns:1fr 1fr;gap:10px 30px;max-width:none}}
+
+/* основная сетка */
+.grid{display:grid;gap:22px;padding-block:20px}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(300px,.95fr);gap:26px}}
+
+.mapcard{background:var(--surface2);border:1px solid var(--rule2);padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px}
+.mapcard svg{display:block;width:100%;height:auto;max-width:100%}
+.map-note{font-size:10.5px;color:var(--muted);letter-spacing:.03em}
+.legend{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:11.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;flex:0 0 11px;border:1px solid rgba(0,0,0,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{font-size:11.5px;padding:4px 8px;border:1px solid var(--rule2);background:var(--surface);color:var(--ink2);border-radius:2px}
+.chips button[aria-pressed="true"]{background:var(--stone);color:var(--bone);border-color:var(--stone)}
+
+/* панель справа */
+.panel{border:1px solid var(--rule);background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.panel .ptag{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
+.redbar{width:40px;height:4px;background:var(--red)}
+.panel p{font-size:14px;color:var(--ink2)}
+.back{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink);align-self:flex-start;border-bottom:1px solid currentColor;padding-bottom:1px}
+dl.kv{display:flex;flex-direction:column;gap:0;margin:0}
+dl.kv>div{display:flex;justify-content:space-between;gap:12px;padding-block:5px;border-bottom:1px solid var(--rule);font-size:12.5px}
+dl.kv dt{color:var(--muted);flex:0 0 auto}
+dl.kv dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.wlink{font-size:12px;color:var(--red-ink);display:inline-flex;gap:6px;align-items:baseline;align-self:flex-start}
+.wlink .ka{font-size:12.5px}
+
+/* списки карточек */
+.sec{padding-block:22px 0;border-top:1px solid var(--rule);margin-top:22px}
+.sec>h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;gap:9px;align-items:baseline}
+.sec>h3 em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.cards{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--rule);background:var(--surface);padding:11px 12px;display:flex;flex-direction:column;gap:4px;text-align:start;transition:border-color .12s}
+.card:hover,.card:focus-visible{border-color:var(--stone)}
+.card .d{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--red-ink)}
+.card .t{font-family:"Oswald",sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.01em;line-height:1.15}
+.card .r{font-size:11.5px;color:var(--muted)}
+.card[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+
+/* этнография */
+.ethno{display:grid;gap:22px}
+@media (min-width:860px){.ethno{grid-template-columns:1fr 1fr}}
+.block{border:1px solid var(--rule);background:var(--surface);padding:14px}
+.block h4{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:9px}
+.block .cap{font-size:11.5px;color:var(--muted);margin-top:8px}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th{text-align:start;font-weight:500;color:var(--muted);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding-block:4px;border-bottom:1px solid var(--rule2)}
+table.t td{padding-block:5px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.t td.num{text-align:end;font-variant-numeric:tabular-nums;font-family:"JetBrains Mono",monospace;font-size:11.5px;white-space:nowrap}
+.tscroll{overflow-x:auto}
+.barrow{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:baseline;font-size:12.5px;padding-block:5px}
+.barrow .nm{grid-column:1;min-width:0}
+.barrow .barval{grid-column:2;justify-self:end}
+.barrow .bartrack{grid-column:1 / -1;height:9px;background:var(--rule);display:block;margin-top:1px}
+.barfill{height:9px;border-radius:0 4px 4px 0}
+.barval{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.lang{display:flex;flex-direction:column;gap:0}
+.lang .row{padding-block:8px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:3px}
+.lang .row:last-child{border-bottom:0}
+.lang .nm{font-size:13.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.lang .fam{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.lang .note{font-size:12.5px;color:var(--ink2)}
+.st{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:1px 5px;border:1px solid currentColor;border-radius:2px}
+.st.ok{color:var(--muted)} .st.risk{color:#9A5A20} .st.danger{color:var(--red-ink)}
+:root[data-theme="dark"] .st.risk{color:#C99A55}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st.risk{color:#C99A55}}
+
+/* графики */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chlegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--ink2);margin-bottom:7px}
+.chlegend span{display:inline-flex;align-items:center;gap:5px}
+.chlegend i{width:10px;height:3px;flex:0 0 10px;border-radius:2px}
+.tip{position:absolute;pointer-events:none;background:var(--stone);color:var(--bone);padding:6px 8px;font-size:11px;line-height:1.4;border-radius:2px;white-space:nowrap;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tip b{font-family:"JetBrains Mono",monospace;font-weight:500}
+details.tbl{margin-top:10px}
+details.tbl summary{font-size:11.5px;color:var(--muted);cursor:pointer;list-style:none}
+details.tbl summary::-webkit-details-marker{display:none}
+details.tbl summary::before{content:"▸ ";color:var(--red-ink)}
+details.tbl[open] summary::before{content:"▾ "}
+
+footer.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted)}
+footer.foot a{color:var(--red-ink)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+:host{border-bottom:1px solid #45423B}
+nav{display:flex;align-items:center;gap:8px 18px;min-height:52px}
+nav>a{text-decoration:none}
+.home{display:flex;align-items:center;gap:10px;min-height:44px;font:500 19px/1 Oswald,sans-serif}
+.home svg{flex:none}
+.subject{padding-block:12px;color:#CFCABD}
+.home:hover,.subject:hover{text-decoration:underline;text-underline-offset:5px}
+.pair{display:flex;border:1px solid #77736A;border-radius:3px}
+.pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
+.pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
+.pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
+.lang{margin-left:auto;border:1px solid #77736A;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Сакартвело</span></a><a class="subject" href="index.html#history">История</a><div class="pair"><a href="through-time.html" aria-current=page>Интерактивная</a><a href="golden-fleece.html">Книга</a></div><a class="lang" href="../through-time.html" hreflang="en" lang="en">English</a></nav></template></div>
+<div id="root"></div>
+
+<script src="../assets/react.production.min.js"></script>
+<script src="../assets/react-dom.production.min.js"></script>
+<script>
+if (typeof React === "undefined" || typeof ReactDOM === "undefined") {
+  document.getElementById("root").innerHTML =
+    '<div style="padding:28px;max-width:60ch;line-height:1.6">'
+    + '<b>Страница не загрузилась: браузер не получил один из файлов сайта.</b><br>'
+    + 'Обновите страницу. Если не поможет, зайдите позже.</div>';
+}
+</script>
+<script>
+/* Схематическая карта. Контуры условные: они передают взаимное расположение
+   земель, а не географические очертания. viewBox 0 0 400 232 */
+window.GEO = {
+  viewBox: "0 0 400 232",
+  // Ядро — современные регионы Грузии
+  core: [
+    { id:"ab", pts:"32,54 58,18 118,26 106,70 60,78" },
+    { id:"sz", pts:"106,70 118,26 186,18 176,64 120,84" },
+    { id:"rl", pts:"176,64 186,18 240,16 232,58" },
+    { id:"mm", pts:"232,58 240,16 296,24 288,74 244,86" },
+    { id:"gu", pts:"60,78 106,70 120,84 100,112 58,106" },
+    { id:"im", pts:"120,84 176,64 232,58 244,86 176,122 124,116" },
+    { id:"sk", pts:"244,86 288,74 296,120 236,126 176,122" },
+    { id:"aj", pts:"58,106 100,112 92,150 44,148" },
+    { id:"sj", pts:"92,150 100,112 124,116 176,122 170,166 104,172" },
+    { id:"kk", pts:"170,166 176,122 236,126 248,170 196,180" },
+    { id:"ke", pts:"236,126 296,120 288,74 296,24 344,52 352,112 312,166 248,170" }
+  ],
+  // Исторические земли за пределами нынешних границ
+  outer: [
+    { id:"tao", pts:"44,148 92,150 104,172 96,206 40,196" },
+    { id:"laz", pts:"6,132 44,148 40,196 2,180" },
+    { id:"her", pts:"312,166 352,112 392,140 356,192" },
+    { id:"shi", pts:"352,112 344,52 396,74 392,140" },
+    { id:"nca", pts:"20,34 58,18 118,26 186,18 240,16 296,24 344,52 368,28 232,0 48,4" },
+    { id:"sou", pts:"96,206 104,172 170,166 196,180 192,216 108,222" }
+  ],
+  city: { x:239, y:129, r:4.4, label:"ТБИЛИСИ" },
+  seaLabel: { x:22, y:104, text:"ЧЁРНОЕ МОРЕ" },
+  // Гребень Кавказа — декоративная линия севера
+  ridge: "M26,40 C96,14 210,12 300,26 C336,32 356,44 372,56"
+};
+
+</script>
+<script>
+/* Периодизация. Ссылки — названия статей грузинской Википедии (ka.wikipedia.org). */
+window.PERIODS = [
+{
+  id:"p1", name:"Первые люди и первое вино", range:"1,8 млн лет назад — XII в. до н. э.",
+  tag:"Доистория", wiki:"საქართველოს ისტორია",
+  lead:"Дманиси, Шулавери и куро-араксская культура: на Южном Кавказе люди живут и пашут дольше, чем почти везде в Евразии.",
+  text:["В Дманиси, в Квемо Картли, нашли останки людей, которым около 1,8 млн лет. Древнее за пределами Африки не находили. Их условно назвали Homo georgicus и считают одной из первых волн выхода из Африки.",
+  "В VI тысячелетии до н. э. по долинам Куры и Алазани стоят посёлки культуры Шулавери-Шому. На холмах Гадачрили-Гора и Шулавери-Гора нашли сосуды со следами винной кислоты. Следов вина древнее в мире не известно.",
+  "В IV–III тысячелетиях весь край занимает куро-араксская культура, за ней приходит триалетская, с большими курганами, золотыми и серебряными кубками. К концу II тысячелетия на Кавказе льют бронзу колхидские и кобанские мастера. Их топоры, пояса и застёжки расходятся далеко за Кавказ.",
+  "Государств ещё нет: карта показывает не границы, а области археологических культур."],
+  polities:[
+    {name:"Западные культуры (протоколхидский круг)", tone:"a", regions:["ab","sz","gu","aj","im","rl","laz"]},
+    {name:"Восточные культуры (куро-араксская, триалетская)", tone:"b", regions:["sk","mm","kk","ke","sj","her"]},
+    {name:"Соседние области", tone:"out", regions:["tao","shi","nca","sou"]}
+  ],
+  lang:{ab:"pre",sz:"pre",rl:"pre",mm:"pre",gu:"pre",im:"pre",sk:"pre",aj:"pre",sj:"pre",kk:"pre",ke:"pre",tb:"pre",tao:"pre",laz:"pre",her:"pre",shi:"pre",nca:"pre",sou:"pre"},
+  faith:{ab:"pagan",sz:"pagan",rl:"pagan",mm:"pagan",gu:"pagan",im:"pagan",sk:"pagan",aj:"pagan",sj:"pagan",kk:"pagan",ke:"pagan",tb:"pagan",tao:"pagan",laz:"pagan",her:"pagan",shi:"pagan",nca:"pagan",sou:"pagan"},
+  events:["e_dmanisi","e_wine"], figures:[], places:["o_dmanisi","o_uplistsikhe"]
+},
+{
+  id:"p2", name:"Диаохи и Колха", range:"XII–VIII вв. до н. э.",
+  tag:"Ранние объединения", wiki:"დიაოხი",
+  lead:"О картвельских объединениях впервые говорят ассирийские и урартские надписи.",
+  text:["Ассирийские летописи XII века до н. э. зовут страну Даиаени, урартские — Диаухи. Она лежала в верховьях Чороха и Куры, на землях будущих Тао и Спери. Урартские цари Менуа, Аргишти I и Сардури II ходили на неё походами. Они хвалились добычей: медью, серебром, золотом.",
+  "Западнее, по долине Риони и на берегу Чёрного моря, урартские тексты знают Кулху. Это Колха, предшественница Колхиды. Около VIII–VII веков её разоряют киммерийцы и скифы, которые пришли с севера.",
+  "Границ в нынешнем смысле у этих объединений не было. Карта показывает примерные ядра, названные в чужих надписях. О себе они не написали ничего."],
+  polities:[
+    {name:"Диаохи (Даиаени)", ka:"დიაოხი", wiki:"დიაოხი", tone:"core", regions:["tao","sj"]},
+    {name:"Колха (Кулха)", ka:"კოლხა", tone:"a", regions:["sz","gu","aj","im","laz","ab"]},
+    {name:"Горные общины", tone:"b", regions:["rl","mm"]},
+    {name:"Урарту и соседи", tone:"out", regions:["sk","kk","ke","her","shi","nca","sou"]}
+  ],
+  lang:{ab:"zan",sz:"zan",rl:"svan",mm:"svan",gu:"zan",im:"zan",sk:"kart",aj:"zan",sj:"kart",kk:"kart",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"alb",shi:"other",nca:"other",sou:"other"},
+  faith:{ab:"pagan",sz:"pagan",rl:"pagan",mm:"pagan",gu:"pagan",im:"pagan",sk:"pagan",aj:"pagan",sj:"pagan",kk:"pagan",ke:"pagan",tb:"pagan",tao:"pagan",laz:"pagan",her:"pagan",shi:"pagan",nca:"pagan",sou:"pagan"},
+  events:["e_diaokhi"], figures:[], places:[]
+},
+{
+  id:"p3", name:"Колхида и Иберия", range:"VI в. до н. э. — III в. н. э.",
+  tag:"Античность", wiki:"საქართველო ძვ. წ. VI-ახ. წ. III საუკუნეებში",
+  lead:"Два царства, греческие города на берегу и вечное место между Римом и Ираном.",
+  text:["На западе складывается Колхидское царство: сюда греческий миф отправляет аргонавтов за золотым руном. С VI века до н. э. здесь чеканят «колхидки», одни из древнейших местных монет. На побережье вырастают греческие колонии: Фасис, Диоскурия, Питиунт.",
+  "На востоке около 302 года до н. э. Фарнаваз I основывает царство Картли. Дата условная, она взята из «Картлис цховреба». Греки и римляне зовут царство Иберией. Столица — Мцхета, у слияния Куры и Арагви.",
+  "В 65 году до н. э. сюда доходит Помпей. Дальше Иберия два с половиной века держится между Римом и Парфией. Надпись 75 года в Мцхете говорит, что римляне строили укрепления для «царя иберов Митридата».",
+  "К I веку Колхида распадается на мелкие владения, и на её месте постепенно поднимается Лазика."],
+  polities:[
+    {name:"Иберия (Картли)", ka:"იბერია", wiki:"იბერია", tone:"core", regions:["sk","mm","kk","tb","sj"]},
+    {name:"Колхида", ka:"კოლხეთის სამეფო", wiki:"კოლხეთის სამეფო", tone:"a", regions:["sz","gu","im","aj","laz","ab"]},
+    {name:"Горные общины", tone:"b", regions:["rl"]},
+    {name:"Кахети и Эрети", tone:"c", regions:["ke","her"]},
+    {name:"Вне", tone:"out", regions:["tao","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"zan",sj:"kart",kk:"kart",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"alb",shi:"iran",nca:"other",sou:"arm"},
+  faith:{ab:"pagan",sz:"pagan",rl:"pagan",mm:"pagan",gu:"pagan",im:"pagan",sk:"zoro",aj:"pagan",sj:"pagan",kk:"zoro",ke:"zoro",tb:"zoro",tao:"pagan",laz:"pagan",her:"pagan",shi:"zoro",nca:"pagan",sou:"pagan"},
+  events:["e_parnavaz","e_pompey"], figures:["f_parnavaz"], places:["o_uplistsikhe","o_mtskheta"]
+},
+{
+  id:"p4", name:"Крещение Картли и Лазика", range:"IV–VI вв.",
+  tag:"Христианизация", wiki:"წმინდა ნინო",
+  lead:"Христианство становится верой государства. Картли уходит под власть Ирана, запад тянется к Византии.",
+  text:["Около 326 года (часть исследователей называет 337-й) царь Мириан III принимает христианство. По «Обращению Картли» и «Картлис цховреба», решила дело проповедь святой Нино. Картли одной из первых стран объявляет христианство верой государства.",
+  "Во второй половине IV века Иберию подчиняет Иран, в Тбилиси сидят персидские наместники, марзпаны. Вахтанг I Горгасали (вторая половина V века) долго борется за самостоятельность. По традиции, он перенёс столицу в Тбилиси и сделал церковь самостоятельной.",
+  "На западе в 523 году христианство официально принимает Лазика, или Эгриси. В 542–562 годах за неё воюют Византия и Иран: обеим империям нужен выход к Чёрному морю.",
+  "Около 580 года Иран упраздняет царскую власть в Картли. Страной управляют эрисмтавары, «князья-правители»."],
+  polities:[
+    {name:"Картли (под марзпанами Ирана)", ka:"ქართლის სამეფო", wiki:"იბერია", tone:"core", regions:["sk","mm","kk","tb","sj","ke"]},
+    {name:"Лазика (Эгриси)", ka:"ლაზიკის სამეფო", wiki:"ლაზიკის სამეფო", tone:"a", regions:["sz","gu","im","aj","laz","ab","rl"]},
+    {name:"Эрети", tone:"c", regions:["her"]},
+    {name:"Вне", tone:"out", regions:["tao","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"zan",sj:"kart",kk:"kart",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"alb",shi:"iran",nca:"other",sou:"arm"},
+  faith:{ab:"chr",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"chr",sj:"chr",kk:"chr",ke:"chr",tb:"chr",tao:"chr",laz:"chr",her:"chr",shi:"zoro",nca:"pagan",sou:"chr_arm"},
+  events:["e_baptism","e_lazicwar"], figures:["f_nino","f_mirian","f_vakhtang"], places:["o_svetitskhoveli","o_jvari","o_bolnisi","o_mtskheta"]
+},
+{
+  id:"p5", name:"Арабы, Тбилисский эмират, Тао-Кларджети", range:"645–975",
+  tag:"Раздробленность", wiki:"თბილისის საამირო",
+  lead:"Восток под арабским эмиратом, на западе Абхазское царство, на юго-западе поднимается Тао-Кларджети.",
+  text:["Около 654 года полководец Хабиб ибн Маслама даёт жителям Тбилиси «охранную грамоту»: за покорность и подать у них остаётся вера. Около 736–738 годов по стране проходит опустошительный поход Марвана ибн Мухаммада, «Мурвана Глухого». С 730-х в Тбилиси сидит арабский эмир, и эмират продержится почти четыре столетия.",
+  "На западе около 780 года Леон II объявляет себя царём абхазов. Столицей Абхазского царства становится Кутаиси. Постепенно оно вбирает всю Западную Грузию.",
+  "На юго-западе, в Тао-Кларджети, с 813 года правит Ашот Куропалат из рода Багратиони. Здесь строят Ошки, Хахули, Ишхани и пишут книги. Из этой провинции потом соберут страну.",
+  "Кахети правит князь с титулом хорепископа, Эрети — отдельное царство. Единой Грузии нет ни как государства, ни как понятия."],
+  polities:[
+    {name:"Абхазское царство", ka:"აფხაზეთის სამეფო", tone:"a", regions:["ab","sz","gu","im","rl","aj"]},
+    {name:"Тао-Кларджети (Багратиони)", ka:"ტაო-კლარჯეთი", wiki:"ტაო-კლარჯეთი", tone:"core", regions:["tao","sj"]},
+    {name:"Тбилисский эмират", ka:"თბილისის საამირო", wiki:"თბილისის საამირო", tone:"d", regions:["tb","kk"]},
+    {name:"Картли (эриставы)", tone:"b", regions:["sk","mm"]},
+    {name:"Кахетинское хорепископство", tone:"c", regions:["ke"]},
+    {name:"Эрети", tone:"e", regions:["her"]},
+    {name:"Вне", tone:"out", regions:["laz","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"zan",sj:"kart",kk:"kart",ke:"kart",tb:"mix",tao:"kart",laz:"zan",her:"alb",shi:"iran",nca:"other",sou:"arm"},
+  faith:{ab:"chr",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"chr",sj:"chr",kk:"chr",ke:"chr",tb:"isl_s",tao:"chr",laz:"chr",her:"chr",shi:"isl_s",nca:"pagan",sou:"chr_arm"},
+  events:["e_habib","e_murvan","e_abkhazkingdom"], figures:["f_ashot"], places:["o_jvari"]
+},
+{
+  id:"p6", name:"Единое царство: Баграт III", range:"975–1089",
+  tag:"Объединение", wiki:"საქართველოს სამეფო",
+  lead:"Впервые появляется титул «царь абхазов и картвелов», а с ним и государство, которое ему отвечает.",
+  text:["Баграт III наследует Картли, Тао и Абхазское царство и к 1008 году соединяет их в одно государство. В 1010–1011 годах к нему присоединяются Кахети и Эрети. С этого времени говорят о едином Грузинском царстве.",
+  "При Баграте IV (1027–1072) страна выдерживает походы византийцев и первые сельджукские набеги. В 1068 году на Грузию идёт сам султан Алп-Арслан.",
+  "В 1071 году сельджуки разбивают византийцев при Манцикерте и заливают Закавказье. Грузинские хроники зовут 1080-е годы «диди туркоба», Великая турецкая напасть. Кочевники зимуют в долинах, земледелие рушится, города пустеют.",
+  "Тбилиси всё ещё остаётся мусульманским эмиратом посреди христианского царства."],
+  polities:[
+    {name:"Грузинское царство", ka:"საქართველოს სამეფო", wiki:"საქართველოს სამეფო", tone:"core", regions:["ab","sz","gu","im","rl","aj","sk","mm","ke","sj","tao","her"]},
+    {name:"Тбилисский эмират", ka:"თბილისის საამირო", wiki:"თბილისის საამირო", tone:"d", regions:["tb","kk"]},
+    {name:"Сельджуки и соседи", tone:"out", regions:["laz","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"zan",sj:"kart",kk:"kart",ke:"kart",tb:"mix",tao:"kart",laz:"zan",her:"kart",shi:"iran",nca:"other",sou:"arm"},
+  faith:{ab:"chr",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"chr",sj:"chr",kk:"chr",ke:"chr",tb:"isl_s",tao:"chr",laz:"chr",her:"chr",shi:"isl_s",nca:"pagan",sou:"chr_arm"},
+  events:["e_unify1008","e_diditurkoba"], figures:["f_bagrat3"], places:["o_bagrati","o_svetitskhoveli"]
+},
+{
+  id:"p7", name:"Золотой век", range:"1089–1213",
+  tag:"Расцвет", wiki:"საქართველო XII-XIII საუკუნეებში",
+  lead:"Давид IV и Тамар: Дидгори, столица в Тбилиси, Гелати, «Витязь в тигровой шкуре».",
+  text:["Давид IV Строитель принимает престол в шестнадцать лет. Он проводит церковную реформу (Руис-Урбнисский собор, 1103) и перестраивает войско. На пустых землях он селит кипчаков, а в 1106 году основывает Гелатский монастырь и академию.",
+  "12 августа 1121 года при Дидгори он разбивает коалицию сельджукских эмиров. В 1122 году берёт Тбилиси, и город впервые за четыре века становится столицей.",
+  "При Тамар (1184–1213) царство шире, чем когда-либо: ему подвластны земли от Ширвана до Эрзурума. Около 1202 года грузины побеждают при Басиани. В 1204 году они помогают основать Трапезундскую империю.",
+  "В эти же десятилетия Шота Руставели пишет «Витязя в тигровой шкуре». Поэма останется главной книгой грузинской культуры."],
+  polities:[
+    {name:"Грузинское царство", ka:"საქართველოს სამეფო", wiki:"საქართველოს სამეფო", tone:"core", regions:["ab","sz","gu","im","rl","aj","sk","mm","ke","sj","kk","tb","tao","her","laz"]},
+    {name:"Вассальные земли", tone:"a", regions:["shi","sou"]},
+    {name:"Вне", tone:"out", regions:["nca"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"zan",sj:"kart",kk:"kart",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"kart",shi:"iran",nca:"other",sou:"arm"},
+  faith:{ab:"chr",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"chr",sj:"chr",kk:"chr",ke:"chr",tb:"chr",tao:"chr",laz:"chr",her:"chr",shi:"isl_s",nca:"pagan",sou:"chr_arm"},
+  events:["e_didgori","e_tbilisi1122","e_basiani","e_trebizond"], figures:["f_david4","f_tamar","f_rustaveli"], places:["o_gelati","o_vardzia","o_bagrati"]
+},
+{
+  id:"p8", name:"Монголы и раскол", range:"1220–1310-е",
+  tag:"Нашествия", wiki:"მონღოლთა ბატონობა საქართველოში",
+  lead:"За полвека страна теряет и армию, и единство. Восток под монголами, запад уходит в отдельное царство.",
+  text:["В 1220–1222 годах через Грузию проходит разведывательный корпус Субэдэя и Джэбэ. В 1226 году Тбилиси берёт и разоряет хорезмшах Джалал ад-Дин.",
+  "С 1236 года страна фактически входит в Монгольскую империю, потом в государство Хулагуидов. Грузинская знать обязана выставлять войска в монгольские походы. Налоги истощают страну.",
+  "В 1246 году монголы признают царями сразу двоих. В 1259 году Давид VI Нарин отделяется и правит Западной Грузией из Кутаиси. Раскол продержится до 1330-х.",
+  "На юге от короны всё дальше уходит Самцхе под властью князей Джакели."],
+  polities:[
+    {name:"Восточная Грузия (под Хулагуидами)", ka:"მონღოლთა ბატონობა საქართველოში", wiki:"მონღოლთა ბატონობა საქართველოში", tone:"core", regions:["sk","mm","kk","tb","ke","her"]},
+    {name:"Западная Грузия (Давид VI Нарин)", tone:"a", regions:["im","sz","gu","rl","ab","aj"]},
+    {name:"Самцхе-Саатабаго", ka:"სამცხე-საათაბაგო", wiki:"სამცხე-საათაბაგო", tone:"c", regions:["sj","tao"]},
+    {name:"Вне", tone:"out", regions:["laz","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"zan",sj:"kart",kk:"kart",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"kart",shi:"iran",nca:"other",sou:"arm"},
+  faith:{ab:"chr",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"chr",sj:"chr",kk:"chr",ke:"chr",tb:"chr",tao:"chr",laz:"chr",her:"chr",shi:"isl_s",nca:"pagan",sou:"chr_arm"},
+  events:["e_jalaladdin","e_mongols1236","e_split1245"], figures:["f_rusudan"], places:["o_vardzia"]
+},
+{
+  id:"p9", name:"Георгий V, Тимур и распад на царства", range:"1314–1490",
+  tag:"Собирание и распад", wiki:"საქართველო XIV საუკუნეში",
+  lead:"Единство ненадолго возвращается. Потом восемь раз приходит Тимур, и страна распадается окончательно.",
+  text:["Георгий V Блистательный (окончательно правит с 1314 года) перестаёт платить дань монголам и возвращает Имерети и Самцхе. Для горных общин он издаёт свод законов, «Уложение горцев».",
+  "В 1386–1403 годах через Грузию восемь раз проходит Тимур. Он разоряет Тбилиси, Кахети, Самцхе. Хозяйство и города долго не могут оправиться.",
+  "В 1453 году падает Константинополь. Грузия теряет союзника и черноморскую торговлю и оказывается отрезана от христианского мира.",
+  "К 1490 году царство официально распадается на Картли, Кахети и Имерети. Самцхе живёт само по себе. Внутри Западной Грузии обособляются Мегрелия, Гурия и Абхазия."],
+  polities:[
+    {name:"Картли", tone:"core", regions:["sk","mm","kk","tb"]},
+    {name:"Кахети", ka:"კახეთი", wiki:"კახეთი", tone:"c", regions:["ke","her"]},
+    {name:"Имерети и западные княжества", tone:"a", regions:["im","sz","gu","rl","ab","aj"]},
+    {name:"Самцхе-Саатабаго", ka:"სამცხე-საათაბაგო", wiki:"სამცხე-საათაბაგო", tone:"b", regions:["sj","tao"]},
+    {name:"Вне", tone:"out", regions:["laz","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"zan",sj:"kart",kk:"kart",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"kart",shi:"turk",nca:"other",sou:"arm"},
+  faith:{ab:"chr",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"chr",sj:"chr",kk:"chr",ke:"chr",tb:"chr",tao:"chr",laz:"chr",her:"chr",shi:"isl_sh",nca:"pagan",sou:"chr_arm"},
+  events:["e_timur","e_split1490"], figures:["f_giorgi5"], places:["o_gelati"]
+},
+{
+  id:"p10", name:"Между Ираном и османами", range:"1490–1700",
+  tag:"Разделённая страна", wiki:"საქართველო XV საუკუნეში",
+  lead:"Амасийский мир делит Грузию: восток достаётся Ирану, запад османам.",
+  text:["По Амасийскому миру 1555 года Картли и Кахети отходят Ирану, Имерети и западные княжества Османской империи. Договоры 1590 и 1639 годов закрепляют раздел.",
+  "В 1614–1617 годах шах Аббас I разоряет Кахети. За десятилетие он угоняет в Иран около двухсот тысяч человек, их потомки живут в Ферейдане по сей день. В 1625 году Георгий Саакадзе даёт иранцам бой при Марабде.",
+  "В 1659 году Иран пытается заселить опустевшую Кахети кочевниками, и вспыхивает Бахтрионское восстание.",
+  "На юго-западе Самцхе становится османской Чилдырской провинцией. Аджария, Лазистан и Месхети постепенно принимают ислам. Одновременно в Квемо Картли оседают тюркские кочевники, и складывается Борчалы."],
+  polities:[
+    {name:"Картли (под Ираном)", tone:"core", regions:["sk","mm","kk","tb"]},
+    {name:"Кахети (под Ираном)", ka:"კახეთი", wiki:"კახეთი", tone:"c", regions:["ke"]},
+    {name:"Имерети и княжества (под османами)", tone:"a", regions:["im","sz","gu","rl","ab"]},
+    {name:"Османские владения", tone:"d", regions:["sj","aj","tao","laz"]},
+    {name:"Вне", tone:"out", regions:["her","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"kart",sj:"kart",kk:"turk",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"turk",shi:"turk",nca:"other",sou:"arm"},
+  faith:{ab:"chr",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"isl_s",sj:"isl_s",kk:"isl_sh",ke:"chr",tb:"chr",tao:"isl_s",laz:"isl_s",her:"isl_sh",shi:"isl_sh",nca:"pagan",sou:"chr_arm"},
+  events:["e_amasya","e_abbas","e_marabda","e_bakhtrioni"], figures:["f_saakadze","f_luarsab"], places:["o_alaverdi","o_gareji"]
+},
+{
+  id:"p11", name:"Вахтанг VI, Ираклий II и конец царства", range:"1700–1801",
+  tag:"XVIII век", wiki:"ქართლ-კახეთის სამეფო",
+  lead:"Восток пробуют собрать заново: Георгиевский трактат, Крцаниси и манифест 1801 года.",
+  text:["Вахтанг VI составляет свод законов и в 1709 году заводит в Тбилиси первую типографию. Собранные им учёные приводят в порядок летопись «Картлис цховреба».",
+  "В 1762 году Ираклий II объединяет Картли и Кахети в одно царство. Он отбивает набеги лезгинских отрядов, заводит регулярное войско и ищет сильного союзника.",
+  "24 июля 1783 года в Георгиевске подписан трактат о покровительстве России. Помощь не приходит: в 1795 году Ага-Мохаммед-хан разбивает грузин при Крцаниси и сжигает Тбилиси.",
+  "12 сентября 1801 года манифест Александра I упраздняет Картли-Кахетинское царство. Династия Багратиони теряет престол после почти тысячи лет."],
+  polities:[
+    {name:"Картли-Кахетинское царство", ka:"ქართლ-კახეთის სამეფო", wiki:"ქართლ-კახეთის სამეფო", tone:"core", regions:["sk","mm","kk","tb","ke"]},
+    {name:"Имеретинское царство", tone:"a", regions:["im","rl"]},
+    {name:"Княжества Запада (Мегрелия, Гурия, Абхазия, Сванети)", tone:"b", regions:["sz","gu","ab"]},
+    {name:"Османские владения", tone:"d", regions:["sj","aj","tao","laz"]},
+    {name:"Вне", tone:"out", regions:["her","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"kart",sj:"kart",kk:"turk",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"turk",shi:"turk",nca:"oss",sou:"arm"},
+  faith:{ab:"mixf",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"isl_s",sj:"isl_s",kk:"isl_sh",ke:"chr",tb:"chr",tao:"isl_s",laz:"isl_s",her:"isl_sh",shi:"isl_sh",nca:"pagan",sou:"chr_arm"},
+  events:["e_georgievsk","e_krtsanisi","e_manifest1801"], figures:["f_vakhtang6","f_erekle2"], places:["o_narikala","o_sighnaghi"]
+},
+{
+  id:"p12", name:"В составе Российской империи", range:"1801–1917",
+  tag:"Империя", wiki:"რუსეთ-საქართველოს ურთიერთობები",
+  lead:"Царства и княжества упразднены. Зато складывается современная грузинская нация, и держится она на языке.",
+  text:["Вслед за Картли-Кахети упраздняют Имерети (1810), Гурию (1829), Мегрелию (1857–1867), Абхазию (1864). Страну перекраивают в Тифлисскую и Кутаисскую губернии, Батумскую и Сухумскую области.",
+  "В 1811 году Грузинская церковь теряет самостоятельность и становится частью Русской. Крепостное право отменяют в 1864–1871 годах.",
+  "После войны 1877–1878 годов и Берлинского конгресса Аджария с Батуми входят в состав империи. Одновременно идёт мухаджирство: мусульмане Кавказа, и многие абхазы тоже, уходят в Османскую империю.",
+  "В 1860-х появляются «тергдалеулеби», «испившие воды Терека»: так звали тех, кто учился в России. Илья Чавчавадзе, Акакий Церетели и Якоб Гогебашвили создают национальную прессу, школу и литературный язык. Тифлис в эти десятилетия — многоязычный имперский город. Самая большая община в нём долго армянская."],
+  polities:[
+    {name:"Тифлисская губерния", tone:"core", regions:["sk","mm","kk","tb","ke","sj"]},
+    {name:"Кутаисская губерния", tone:"a", regions:["im","rl","sz","gu"]},
+    {name:"Батумская область", tone:"c", regions:["aj"]},
+    {name:"Сухумский округ", tone:"b", regions:["ab"]},
+    {name:"Османская империя", tone:"d", regions:["tao","laz"]},
+    {name:"Прочие владения империи", tone:"e", regions:["her","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"kart",sj:"arm",kk:"turk",ke:"kart",tb:"mix",tao:"kart",laz:"zan",her:"turk",shi:"turk",nca:"oss",sou:"arm"},
+  faith:{ab:"mixf",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"isl_s",sj:"chr_arm",kk:"isl_sh",ke:"chr",tb:"mixf",tao:"isl_s",laz:"isl_s",her:"isl_sh",shi:"isl_sh",nca:"chr",sou:"chr_arm"},
+  events:["e_abolition","e_serfdom","e_berlin1878","e_muhajir"], figures:["f_ilia","f_akaki","f_pirosmani"], places:["o_narikala","o_tbilisi_old"]
+},
+{
+  id:"p13", name:"Первая республика", range:"1918–1921",
+  tag:"Независимость", wiki:"საქართველოს დემოკრატიული რესპუბლიკა",
+  lead:"Тысяча шесть дней независимого государства. И советско-грузинская война.",
+  text:["26 мая 1918 года Национальный совет провозглашает Грузинскую Демократическую Республику. Правительство составляют социал-демократы, с лета 1918 года его возглавляет Ное Жордания.",
+  "Республика раздаёт землю и открывает в 1918 году Тбилисский университет, первый в Грузии. В 1919 году на выборах голосуют и женщины: грузинки получили это право одними из первых в Европе.",
+  "Границы оспаривают со всех сторон. С Арменией воюют из-за Лоре (декабрь 1918), с Деникиным спорят о Сочинском округе. В Абхазии и Южной Осетии вспыхивают восстания.",
+  "В феврале 1921 года Красная армия вторгается в Грузию, 25 февраля она входит в Тбилиси. Правительство уезжает во Францию."],
+  polities:[
+    {name:"Грузинская Демократическая Республика", ka:"საქართველოს დემოკრატიული რესპუბლიკა", wiki:"საქართველოს დემოკრატიული რესპუბლიკა", tone:"core", regions:["sk","mm","kk","tb","ke","sj","im","rl","sz","gu","aj","ab"]},
+    {name:"Спорные территории", tone:"d", regions:["sou"]},
+    {name:"Вне", tone:"out", regions:["tao","laz","her","shi","nca"]}
+  ],
+  lang:{ab:"zan",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"kart",sj:"arm",kk:"turk",ke:"kart",tb:"mix",tao:"kart",laz:"zan",her:"turk",shi:"turk",nca:"oss",sou:"arm"},
+  faith:{ab:"mixf",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"isl_s",sj:"chr_arm",kk:"isl_sh",ke:"chr",tb:"mixf",tao:"isl_s",laz:"isl_s",her:"isl_sh",shi:"isl_sh",nca:"chr",sou:"chr_arm"},
+  events:["e_independence1918","e_constitution1921","e_sovietwar1921"], figures:["f_zhordania"], places:["o_tsu"]
+},
+{
+  id:"p14", name:"Советская Грузия", range:"1921–1991",
+  tag:"СССР", wiki:"სსსრ",
+  lead:"Семьдесят лет в составе СССР: заводы, репрессии и автономии, в которых уже заложены будущие конфликты.",
+  text:["В 1921 году создают Абхазскую ССР, с 1931 года это автономия в составе Грузии. В 1921-м появляется Аджарская АССР, в 1922-м Юго-Осетинская автономная область. Эти решения завяжут узлы конфликтов конца века.",
+  "В 1922–1936 годах Грузия входит в Закавказскую федерацию, ЗСФСР. В августе 1924 года подавляют большое антисоветское восстание. Больше всего людей расстреляли в 1937–1938 годах.",
+  "В 1944 году из Месхети выселяют турок-месхетинцев, около 90 тысяч человек. В марте 1956 года в Тбилиси силой разгоняют массовые выступления.",
+  "9 апреля 1989 года войска разгоняют мирный митинг у Дома правительства, люди гибнут. С этого дня путь к независимости становится необратимым."],
+  polities:[
+    {name:"Грузинская ССР", ka:"სსსრ", wiki:"სსსრ", tone:"core", regions:["sk","mm","kk","tb","ke","sj","im","rl","sz","gu"]},
+    {name:"Абхазская АССР", tone:"a", regions:["ab"]},
+    {name:"Аджарская АССР", tone:"c", regions:["aj"]},
+    {name:"Юго-Осетинская АО", tone:"b", regions:[]},
+    {name:"Вне", tone:"out", regions:["tao","laz","her","shi","nca","sou"]}
+  ],
+  lang:{ab:"zan",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"kart",sj:"arm",kk:"turk",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"turk",shi:"turk",nca:"oss",sou:"arm"},
+  faith:{ab:"mixf",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"isl_s",sj:"chr_arm",kk:"isl_sh",ke:"chr",tb:"chr",tao:"isl_s",laz:"isl_s",her:"isl_sh",shi:"isl_sh",nca:"chr",sou:"chr_arm"},
+  events:["e_sovietization","e_1924","e_deport1944","e_april9"], figures:["f_stalin"], places:["o_tsu"]
+},
+{
+  id:"p15", name:"Независимая Грузия", range:"1991 — наши дни",
+  tag:"Современность", wiki:"საქართველო 1991 წლიდან",
+  lead:"Независимость возвращается. Дальше две войны, Революция роз и курс в ЕС, а две территории стране не подчиняются.",
+  text:["9 апреля 1991 года Верховный совет принимает Акт о восстановлении независимости. Первым президентом становится Звиад Гамсахурдия. Уже в декабре начинаются бои с оппозицией, которые переходят в гражданскую войну.",
+  "Война в Южной Осетии (1991–1992) и война в Абхазии (1992–1993) кончаются тем, что Грузия теряет обе территории. Абхазию покидают около 250 тысяч человек.",
+  "В ноябре 2003 года Революция роз приводит к власти Михаила Саакашвили. Он меняет полицию, налоговую службу и чиновничьи конторы. В августе 2008 года идёт пятидневная война с Россией, после неё Россия признаёт независимость Абхазии и Южной Осетии.",
+  "В 2014 году подписано соглашение об ассоциации с ЕС. В 2017-м грузин пустили в Шенгенскую зону без виз. В декабре 2023 года страна стала кандидатом в члены ЕС."],
+  polities:[
+    {name:"Грузия (под контролем центральных властей)", ka:"საქართველო", wiki:"საქართველო", tone:"core", regions:["sk","mm","kk","tb","ke","sj","im","rl","sz","gu","aj"]},
+    {name:"Территории вне контроля центральных властей", tone:"d", regions:["ab"]},
+    {name:"Вне", tone:"out", regions:["tao","laz","her","shi","nca","sou"]}
+  ],
+  lang:{ab:"abx",sz:"zan",rl:"svan",mm:"kart",gu:"zan",im:"zan",sk:"kart",aj:"kart",sj:"arm",kk:"turk",ke:"kart",tb:"kart",tao:"kart",laz:"zan",her:"turk",shi:"turk",nca:"oss",sou:"arm"},
+  faith:{ab:"mixf",sz:"chr",rl:"chr",mm:"chr",gu:"chr",im:"chr",sk:"chr",aj:"mixf",sj:"chr_arm",kk:"isl_sh",ke:"chr",tb:"chr",tao:"isl_s",laz:"isl_s",her:"isl_sh",shi:"isl_sh",nca:"chr",sou:"chr_arm"},
+  events:["e_indep1991","e_abkhazwar","e_rose","e_war2008","e_eu"], figures:["f_gamsakhurdia","f_shevardnadze"], places:["o_tbilisi_old","o_ushguli"]
+}
+];
+
+</script>
+<script>
+/* Регионы и исторические земли. Площади и население — по последним доступным оценкам. */
+window.REGIONS = [
+{
+ id:"ab", name:"Абхазия", ka:"აფხაზეთი", wiki:"აფხაზეთი", kind:"core",
+ center:"Сухуми", area:"8660 км²", pop:"≈ 245 тыс.",
+ geo:"Приморье и южный склон Кавказа. Рицинский заповедник, карстовые пещеры Гагрского хребта.",
+ langs:"абхазский, русский, мегрельский, армянский",
+ faith:"православие; часть абхазов — сунниты",
+ culture:"Абхазский язык из абхазо-адыгской семьи. Плетёный дом «апацха» и строгий застольный этикет. Нартский эпос общий с другими народами Северо-Западного Кавказа.",
+ p:{
+ p1:"Стоянки на берегу, дольмены на северо-западе. В поздней бронзе здесь льют колхидскую бронзу.",
+ p2:"Северная окраина Колхи. Греки этих берегов ещё не знают.",
+ p3:"На месте Сухуми стоит Диоскурия, греческая колония и рынок, где, по Страбону, торговали на десятках языков. Вокруг живут племена абасгов и апсилов.",
+ p4:"Под властью Византии: крепость Себастополис, епископская кафедра в Питиунте (Пицунда), проповедь христианства.",
+ p5:"Около 780 года Леон II объявляет себя царём абхазов. Абхазское царство со столицей в Кутаиси собирает весь запад страны.",
+ p6:"Наследственное владение Багратиони. Титул «царь абхазов» стоит в титуле грузинских царей первым.",
+ p7:"Спокойная приморская провинция единого царства, торгует с Византией и Генуей.",
+ p8:"После раскола 1259 года входит в Западно-Грузинское царство Давида VI Нарина.",
+ p9:"Княжество Шервашидзе уходит от слабеющей Имерети.",
+ p10:"Княжество под османским влиянием. Часть знати принимает ислам, в Сухум-кале стоит гарнизон.",
+ p11:"На бумаге османский вассал, на деле самостоятельное княжество Шервашидзе.",
+ p12:"С 1810 года под покровительством России, в 1864-м княжество упразднено. С мухаджирством в Османскую империю уходит значительная часть абхазов.",
+ p13:"Автономия в составе Первой республики по соглашениям 1918–1919 годов. Положение остаётся напряжённым.",
+ p14:"С 1921 года Абхазская ССР, с 1931-го автономная республика в составе Грузии. По переписи 1989 года грузин здесь было около 46 %, абхазов около 18 %.",
+ p15:"Война 1992–1993 годов, уходит большая часть грузинского населения. С 2008 года Россия признаёт независимость Абхазии. Для Грузии и большинства государств это оккупированная территория."}
+},
+{
+ id:"sz", name:"Самегрело-Земо Сванети", ka:"სამეგრელოს და ზემო სვანეთის მხარე", wiki:"სამეგრელოს და ზემო სვანეთის მხარე", kind:"core",
+ center:"Зугдиди", area:"7440 км²", pop:"≈ 306 тыс.",
+ geo:"От устья Риони и Колхидской низменности до Шхары (5203 м), высшей точки Грузии.",
+ langs:"грузинский, мегрельский, сванский",
+ faith:"православие",
+ culture:"Мегрельский и сванский — отдельные картвельские языки, письменной нормы у них нет. Едят здесь эларджи, гебжалию и ореховые соусы. В Сванети стоят родовые башни и поют древнее многоголосие, песню «Лиле».",
+ p:{
+ p1:"Долины Риони и Ингури — сердце колхидской культуры. Посёлки стоят на насыпных холмах.",
+ p2:"Ядро Колхи, отсюда расходится колхидская бронза.",
+ p3:"Колхидское царство. Порт Фасис в устье Риони — главные ворота греческой торговли.",
+ p4:"Основная часть Лазики, или Эгриси. В 542–562 годах по этим долинам идёт Лазская война.",
+ p5:"Земли Абхазского царства. Сванети живёт горными общинами, по своему обычному праву.",
+ p6:"Эриставство Одиши в едином царстве.",
+ p7:"Одиши и Сванети дают царству войско. В Сванети строят родовые башни.",
+ p8:"В Западно-Грузинском царстве.",
+ p9:"Из Одиши вырастает самостоятельное Мегрельское княжество Дадиани.",
+ p10:"Княжество Дадиани лавирует между Имерети и османами. До Сванети почти не добраться.",
+ p11:"Мегрелия — отдельное княжество. Верхней Сванети управляют общины и род Дадешкелиани.",
+ p12:"Княжество упраздняют в 1857–1867 годах. Сванети присоединяют в 1857–1859-м, подавив сопротивление.",
+ p13:"В составе республики. Поти — её главный выход к морю.",
+ p14:"По-мегрельски говорят дома, в школе и в бумагах грузинский. Чайные и цитрусовые совхозы.",
+ p15:"Зугдиди принимает десятки тысяч беженцев из Абхазии. Верхняя Сванети в списке Всемирного наследия ЮНЕСКО."}
+},
+{
+ id:"gu", name:"Гурия", ka:"გურია", wiki:"გურია", kind:"core",
+ center:"Озургети", area:"2033 км²", pop:"≈ 102 тыс.",
+ geo:"Полоса между морем и Месхетским хребтом. Влажные субтропики, озеро Палеостоми.",
+ langs:"грузинский (гурийский диалект)",
+ faith:"православие",
+ culture:"Гурийское трёхголосие с «криманчули», гортанным йодлем, одним из сложнейших приёмов народной музыки мира. Гурийский хачапури с яйцом, фундук и чай.",
+ p:{
+ p1:"Прибрежная полоса колхидской культуры, посёлки по Супсе и Натанеби.",
+ p2:"Южная часть Колхи.",
+ p3:"Земли колхов рядом с греческим Фасисом.",
+ p4:"Часть Лазики. Через Гурию идёт дорога от моря вглубь страны.",
+ p5:"В составе Абхазского царства.",
+ p6:"Эриставство единого царства.",
+ p7:"Спокойная провинция. Строят монастыри Джумати и Шемокмеди.",
+ p8:"В Западно-Грузинском царстве.",
+ p9:"Обособляется княжество Гуриели.",
+ p10:"Княжество между Имерети и османами. Часть побережья с Батуми потеряна.",
+ p11:"Самостоятельное княжество Гуриели, вассал османов.",
+ p12:"Княжество упраздняют в 1829 году. В 1902–1906 годах крестьяне создают «Гурийскую республику» и управляют собой сами.",
+ p13:"Часть республики. Социал-демократы здесь особенно сильны.",
+ p14:"Чай, цитрусы и фундук. В 1934–1989 годах Озургети носит имя Махарадзе.",
+ p15:"Самый малонаселённый приморский регион. Главное, что здесь растят на продажу, — фундук."}
+},
+{
+ id:"aj", name:"Аджария", ka:"აჭარა", wiki:"აჭარა", kind:"core",
+ center:"Батуми", area:"2880 км²", pop:"≈ 403 тыс.",
+ geo:"Самый дождливый край Грузии: на гору Мтирала выпадает около 4500 мм осадков в год.",
+ langs:"грузинский (аджарский диалект), русский, армянский",
+ faith:"православие и суннитский ислам",
+ culture:"Аджарский хачапури-лодочка, борани, синори. Деревянные мечети Верхней Аджарии и каменные арочные мосты.",
+ p:{
+ p1:"Посёлки на берегу и в горах, колхидская бронза.",
+ p2:"Юго-западная окраина Колхи.",
+ p3:"Земли колхов. У устья Чороха римляне строят крепость Апсарос (Гонио).",
+ p4:"Часть Лазики. Гонио — важная крепость на границе с Византией.",
+ p5:"Между Тао-Кларджети и Абхазским царством.",
+ p6:"Провинция единого царства.",
+ p7:"Морские ворота царства на юго-западе.",
+ p8:"В Западно-Грузинском царстве.",
+ p9:"Отходит к княжеству Гуриели.",
+ p10:"С конца XVI века под османами. Край постепенно принимает ислам, правят местные беги.",
+ p11:"Османская провинция. Язык остаётся грузинским, вера — суннитский ислам.",
+ p12:"По Берлинскому трактату 1878 года отходит России. Батуми становится нефтяным портом, в 1907 году сюда приходит трубопровод из Баку.",
+ p13:"В 1918–1920 годах Батуми занимают британцы, в 1920-м город передают Грузии.",
+ p14:"Аджарская АССР (1921) — единственная автономия СССР, созданная по вере, а не по народу.",
+ p15:"Автономная республика. В 2004 году кончилось правление Аслана Абашидзе. Батуми перестроили как курорт."}
+},
+{
+ id:"im", name:"Имерети", ka:"იმერეთი", wiki:"იმერეთი", kind:"core",
+ center:"Кутаиси", area:"6475 км²", pop:"≈ 511 тыс.",
+ geo:"Средняя долина Риони. Карстовые пещеры Прометея и Сатаплиа, марганец Чиатуры.",
+ langs:"грузинский (имеретинский диалект)",
+ faith:"православие",
+ culture:"Имеретинский сыр и хачапури, пхали, сациви. Вино из белого цоликоури и красного оцханури сапере. Глиняный сосуд здесь чаще, чем в Кахети, уступает место бочке.",
+ p:{
+ p1:"Посёлки в долине Риони. В пещере Дзудзуана нашли древнейшие известные крашеные волокна льна.",
+ p2:"Часть Колхи.",
+ p3:"Внутренняя Колхида. Вани — богатый город храмов и ремесленников, славный золотыми украшениями.",
+ p4:"Часть Лазики.",
+ p5:"Кутаиси — столица Абхазского царства.",
+ p6:"Кутаиси — столица единого царства. Храм Баграта освящён в 1003 году.",
+ p7:"Гелати, монастырь и академия, основанные Давидом IV в 1106 году.",
+ p8:"Центр Западно-Грузинского царства Давида VI Нарина.",
+ p9:"С 1490 года самостоятельное Имеретинское царство.",
+ p10:"Царство под османским влиянием, всё время воюет с княжествами Мегрелии и Гурии.",
+ p11:"Имеретинское царство держится до XIX века. Соломон I запрещает торговать людьми.",
+ p12:"Царство упраздняют в 1810 году, Кутаиси становится центром губернии. С 1879 года Чиатура — крупнейший марганцевый район империи.",
+ p13:"Второй по значению край республики.",
+ p14:"Главный промышленный край: автозавод в Кутаиси, шахты Ткибули и Чиатуры.",
+ p15:"Самый населённый регион после столицы. В 2012–2018 годах в Кутаиси заседал парламент."}
+},
+{
+ id:"rl", name:"Рача-Лечхуми и Квемо Сванети", ka:"რაჭა-ლეჩხუმისა და ქვემო სვანეთის მხარე", wiki:"რაჭა", kind:"core",
+ center:"Амбролаури", area:"4990 км²", pop:"≈ 30 тыс.",
+ geo:"Горные долины верхнего Риони и Цхенисцкали. Перевалы закрываются на полгода.",
+ langs:"грузинский (рачинский диалект), сванский",
+ faith:"православие",
+ culture:"Хванчкара из сортов александроули и муджуретули, рачинский окорок «лори». Деревянные и каменные храмы горных сёл, Никорцминда XI века.",
+ p:{
+ p1:"Горные посёлки, здесь добывают и обрабатывают медь.",
+ p2:"Горные общины между Колхой и внутренними землями.",
+ p3:"Окраина Колхиды, где добывают металл.",
+ p4:"Труднодоступные общины между Лазикой и Картли.",
+ p5:"Часть Абхазского царства.",
+ p6:"Эриставство Рача в едином царстве. В 1010–1014 годах строят Никорцминду.",
+ p7:"Тихая горная провинция единого царства.",
+ p8:"В Западно-Грузинском царстве.",
+ p9:"Рачинское эриставство при имеретинских царях.",
+ p10:"Внутренний край Имеретинского царства.",
+ p11:"Рачей правят эриставы Чхеидзе, в 1753 году здесь строят храм Баракони. Лечхуми принадлежит Дадиани.",
+ p12:"Кутаисская губерния. Отсюда многие уходят на заработки.",
+ p13:"Часть республики. Живут горным скотом и вином.",
+ p14:"Строят Ладжанурскую ГЭС, переселяют сёла. Людей быстро становится меньше.",
+ p15:"Самый малонаселённый регион страны, около 30 тысяч человек."}
+},
+{
+ id:"sj", name:"Самцхе-Джавахети", ka:"სამცხე-ჯავახეთი", wiki:"სამცხე-ჯავახეთი", kind:"core",
+ center:"Ахалцихе", area:"6413 км²", pop:"≈ 155 тыс.",
+ geo:"Вулканическое плато высотой 1600–2000 м. Озеро Паравани, самое холодное обитаемое место Грузии.",
+ langs:"армянский, грузинский",
+ faith:"Армянская апостольская церковь, православие",
+ culture:"Каменные дома с плоской земляной крышей, сыр с высокогорных пастбищ. Армянская и грузинская общины живут бок о бок с XIX века.",
+ p:{
+ p1:"Триалетские курганы на востоке. На Джавахетском плато живут с бронзового века.",
+ p2:"Часть Диаохи, так говорят урартские надписи.",
+ p3:"Южная окраина Иберии, крепости на плато.",
+ p4:"Южный край Картли.",
+ p5:"Рядом поднимается Тао-Кларджети: там переписывают книги и строят монастыри. В 964 году на плато возводят храм Кумурдо.",
+ p6:"Провинция единого царства.",
+ p7:"Вырубают пещерный город Вардзия, связанный с именем Тамар.",
+ p8:"Самцхе под властью Джакели уходит от короны.",
+ p9:"Самостоятельное княжество между Грузией, османами и Персией.",
+ p10:"С 1578 года османская Чилдырская провинция. Жители постепенно принимают ислам.",
+ p11:"Османская провинция. Часть месхов сохраняет христианство.",
+ p12:"Присоединена к России в 1829 году. После войны сюда переселяют десятки тысяч армян из Эрзурума, и Джавахети становится в основном армянским.",
+ p13:"Спорный участок на границе с Арменией и Турцией.",
+ p14:"В 1944 году отсюда выселяют турок-месхетинцев, около 90 тысяч человек.",
+ p15:"Армянское население здесь больше, чем где-либо в стране. В 2017 году через Ахалкалаки открыли железную дорогу Баку–Тбилиси–Карс."}
+},
+{
+ id:"sk", name:"Шида Картли", ka:"შიდა ქართლი", wiki:"შიდა ქართლი", kind:"core",
+ center:"Гори", area:"5729 км²", pop:"≈ 252 тыс.",
+ geo:"Широкая долина Куры между Лихским и Триалетским хребтами, главный садовый край.",
+ langs:"грузинский, осетинский (в Цхинвальском регионе)",
+ faith:"православие",
+ culture:"Картлийское двухголосие, яблоневые и персиковые сады, крепости на скалах: Гори, Уплисцихе, Атени.",
+ p:{
+ p1:"Долина Куры, посёлки куро-араксской культуры.",
+ p2:"Внутренняя область будущей Иберии.",
+ p3:"Ядро Иберии. Уплисцихе — город, вырубленный в скале, святилище и рынок.",
+ p4:"Сердце крещёной Картли. Строят первые базилики.",
+ p5:"Правят эриставы, между арабским эмиратом и абхазскими царями.",
+ p6:"Центральная провинция единого царства.",
+ p7:"Тыл и житница царства.",
+ p8:"Первой принимает удары монгольских походов.",
+ p9:"Ядро царства Картли после распада 1490 года.",
+ p10:"Через Шида Картли проходят все иранские походы. В северных горах селятся осетины.",
+ p11:"Часть Картли-Кахетинского царства.",
+ p12:"Горийский уезд Тифлисской губернии. В Гори родился Иосиф Джугашвили.",
+ p13:"В 1920 году здесь подавляют осетинское восстание.",
+ p14:"В 1922 году образована Юго-Осетинская автономная область с центром в Цхинвали. Остальная часть — обычные районы Грузинской ССР.",
+ p15:"Конфликты 1991–1992 и 2008 годов. Цхинвальский регион центральные власти не контролируют."}
+},
+{
+ id:"mm", name:"Мцхета-Мтианети", ka:"მცხეთა-მთიანეთი", wiki:"მცხეთა-მთიანეთი", kind:"core",
+ center:"Мцхета", area:"6786 км²", pop:"≈ 94 тыс.",
+ geo:"От слияния Куры и Арагви до Казбека (5054 м) и Дарьяльского прохода.",
+ langs:"грузинский (хевсурский, мохевский, пшавский говоры)",
+ faith:"православие, под которым много дохристианских обрядов",
+ culture:"Хевсурский костюм с нашитыми крестами, башни Шатили, святилища «хати» со своими жрецами. Хинкали отсюда спустились с гор и разошлись по всей стране.",
+ p:{
+ p1:"Посёлки у слияния Куры и Арагви, горные общины Хеви и Пшав-Хевсурети.",
+ p2:"Горные общины на северной окраине.",
+ p3:"Мцхета — столица Иберии. Здешнего царя называет надпись 75 года.",
+ p4:"Здесь крестили Картли. Над слиянием рек строят Светицховели и Джвари.",
+ p5:"Мцхета остаётся столицей церкви, светская власть уходит в Тбилиси.",
+ p6:"Дарьяльский проход — ворота с севера.",
+ p7:"Хевсуры и мтиулы служат царю ополчением.",
+ p8:"Горные общины меньше страдают от нашествий и хранят древние обычаи.",
+ p9:"Для этих общин Георгий V и пишет «Уложение горцев».",
+ p10:"Горцы Хеви, Мтиулети и Хевсурети управляют собой сами.",
+ p11:"Ополчение горцев — опора Ираклия II.",
+ p12:"Через Дарьял прокладывают Военно-Грузинскую дорогу (1799–1863), главную связь с Россией.",
+ p13:"Главная дорога республики на север.",
+ p14:"Горные районы пустеют, часть жителей переселяют на равнину.",
+ p15:"Мцхета в списке ЮНЕСКО. В Казбеги ездит едва ли не каждый гость страны."}
+},
+{
+ id:"kk", name:"Квемо Картли", ka:"ქვემო ქართლი", wiki:"ქვემო ქართლის მხარე", kind:"core",
+ center:"Рустави", area:"6072 км²", pop:"≈ 442 тыс.",
+ geo:"Степи и полупустыни по нижней Куре. Дманисское плато, Алгетский заповедник.",
+ langs:"азербайджанский, грузинский, армянский",
+ faith:"шиитский ислам, православие, Армянская апостольская церковь",
+ culture:"Здесь живёт самая большая азербайджанская община страны, со своей кухней, обрядами и школами. Отсюда же везут овощи в Тбилиси.",
+ p:{
+ p1:"В Дманиси жили люди 1,8 млн лет назад. На холме Шулавери-Гора нашли древнейшие следы вина.",
+ p2:"Южная окраина между Иберией и Урарту.",
+ p3:"Часть Иберии, дорога на Армению.",
+ p4:"Болнисский Сиони (478–493) с древнейшей в самой Грузии датированной надписью.",
+ p5:"Земли Тбилисского эмирата.",
+ p6:"Эмират держится посреди христианского царства.",
+ p7:"Дидгорское поле: 12 августа 1121 года здесь разбита коалиция сельджукских эмиров.",
+ p8:"Разорение в монгольских походах.",
+ p9:"Часть царства Картли.",
+ p10:"С XVI–XVII веков здесь оседают тюркские кочевники, складывается Борчалы.",
+ p11:"Граница Картли-Кахетинского царства.",
+ p12:"Борчалинский уезд. В Дманиси и Марнеули говорят в основном по-азербайджански.",
+ p13:"Спорная земля на стыке с Арменией и Азербайджаном.",
+ p14:"С 1948 года с нуля строят Рустави, город металлургов.",
+ p15:"Самая большая азербайджанская община страны. Марнеули и Болниси снабжают её овощами."}
+},
+{
+ id:"ke", name:"Кахети", ka:"კახეთი", wiki:"კახეთი", kind:"core",
+ center:"Телави", area:"11 311 км²", pop:"≈ 304 тыс.",
+ geo:"Алазанская долина между Кавказским хребтом и Гомборским. Самый большой регион страны.",
+ langs:"грузинский (кахетинский диалект), чеченский (кисты Панкиси), азербайджанский",
+ faith:"православие; суннитский ислам в Панкисском ущелье",
+ culture:"Квеври врывают в пол погреба, марани: этот способ делать вино ЮНЕСКО внесла в список наследия. Супра и тамада, кахетинское многоголосие. Застольная «Чакруло» улетела на «Вояджере».",
+ p:{
+ p1:"Посёлки в Алазанской долине с VI тысячелетия до н. э., древние следы вина.",
+ p2:"Восточная окраина картвельского мира.",
+ p3:"Восточная часть Иберии.",
+ p4:"Край крестят. В VI веке приходят «сирийские отцы» и основывают монастыри.",
+ p5:"Самостоятельное княжество, правит им князь с титулом хорепископа.",
+ p6:"Присоединена к единому царству в 1010–1011 годах.",
+ p7:"Алаверди и Икалто: монастыри и школы царства.",
+ p8:"Разоряют Джалал ад-Дин и монголы.",
+ p9:"С 1466 года самостоятельное Кахетинское царство.",
+ p10:"Походы шаха Аббаса 1614–1617 годов: кахетинцев тысячами угоняют в Иран. В 1659 году вспыхивает Бахтрионское восстание.",
+ p11:"С 1762 года в Картли-Кахетинском царстве. Ираклий II родом из Телави.",
+ p12:"Телавский и Сигнахский уезды. Вино делают на продажу, по европейскому образцу.",
+ p13:"Часть республики, житница и винный край.",
+ p14:"Главный винный край СССР. В Панкисском ущелье живут кисты, потомки чеченцев.",
+ p15:"Сердце винной карты страны: Цинандали, Мукузани, Киндзмараули."}
+},
+{
+ id:"tb", name:"Тбилиси", ka:"თბილისი", wiki:"თბილისი", kind:"city",
+ center:"столица", area:"504 км²", pop:"≈ 1,33 млн",
+ geo:"Ущелье Куры между Триалетским хребтом и Сагурамо. Сернистые источники в Абанотубани.",
+ langs:"грузинский; русский, армянский, азербайджанский",
+ faith:"православие; мечеть, синагоги и армянские церкви в старом городе",
+ culture:"Город серных бань, балконов и дворов-«итальянок». Нико Пиросмани и городской романс. Старый Тифлис вместе с грузинами составили армяне, азербайджанцы и евреи.",
+ p:{
+ p1:"Отдельных сведений нет. Посёлки в округе известны с бронзового века.",
+ p2:"Отдельных сведений нет.",
+ p3:"На месте города тёплые сернистые источники и крепость на пути через ущелье Куры.",
+ p4:"Основателем традиция называет Вахтанга Горгасали. При его сыне Дачи сюда переносят столицу из Мцхеты.",
+ p5:"С 730-х здесь сидит арабский эмир. Крупнейший город на перекрёстке путей.",
+ p6:"Мусульманский город посреди христианского царства.",
+ p7:"В 1122 году город берёт Давид IV и делает столицей. Он сохраняет мечеть и льготы мусульманским купцам.",
+ p8:"В 1226 году город разоряет Джалал ад-Дин.",
+ p9:"Разорён походами Тимура.",
+ p10:"Столица Картли. В цитадели стоит иранский гарнизон.",
+ p11:"В 1795 году город сжигает Ага-Мохаммед-хан.",
+ p12:"Тифлис управляет всем Кавказом. Город многоязычный, самая большая община в нём долго армянская.",
+ p13:"Столица Первой республики. В 1918 году открыт первый в стране университет.",
+ p14:"Столица Грузинской ССР, с 1966 года работает метро. Доля грузин в населении растёт весь советский период.",
+ p15:"Здесь живёт треть страны. В старый город с Нарикалой, банями и Сиони едут все."}
+},
+{ id:"tao", name:"Тао-Кларджети", ka:"ტაო-კლარჯეთი", wiki:"ტაო-კლარჯეთი", kind:"outer",
+  center:"ныне Турция", area:"историческая область",
+  geo:"Верховья Чороха и Куры. Сегодня это турецкие провинции Артвин, Ардахан и Эрзурум.",
+  note:"Колыбель династии Багратиони. Здесь стоят великие монастыри: Ошки, Хахули, Ишхани, Опиза. Отсюда в X веке начали собирать страну." },
+{ id:"laz", name:"Лазети (Чанети)", ka:"ლაზეთი", wiki:"ლაზეთი", kind:"outer",
+  center:"ныне Турция", area:"историческая область",
+  geo:"Побережье Чёрного моря южнее Аджарии, сегодня турецкий Лазистан.",
+  note:"Родина лазов. Их язык близок мегрельскому, говорят на нём в Турции, письменной нормы нет." },
+{ id:"her", name:"Эрети (Саингило)", ka:"ჰერეთი", wiki:"ჰერეთი", kind:"outer",
+  center:"ныне Азербайджан", area:"историческая область",
+  geo:"Левый берег Алазани. Сегодня это Закатальский, Белоканский и Кахский районы Азербайджана.",
+  note:"До XI века отдельное царство, потом часть Кахети. Здесь дольше всего сохранялся удинский язык, потомок языка кавказских албанцев." },
+{ id:"shi", name:"Ширван", ka:"შირვანი", kind:"outer",
+  center:"ныне Азербайджан", area:"историческая область",
+  geo:"Равнина у Каспия, к востоку от Кахети.",
+  note:"При Тамар подчинялась грузинской короне, потом ширваншахам и Ирану." },
+{ id:"nca", name:"Северный Кавказ", ka:"ჩრდილოეთ კავკასია", kind:"outer",
+  center:"—", area:"—",
+  geo:"Северный склон хребта: Алания (Осетия), Дурдзукети, черкесские земли.",
+  note:"Отсюда приходили и союзники, и набеги. С Аланией Грузию связывали династические браки. На южный склон осетины переселяются с XVII века." },
+{ id:"sou", name:"Армянское нагорье", ka:"სომხეთი", kind:"outer",
+  center:"—", area:"—",
+  geo:"Земли к югу: Ани, Ширак, Лоре.",
+  note:"В XII–XIII веках Ани входил в Грузинское царство. В 1918–1921 годах о Лоре спорили Грузия и Армения." }
+];
+
+</script>
+<script>
+window.EVENTS = [
+{id:"e_dmanisi",title:"Люди из Дманиси",date:"ок. 1,8 млн лет назад",period:"p1",reg:"kk",wiki:"დმანისი",
+ text:["В 1991 году под средневековым городищем Дманиси нашли челюсть древнего человека. Дальше пошли черепа, пять почти целых. Для такой древности это неслыханно.","Людей древнее за пределами Африки не находили. Они уже делали простые каменные орудия, а мозг у них был вдвое меньше нашего. Находка сдвинула представление о том, когда и какими люди вышли из Африки."],
+ facts:[["Возраст","≈ 1,8 млн лет"],["Черепов найдено","5"],["Где","Дманиси, Квемо Картли"]]},
+{id:"e_wine",title:"Древнейшее виноделие",date:"ок. 6000 г. до н. э.",period:"p1",reg:"kk",wiki:"ქვევრი",
+ text:["На холмах Гадачрили-Гора и Шулавери-Гора в Квемо Картли нашли глиняные сосуды со следами винной кислоты и виноградной пыльцой. В 2017 году анализ показал, что им около восьми тысяч лет.","Следов вина древнее в мире не известно. Способ бродить вино в сосуде, зарытом в землю, дожил до наших дней. ЮНЕСКО внесла его в список нематериального наследия."],
+ facts:[["Датировка","≈ 6000 г. до н. э."],["Метод","квеври, врытый в землю"],["Статус","ЮНЕСКО, 2013"]]},
+{id:"e_diaokhi",title:"Диаохи в урартских надписях",date:"IX–VIII вв. до н. э.",period:"p2",reg:"tao",wiki:"დიაოხი",
+ text:["Ассирийские тексты XII века до н. э. зовут страну Даиаени, урартские — Диаухи. Урартские цари Менуа, Аргишти I и Сардури II оставили надписи о походах на неё и о добыче: медь, серебро, золото.","Это первые письменные упоминания о землях будущей Грузии. Сами их жители о себе не написали, мы знаем о них только со слов противников."],
+ facts:[["Источник","урартские клинописи"],["Где","верховья Чороха и Куры"],["Соседка","Колха (Кулха) на западе"]]},
+{id:"e_parnavaz",title:"Фарнаваз I и основание Картли",date:"ок. 302 г. до н. э. (дата условная)",period:"p3",reg:"mm",wiki:"ფარნავაზ I",
+ text:["По летописи «Картлис цховреба», Фарнаваз освободил страну от македонского наместника и стал первым царём Картли. Ему приписывают деление страны на эриставства, крепость Армази и грузинскую письменность.","Историки осторожны: рассказ записали много веков спустя, и похож он на миф об основателе. Сама династия Фарнавазиани сомнений не вызывает: с неё начиналось иберийское царство."],
+ facts:[["Династия","Фарнавазиани"],["Столица","Мцхета"],["Источник","«Картлис цховреба»"]]},
+{id:"e_pompey",title:"Поход Помпея",date:"65 г. до н. э.",period:"p3",reg:"mm",wiki:"იბერია",
+ text:["Римский полководец Гней Помпей преследовал Митридата Понтийского и вошёл в Иберию и Колхиду. Иберийскому царю Артагу пришлось признать зависимость от Рима.","Следующие два с половиной столетия Иберия живёт между Римом и Парфией и держится того, кто сильнее. Надпись 75 года в Мцхете говорит, что укрепления царю иберов строили римляне."],
+ facts:[["Год","65 до н. э."],["Кто","Гней Помпей"],["Итог","зависимость Иберии от Рима"]]},
+{id:"e_baptism",title:"Крещение Картли",date:"ок. 326 г. (по части оценок 337)",period:"p4",reg:"mm",wiki:"წმინდა ნინო",
+ text:["По «Обращению Картли» и «Картлис цховреба», проповедь святой Нино обратила царя Мириана III и царицу Нану. Христианство объявили верой государства.","Дата спорна: грузинская традиция называет 326 год, часть исследователей 337-й. Картли вошла в число первых христианских государств. За век новая вера изменила её письменность, архитектуру и союзы."],
+ facts:[["Царь","Мириан III"],["Проповедница","святая Нино"],["Столица","Мцхета"],["Память Нино","14 / 27 января"]]},
+{id:"e_lazicwar",title:"Лазская война",date:"542–562",period:"p4",reg:"sz",wiki:"ლაზიკის სამეფო",
+ text:["Двадцать лет Византия и Иран воевали за Лазику, то есть за выход к Чёрному морю. Бои шли в долинах Риони и у крепостей Петра и Археополис.","Кончилось «пятидесятилетним миром» 562 года: Иран отказался от Лазики в обмен на ежегодные выплаты. Запад Грузии остался в христианском, византийском кругу. На востоке к этому времени сидели персидские наместники."],
+ facts:[["Годы","542–562"],["Стороны","Византия и Иран"],["Итог","Лазика остаётся за Византией"]]},
+{id:"e_habib",title:"«Охранная грамота» Хабиба ибн Масламы",date:"ок. 654",period:"p5",reg:"tb",wiki:"არაბობა საქართველოში",
+ text:["Арабский полководец Хабиб ибн Маслама дал жителям Тбилиси охранную грамоту. Она обещала жизнь, имущество и свободу веры в обмен на покорность и подушную подать, джизью.","Для ранних арабских завоеваний договор обычный. Для Картли он означал новый порядок: страна стала платить халифату и сохранила христианство."],
+ facts:[["Год","ок. 654"],["Условие","подать в обмен на свободу веры"],["Последствие","начало арабского периода"]]},
+{id:"e_murvan",title:"Нашествие Мурвана Глухого",date:"ок. 736–738",period:"p5",reg:"sk",wiki:"მურვან ყრუს შემოსევა საქართველოში",
+ text:["Арабский полководец Марван ибн Мухаммад прошёл по Картли и Западной Грузии и разрушил города и крепости. Грузинская традиция запомнила его как Мурвана Глухого: он был глух к мольбам.","В этом походе погибли князья Давид и Константин Мхеидзе, церковь причислила их к святым. После разорения власть уходит из низин в горы и на окраины, в Тао-Кларджети и Абхазию."],
+ facts:[["Годы","ок. 736–738"],["Прозвище","Мурван Кру, «Глухой»"],["Следствие","подъём окраин: Тао и Абхазия"]]},
+{id:"e_abkhazkingdom",title:"Образование Абхазского царства",date:"ок. 780",period:"p5",reg:"ab",wiki:"აფხაზეთი",
+ text:["Византия и халифат ослабли, и правитель Абхазии Леон II объявил себя царём. Столицу он перенёс в Кутаиси.","Царство звалось абхазским, но документы и службы в нём были грузинскими. Оно собрало весь запад страны и через два столетия слилось с восточными землями в единое царство."],
+ facts:[["Основатель","Леон II"],["Столица","Кутаиси"],["Охват","весь запад страны"]]},
+{id:"e_unify1008",title:"Объединение страны Багратом III",date:"975–1008, Кахети — 1010–1011",period:"p6",reg:"im",wiki:"ბაგრატ III (საქართველოს მეფე)",
+ text:["Баграт унаследовал Картли, Тао и Абхазское царство и к 1008 году свёл их в одно государство. В 1010–1011 годах он присоединил Кахети и Эрети.","Его титул, «царь абхазов, картвелов, ранов и кахов», сам по себе карта страны. С этого времени слово «Сакартвело» значит государство, а не только область."],
+ facts:[["Год объединения","1008"],["Титул","царь абхазов и картвелов"],["Храм","Баграти в Кутаиси, 1003"]]},
+{id:"e_diditurkoba",title:"«Диди туркоба» — Великая турецкая напасть",date:"1080-е",period:"p6",reg:"sk",wiki:"საქართველო XI საუკუნეში",
+ text:["В 1071 году Византия проиграла битву при Манцикерте, и на Закавказье хлынули сельджукские кочевники. Грузинские хроники зовут 1080-е годы «диди туркоба».","Кочевники зимовали в долинах, их стада вытаптывали пашни и виноградники. Земледелие и города рухнули. Царь Георгий II платил дань султану. Восстанавливать страну придётся его сыну Давиду."],
+ facts:[["Период","с 1080 г."],["Причина","поражение Византии при Манцикерте, 1071"],["Итог","дань сельджукам"]]},
+{id:"e_didgori",title:"Дидгорская битва",date:"12 августа 1121",period:"p7",reg:"kk",wiki:"დიდგორის ბრძოლა",
+ text:["На Дидгорском поле к западу от Тбилиси войско Давида IV разбило коалицию сельджукских эмиров. Собрали её по призыву багдадского халифа.","Грузинская традиция зовёт битву «дзлеваи саквирвели», чудесной победой. Через год, в 1122-м, Давид взял Тбилиси, и город впервые за четыреста лет стал столицей. 12 августа в Грузии отмечают Дидгороба."],
+ facts:[["Дата","12 августа 1121"],["Победитель","Давид IV Строитель"],["Следствие","взятие Тбилиси в 1122"]]},
+{id:"e_tbilisi1122",title:"Тбилиси становится столицей",date:"1122",period:"p7",reg:"tb",wiki:"თბილისის ისტორია",
+ text:["Давид IV взял город, который четыреста лет был арабским эмиратом. Мусульман он не изгнал: сохранил мечеть и снизил подати их купцам. Христианам он запретил резать свиней в мусульманских кварталах.","Расчёт был и торговый, и политический, и он сработал: Тбилиси быстро стал крупнейшим городом региона."],
+ facts:[["Год","1122"],["До того","Тбилисский эмират с 730-х"],["Политика","веротерпимость и торговые льготы"]]},
+{id:"e_basiani",title:"Битва при Басиани",date:"обычно датируется 1202 г.",period:"p7",reg:"tao",wiki:"ბასიანის ბრძოლა",
+ text:["Румский султан Сулейман-шах II собрал против Грузии большое войско. В долине Басиани, в верховьях Аракса, грузинская армия разбила его наголову. Командовал ею Давид Сослан, муж царицы Тамар.","О дате спорят: называют 1202, 1203 и 1205 годы. После победы Грузия до конца правления Тамар оставалась сильнейшей в регионе."],
+ facts:[["Дата","1202 (датировки расходятся)"],["Противник","Румский султанат"],["Полководцы","Давид Сослан, братья Мхаргрдзели"]]},
+{id:"e_trebizond",title:"Основание Трапезундской империи",date:"1204",period:"p7",reg:"laz",wiki:"თამარ მეფე",
+ text:["В тот год, когда крестоносцы взяли Константинополь, грузинские войска помогли занять Трапезунд Алексею и Давиду Комнинам. Братья были внуками византийского императора и родственниками Тамар.","Так на южном берегу Чёрного моря возникло государство, которое прожило до 1461 года. Грузию оно прикрывало с юго-запада."],
+ facts:[["Год","1204"],["Основатели","Алексей и Давид Комнины"],["Роль Грузии","войско Тамар"]]},
+{id:"e_jalaladdin",title:"Джалал ад-Дин берёт Тбилиси",date:"1226",period:"p8",reg:"tb",wiki:"მონღოლთა ბატონობა საქართველოში",
+ text:["Хорезмшах Джалал ад-Дин сам бежал от монголов. Он обрушился на Грузию и взял Тбилиси. Город разграбили, множество жителей погибло.","Царство, ещё недавно первое в регионе, потеряло армию и встретило монголов уже надломленным."],
+ facts:[["Год","1226"],["Кто","хорезмшах Джалал ад-Дин"],["Царица","Русудан"]]},
+{id:"e_mongols1236",title:"Монгольское владычество",date:"с 1236",period:"p8",reg:"sk",wiki:"მონღოლთა ბატონობა საქართველოში",
+ text:["С 1236 года Грузия входит в Монгольскую империю, потом в государство Хулагуидов. Знать сохраняет владения, но обязана выставлять войско. Грузинские отряды воюют в Иране, Ираке и под Багдадом.","Тяжёлые налоги и постоянные походы обескровили страну сильнее, чем набеги."],
+ facts:[["Начало","1236"],["Форма","вассалитет и налоги"],["Повинность","войско в монгольские походы"]]},
+{id:"e_split1245",title:"Раздел царства монголами",date:"1246, окончательно с 1259",period:"p8",reg:"im",wiki:"მონღოლთა ბატონობა საქართველოში",
+ text:["Монголы признали царями сразу двоих, и обоих звали Давид. В 1259 году Давид VI Нарин отделился и стал править Западной Грузией из Кутаиси.","Раскол держался до 1330-х годов и оставил долгий след: запад и восток привыкли жить порознь."],
+ facts:[["Год","1246 / 1259"],["Запад","Давид VI Нарин, Кутаиси"],["Восток","Давид VII Улу, Тбилиси"]]},
+{id:"e_timur",title:"Походы Тимура",date:"1386–1403",period:"p9",reg:"tb",wiki:"საქართველო XIV საუკუნეში",
+ text:["За восемнадцать лет Тимур приходил в Грузию восемь раз. В 1386 году он взял Тбилиси и пленил царя Баграта V. Следующие походы опустошили Кахети, Картли и Самцхе.","Страна лишилась городов, ремёсел и людей. Подъём, который начал Георгий V, сорвался. XV век Грузия встретила ослабленной, и тут пал Константинополь и закрылась дорога в Европу."],
+ facts:[["Годы","1386–1403"],["Походов","восемь"],["Первое взятие Тбилиси","1386"]]},
+{id:"e_split1490",title:"Распад на три царства",date:"1490",period:"p9",reg:"im",wiki:"საქართველო XV საუკუნეში",
+ text:["Собрание знати признало то, что уже было правдой: единое царство распалось на Картли, Кахети и Имерети. Самцхе ушло в самостоятельность.","Внутри Западной Грузии потом обособились Мегрелия, Гурия, Абхазия и Сванети. Следующие три столетия это будет история отдельных владений, зажатых между Ираном и Османской империей."],
+ facts:[["Год","1490"],["Царства","Картли, Кахети, Имерети"],["Отдельно","Самцхе-Саатабаго"]]},
+{id:"e_amasya",title:"Амасийский мир",date:"1555",period:"p10",reg:"sj",wiki:"ამასიის ზავი",
+ text:["Османская империя и Иран поделили Закавказье. Картли и Кахети отошли Ирану, Имерети и западные княжества османам, Самцхе разделили пополам.","Договоры 1590 и 1639 годов уточнили линию. Полтора столетия судьбу Грузии решали в Стамбуле и Исфахане."],
+ facts:[["Год","1555"],["Стороны","Османская империя и Иран"],["Подтверждения","1590 и 1639"]]},
+{id:"e_abbas",title:"Походы шаха Аббаса на Кахети",date:"1614–1617",period:"p10",reg:"ke",wiki:"კახეთი",
+ text:["Шах Аббас I подавил сопротивление Кахети. Десятки тысяч человек убили. В 1610-х годах из Кахети и Картли угнали вглубь Ирана около двухсот тысяч.","Их потомки, ферейданские грузины, до сих пор живут в провинции Исфахан и говорят по-грузински. Кахети обезлюдела так, что её решили заселить кочевниками. Это и вызвало Бахтрионское восстание."],
+ facts:[["Годы","1614–1617"],["Кто","шах Аббас I"],["След","ферейданские грузины в Иране"]]},
+{id:"e_marabda",title:"Марабдинская битва",date:"1 июля 1625",period:"p10",reg:"kk",wiki:"მარაბდის ბრძოლა",
+ text:["Георгий Саакадзе поднял восстание против иранцев и дал им бой при Марабде в Квемо Картли. Грузины нанесли врагу огромные потери, но поле осталось за иранцами.","Саакадзе ушёл в горы и начал партизанскую войну. Спорят о нём до сих пор: блестящий полководец не раз менял сторону."],
+ facts:[["Дата","1 июля 1625"],["Полководец","Георгий Саакадзе"],["Итог","бой проигран, враг обескровлен"]]},
+{id:"e_bakhtrioni",title:"Бахтрионское восстание",date:"1659",period:"p10",reg:"ke",wiki:"ბახტრიონის ბრძოლა",
+ text:["Иран попытался заселить опустевшую Кахети тюркскими кочевниками. В ответ кахетинцы вместе с горцами Тушети, Пшави и Хевсурети взяли крепость Бахтриони и вырезали гарнизон.","Заселение сорвалось. Восстание вошло в песни и книги как союз долины и гор."],
+ facts:[["Год","1659"],["Участники","кахетинцы, тушины, пшавы, хевсуры"],["Итог","заселение сорвано"]]},
+{id:"e_georgievsk",title:"Георгиевский трактат",date:"24 июля (4 августа) 1783",period:"p11",reg:"tb",wiki:"გეორგიევსკის ტრაქტატი",
+ text:["В крепости Георгиевск на Северном Кавказе Ираклий II и посланцы Екатерины II подписали договор. Картли-Кахетинское царство приняло покровительство России.","Грузия отказывалась от самостоятельной внешней политики, Россия обещала защиту и сохранение династии Багратиони. В 1795 году на Тбилиси пошёл Ага-Мохаммед-хан. Русских войск в Закавказье тогда не было, и обещание не сработало."],
+ facts:[["Дата","24 июля 1783"],["Стороны","Ираклий II и Екатерина II"],["Суть","покровительство России"],["Отменён","манифестом 1801 года"]]},
+{id:"e_krtsanisi",title:"Крцанисская битва",date:"11 сентября 1795",period:"p11",reg:"tb",wiki:"კრწანისის ბრძოლა",
+ text:["Правитель Ирана Ага-Мохаммед-хан подошёл к Тбилиси с войском во много раз больше грузинского. Ираклию II шёл семьдесят пятый год, у него оставалось несколько тысяч человек. Среди них были триста воинов с Арагви. Они погибли, и в Грузии их помнят как героев.","Город сопротивлялся три дня, потом его взяли и сожгли. Восстанавливали Тбилиси десятилетиями. После Крцаниси присоединение к России стало почти неизбежным."],
+ facts:[["Дата","11 сентября 1795"],["Противник","Ага-Мохаммед-хан"],["Итог","Тбилиси сожжён"]]},
+{id:"e_manifest1801",title:"Упразднение Картли-Кахетинского царства",date:"12 сентября 1801",period:"p11",reg:"tb",wiki:"ქართლ-კახეთის სამეფო",
+ text:["Манифест Александра I присоединил Картли-Кахетинское царство к России. Династию Багратиони, которая правила около тысячи лет, отстранили и вывезли в Петербург.","Георгиевский трактат прямо обещал династию сохранить. За следующие шестьдесят лет так же упразднят Имерети, Гурию, Мегрелию и Абхазию."],
+ facts:[["Дата","12 сентября 1801"],["Кто","Александр I"],["Династия","Багратиони, у власти с IX века"]]},
+{id:"e_abolition",title:"Церковь теряет самостоятельность",date:"1811",period:"p12",reg:"mm",wiki:"საქართველოს სამოციქულო ავტოკეფალური მართლმადიდებელი ეკლესია",
+ text:["Грузинская церковь была самостоятельной с V–VIII веков. Её превратили в экзархат, часть Русской церкви. Службу постепенно переводили на церковнославянский, фрески в храмах записывали масляной краской.","Самостоятельность вернули 12 марта 1917 года, сразу после Февральской революции. Московский патриархат признал её только в 1943-м."],
+ facts:[["Отмена","1811"],["Восстановление","1917"],["Признание Москвой","1943"]]},
+{id:"e_serfdom",title:"Отмена крепостного права",date:"1864–1871",period:"p12",reg:"im",wiki:"რუსეთ-საქართველოს ურთიერთობები",
+ text:["Реформа дошла до Закавказья с опозданием и в разные годы. В Тифлисской губернии крепостных освободили в 1864 году, в Мегрелии в 1866-м, в Абхазии и Сванети к 1871-му.","Крестьяне получили свободу, но мало земли, и за неё нужно было платить выкуп. Безземельные пошли в города. Так в Тифлисе и Батуми появились рабочие, а с ними социал-демократы и революция 1905 года."],
+ facts:[["Тифлисская губерния","1864"],["Мегрелия","1866"],["Абхазия и Сванети","к 1871"]]},
+{id:"e_berlin1878",title:"Берлинский конгресс: Аджария в составе империи",date:"1878",period:"p12",reg:"aj",wiki:"აჭარა",
+ text:["После войны 1877–1878 годов Османская империя уступила России Батуми, Артвин и Карс. Аджария прожила в османском мире три столетия. Она снова оказалась рядом с остальной Грузией, но уже мусульманской.","Батуми объявили портом без пошлин. Через двадцать лет он стал главным нефтяным портом Чёрного моря, а в 1907 году сюда дотянули трубопровод из Баку."],
+ facts:[["Год","1878"],["Приобретения","Батуми, Артвин, Карс"],["Батуми","порт без пошлин, потом нефтяной порт"]]},
+{id:"e_muhajir",title:"Мухаджирство",date:"1860–1870-е",period:"p12",reg:"ab",wiki:"აფხაზეთი",
+ text:["После Кавказской войны сотни тысяч мусульман Северного и Западного Кавказа ушли в Османскую империю. Из Абхазии ушла значительная часть жителей, особенно после восстания 1866 года и войны 1877–1878 годов.","На опустевшие земли пришли мегрелы, армяне, греки, русские, эстонцы. Состав населения Абхазии изменился до неузнаваемости. Это одна из глубоких причин конфликта XX века."],
+ facts:[["Период","1860–1870-е"],["Кто","абхазы, убыхи, черкесы"],["Следствие","изменился состав населения Абхазии"]]},
+{id:"e_independence1918",title:"Акт о независимости",date:"26 мая 1918",period:"p13",reg:"tb",wiki:"საქართველოს დემოკრატიული რესპუბლიკა",
+ text:["Закавказская федерация распалась, и Национальный совет в Тбилиси провозгласил Грузинскую Демократическую Республику. Правительство составили социал-демократы, меньшевики.","Сегодня 26 мая — День независимости, главный государственный праздник Грузии."],
+ facts:[["Дата","26 мая 1918"],["Глава правительства","Ное Жордания, с лета 1918 года"],["Признание де-юре","январь 1921, Антанта"]]},
+{id:"e_constitution1921",title:"Конституция Первой республики",date:"21 февраля 1921",period:"p13",reg:"tb",wiki:"საქართველოს დემოკრატიული რესპუბლიკა",
+ text:["Учредительное собрание приняло конституцию за четыре дня до падения Тбилиси. Парламентская республика, отмена смертной казни, местная автономия, в том числе для Абхазии.","В 1919 году женщины голосовали на выборах в Учредительное собрание, раньше, чем во многих странах Европы. Депутатами стали пять женщин."],
+ facts:[["Дата","21 февраля 1921"],["Форма","парламентская республика"],["Женщины в парламенте","5 депутаток"]]},
+{id:"e_sovietwar1921",title:"Советско-грузинская война",date:"февраль — март 1921",period:"p13",reg:"tb",wiki:"რუსეთ-საქართველოს ომი (1921)",
+ text:["11-я армия РСФСР вошла в Грузию в середине февраля. 25 февраля она заняла Тбилиси. В Западной Грузии и Батуми сопротивлялись до середины марта.","Правительство уехало через Батуми во Францию. Союзники признали Грузию де-юре всего за месяц до этого."],
+ facts:[["Взятие Тбилиси","25 февраля 1921"],["Кто","11-я армия РСФСР"],["Правительство","уехало во Францию"]]},
+{id:"e_sovietization",title:"Автономии внутри Грузинской ССР",date:"1921–1922",period:"p14",reg:"ab",wiki:"სსსრ",
+ text:["В 1921 году образованы Абхазская ССР, с 1931-го автономная республика в составе Грузии, и Аджарская АССР. В 1922-м образована Юго-Осетинская автономная область.","Границы нарезали за два года. В конце века по двум из этих трёх территорий пройдёт фронт."],
+ facts:[["Абхазия","ССР 1921, автономия с 1931"],["Аджария","АССР, 1921"],["Южная Осетия","АО, 1922"]]},
+{id:"e_1924",title:"Августовское восстание",date:"28 августа — начало сентября 1924",period:"p14",reg:"im",wiki:"სსსრ",
+ text:["Подпольный комитет независимости поднял восстание по всей стране. Его подавили примерно за неделю.","Расстреляли тысячи человек: репрессии были одними из самых массовых в довоенном СССР. До конца 1980-х организованного сопротивления в Грузии больше не было."],
+ facts:[["Начало","28 августа 1924"],["Длительность","около недели"],["Итог","массовые расстрелы"]]},
+{id:"e_deport1944",title:"Депортация турок-месхетинцев",date:"ноябрь 1944",period:"p14",reg:"sj",wiki:"სამცხე-ჯავახეთი",
+ text:["По решению Государственного комитета обороны из приграничной Месхети в Среднюю Азию выселили около 90 тысяч человек. Это были мусульмане Ахалцихского, Адигенского, Аспиндзского и соседних районов.","В сотрудничестве с врагом их не обвиняли, причиной назвали близость к турецкой границе. Вернуться домой, в отличие от большинства других выселенных народов, им так и не дали."],
+ facts:[["Дата","ноябрь 1944"],["Выселено","≈ 90 тыс. человек"],["Возвращение","массово так и не вернулись"]]},
+{id:"e_april9",title:"Трагедия 9 апреля",date:"9 апреля 1989",period:"p14",reg:"tb",wiki:"9 აპრილის ტრაგედია",
+ text:["Мирный митинг у Дома правительства в Тбилиси разогнали войска, с сапёрными лопатками и отравляющим веществом. Погиб двадцать один человек, большинство из них женщины.","Разгон объединил общество, и независимости стала требовать вся страна. Ровно через два года, 9 апреля 1991-го, примут Акт о независимости."],
+ facts:[["Дата","9 апреля 1989"],["Погибших","21"],["Следствие","необратимый поворот к независимости"]]},
+{id:"e_indep1991",title:"Восстановление независимости",date:"9 апреля 1991",period:"p15",reg:"tb",wiki:"საქართველოს სახელმწიფოებრივი დამოუკიდებლობის აღდგენის აქტი",
+ text:["31 марта на референдуме почти 99 % участников высказались за независимость. 9 апреля Верховный совет принял Акт о её восстановлении и сослался на Акт 1918 года.","В мае первым президентом избрали Звиада Гамсахурдия. Уже к декабрю спор с оппозицией перерос в бои в центре Тбилиси."],
+ facts:[["Дата","9 апреля 1991"],["Референдум","31 марта, ≈ 99 % за"],["Первый президент","Звиад Гамсахурдия"]]},
+{id:"e_abkhazwar",title:"Война в Абхазии",date:"август 1992 — сентябрь 1993",period:"p15",reg:"ab",wiki:"აფხაზეთის ომი (1992-1993)",
+ text:["Война началась, когда грузинские части вошли в Сухуми. Кончилась она 27 сентября 1993 года, когда город взяли абхазские и союзные им отряды.","Абхазию покинули около 250 тысяч человек, в основном грузины. ОБСЕ и Генеральная Ассамблея ООН в нескольких резолюциях назвали это этнической чисткой. До этого, в 1991–1992 годах, воевали в Южной Осетии."],
+ facts:[["Годы","1992–1993"],["Падение Сухуми","27 сентября 1993"],["Покинули Абхазию","≈ 250 тыс. человек"]]},
+{id:"e_rose",title:"Революция роз",date:"ноябрь 2003",period:"p15",reg:"tb",wiki:"ვარდების რევოლუცია",
+ text:["Парламентские выборы признали подтасованными, и начались массовые протесты. Вели их Михаил Саакашвили, Нино Бурджанадзе и Зураб Жвания. 23 ноября Эдуард Шеварднадзе ушёл в отставку.","Обошлось без насилия: демонстранты вошли в здание парламента с розами в руках. Потом изменили полицию, налоговую службу и чиновничьи конторы, и мелких взяток стало заметно меньше."],
+ facts:[["Дата","22–23 ноября 2003"],["Ушёл","Эдуард Шеварднадзе"],["Характер","без насилия"]]},
+{id:"e_war2008",title:"Августовская война",date:"7–12 августа 2008",period:"p15",reg:"sk",wiki:"რუსეთ-საქართველოს ომი (2008)",
+ text:["В зоне конфликта участились обстрелы, и грузинские войска вошли в Цхинвали. Россия в ответ ввела крупные силы и начала наступление на остальной территории Грузии. Бои шли пять дней и кончились соглашением при посредничестве Николя Саркози.","26 августа Россия признала независимость Абхазии и Южной Осетии. В 2009 году доклад комиссии ЕС под руководством Хайди Тальявини возложил ответственность на обе стороны. Он назвал и нарушения, которые предшествовали войне."],
+ facts:[["Даты","7–12 августа 2008"],["Посредник","Николя Саркози, председатель ЕС"],["26 августа","признание Россией Абхазии и Ю. Осетии"]]},
+{id:"e_eu",title:"Курс в Европейский союз",date:"2014–2023",period:"p15",reg:"tb",wiki:"საქართველო 1991 წლიდან",
+ text:["В июне 2014 года подписано соглашение об ассоциации с ЕС и свободной торговле. В марте 2017-го грузин пустили в Шенгенскую зону без виз.","В декабре 2023 года Европейский совет дал Грузии статус кандидата в члены ЕС. Курс на вступление в ЕС и НАТО записан в конституции страны."],
+ facts:[["Ассоциация с ЕС","2014"],["Безвизовый режим","2017"],["Статус кандидата","декабрь 2023"]]}
+];
+
+window.FIGURES = [
+{id:"f_parnavaz",name:"Фарнаваз I",ka:"ფარნავაზ I",years:"рубеж IV–III вв. до н. э.",role:"Первый царь Картли",period:"p3",wiki:"ფარნავაზ I",
+ text:["По «Картлис цховреба», Фарнаваз изгнал македонского наместника и стал первым царём Иберии. Ему приписывают деление страны на восемь эриставств, крепость Армази и грузинскую письменность.","О подробностях спорят, но династия Фарнавазиани правила Картли около пятисот лет. Основателем страны в Грузии считают именно Фарнаваза."],
+ facts:[["Династия","Фарнавазиани"],["Столица","Мцхета"],["Источник","«Картлис цховреба»"]]},
+{id:"f_nino",name:"Святая Нино",ka:"წმინდა ნინო",years:"IV век",role:"Просветительница Грузии",period:"p4",wiki:"წმინდა ნინო",
+ text:["По житию, она родом из Каппадокии и пришла в Картли с крестом из виноградной лозы, перевязанным её волосами. Её проповедь обратила царя Мириана III.","Церковь почитает её как равноапостольную, её крест хранится в тбилисском Сиони. Нино и сегодня одно из самых частых женских имён в Грузии."],
+ facts:[["Откуда","Каппадокия"],["Символ","крест из виноградной лозы"],["Память","14 / 27 января"]]},
+{id:"f_mirian",name:"Мириан III",ka:"მირიან III",years:"правил в IV в.",role:"Царь, крестивший Картли",period:"p4",wiki:"მირიან III",
+ text:["Первый христианский царь Картли, из династии Хосроидов. По преданию, он заблудился на охоте в темноте, дал обет и обратился.","При нём в Мцхете заложили первый храм на месте нынешнего Светицховели, а из Константинополя приехали священники. Церковь причислила его к святым вместе с царицей Наной."],
+ facts:[["Династия","Хосроиды"],["Крещение","ок. 326 г."],["Супруга","царица Нана"]]},
+{id:"f_vakhtang",name:"Вахтанг I Горгасали",ka:"ვახტანგ I გორგასალი",years:"ок. 440–502",role:"Царь Картли",period:"p4",wiki:"ვახტანგ I გორგასალი",
+ text:["«Горгасали» значит «волчья голова», так выглядел его шлем. Он долго боролся с персидской властью и опирался то на Византию, то на местную знать. Умер от раны, полученной в бою.","По традиции, он основал Тбилиси и сделал церковь самостоятельной. Похоронен в Светицховели, причислен к святым."],
+ facts:[["Прозвище","«волчья голова»"],["Город","основание Тбилиси"],["Погребён","Светицховели"]]},
+{id:"f_ashot",name:"Ашот I Куропалат",ka:"აშოტ I",years:"правил 813–830",role:"Основатель ветви Багратиони",period:"p5",wiki:"ტაო-კლარჯეთი",
+ text:["Перенёс свой двор в Кларджети и получил от Византии титул куропалата. С него начинается линия Багратиони, которая почти через двести лет соберёт страну.","При нём и его преемниках в Тао-Кларджети строят Ошки, Хахули, Опизу и Ишхани, переписывают книги. Здесь складывается мысль о едином Сакартвело."],
+ facts:[["Титул","куропалат от Византии"],["Земля","Тао-Кларджети"],["Династия","Багратиони"]]},
+{id:"f_bagrat3",name:"Баграт III",ka:"ბაგრატ III",years:"ок. 960–1014",role:"Первый царь объединённой Грузии",period:"p6",wiki:"ბაგრატ III (საქართველოს მეფე)",
+ text:["Соединил Абхазское царство, Картли и Тао, а в 1010–1011 годах присоединил Кахети и Эрети. Титул его звучал так: «царь абхазов, картвелов, ранов и кахов».","При нём в Кутаиси освятили храм Баграта (1003). С Баграта III отсчитывают историю единого Грузинского царства."],
+ facts:[["Объединение","1008"],["Кахети и Эрети","1010–1011"],["Храм","Баграти, 1003"]]},
+{id:"f_david4",name:"Давид IV Строитель",ka:"დავით IV აღმაშენებელი",years:"1073–1125, правил с 1089",role:"Царь, вернувший стране силу",period:"p7",wiki:"დავით IV აღმაშენებელი",
+ text:["Принял престол в шестнадцать лет, страна была разорена сельджуками. Провёл церковную реформу (Руис-Урбнисский собор, 1103), перестроил войско, поселил на пустых землях кипчаков. Основал Гелатский монастырь и академию.","12 августа 1121 года разбил коалицию эмиров при Дидгори, в 1122-м взял Тбилиси и сделал его столицей. По завещанию похоронен под плитой у ворот Гелати, чтобы входящие ступали по его могиле."],
+ facts:[["Правление","1089–1125"],["Дидгори","12 августа 1121"],["Основал","Гелати, 1106"],["Прозвище","Агмашенебели — «Строитель»"]]},
+{id:"f_tamar",name:"Тамар",ka:"თამარ მეფე",years:"ок. 1160–1213, правила с 1184",role:"Царь царей",period:"p7",wiki:"თამარ მეფე",
+ text:["Единственная наследница Георгия III: отец короновал её ещё при жизни. В грузинских документах она названа «мепе», царь, а не царица.","При ней царство было шире, чем когда-либо: от Ширвана до Эрзурума. Она победила при Басиани и помогла основать Трапезундскую империю (1204). Ей посвятил поэму Руставели. Где она похоронена, неизвестно до сих пор."],
+ facts:[["Правление","1184–1213"],["Титул","мепе — «царь»"],["Басиани","ок. 1202"],["Могила","не найдена"]]},
+{id:"f_rustaveli",name:"Шота Руставели",ka:"შოთა რუსთაველი",years:"XII–XIII вв.",role:"Поэт",period:"p7",wiki:"შოთა რუსთაველი",
+ text:["Написал «Витязя в тигровой шкуре», поэму о дружбе, верности и любви, и посвятил её царице Тамар. О нём самом достоверно не известно почти ничего. Предание связывает его с Рустави и с монастырём Креста в Иерусалиме, где сохранилась фреска с надписью «Шота».","На поэме вырос литературный грузинский язык, строки её цитируют как пословицы. Ещё в XIX веке книгу давали невесте в приданое."],
+ facts:[["Поэма","«Витязь в тигровой шкуре»"],["Посвящена","царице Тамар"],["Фреска","монастырь Креста, Иерусалим"]]},
+{id:"f_rusudan",name:"Русудан",ka:"რუსუდანი",years:"ок. 1194–1245",role:"Царица в годы нашествий",period:"p8",wiki:"მონღოლთა ბატონობა საქართველოში",
+ text:["Дочь Тамар, взошла на престол после гибели брата, Георгия IV Лаши. При ней пришли Джалал ад-Дин и монголы.","В 1226 году она покинула сожжённый Тбилиси и перенесла двор в Кутаиси. Ей пришлось признать власть монголов и отправить сына в ставку хана."],
+ facts:[["Правление","1223–1245"],["Мать","царица Тамар"],["Двор","перенесён в Кутаиси"]]},
+{id:"f_giorgi5",name:"Георгий V Блистательный",ka:"გიორგი V ბრწყინვალე",years:"1286–1346",role:"Царь-восстановитель",period:"p9",wiki:"გიორგი V ბრწყინვალე",
+ text:["Дождался, пока держава Хулагуидов ослабнет, и перестал платить дань монголам. К 1330-м вернул под корону Имерети и Самцхе. Единство восстановилось почти в прежних границах.","Издал «Уложение горцев» (Дзеглисдеба) для общин Пшави, Хевсурети и Мтиулети, а ещё «Распорядок царского двора». Добился от египетского султана прав на грузинские монастыри в Иерусалиме."],
+ facts:[["Правление","с 1314 (окончательно)"],["Изгнание монголов","к 1329"],["Свод","«Уложение горцев»"]]},
+{id:"f_saakadze",name:"Георгий Саакадзе",ka:"გიორგი სააკაძე",years:"ок. 1570–1629",role:"Полководец",period:"p10",wiki:"გიორგი სააკაძე",
+ text:["Незнатный военачальник, дослужился до моурави, управителя Тбилиси. Служил картлийским царям, шаху Аббасу и османскому султану. В 1625 году поднял восстание против Ирана и дал бой при Марабде.","В 1629 году его убили в Османской империи. Для грузин он и герой сопротивления, и пример того, как честолюбие ломает общее дело. Спорят о нём до сих пор."],
+ facts:[["Титул","моурави Тбилиси"],["Марабда","1625"],["Погиб","в Османской империи, 1629"]]},
+{id:"f_luarsab",name:"Луарсаб II",ka:"ლუარსაბ II",years:"1592–1622",role:"Царь Картли, мученик",period:"p10",wiki:"ლუარსაბ II",
+ text:["Шах Аббас I потребовал, чтобы он перешёл в ислам. Луарсаб отказался. Его заточили в крепости Гулаб и через несколько лет удавили тетивой лука.","Грузинская церковь причислила его к святым. Для XVII века он стал примером того, какой ценой держались веры между двумя мусульманскими империями."],
+ facts:[["Правление","1606–1615"],["Отказ","принять ислам"],["Канонизирован","Грузинской церковью"]]},
+{id:"f_vakhtang6",name:"Вахтанг VI",ka:"ვახტანგ VI",years:"1675–1737",role:"Правитель и законодатель",period:"p11",wiki:"ვახტანგ VI",
+ text:["Составил «Свод законов», самый полный грузинский судебник, и в 1709 году завёл в Тбилиси первую в стране типографию.","Собрал учёных, которые привели в порядок летопись «Картлис цховреба»: мы читаем её в их редакции. Последние годы провёл в России и умер в Астрахани."],
+ facts:[["Типография","Тбилиси, 1709"],["Свод законов","начало XVIII в."],["Умер","в Астрахани, 1737"]]},
+{id:"f_erekle2",name:"Ираклий II",ka:"ერეკლე II",years:"1720–1798",role:"Царь Картли-Кахети",period:"p11",wiki:"ერეკლე II",
+ text:["Его звали «маленьким кахетинцем». В 1762 году он объединил Картли и Кахети, завёл регулярное войско и почти прекратил набеги за пленными.","В 1783 году подписал Георгиевский трактат в расчёте на защиту России. В 1795-м, на семьдесят пятом году, сам вёл войско при Крцаниси, и внуки силой увели его с поля. Сожжённый Тбилиси он пережил на два с лишним года."],
+ facts:[["Объединение Картли и Кахети","1762"],["Георгиевский трактат","1783"],["Крцаниси","1795"]]},
+{id:"f_ilia",name:"Илья Чавчавадзе",ka:"ილია ჭავჭავაძე",years:"1837–1907",role:"Писатель и общественный деятель",period:"p12",wiki:"ილია ჭავჭავაძე",
+ text:["Вождь поколения «тергдалеулеби», «испивших воды Терека»: так звали тех, кто учился в России. Основал газету «Иверия», Общество распространения грамотности и Дворянский земельный банк.","Его слова «язык, отечество, вера» задали путь грузинской нации на век вперёд. Его убили в 1907 году. В 1987-м Грузинская церковь причислила его к святым как «Илью Праведного»."],
+ facts:[["Газета","«Иверия»"],["Формула","«язык, отечество, вера»"],["Канонизирован","1987"]]},
+{id:"f_akaki",name:"Акакий Церетели",ka:"აკაკი წერეთელი",years:"1840–1915",role:"Поэт",period:"p12",wiki:"აკაკი წერეთელი",
+ text:["Соратник Ильи Чавчавадзе, поэт и публицист. Написал «Сулико», ставшую одной из самых известных грузинских песен.","Много ездил по стране с публичными чтениями. Политика была запрещена, и общественной жизнью стала литература."],
+ facts:[["Известен как","автор «Сулико»"],["Круг","тергдалеулеби"],["Жанр","поэзия и публицистика"]]},
+{id:"f_pirosmani",name:"Нико Пиросмани",ka:"ნიკო ფიროსმანი",years:"1862–1918",role:"Художник",period:"p12",wiki:"ნიკო ფიროსმანი",
+ text:["Самоучка из кахетинского села, писал вывески и картины на чёрной клеёнке за еду и ночлег в тифлисских духанах. Умер в нищете, признание пришло посмертно.","Старый Тифлис мы видим его глазами: пиры, звери, торговцы. Легенда о миллионе алых роз для актрисы Маргариты поздняя, но к его имени приросла намертво."],
+ facts:[["Материал","чёрная клеёнка"],["Среда","духаны старого Тифлиса"],["Признание","посмертное"]]},
+{id:"f_zhordania",name:"Ное Жордания",ka:"ნოე ჟორდანია",years:"1868–1953",role:"Глава правительства Первой республики",period:"p13",wiki:"ნოე ჟორდანია",
+ text:["Вождь грузинских социал-демократов, с 1918 года глава правительства Грузинской Демократической Республики. При нём раздали землю и открыли Тбилисский университет.","После советского вторжения уехал во Францию и до конца жизни возглавлял правительство в изгнании. Похоронен под Парижем."],
+ facts:[["Партия","социал-демократы (меньшевики)"],["Во главе","1918–1921"],["Эмиграция","Франция, Левиль-сюр-Орж"]]},
+{id:"f_stalin",name:"Иосиф Сталин",ka:"იოსებ სტალინი",years:"1878–1953",role:"Руководитель СССР",period:"p14",wiki:"იოსებ სტალინი",
+ text:["Иосиф Джугашвили родился в Гори, учился в Тбилисской духовной семинарии, начинал подпольщиком в Батуми и Баку. С 1920-х возглавлял Советский Союз.","При нём в Грузии быстро построили заводы. При нём же в 1937–1938 годах расстреляли значительную часть её интеллигенции и партийного руководства."],
+ facts:[["Родился","Гори, 1878"],["Учился","Тбилисская духовная семинария"],["Больше всего расстрелов","1937–1938"]]},
+{id:"f_gamsakhurdia",name:"Звиад Гамсахурдия",ka:"ზვიად გამსახურდია",years:"1939–1993",role:"Первый президент независимой Грузии",period:"p15",wiki:"ზვიად გამსახურდია",
+ text:["Филолог, знаток Руставели, диссидент, один из основателей грузинской Хельсинкской группы. В мае 1991 года его избрали президентом почти 87 % голосов.","В декабре 1991-го спор с оппозицией перерос в вооружённый, в январе 1992 года он покинул страну. В конце 1993 года погиб в Самегрело, обстоятельства не выяснены."],
+ facts:[["Избран","май 1991, ≈ 87 %"],["Смещён","январь 1992"],["До политики","литературовед, диссидент"]]},
+{id:"f_shevardnadze",name:"Эдуард Шеварднадзе",ka:"ედუარდ შევარდნაძე",years:"1928–2014",role:"Второй президент Грузии",period:"p15",wiki:"ედუარდ შევარდნაძე",
+ text:["Первый секретарь ЦК Компартии Грузии, в годы перестройки министр иностранных дел СССР. Один из тех, кто закончил холодную войну.","В 1992 году вернулся в Грузию и возглавлял её до 2003 года. При нём страна прошла через войну в Абхазии и гиперинфляцию и заново собрала государство. Ушёл в отставку во время Революции роз."],
+ facts:[["МИД СССР","1985–1990"],["Во главе Грузии","1992–2003"],["Ушёл","23 ноября 2003"]]}
+];
+
+window.PLACES = [
+{id:"o_dmanisi",name:"Дманиси",ka:"დმანისი",reg:"kk",wiki:"დმანისი",kind:"Археологический памятник",
+ text:["Средневековое городище на слиянии Машаверы и Пинезаури. Под ним лежит стоянка, которой около 1,8 млн лет. Здесь нашли пять черепов древнейших людей за пределами Африки."],
+ facts:[["Возраст находок","≈ 1,8 млн лет"],["Регион","Квемо Картли"]]},
+{id:"o_uplistsikhe",name:"Уплисцихе",ka:"უფლისციხე",reg:"sk",wiki:"უფლისციხე",kind:"Пещерный город",
+ text:["Город вырублен в скале на левом берегу Куры. В I тысячелетии до н. э. он был святилищем, в раннем Средневековье стал торговым узлом на пути к морю. После монгольских нашествий он обезлюдел.","Сохранились залы с кессонными потолками, «зал царицы Тамар», аптека и христианская базилика X века, построенная поверх языческого святилища."],
+ facts:[["Название","«крепость владыки»"],["Расцвет","I тыс. до н. э. — XIII в."],["Регион","Шида Картли"]]},
+{id:"o_mtskheta",name:"Мцхета",ka:"მცხეთა",reg:"mm",wiki:"მცხეთა",kind:"Древняя столица",
+ text:["С III века до н. э. столица Иберии, до сегодняшнего дня духовный центр Грузии. Здесь крестили Картли, здесь живёт католикос-патриарх.","С 1994 года Светицховели, Джвари и Самтавро входят в список Всемирного наследия ЮНЕСКО."],
+ facts:[["Статус","столица Иберии"],["ЮНЕСКО","с 1994"],["Река","слияние Куры и Арагви"]]},
+{id:"o_svetitskhoveli",name:"Светицховели",ka:"სვეტიცხოველი",reg:"mm",wiki:"სვეტიცხოველი",kind:"Собор",
+ text:["Главный собор Грузии. Построил его в 1010–1029 годах зодчий Арсукисдзе на месте первой церкви IV века. Имя значит «животворящий столп».","По преданию, здесь хранится хитон Христа. В соборе короновали и хоронили царей, здесь лежат Вахтанг Горгасали и Ираклий II."],
+ facts:[["Постройка","1010–1029"],["Зодчий","Арсукисдзе"],["Значение","коронации и погребения царей"]]},
+{id:"o_jvari",name:"Джвари",ka:"ჯვარი (მცხეთა)",reg:"mm",wiki:"ჯვარი (მცხეთა)",kind:"Храм",
+ text:["Храм на горе над слиянием Куры и Арагви, построен в 590–605 годах. По преданию, на этом месте святая Нино поставила крест.","Это первый в Закавказье тетраконх с четырьмя нишами, храм с четырьмя апсидами. Потом так строили и в Грузии, и в Армении."],
+ facts:[["Построен","586/587–604"],["Тип","тетраконх"],["Вид","на слияние Куры и Арагви"]]},
+{id:"o_bolnisi",name:"Болнисский Сиони",ka:"ბოლნისის სიონი",reg:"kk",wiki:"ბოლნისის სიონი",kind:"Базилика",
+ text:["Трёхнефная базилика 478–493 годов, древнейший сохранившийся храм Грузии. На её стенах древнейшая в самой Грузии датированная надпись письмом асомтаврули.","По храму назван «болнисский крест», он стоит на государственном флаге."],
+ facts:[["Построена","478–493"],["Надпись","древнейшая датированная в самой Грузии"],["Крест","болнисский, на государственном флаге"]]},
+{id:"o_gelati",name:"Гелатский монастырь",ka:"გელათის მონასტერი",reg:"im",wiki:"გელათის მონასტერი",kind:"Монастырь и академия",
+ text:["Основан Давидом IV в 1106 году под Кутаиси. В академии при монастыре преподавали философию, геометрию, астрономию и риторику, современники звали её «вторыми Афинами».","По завещанию Давид IV похоронен здесь под плитой у ворот. Монастырь входит в список Всемирного наследия ЮНЕСКО."],
+ facts:[["Основан","1106"],["Основатель","Давид IV Строитель"],["ЮНЕСКО","с 1994"]]},
+{id:"o_bagrati",name:"Храм Баграта",ka:"ბაგრატის ტაძარი",reg:"im",wiki:"ბაგრატის ტაძარი",kind:"Собор",
+ text:["Памятник объединения страны, освящён в 1003 году в Кутаиси при Баграте III. В 1691 году его взорвали османы, и три века он стоял руиной.","В 2009–2012 годах собор достроили, и в 2017-м ЮНЕСКО исключила его из списка. Так она поступает крайне редко."],
+ facts:[["Освящён","1003"],["Разрушен","1691"],["Исключён из ЮНЕСКО","2017"]]},
+{id:"o_vardzia",name:"Вардзия",ka:"ვარძია",reg:"sj",wiki:"ვარძია",kind:"Пещерный монастырь",
+ text:["Монастырь-крепость в отвесной стене над Курой, вырубленный при Георгии III и Тамар. Около пятисот пещер, до девятнадцати ярусов, водопровод.","Землетрясение 1283 года обрушило внешнюю стену и открыло внутренние галереи. В храме Успения сохранился прижизненный портрет царицы Тамар."],
+ facts:[["Время","1156–1186"],["Землетрясение","1283"],["Фреска","прижизненный портрет Тамар"]]},
+{id:"o_alaverdi",name:"Алавердский собор",ka:"ალავერდი",reg:"ke",wiki:"ალავერდის ეპარქია",kind:"Собор",
+ text:["Построен в XI веке на месте обители Иосифа Алавердского, одного из «сирийских отцов». Почти тысячу лет выше храма в Грузии не было.","В монастыре погреб X–XII веков. В 2006 году монахи снова стали делать здесь вино в квеври."],
+ facts:[["Построен","XI век"],["Регион","Кахети"],["Марани","монахи делают вино в квеври"]]},
+{id:"o_gareji",name:"Давид-Гареджи",ka:"დავითგარეჯა",reg:"ke",wiki:"დავითგარეჯა",kind:"Монастырский комплекс",
+ text:["Пещерные монастыри в полупустыне на границе с Азербайджаном, их десятки. В VI веке их основал Давид Гареджийский. Кельи вырублены в мягком песчанике.","В Удабно сохранились фрески XI–XIII веков. Часть монастырей лежит на спорном участке границы, и попасть туда трудно."],
+ facts:[["Основан","VI век"],["Основатель","Давид Гареджийский"],["Фрески","XI–XIII вв."]]},
+{id:"o_narikala",name:"Нарикала",ka:"ნარიყალა",reg:"tb",wiki:"ნარიყალა",kind:"Крепость",
+ text:["Крепость над Старым Тбилиси известна с IV века. Нынешние очертания она получила при арабских эмирах и позже.","В 1827 году взрыв порохового склада разрушил большую часть стен. Сегодня Нарикала — главный силуэт города, к ней ведёт канатная дорога от парка Рике."],
+ facts:[["Известна с","IV века"],["Взрыв склада","1827"],["Где","над Абанотубани"]]},
+{id:"o_sighnaghi",name:"Сигнахи",ka:"სიღნაღი",reg:"ke",wiki:"სიღნაღი",kind:"Город-крепость",
+ text:["Город на холме над Алазанской долиной. При Ираклии II в 1770-х его обнесли стеной с двадцатью тремя башнями, одной из самых длинных в Закавказье.","При набегах за стеной укрывались окрестные сёла. Сегодня в Сигнахи едут за кахетинским вином."],
+ facts:[["Стена","1770-е, при Ираклии II"],["Башен","23"],["Вид","на Алазанскую долину"]]},
+{id:"o_tbilisi_old",name:"Старый Тбилиси",ka:"ძველი თბილისი",reg:"tb",wiki:"თბილისის ისტორია",kind:"Исторический центр",
+ text:["Абанотубани с серными банями под куполами, Сиони, армянская церковь Норашен, синагога и мечеть. Между ними несколько кварталов.","Резные балконы появились в XIX веке, на стыке персидской, армянской и русской традиций."],
+ facts:[["Бани","серные источники Абанотубани"],["Квартал","мечеть, синагоги и церкви рядом"],["Балконы","архитектура XIX века"]]},
+{id:"o_ushguli",name:"Ушгули",ka:"უშგული",reg:"sz",wiki:"უშგული",kind:"Горное село",
+ text:["Четыре села в Верхней Сванети, на высоте около 2100 м, под горой Шхара. Выше в Европе почти нигде не живут круглый год.","Родовые башни IX–XII веков строили от кровной мести и набегов. Вместе с селом Чажаши они входят в список Всемирного наследия ЮНЕСКО."],
+ facts:[["Высота","≈ 2100 м"],["Башни","IX–XII вв."],["ЮНЕСКО","с 1996"]]},
+{id:"o_tsu",name:"Тбилисский университет",ka:"თბილისის სახელმწიფო უნივერსიტეტი",reg:"tb",wiki:"თბილისის სახელმწიფო უნივერსიტეტი",kind:"Университет",
+ text:["Открыт 26 января 1918 года, первый университет Грузии и всего Кавказа, где преподавали по-грузински. Основал его историк Иванэ Джавахишвили.","Для Первой республики университет значил не меньше, чем армия или конституция."],
+ facts:[["Открыт","26 января 1918"],["Основатель","Иванэ Джавахишвили"],["Первый","на Кавказе, где преподавали по-грузински"]]}
+];
+
+</script>
+<script>
+window.ETHNO = {
+ languages:[
+  {name:"Грузинский",ka:"ქართული ენა",family:"Картвельская",wiki:"ქართული ენა",
+   note:"Государственный язык. Письма три: асомтаврули, нусхури и мхедрули, и все три в списке нематериального наследия ЮНЕСКО.",st:"ok"},
+  {name:"Мегрельский",ka:"მეგრული ენა",family:"Картвельская (занская группа)",wiki:"მეგრული ენა",
+   note:"Самостоятельный язык: грузин не поймёт его, если не учил. Письменной нормы нет. Говорят на нём в Самегрело и Абхазии.",st:"risk"},
+  {name:"Сванский",ka:"სვანური ენა",family:"Картвельская",wiki:"სვანური ენა",
+   note:"Отделился от общего картвельского языка первым, примерно во II тысячелетии до н. э. ЮНЕСКО считает, что он может исчезнуть.",st:"danger"},
+  {name:"Лазский",ka:"ლაზური ენა",family:"Картвельская (занская группа)",wiki:"ლაზური ენა",
+   note:"Близок мегрельскому. Почти все, кто на нём говорит, живут в Турции, в Грузии есть небольшая община в Аджарии.",st:"danger"},
+  {name:"Абхазский",ka:"აფხაზური ენა",family:"Абхазо-адыгская",wiki:"აფხაზეთი",
+   note:"В нём больше пятидесяти согласных, это один из рекордов среди языков мира. Государственный язык в Абхазии.",st:"risk"},
+  {name:"Азербайджанский",ka:"აზერბაიჯანული ენა",family:"Тюркская",wiki:"ქვემო ქართლი",
+   note:"Родной язык самого большого меньшинства страны. Говорят на нём в основном в Квемо Картли: Марнеули, Болниси, Дманиси, Гардабани.",st:"ok"},
+  {name:"Армянский",ka:"სომხური ენა",family:"Индоевропейская (отдельная ветвь)",wiki:"სამცხე-ჯავახეთი",
+   note:"Преобладает в Джавахети, в районах Ахалкалаки и Ниноцминда. Звучит и в некоторых кварталах Тбилиси.",st:"ok"},
+  {name:"Осетинский",ka:"ოსური ენა",family:"Индоевропейская, иранская группа",wiki:"ქართულ-ოსური კონფლიქტი",
+   note:"Потомок языка алан и скифов. На южный склон Кавказа осетины переселялись с XVII века.",st:"ok"},
+  {name:"Кистинский (чеченский)",ka:"ქისტური",family:"Нахская",wiki:"კახეთი",
+   note:"Говор чеченского языка в Панкисском ущелье Кахети. Кисты переселились сюда в первой половине XIX века.",st:"risk"},
+  {name:"Бацбийский",ka:"ბაცბური ენა",family:"Нахская",wiki:"კახეთი",
+   note:"Язык одного села, Земо-Алвани в Кахети. Своей письменности нет. Говорят на нём несколько сотен человек, и все знают ещё и грузинский.",st:"danger"},
+  {name:"Удинский",ka:"უდიური ენა",family:"Нахско-дагестанская (лезгинская группа)",wiki:"ჰერეთი",
+   note:"Прямой потомок языка кавказских албанцев. В Грузии на нём говорят в селе Зинобиани, куда удины переселились из Варташена в 1922 году.",st:"danger"},
+  {name:"Курманджи (езидский)",ka:"ქურთული",family:"Индоевропейская, иранская группа",wiki:"იეზიდი",
+   note:"Язык езидов, живут они в основном в Тбилиси. В 2015 году в столице открыли езидский храм, один из немногих за пределами Ирака.",st:"risk"},
+  {name:"Новоарамейский (ассирийский)",ka:"ასურული",family:"Семитская",wiki:"რელიგია საქართველოში",
+   note:"Язык ассирийцев, которые переселились сюда в XIX веке. Сохраняется в нескольких сёлах и в Тбилиси.",st:"danger"},
+  {name:"Русский",ka:"რუსული ენა",family:"Индоевропейская, славянская группа",wiki:"რელიგია საქართველოში",
+   note:"Официального статуса нет. На нём общаются между собой старшие поколения разных народов, слышен он и в городах.",st:"ok"}
+ ],
+ religions:[
+  {name:"Грузинская православная церковь",share:83.4,wiki:"საქართველოს სამოციქულო ავტოკეფალური მართლმადიდებელი ეკლესია",
+   note:"Самостоятельна с V–VIII веков, в 1811 году упразднена, в 1917-м восстановлена. Особый статус церкви закрепило соглашение 2002 года."},
+  {name:"Ислам",share:10.7,wiki:"ისლამი საქართველოში",
+   note:"Сунниты: аджарцы, кисты Панкиси, часть абхазов. Шииты: большинство азербайджанцев Квемо Картли."},
+  {name:"Армянская апостольская церковь",share:2.9,wiki:"სამცხე-ჯავახეთი",
+   note:"Главная церковь армян в Джавахети, Тбилиси и Квемо Картли."},
+  {name:"Католическая церковь",share:0.5,wiki:"რელიგია საქართველოში",
+   note:"Общины латинского и армянского обрядов, в основном в Самцхе-Джавахети и Тбилиси."},
+  {name:"Свидетели Иеговы",share:0.3,wiki:"რელიგია საქართველოში",note:"По данным переписи 2014 года."},
+  {name:"Езидизм",share:0.2,wiki:"იეზიდი",note:"Езидская община Тбилиси; храм Султана Езида открыт в 2015 году."},
+  {name:"Иудаизм",share:0.04,wiki:"ებრაელთა ისტორია საქართველოში",
+   note:"Еврейская община Грузии — одна из старейших в мире, ей около 26 веков. После 1970-х большинство уехало в Израиль."},
+  {name:"Прочие и не указавшие",share:1.9,wiki:"რელიგია საქართველოში",note:"Протестанты, молокане, духоборы и те, кто отказался отвечать."}
+ ],
+ census:{
+  note:"Доли основных народов по переписям, %. Переписи 2002 и 2014 годов не охватывают Абхазию и Цхинвальский регион, поэтому доля грузин так выросла.",
+  rows:["Грузины","Армяне","Русские","Азербайджанцы","Осетины"],
+  years:[
+   {y:"1897",v:[69.4,10.3,5.3,4.2,4.2]},
+   {y:"1926",v:[66.8,11.5,3.6,5.2,4.2]},
+   {y:"1959",v:[64.3,11.0,10.1,3.8,3.5]},
+   {y:"1979",v:[68.8,9.0,7.4,5.1,3.2]},
+   {y:"1989",v:[70.1,8.1,6.3,5.7,3.0]},
+   {y:"2002",v:[83.8,5.7,1.5,6.5,0.9]},
+   {y:"2014",v:[86.8,4.5,0.7,6.3,0.4]}
+  ]
+ },
+ peoples2014:{
+  total:"3 713 804",
+  note:"Перепись 2014 года, без Абхазии и Цхинвальского региона.",
+  rows:[
+   {name:"Грузины",n:"3 224 564",p:86.8},
+   {name:"Азербайджанцы",n:"233 024",p:6.3},
+   {name:"Армяне",n:"168 102",p:4.5},
+   {name:"Русские",n:"26 453",p:0.7},
+   {name:"Осетины",n:"14 385",p:0.4},
+   {name:"Езиды",n:"12 174",p:0.3},
+   {name:"Украинцы",n:"6 034",p:0.2},
+   {name:"Греки",n:"5 544",p:0.2},
+   {name:"Прочие",n:"17 282",p:0.5}
+  ]
+ }
+};
+
+/* Подписи слоёв карты */
+window.LEGENDS = {
+ lang:{
+  pre:"Дописьменные общности", kart:"Грузинский (картвельские)", zan:"Занские: мегрельский, лазский",
+  svan:"Сванский", abx:"Абхазо-адыгские", alb:"Кавказско-албанские (удинский)",
+  arm:"Армянский", turk:"Тюркские", oss:"Осетинский", iran:"Иранские",
+  mix:"Смешанный, многоязычие", other:"Прочие"
+ },
+ faith:{
+  pagan:"Дохристианские культы", zoro:"Иранские культы, зороастризм", chr:"Православие",
+  chr_arm:"Армянская апостольская церковь", isl_s:"Ислам суннитского толка",
+  isl_sh:"Ислам шиитского толка", mixf:"Смешанный состав", other:"Прочие"
+ }
+};
+
+</script>
+<script>
+(function(){
+"use strict";
+var h = React.createElement;
+var useState = React.useState, useMemo = React.useMemo, useRef = React.useRef, useCallback = React.useCallback;
+
+/* ---------- утилиты ---------- */
+function wikiUrl(title){ return "https://ka.wikipedia.org/wiki/" + encodeURIComponent(String(title).replace(/ /g,"_")); }
+function WikiLink(p){
+  if(!p.title) return null;
+  return h("a",{className:"wlink",href:wikiUrl(p.title),target:"_blank",rel:"noopener noreferrer"},
+    h("span",null,"ka.wikipedia"),
+    h("span",{className:"ka"}, p.title));
+}
+function KV(p){
+  if(!p.rows || !p.rows.length) return null;
+  return h("dl",{className:"kv"}, p.rows.map(function(r,i){
+    return h("div",{key:i}, h("dt",null,r[0]), h("dd",null,r[1]));
+  }));
+}
+var byId = function(arr){ var m={}; arr.forEach(function(x){m[x.id]=x;}); return m; };
+var REG = byId(window.REGIONS), EV = byId(window.EVENTS), FG = byId(window.FIGURES), PL = byId(window.PLACES);
+
+/* ---------- цвета слоёв (палитра проверена скриптом validate_palette) ---------- */
+var TONE = { core:"var(--h1)", a:"var(--h2)", b:"var(--h3)", c:"var(--h4)", d:"var(--h5)", e:"var(--h6)", out:"var(--hn)" };
+var LANGC = { kart:"var(--h5)", zan:"var(--h5b)", svan:"var(--h5c)", abx:"var(--h6)", arm:"var(--h2)",
+              turk:"var(--h4)", alb:"var(--h3)", oss:"var(--h7)", iran:"var(--h7)",
+              pre:"var(--hn)", mix:"var(--hn)", other:"var(--hn)" };
+var FAITHC = { chr:"var(--h2)", chr_arm:"var(--h6)", isl_s:"var(--h5)", isl_sh:"var(--h5b)",
+               pagan:"var(--h4)", zoro:"var(--h7)", mixf:"var(--h3)", other:"var(--hn)" };
+var LAYERS = [{id:"poly",name:"Границы"},{id:"lang",name:"Языки"},{id:"faith",name:"Вера"}];
+
+/* ---------- подписи на карте ---------- */
+var MAPLBL = {
+  ab:{x:73,y:48,l:["АБХАЗИЯ"]}, sz:{x:142,y:50,l:["САМЕГРЕЛО"]}, rl:{x:208,y:40,l:["РАЧА"]},
+  mm:{x:262,y:48,l:["МЦХЕТА-","МТИАНЕТИ"]}, gu:{x:88,y:92,l:["ГУРИЯ"]}, im:{x:180,y:90,l:["ИМЕРЕТИ"]},
+  sk:{x:242,y:100,l:["ШИДА","КАРТЛИ"]}, aj:{x:72,y:130,l:["АДЖАРИЯ"]},
+  sj:{x:130,y:140,l:["САМЦХЕ-","ДЖАВАХЕТИ"]}, kk:{x:206,y:152,l:["КВЕМО","КАРТЛИ"]},
+  ke:{x:300,y:104,l:["КАХЕТИ"]},
+  tao:{x:74,y:176,l:["ТАО-","КЛАРДЖЕТИ"],small:true}, laz:{x:22,y:166,l:["ЛАЗЕТИ"],small:true},
+  her:{x:355,y:152,l:["ЭРЕТИ"],small:true}, shi:{x:371,y:96,l:["ШИРВАН"],small:true},
+  nca:{x:150,y:13,l:["СЕВЕРНЫЙ КАВКАЗ"],small:true}, sou:{x:146,y:196,l:["АРМЯНСКОЕ НАГОРЬЕ"],small:true}
+};
+
+/* ---------- карта ---------- */
+function Map(props){
+  var per = props.period, layer = props.layer, sel = props.sel, onPick = props.onPick;
+  var toneOf = useMemo(function(){
+    var m = {};
+    (per.polities||[]).forEach(function(pol){ pol.regions.forEach(function(r){ m[r]=pol.tone; }); });
+    return m;
+  },[per]);
+  function fillOf(id){
+    if(layer==="lang")  return LANGC[per.lang[id]] || "var(--hn)";
+    if(layer==="faith") return FAITHC[per.faith[id]] || "var(--hn)";
+    return TONE[toneOf[id]] || "var(--hn)";
+  }
+  function titleOf(id){
+    var r = REG[id]; var nm = r ? r.name : id;
+    if(layer==="lang")  return nm + " — " + (window.LEGENDS.lang[per.lang[id]]||"нет данных");
+    if(layer==="faith") return nm + " — " + (window.LEGENDS.faith[per.faith[id]]||"нет данных");
+    var t = (per.polities||[]).find(function(p){ return p.regions.indexOf(id)>=0; });
+    return nm + " — " + (t ? t.name : "нет данных");
+  }
+  function poly(g, outer){
+    var isSel = sel===g.id;
+    return h("polygon",{
+      key:g.id, points:g.pts, fill:fillOf(g.id),
+      stroke: isSel ? "var(--stone)" : "var(--surface2)",
+      strokeWidth: isSel ? 2.6 : 2,
+      opacity: outer ? .74 : 1,
+      tabIndex:0, role:"button", "aria-pressed":isSel, "aria-label":titleOf(g.id),
+      style:{cursor:"pointer",outline:"none"},
+      onClick:function(){ onPick(g.id); },
+      onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); onPick(g.id);} }
+    }, h("title",null,titleOf(g.id)));
+  }
+  var labels = Object.keys(MAPLBL).map(function(id){
+    var L = MAPLBL[id]; var fs = L.small ? 6.6 : 8.6;
+    return h("text",{key:"t"+id,x:L.x,y:L.y,textAnchor:"middle",
+      fontFamily:"Oswald, sans-serif",fontSize:fs,letterSpacing:"0.06em",
+      fill:"#F6F4EE", stroke:"rgba(20,18,14,.55)", strokeWidth:1.7, paintOrder:"stroke",
+      style:{pointerEvents:"none",textTransform:"uppercase"}},
+      L.l.map(function(line,i){ return h("tspan",{key:i,x:L.x,dy:i===0?0:fs+1},line); }));
+  });
+  var city = window.GEO.city;
+  var tbFill = fillOf("tb");
+  return h("svg",{viewBox:window.GEO.viewBox,role:"img",
+      "aria-label":"Схематическая карта: "+per.name+", слой «"+(LAYERS.find(function(l){return l.id===layer;})||{}).name+"»"},
+    h("path",{d:window.GEO.ridge,fill:"none",stroke:"var(--rule2)",strokeWidth:.9,strokeDasharray:"3 3"}),
+    window.GEO.outer.map(function(g){ return poly(g,true); }),
+    window.GEO.core.map(function(g){ return poly(g,false); }),
+    labels,
+    h("text",{x:window.GEO.seaLabel.x,y:window.GEO.seaLabel.y,fontFamily:"Oswald, sans-serif",fontSize:6.4,
+      fill:"var(--muted)",letterSpacing:"0.14em",transform:"rotate(-90 "+window.GEO.seaLabel.x+" "+window.GEO.seaLabel.y+")",
+      textAnchor:"middle",style:{pointerEvents:"none"}},window.GEO.seaLabel.text),
+    h("circle",{cx:city.x,cy:city.y,r:city.r+2.2,fill:"var(--surface2)"}),
+    h("circle",{cx:city.x,cy:city.y,r:city.r,fill:tbFill,stroke:sel==="tb"?"var(--stone)":"var(--surface2)",strokeWidth:sel==="tb"?2.2:1.4,
+      tabIndex:0,role:"button","aria-pressed":sel==="tb","aria-label":titleOf("tb"),style:{cursor:"pointer"},
+      onClick:function(){onPick("tb");},
+      onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); onPick("tb");} }},
+      h("title",null,titleOf("tb"))),
+    h("text",{x:city.x+7,y:city.y+3,fontFamily:"Oswald, sans-serif",fontSize:7.8,fill:"#F6F4EE",
+      stroke:"rgba(20,18,14,.65)",strokeWidth:1.8,paintOrder:"stroke",
+      letterSpacing:"0.08em",style:{pointerEvents:"none"}},city.label)
+  );
+}
+
+function Legend(props){
+  var per = props.period, layer = props.layer;
+  var items = [];
+  if(layer==="poly"){
+    (per.polities||[]).forEach(function(p){ items.push([TONE[p.tone], p.name]); });
+  } else {
+    var key = layer==="lang" ? "lang" : "faith";
+    var cmap = layer==="lang" ? LANGC : FAITHC;
+    var seen = {};
+    var ids = window.GEO.core.map(function(g){return g.id;}).concat(window.GEO.outer.map(function(g){return g.id;}),["tb"]);
+    ids.forEach(function(id){
+      var k = per[key][id]; if(!k || seen[k]) return; seen[k]=1;
+      items.push([cmap[k]||"var(--hn)", window.LEGENDS[key][k]||k]);
+    });
+  }
+  return h("div",{className:"legend"}, items.map(function(it,i){
+    return h("span",{key:i}, h("i",{style:{background:it[0]}}), it[1]);
+  }));
+}
+
+/* ---------- панели ---------- */
+function PeriodPanel(props){
+  var per = props.period;
+  var counts = [["Событий",String(per.events.length)],["Людей",String(per.figures.length)],["Объектов",String(per.places.length)]];
+  return h("div",{className:"panel"},
+    h("div",{className:"ptag"},"Период"),
+    h("h3",null,per.name),
+    h("div",{className:"redbar"}),
+    h("p",null,per.lead),
+    h(KV,{rows:[["Годы",per.range]].concat(counts)}),
+    h("p",{style:{fontSize:"12.5px",color:"var(--muted)"}},"Выберите регион на карте или в списке под ней, и здесь появится его история в этот период."),
+    h(WikiLink,{title:per.wiki})
+  );
+}
+function RegionPanel(props){
+  var r = REG[props.id], per = props.period;
+  if(!r) return null;
+  var rows = [];
+  if(r.center) rows.push(["Центр",r.center]);
+  if(r.area) rows.push(["Площадь",r.area]);
+  if(r.pop) rows.push(["Население",r.pop]);
+  var langLbl = window.LEGENDS.lang[per.lang[r.id]];
+  var faithLbl = window.LEGENDS.faith[per.faith[r.id]];
+  var pol = (per.polities||[]).find(function(p){ return p.regions.indexOf(r.id)>=0; });
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:props.onBack},"← к периоду"),
+    h("div",{className:"ptag"}, r.kind==="outer" ? "Историческая земля" : "Регион"),
+    h("h3",null,r.name),
+    r.ka ? h("div",{className:"ka",style:{fontSize:"14px",color:"var(--muted)"}},r.ka) : null,
+    h("div",{className:"redbar"}),
+    h("p",{style:{fontWeight:500}}, per.name + " · " + per.range),
+    h("p",null, r.p ? r.p[per.id] : (r.note||"")),
+    pol ? h(KV,{rows:[["В составе",pol.name]]}) : null,
+    h(KV,{rows:[["Язык, слой карты",langLbl||"—"],["Вера, слой карты",faithLbl||"—"]]}),
+    r.geo ? h("div",null, h("div",{className:"ptag",style:{marginBottom:"3px"}},"География"), h("p",null,r.geo)) : null,
+    r.culture ? h("div",null, h("div",{className:"ptag",style:{marginBottom:"3px"}},"Быт и культура сегодня"), h("p",null,r.culture)) : null,
+    rows.length ? h(KV,{rows:rows}) : null,
+    r.langs ? h(KV,{rows:[["Языки сегодня",r.langs],["Вера сегодня",r.faith]]}) : null,
+    h(WikiLink,{title:r.wiki})
+  );
+}
+function CardPanel(props){
+  var c = props.card;
+  var item = c.type==="e" ? EV[c.id] : c.type==="f" ? FG[c.id] : PL[c.id];
+  if(!item) return null;
+  var tag = c.type==="e" ? "Событие" : c.type==="f" ? "Человек" : (item.kind||"Объект");
+  var sub = c.type==="e" ? item.date : c.type==="f" ? item.years : (REG[item.reg] ? REG[item.reg].name : "");
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:props.onBack},"← назад"),
+    h("div",{className:"ptag"},tag),
+    h("h3",null,item.name || item.title),
+    item.ka ? h("div",{className:"ka",style:{fontSize:"14px",color:"var(--muted)"}},item.ka) : null,
+    h("div",{className:"redbar"}),
+    h("p",{style:{fontWeight:500,fontFamily:'"JetBrains Mono", monospace',fontSize:"12.5px"}},sub),
+    c.type==="f" && item.role ? h("p",{style:{color:"var(--muted)"}},item.role) : null,
+    (item.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    h(KV,{rows:item.facts}),
+    item.reg && REG[item.reg] ? h("button",{className:"back",onClick:function(){props.onRegion(item.reg);}}, "регион: "+REG[item.reg].name+" →") : null,
+    h(WikiLink,{title:item.wiki})
+  );
+}
+
+/* ---------- списки ---------- */
+function CardList(props){
+  if(!props.ids.length) return null;
+  return h("section",{className:"sec"},
+    h("h3",null, props.title, h("em",null, String(props.ids.length))),
+    h("div",{className:"cards"}, props.ids.map(function(id){
+      var it = props.store[id]; if(!it) return null;
+      var active = props.card && props.card.type===props.type && props.card.id===id;
+      return h("button",{key:id,className:"card","aria-pressed":!!active,
+        onClick:function(){ props.onOpen({type:props.type,id:id}); }},
+        h("span",{className:"d"}, props.type==="e" ? it.date : props.type==="f" ? it.years : (it.kind||"")),
+        h("span",{className:"t"}, it.name || it.title),
+        h("span",{className:"r"}, props.type==="f" ? it.role : (REG[it.reg] ? REG[it.reg].name : ""))
+      );
+    }))
+  );
+}
+
+/* ---------- графики ---------- */
+var CENSUS = window.ETHNO.census;
+var SER_COLORS = ["var(--h2)","var(--h4)","var(--h6)","var(--h7)"]; // армяне, русские, азербайджанцы, осетины
+
+function LineChart(props){
+  // series [{name,color,values}], years, yMin/yMax, ticksY, xTicks, labelIdx
+  var W = 320, H = props.height || 150, PL_ = 30, PR = props.padRight || 16, PT = 10, PB = 24;
+  var years = props.years.map(Number);
+  var x0 = Math.min.apply(null,years), x1 = Math.max.apply(null,years);
+  var X = function(y){ return PL_ + (y-x0)/(x1-x0)*(W-PL_-PR); };
+  var Y = function(v){ return PT + (props.yMax-v)/(props.yMax-props.yMin)*(H-PT-PB); };
+  var tip = props.tip, setTip = props.setTip;
+  var labelIdx = props.labelIdx || [];
+  function locate(el, clientX){
+    var r = el.getBoundingClientRect();
+    var px = (clientX - r.left)/r.width*W;
+    var best=0, bd=1e9;
+    years.forEach(function(y,i){ var d=Math.abs(X(y)-px); if(d<bd){bd=d;best=i;} });
+    setTip({i:best,left:(X(years[best])/W)*r.width,w:r.width,id:props.id});
+  }
+  var active = tip && tip.id===props.id ? tip.i : -1;
+  var tipLeft = 0;
+  if(active>=0){ tipLeft = Math.max(0, Math.min(tip.left - 60, Math.max(0, tip.w - 150))); }
+  return h("div",{className:"chart"},
+    props.series.length>1 ? h("div",{className:"chlegend"}, props.series.map(function(s,i){
+      return h("span",{key:i}, h("i",{style:{background:s.color}}), s.name);
+    })) : null,
+    h("svg",{viewBox:"0 0 "+W+" "+H,
+        onMouseMove:function(e){ locate(e.currentTarget, e.clientX); },
+        onMouseLeave:function(){ setTip(null); },
+        onTouchStart:function(e){ if(e.touches[0]) locate(e.currentTarget, e.touches[0].clientX); },
+        onTouchMove:function(e){ if(e.touches[0]) locate(e.currentTarget, e.touches[0].clientX); },
+        role:"img","aria-label":props.title},
+      props.ticksY.map(function(t){
+        return h("g",{key:t},
+          h("line",{x1:PL_,x2:W-PR,y1:Y(t),y2:Y(t),stroke:"var(--rule)",strokeWidth:1}),
+          h("text",{x:PL_-6,y:Y(t)+3,textAnchor:"end",fontSize:8.5,fill:"var(--muted)",
+            fontFamily:'"JetBrains Mono", monospace'}, String(t)));
+      }),
+      props.xTicks.map(function(t){
+        return h("text",{key:t,x:X(t),y:H-8,textAnchor:t===x1?"end":(t===x0?"start":"middle"),
+          fontSize:8.5,fill:"var(--muted)",fontFamily:'"JetBrains Mono", monospace'}, String(t));
+      }),
+      active>=0 ? h("line",{x1:X(years[active]),x2:X(years[active]),y1:PT,y2:H-PB,
+        stroke:"var(--stone)",strokeWidth:1,strokeDasharray:"2 2"}) : null,
+      props.series.map(function(s,si){
+        var d = years.map(function(y,i){ return (i?"L":"M")+X(y).toFixed(1)+","+Y(s.values[i]).toFixed(1); }).join(" ");
+        return h("g",{key:si},
+          h("path",{d:d,fill:"none",stroke:s.color,strokeWidth:2,strokeLinejoin:"round",strokeLinecap:"round"}),
+          years.map(function(y,i){
+            return h("circle",{key:i,cx:X(y),cy:Y(s.values[i]),r:i===active?4.4:2.6,fill:s.color,
+              stroke:"var(--surface)",strokeWidth:2});
+          }));
+      }),
+      labelIdx.map(function(si){
+        var s = props.series[si];
+        return h("text",{key:"L"+si,x:W-PR-4,y:Y(s.values[s.values.length-1])-7,textAnchor:"end",
+          fontSize:9.5,fill:"var(--ink2)",fontFamily:"Golos Text, sans-serif"}, s.name);
+      })
+    ),
+    active>=0 ? h("div",{className:"tip",style:{left:tipLeft+"px",top:"0px"}},
+        h("b",null,props.years[active]),
+        props.series.map(function(s,i){ return h("span",{key:i}, " · "+s.name+" ", h("b",null,String(s.values[active]).replace(".",",")+" %")); })
+      ) : null
+  );
+}
+
+function BarList(props){
+  var max = Math.max.apply(null, props.rows.map(function(r){return r.p;}));
+  return h("div",null, props.rows.map(function(r,i){
+    return h("div",{className:"barrow",key:i},
+      h("span",{className:"nm"},r.name),
+      h("span",{className:"barval"}, r.n ? (r.p.toFixed(1).replace(".",",")+" %") : (String(r.p).replace(".",",")+" %")),
+      h("span",{className:"bartrack"}, h("span",{className:"barfill",style:{width:Math.max(r.p/max*100,1.2)+"%",background:props.color,display:"block"}}))
+    );
+  }));
+}
+
+function Ethno(){
+  var tip = useState(null), tipV = tip[0], setTip = tip[1];
+  var years = CENSUS.years.map(function(r){return r.y;});
+  var geo = {name:"Грузины",color:"var(--h5)",values:CENSUS.years.map(function(r){return r.v[0];})};
+  var others = [1,2,3,4].map(function(k,i){
+    return {name:CENSUS.rows[k],color:SER_COLORS[i],values:CENSUS.years.map(function(r){return r.v[k];})};
+  });
+  return h("div",{className:"ethno"},
+    h("div",{className:"block"},
+      h("h4",null,"Народы: перепись 2014"),
+      h(BarList,{rows:window.ETHNO.peoples2014.rows,color:"var(--h2)"}),
+      h("div",{className:"cap"},"Всего "+window.ETHNO.peoples2014.total+" человек. "+window.ETHNO.peoples2014.note),
+      h("details",{className:"tbl"}, h("summary",null,"таблица с абсолютными числами"),
+        h("div",{className:"tscroll"}, h("table",{className:"t"},
+          h("thead",null,h("tr",null,h("th",null,"Народ"),h("th",null,"Человек"),h("th",null,"%"))),
+          h("tbody",null,window.ETHNO.peoples2014.rows.map(function(r,i){
+            return h("tr",{key:i},h("td",null,r.name),h("td",{className:"num"},r.n),h("td",{className:"num"},String(r.p).replace(".",",")));
+          }))))))
+    ,
+    h("div",{className:"block"},
+      h("h4",null,"Вера: перепись 2014"),
+      h(BarList,{rows:window.ETHNO.religions.map(function(r){return {name:r.name,p:r.share};}),color:"var(--h6)"}),
+      h("div",{className:"cap"},"Доли от всего населения, %."),
+      h("details",{className:"tbl"}, h("summary",null,"пояснения к конфессиям"),
+        h("div",null, window.ETHNO.religions.map(function(r,i){
+          return h("p",{key:i,style:{fontSize:"12.5px",color:"var(--ink2)",marginTop:"7px"}},
+            h("b",null,r.name+". "), r.note, " ",
+            h("a",{href:wikiUrl(r.wiki),target:"_blank",rel:"noopener noreferrer"},"ka.wikipedia"));
+        }))))
+    ,
+    h("div",{className:"block"},
+      h("h4",null,"Доля грузин по переписям, %"),
+      h(LineChart,{id:"c1",title:"Доля грузин по переписям",series:[geo],years:years,
+        yMin:60,yMax:90,ticksY:[60,70,80,90],xTicks:[1897,1959,1989,2014],height:150,padRight:16,
+        tip:tipV,setTip:setTip}),
+      h("div",{className:"cap"},CENSUS.note)
+    ),
+    h("div",{className:"block"},
+      h("h4",null,"Доли других групп по переписям, %"),
+      h(LineChart,{id:"c2",title:"Доли других групп по переписям",series:others,years:years,
+        yMin:0,yMax:12,ticksY:[0,4,8,12],xTicks:[1897,1959,1989,2014],height:150,padRight:16,
+        tip:tipV,setTip:setTip,labelIdx:[2,0]}),
+      h("details",{className:"tbl"}, h("summary",null,"таблица по всем переписям"),
+        h("div",{className:"tscroll"}, h("table",{className:"t"},
+          h("thead",null,h("tr",null,[h("th",{key:"y"},"Год")].concat(CENSUS.rows.map(function(r,i){return h("th",{key:i},r);})))),
+          h("tbody",null,CENSUS.years.map(function(row,i){
+            return h("tr",{key:i},[h("td",{key:"y",className:"num"},row.y)].concat(
+              row.v.map(function(v,j){ return h("td",{key:j,className:"num"},String(v).replace(".",",")); })));
+          })))))
+    ),
+    h("div",{className:"block",style:{gridColumn:"1 / -1"}},
+      h("h4",null,"Языки страны"),
+      h("div",{className:"lang"}, window.ETHNO.languages.map(function(l,i){
+        return h("div",{className:"row",key:i},
+          h("div",{className:"nm"},
+            h("b",null,l.name),
+            h("span",{className:"ka",style:{color:"var(--muted)"}},l.ka),
+            h("span",{className:"st "+l.st}, l.st==="ok"?"устойчив":l.st==="risk"?"уязвим":"под угрозой")),
+          h("div",{className:"fam"},l.family),
+          h("div",{className:"note"},l.note," ",
+            h("a",{href:wikiUrl(l.wiki),target:"_blank",rel:"noopener noreferrer"},"ka.wikipedia")));
+      })))
+  );
+}
+
+/* ---------- приложение ---------- */
+function App(){
+  var s1 = useState(6), pi = s1[0], setPi = s1[1];           // «Золотой век» на старте
+  var s2 = useState("poly"), layer = s2[0], setLayer = s2[1];
+  var s3 = useState("kk"), sel = s3[0], setSel = s3[1];
+  var s4 = useState({type:"e",id:"e_didgori"}), card = s4[0], setCard = s4[1];
+  var per = window.PERIODS[pi];
+  var tlRef = useRef(null);
+
+  var pickRegion = useCallback(function(id){ setCard(null); setSel(function(cur){ return cur===id ? null : id; }); },[]);
+  var openCard = useCallback(function(c){ setCard(c); setSel(null);
+    if(window.innerWidth < 900){ var el=document.getElementById("panelTop"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+  },[]);
+
+  function goPeriod(i, ev){
+    setPi(i); setCard(null);   // регион не сбрасываем: интересно смотреть его через века
+    var el = ev && ev.currentTarget;
+    if(el && el.scrollIntoView){ el.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}); }
+  }
+
+  var panel = card ? h(CardPanel,{card:card,onBack:function(){setCard(null);},onRegion:function(r){setCard(null);setSel(r);}})
+            : sel ? h(RegionPanel,{id:sel,period:per,onBack:function(){setSel(null);}})
+            : h(PeriodPanel,{period:per});
+
+  var chipIds = window.GEO.core.map(function(g){return g.id;}).concat(["tb"]).concat(window.GEO.outer.map(function(g){return g.id;}));
+
+  return h(React.Fragment,null,
+    h("header",{className:"top"},
+      h("div",{className:"top-in"},
+        h("div",{className:"brand"},
+          h("h1",null,"Сакартвело во времени"),
+          h("div",{className:"geo"},"საქართველო"),
+          h("div",{className:"sub"},"Границы, народы, языки и вера Грузии, от людей из Дманиси до наших дней. Пятнадцать периодов, двенадцать регионов, карточки событий, людей и мест со ссылками на грузинскую Википедию.")),
+        h("div",{className:"layers",role:"group","aria-label":"Слой карты"},
+          LAYERS.map(function(l){
+            return h("button",{key:l.id,"aria-pressed":layer===l.id,onClick:function(){setLayer(l.id);}},l.name);
+          }))
+      )),
+    h("nav",{className:"tl-wrap","aria-label":"Периоды",ref:tlRef},
+      h("div",{className:"tl"}, window.PERIODS.map(function(p,i){
+        return h("button",{key:p.id,"aria-current":i===pi,onClick:function(e){goPeriod(i,e);}},
+          h("span",{className:"n"}, String(i+1).padStart(2,"0")),
+          h("span",{className:"nm"}, p.name),
+          h("span",{className:"rg"}, p.range));
+      }))),
+    h("div",{className:"shell"},
+      h("section",{className:"era"},
+        h("div",{className:"kicker"}, per.tag),
+        h("h2",null, per.name),
+        h("div",{className:"range"}, per.range),
+        h("p",{className:"lead"}, per.lead),
+        h("div",{className:"body"}, per.text.map(function(t,i){ return h("p",{key:i},t); })),
+        h(WikiLink,{title:per.wiki})
+      ),
+      h("div",{className:"grid"},
+        h("div",{className:"mapcard"},
+          h(Map,{period:per,layer:layer,sel:sel,onPick:pickRegion}),
+          h(Legend,{period:per,layer:layer}),
+          h("div",{className:"map-note"},"Это схема, а не географическая карта: она показывает, что с чем соседствует. Границы до XIX века во всех источниках приблизительны."),
+          h("div",{className:"chips"}, chipIds.map(function(id){
+            var r = REG[id]; if(!r) return null;
+            return h("button",{key:id,"aria-pressed":sel===id,onClick:function(){pickRegion(id);}}, r.name);
+          }))
+        ),
+        h("div",{id:"panelTop"}, panel)
+      ),
+      h(CardList,{title:"События периода",ids:per.events,store:EV,type:"e",onOpen:openCard,card:card}),
+      h(CardList,{title:"Люди",ids:per.figures,store:FG,type:"f",onOpen:openCard,card:card}),
+      h(CardList,{title:"Места и памятники",ids:per.places,store:PL,type:"o",onOpen:openCard,card:card}),
+      h("section",{className:"sec"},
+        h("h3",null,"Народы, языки и вера", h("em",null,"сегодня")),
+        h(Ethno,null)),
+      h("footer",{className:"foot"},
+        h("p",null,"Основной источник — грузинская Википедия (ka.wikipedia.org). Данные переписей взяты у Национальной статистической службы Грузии (Сакстат) и из сводных таблиц Википедии. Каждая карточка ведёт на статью, по которой написана."),
+        h("p",null,"Даты древних и средневековых событий в источниках расходятся. Если расхождение большое, оно указано в карточке. Карта схематична и не показывает настоящих границ."),
+        h("p",null,"Абхазия и Цхинвальский регион показаны так, как принято в грузинских и большинстве международных источников. Это территории Грузии, которые центральные власти не контролируют.")
+      )
+    )
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+
+</script>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+.next{display:block;text-decoration:none;color:var(--c);background:var(--b);padding-block:clamp(30px,4vw,52px)}
+.next span{display:block;font-size:16px;line-height:1.5}
+.next b{display:block;margin:4px 0 8px;font:600 clamp(32px,4.4vw,56px)/1.06 Oswald,sans-serif;text-transform:uppercase;text-wrap:balance}
+.next .d{max-width:62ch;font-size:17px}
+.next:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.all{padding-block:40px 44px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+h2{margin:0 0 6px;font:500 19px/1.2 Oswald,sans-serif}
+.cols a,.cols p{display:block;margin:0;padding-block:5px;color:#CFCABD;text-underline-offset:3px}
+.cols [aria-current]{color:#EFEDE6;text-decoration:none;border-left:4px solid #CB2B26;padding-left:9px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:14px;border-top:1px solid #45423B}
+.foot a{padding-block:12px;text-underline-offset:3px}
+@media(max-width:900px){.in{padding-inline:max(16px,3.2vw)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols a,.cols p{padding-block:12px}}</style><a class="next" style="--b:#9CC9DF;--c:#1A1A18" href="golden-fleece.html"><div class="in"><span>Дальше</span><b>Золотое руно и бегемот</b><span class="d">Пятнадцать глав странных фактов и неудобных совпадений, вплоть до бегемота, которого ловили на площади Героев.</span></div></a><div class="in all"><nav class="cols" aria-label="Все страницы"><div><h2>История</h2><p aria-current="page">Сакартвело во времени</p><a href="golden-fleece.html">Золотое руно и бегемот</a></div><div><h2>Архитектура</h2><a href="stone-and-plan.html">Камень и план</a><a href="how-it-stands.html">Как это стоит</a></div><div><h2>Кухня и вино</h2><a href="vine-and-table.html">Лоза и стол</a><a href="cloth-and-horn.html">Скатерть и рог</a></div><div><h2>Природа</h2><a href="glacier-and-wormwood.html">Ледник и полынь</a></div><div><h2>Тбилиси</h2><a href="tbilisi.html">Тбилиси: как рос город</a></div></nav><div class="foot"><a href="index.html">На обложку</a><a href="../through-time.html" hreflang="en" lang="en">English</a></div></div></template></div>
+</body>
+</html>

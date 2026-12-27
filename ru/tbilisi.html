@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тбилиси: как рос город</title>
+<meta name="description" content="Четырнадцать периодов улиц и стен. Город считают древним, но на девять десятых он построен в XX веке.">
+<meta name="theme-color" content="#1A1A18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CB2B26'/%3E%3Cpath d='M4 27 L15 8 L20 16 L23 12 L29 27 Z' fill='%231A1A18'/%3E%3Cpath d='M15 8 L11.5 14 L15 12.6 L17.6 12.2 Z' fill='%23F8F7F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Georgian:wght@400&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+:root{
+  --bone:#EFEDE6; --surface:#F8F7F2; --surface2:#E7E4DA; --sink:#E2DED2; --stone:#1A1A18;
+  --ink:#2E2B26; --ink2:#4E4A42; --muted:#6E6C66; --rule:#D6D2C6; --rule2:#C2BDAE;
+  --red:#CB2B26; --redink:#A8211D; --focus:#CB2B26;
+  /* осадки */
+  --w0:#E7EFF9; --w1:#B7D3F6; --w2:#86B6EF; --w3:#3987E5; --w4:#1C5CAB;
+  /* высота */
+  --h0:#EDE7D8; --h1:#DCCDA6; --h2:#C4AC74; --h3:#A8884A; --h4:#7E6231;
+  /* счёт объектов */
+  --c0:#E4E0D4; --c1:#D5DFCD; --c2:#B3C9AA; --c3:#84A87C; --c4:#4F7C52;
+  /* статусы МСОП */
+  --iucn-nt:#fab219; --iucn-vu:#ec835a; --iucn-en:#d03b3b; --iucn-cr:#d03b3b;
+  --ice:#8FB8CE; --water:#4E8FCB;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bone:#131311; --surface:#1C1B18; --surface2:#232120; --sink:#201F1B; --stone:#EDEAE1;
+  --ink:#DCD8CE; --ink2:#BFBAAF; --muted:#918C82; --rule:#312E28; --rule2:#433F37;
+  --red:#E2554F; --redink:#E8746D; --focus:#E2554F;
+  --w0:#1E2630; --w1:#24384F; --w2:#2B4E72; --w3:#33699C; --w4:#4E8FCB;
+  --h0:#262218; --h1:#383021; --h2:#4B3F2B; --h3:#61533A; --h4:#7C6A4B;
+  --c0:#22221C; --c1:#2B3226; --c2:#39472F; --c3:#4B613C; --c4:#5F7D4C;
+  --ice:#6E93A8; --water:#5A9AD4;
+}}
+:root[data-theme="dark"]{
+  --bone:#131311; --surface:#1C1B18; --surface2:#232120; --sink:#201F1B; --stone:#EDEAE1;
+  --ink:#DCD8CE; --ink2:#BFBAAF; --muted:#918C82; --rule:#312E28; --rule2:#433F37;
+  --red:#E2554F; --redink:#E8746D; --focus:#E2554F;
+  --w0:#1E2630; --w1:#24384F; --w2:#2B4E72; --w3:#33699C; --w4:#4E8FCB;
+  --h0:#262218; --h1:#383021; --h2:#4B3F2B; --h3:#61533A; --h4:#7C6A4B;
+  --c0:#22221C; --c1:#2B3226; --c2:#39472F; --c3:#4B613C; --c4:#5F7D4C;
+  --ice:#6E93A8; --water:#5A9AD4;
+}
+*{box-sizing:border-box}
+body{background:var(--bone);color:var(--ink);font-family:"Golos Text",system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.58;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;text-wrap:balance;color:var(--stone)}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--redink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ka{font-family:"Noto Serif Georgian",Georgia,serif}
+
+.shell{max-width:1220px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+@media (min-width:760px){.shell{padding-inline:28px}}
+.top{background:var(--stone);color:var(--bone);padding:18px 16px 16px}
+@media (min-width:760px){.top{padding:22px 28px 18px}}
+.top-in{max-width:1164px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:3px}
+.brand h1{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(24px,5.4vw,34px);
+  text-transform:uppercase;letter-spacing:.035em;line-height:1;color:var(--bone)}
+.brand .geo{font-family:"Noto Serif Georgian",serif;color:var(--red);font-size:13px}
+.brand .sub{font-size:12.5px;color:#A29D93;max-width:62ch}
+.views{display:flex;flex-wrap:wrap;border:1px solid #3B3A36;border-radius:2px;overflow:hidden;flex-shrink:0}
+.views button{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  padding:7px 12px;color:#A29D93;border-inline-end:1px solid #3B3A36}
+.views button:last-child{border-inline-end:0}
+.views button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+.axisbar{background:var(--stone);padding:0 16px 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (min-width:760px){.axisbar{padding:0 28px 8px}}
+.axisbar .lb{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#75716A}
+.axisbar .sw{display:flex;border:1px solid #3B3A36;border-radius:2px;overflow:hidden}
+.axisbar .sw button{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 11px;color:#A29D93;border-inline-end:1px solid #3B3A36}
+.axisbar .sw button:last-child{border-inline-end:0}
+.axisbar .sw button[aria-pressed="true"]{background:#3B3A36;color:#EFEDE6}
+
+.tl-wrap{background:var(--stone);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tl{display:flex;min-width:max-content;padding:0 16px 10px}
+@media (min-width:760px){.tl{padding:0 28px 10px}}
+.tl button{display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:7px 11px;
+  border-inline-end:1px solid #2E2D2A;min-width:124px;text-align:start}
+.tl button:last-child{border-inline-end:0}
+.tl .n{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#75716A}
+.tl .nm{font-family:"Oswald",sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#C9C4B9;line-height:1.15}
+.tl .rg{font-size:10px;color:#75716A;white-space:nowrap}
+.tl button[aria-current="true"]{background:var(--red)}
+.tl button[aria-current="true"] .nm,.tl button[aria-current="true"] .rg{color:#fff}
+.tl button[aria-current="true"] .n{color:rgba(255,255,255,.72)}
+
+.era{padding-block:22px 14px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:9px}
+.era .kicker{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--redink)}
+.era h2{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(26px,5.6vw,40px);text-transform:uppercase;line-height:1.03}
+.era .range{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.era .lead{font-size:16.5px;max-width:66ch;color:var(--ink2)}
+.era .body{display:grid;gap:10px;max-width:74ch;color:var(--ink2);font-size:14.5px}
+@media (min-width:900px){.era .body{display:block;columns:2;column-gap:32px;max-width:none}
+  .era .body p{break-inside:avoid;margin-bottom:10px}}
+.wer{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
+.wer b{font-weight:500;color:var(--ink2)}
+
+.grid{display:grid;gap:22px;padding-block:20px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1.38fr) minmax(310px,.88fr);gap:26px}
+  .grid.solo{grid-template-columns:minmax(0,1fr)}
+  .grid.solo .panel{max-width:520px}}
+.stage{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{font-size:11.5px;padding:5px 10px;border:1px solid var(--rule2);background:var(--surface);color:var(--ink2);border-radius:2px}
+.chips button[aria-pressed="true"]{background:var(--stone);color:var(--bone);border-color:var(--stone)}
+
+.mapwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px}
+.mapwrap svg{display:block;width:100%;height:auto;max-width:100%}
+.map-note{font-size:10.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--ink2);align-items:center}
+.legend .lg-t{color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend i{width:13px;height:11px;flex:0 0 13px;border:1px solid var(--rule2)}
+.legend i.dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;border:0}
+
+/* --- разрез --- */
+.secwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px;display:flex;flex-direction:column;gap:8px}
+.svscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.secwrap svg{display:block;width:100%;min-width:620px;height:auto}
+.sechead{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.sechead b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--stone)}
+.sechead span{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted)}
+
+/* --- стена видов --- */
+.swall{display:flex;flex-direction:column;gap:14px}
+.sgroup{display:flex;flex-direction:column;gap:7px}
+.sgroup>h4{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:5px}
+.sgroup>h4 em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10px}
+.stiles{display:grid;gap:6px;grid-template-columns:1fr}
+@media (min-width:620px){.stiles{grid-template-columns:1fr 1fr}}
+@media (min-width:1300px){.stiles{grid-template-columns:1fr 1fr 1fr}}
+.stile{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:start;
+  padding:7px 9px;border:1px solid transparent;border-radius:2px;background:var(--surface);min-width:0}
+.stile:hover,.stile:focus-visible{border-color:var(--rule2)}
+.stile[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+.stile.off{opacity:.38}
+.stile b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;line-height:1.14;
+  color:var(--stone);overflow-wrap:anywhere}
+.stile .lat{font-size:10.5px;color:var(--muted);font-style:italic;line-height:1.3}
+.stile .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:1px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:9px;padding:1px 5px;border:1px solid var(--rule2);
+  border-radius:2px;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
+.tag.end{border-color:var(--redink);color:var(--redink)}
+.tag.iu{color:#fff;border:0;padding:2px 6px}
+.tag.iu-LC{background:none;color:var(--muted);border:1px solid var(--rule2);padding:1px 5px}
+.tag.iu-NT{background:var(--iucn-nt);color:#2E2B26}
+.tag.iu-VU{background:var(--iucn-vu);color:#2E2B26}
+.tag.iu-EN{background:var(--iucn-en)}
+.tag.iu-CR{background:var(--iucn-cr)}
+.tag.iu-EX{background:var(--stone);color:var(--bone)}
+.tag.iu-DD{background:none;color:var(--muted);border:1px dashed var(--rule2);padding:1px 5px}
+.empty{font-size:13px;color:var(--muted);background:var(--surface);border:1px dashed var(--rule2);padding:12px;border-radius:2px}
+
+/* --- вода --- */
+.rivlist{display:grid;gap:5px;grid-template-columns:1fr}
+@media (min-width:700px){.rivlist{grid-template-columns:1fr 1fr}}
+.riv{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:9px;align-items:center;
+  padding:6px 9px;border:1px solid transparent;border-radius:2px;text-align:start;background:var(--surface)}
+.riv:hover,.riv:focus-visible{border-color:var(--rule2)}
+.riv[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+.riv .nm{display:flex;flex-direction:column;min-width:0}
+.riv .nm b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;line-height:1.14;color:var(--stone)}
+.riv .nm span{font-size:10.5px;color:var(--muted)}
+.riv .bar{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.riv .track{width:88px;height:6px;background:var(--sink);border-radius:3px;overflow:hidden}
+.riv .track i{display:block;height:6px;border-radius:3px;background:var(--water)}
+.riv .num{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* --- календарь --- */
+.calwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px;display:flex;flex-direction:column;gap:6px;overflow-x:auto}
+.calgrid{min-width:880px;display:grid;grid-template-columns:104px repeat(12,minmax(0,1fr));gap:3px;align-items:center}
+.calgrid .mh{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);text-align:center;padding-bottom:2px}
+.calgrid .mh.on{color:var(--redink);font-weight:500}
+.calgrid .th{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);grid-column:1;padding-block:6px 2px}
+.calbar{grid-column:var(--c0)/var(--c1);height:24px;border-radius:2px;background:var(--sink);border:1px solid var(--rule2);
+  display:flex;align-items:center;padding-inline:6px;overflow:hidden;text-align:start}
+.calbar b{font-family:"Golos Text",sans-serif;font-weight:500;font-size:10.5px;color:var(--ink2);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.calbar:hover,.calbar:focus-visible{border-color:var(--stone)}
+.calbar[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.calbar[aria-pressed="true"] b{color:#fff}
+.calbar[data-th="bird"]{box-shadow:inset 3px 0 0 var(--w3)}
+.calbar[data-th="flora"]{box-shadow:inset 3px 0 0 var(--c3)}
+.calbar[data-th="mount"]{box-shadow:inset 3px 0 0 var(--ice)}
+.calbar[data-th="human"]{box-shadow:inset 3px 0 0 var(--h3)}
+.calbar[aria-pressed="true"]{box-shadow:none!important}
+.calbar.lbl{grid-column:1;background:none;border:0;padding:0}
+.calspacer{height:2px;grid-column:1/-1}
+.calmonths{display:flex;flex-wrap:wrap;gap:4px}
+.calmonths button{font-family:"JetBrains Mono",monospace;font-size:11px;padding:4px 9px;border:1px solid var(--rule2);
+  background:var(--surface);color:var(--ink2);border-radius:2px}
+.calmonths button[aria-pressed="true"]{background:var(--stone);color:var(--bone);border-color:var(--stone)}
+
+.panel{border:1px solid var(--rule);background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.panel .ptag{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel .ptag.mini{margin-bottom:3px}
+.panel h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;line-height:1.1}
+.panel .sub{font-size:13.5px;color:var(--muted)}
+.panel .hint{font-size:12.5px;color:var(--muted)}
+.redbar{width:40px;height:4px;background:var(--red)}
+.panel p{font-size:14px;color:var(--ink2)}
+.altbox{background:var(--surface2);border:1px solid var(--rule2);padding:10px 12px;display:grid;
+  grid-template-columns:1fr 1fr;gap:4px 12px;align-items:start}
+.altbox .v{font-family:"Oswald",sans-serif;font-size:24px;line-height:1.05;color:var(--stone)}
+.altbox.rng .v{font-size:15px;letter-spacing:.01em}
+.altbox .u{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted)}
+.altbox>span:last-child{text-align:end}
+.back{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--redink);
+  align-self:flex-start;border-bottom:1px solid currentColor;padding-bottom:1px}
+.minilist{display:flex;flex-wrap:wrap;gap:4px}
+.minilist button{font-size:11.5px;padding:4px 8px;border:1px solid var(--rule2);background:var(--bone);border-radius:2px;color:var(--ink2)}
+.minilist button:hover{border-color:var(--stone)}
+dl.kv{display:flex;flex-direction:column;margin:0}
+dl.kv>div{display:flex;justify-content:space-between;gap:12px;padding-block:5px;border-bottom:1px solid var(--rule);font-size:12.5px}
+dl.kv dt{color:var(--muted);flex:0 0 auto;max-width:50%}
+dl.kv dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.wlink{font-size:12px;color:var(--redink);display:inline-flex;gap:6px;align-items:baseline;align-self:flex-start;flex-wrap:wrap}
+.mark{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:var(--red);padding:2px 7px;border-radius:2px;align-self:flex-start}
+.mark.q{background:var(--muted)}
+.note{background:var(--surface2);border-inline-start:3px solid var(--red);padding:9px 11px;font-size:13px;color:var(--ink2)}
+
+.sec{padding-block:22px 0;border-top:1px solid var(--rule);margin-top:22px}
+.sec>h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;gap:9px;align-items:baseline}
+.sec>h3 em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.cards{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--rule);background:var(--surface);padding:11px 12px;display:flex;flex-direction:column;gap:4px;text-align:start}
+.card:hover,.card:focus-visible{border-color:var(--stone)}
+.card .d{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--redink)}
+.card .t{font-family:"Oswald",sans-serif;font-size:15px;text-transform:uppercase;line-height:1.15}
+.card .r{font-size:11.5px;color:var(--muted)}
+.card[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+
+footer.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);max-width:78ch}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* --- добавлено для «Тбилиси» --- */
+.slider{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface2);
+  border:1px solid var(--rule2);padding:9px 11px}
+.slider input[type=range]{flex:1 1 220px;min-width:160px;accent-color:var(--red)}
+.slider .yr{font-family:"Oswald",sans-serif;font-size:20px;color:var(--red);min-width:4.4ch;text-align:end}
+.slider .lbl{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.hwall{display:flex;align-items:flex-end;gap:11px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--surface2);border:1px solid var(--rule2);padding:14px 12px 10px;scrollbar-width:thin}
+.hwall figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center;flex:0 0 auto}
+.hwall svg{display:block;overflow:visible}
+.hwall figcaption{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--muted);
+  text-align:center;max-width:92px;line-height:1.38}
+.hwall figcaption b{display:block;font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--ink2);font-weight:500}
+.chain{display:flex;flex-direction:column;gap:0;border:1px solid var(--rule);background:var(--surface);padding:12px 13px}
+.chain h4{font-family:"Oswald",sans-serif;font-size:14.5px;text-transform:uppercase;margin:0 0 9px;line-height:1.15}
+.chain ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0}
+.chain li{display:grid;grid-template-columns:14px 1fr;gap:9px;padding-bottom:9px;position:relative}
+.chain li:last-child{padding-bottom:0}
+.chain li i{display:block;width:9px;height:9px;border-radius:50%;background:var(--rule2);margin-top:5px}
+.chain li:last-child i{background:var(--red)}
+.chain li::before{content:"";position:absolute;inset-inline-start:4px;top:14px;bottom:0;width:1px;background:var(--rule2)}
+.chain li:last-child::before{display:none}
+.chain .nm{font-size:13.5px;color:var(--ink2);line-height:1.35}
+.chain li:last-child .nm{color:var(--stone);font-weight:500}
+.chain .yy{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);display:block}
+.chgrid{display:grid;gap:9px;grid-template-columns:1fr}
+@media (min-width:640px){.chgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.chgrid{grid-template-columns:repeat(3,1fr)}}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bars .row{display:grid;grid-template-columns:52px 1fr;gap:9px;align-items:center}
+.bars .yl{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);text-align:end}
+.bars .tr{display:flex;height:17px;background:var(--surface2);border:1px solid var(--rule2);overflow:hidden}
+.bars .sg{height:100%}
+.bars .row.hi .yl{color:var(--redink)}
+.swtable{width:100%;border-collapse:collapse;font-size:12.5px}
+.swtable th,.swtable td{text-align:start;padding:5px 7px;border-bottom:1px solid var(--rule)}
+.swtable th{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.swtable td.num{font-family:"JetBrains Mono",monospace;text-align:end;font-variant-numeric:tabular-nums}
+.mapwrap svg.mapsvg{height:min(72vh,640px);width:auto;max-width:100%;margin:0 auto}
+.mapwrap.wide svg{max-height:none;width:100%}
+@media (max-width:760px){.mapwrap svg.mapsvg{height:auto;width:100%;max-height:none}}
+</style>
+</head>
+<body>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+:host{border-bottom:1px solid #45423B}
+nav{display:flex;align-items:center;gap:8px 18px;min-height:52px}
+nav>a{text-decoration:none}
+.home{display:flex;align-items:center;gap:10px;min-height:44px;font:500 19px/1 Oswald,sans-serif}
+.home svg{flex:none}
+.subject{padding-block:12px;color:#CFCABD}
+.home:hover,.subject:hover{text-decoration:underline;text-underline-offset:5px}
+.pair{display:flex;border:1px solid #77736A;border-radius:3px}
+.pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
+.pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
+.pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
+.lang{margin-left:auto;border:1px solid #77736A;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Сакартвело</span></a><a class="subject" href="index.html#tbilisi">Тбилиси</a><a class="lang" href="../tbilisi.html" hreflang="en" lang="en">English</a></nav></template></div>
+<div id="root"></div>
+
+<script src="../assets/react.production.min.js"></script>
+<script src="../assets/react-dom.production.min.js"></script>
+<script>
+if (typeof React === "undefined" || typeof ReactDOM === "undefined") {
+  document.getElementById("root").innerHTML =
+    '<div style="padding:28px;max-width:60ch;line-height:1.6">'
+    + '<b>Страница не загрузилась: браузер не получил один из файлов сайта.</b><br>'
+    + 'Обновите страницу. Если не поможет, зайдите позже.</div>';
+}
+</script>
+<script>
+/* Геометрия Тбилиси. Все координаты — настоящие, в градусах.
+   Проекция равнопромежуточная с поправкой на косинус широты; SVG 540x620.
+   Высоты — точечные замеры SRTM 30 м (opentopodata), см. tbilisi/geo.md. */
+window.GEO = {
+  bbox: { lat0: 41.648, lat1: 41.828, lon0: 44.706, lon1: 44.932 },
+  view: { w: 540, h: 600 },
+  latMid: 41.73,
+
+  /* русло Мтквари: 20 узлов, урез воды в метрах */
+  river: [
+    [41.8250, 44.7700, 440, "вход в город, Земо-Авчала"],
+    [41.8200, 44.7780, 426, "ниже плотины ЗАГЭС"],
+    [41.8000, 44.7900, 419, "западный край Глдани"],
+    [41.7900, 44.7860, 413, "напротив Диди Дигоми"],
+    [41.7700, 44.7780, 422, "Дигомский массив"],
+    [41.7500, 44.7740, 402, "Дидубе"],
+    [41.7400, 44.7720, 409, ""],
+    [41.7255, 44.7819, 399, "мост Вахушти Багратиони"],
+    [41.7200, 44.7880, 411, "Вокзальная зона"],
+    [41.7116, 44.7893, 400, "устье Вере"],
+    [41.7042, 44.7990, 404, ""],
+    [41.6960, 44.8060, 399, "мост Бараташвили"],
+    [41.6930, 44.8083, 399, "Мост Мира"],
+    [41.6900, 44.8112, 400, "Метехи — самая узкая часть долины"],
+    [41.6800, 44.8340, 386, "Ортачала, ниже плотины ГЭС"],
+    [41.6750, 44.8420, 384, "Ортачала — Соганлуги, самая широкая пойма"],
+    [41.6700, 44.8500, 395, "Соганлуги"],
+    [41.6650, 44.8800, 387, "Понийчальская пойма"],
+    [41.6500, 44.9100, 389, ""],
+    [41.6368, 44.9162, 381, "выход из города, Понийчала"]
+  ],
+
+  /* ширина дна долины по широтам (измерено по SRTM) */
+  valley: [
+    [41.8250, 1.0, 440, "теснина Земо-Авчала"],
+    [41.8000, 2.0, 419, "пойма Глдани и Дигоми"],
+    [41.7700, 1.5, 422, "Дигомская равнина"],
+    [41.7400, 1.3, 412, "сужение Лоткини — Дигоми"],
+    [41.7200, 1.0, 411, "центр, Вокзальная зона"],
+    [41.7050, 1.4, 404, "расширение у устья Вере"],
+    [41.6900, 0.6, 402, "теснина Старого города"],
+    [41.6800, 1.6, 389, "Ортачала, ниже плотины"],
+    [41.6750, 3.6, 384, "Ортачала — Соганлуги"],
+    [41.6650, 2.5, 387, "Понийчальская равнина"],
+    [41.6200, 0.9, 384, "выход к Рустави"]
+  ],
+
+  /* гребни: ломаные по реальным точкам профилей */
+  ridges: [
+    { id: "mtats", name: "Мтацминда и Сололакский хребет", pts: [
+      [41.6930, 44.7540, 943], [41.6920, 44.7600, 894], [41.6910, 44.7680, 851],
+      [41.6900, 44.7760, 779], [41.6896, 44.7820, 708], [41.6892, 44.7880, 536],
+      [41.6888, 44.7940, 474], [41.6884, 44.8000, 496], [41.6880, 44.8050, 493],
+      [41.6878, 44.8086, 461] ] },
+    { id: "makhata", name: "Махатский хребет", pts: [
+      [41.6990, 44.8220, 496], [41.7015, 44.8245, 510], [41.7040, 44.8270, 546],
+      [41.7062, 44.8286, 609], [41.7085, 44.8310, 628], [41.7110, 44.8340, 639],
+      [41.7135, 44.8370, 639] ] },
+    { id: "tabori", name: "Таборский и Крцанисский хребты", pts: [
+      [41.6800, 44.8100, 551], [41.6750, 44.8180, 520], [41.6700, 44.8230, 489],
+      [41.6650, 44.8600, 462], [41.6620, 44.8700, 470] ] },
+    { id: "west", name: "западные плато: Ваке, Сабуртало, Нуцубидзе", pts: [
+      [41.6950, 44.7300, 700], [41.7100, 44.7200, 620], [41.7180, 44.7200, 546],
+      [41.7250, 44.7430, 480], [41.7450, 44.7500, 470], [41.7650, 44.7620, 463] ] }
+  ],
+
+  /* 10 административных районов */
+  districts: [
+    { id:"mt", name:"Мтацминда",  ka:"მთაწმინდა",  lat:41.6950, lon:44.7892, area:73.0,  pop:49052,  bank:"пр" },
+    { id:"vk", name:"Ваке",       ka:"ვაკე",       lat:41.7144, lon:44.7633, area:61.7,  pop:111903, bank:"пр" },
+    { id:"sb", name:"Сабуртало",  ka:"საბურთალო",  lat:41.7167, lon:44.7500, area:75.5,  pop:138493, bank:"пр" },
+    { id:"kr", name:"Крцаниси",   ka:"კრწანისი",   lat:41.6745, lon:44.8173, area:31.7,  pop:39286,  bank:"оба" },
+    { id:"is", name:"Исани",      ka:"ისანი",      lat:41.6950, lon:44.8250, area:16.7,  pop:125610, bank:"лев" },
+    { id:"sm", name:"Самгори",    ka:"სამგორი",    lat:41.7037, lon:44.9143, area:128.4, pop:177844, bank:"лев" },
+    { id:"ch", name:"Чугурети",   ka:"ჩუღურეთი",   lat:41.7169, lon:44.8261, area:14.3,  pop:65230,  bank:"лев" },
+    { id:"dd", name:"Дидубе",     ka:"დიდუბე",     lat:41.7499, lon:44.7800, area:8.4,   pop:70018,  bank:"лев" },
+    { id:"nz", name:"Надзаладеви",ka:"ნაძალადევი", lat:41.7500, lon:44.7950, area:42.0,  pop:154067, bank:"лев" },
+    { id:"gl", name:"Глдани",     ka:"გლდანი",     lat:41.7900, lon:44.8150, area:50.3,  pop:177214, bank:"лев" }
+  ]
+};
+
+</script>
+<script>
+/* Кварталы. since — год, когда место впервые становится застройкой;
+   grown — год, к которому квартал занял нынешний размер; r — радиус в км.
+   Контур застройки в карте собирается как объединение этих пятен:
+   он условный по форме и честный по составу и датам. */
+window.QUARTERS = [
+ {id:"kala",  n:"Кала",           ka:"კალა",        lat:41.6920, lon:44.8065, alt:413, d:"kr", since:500,  grown:1100, r:0.40, why:"от груз. «калаки» — город и араб.-перс. «кал'а» — крепость"},
+ {id:"aban",  n:"Абанотубани",    ka:"აბანოთუბანი", lat:41.6890, lon:44.8095, alt:411, d:"kr", since:500,  grown:1100, r:0.30, why:"«банный квартал» — по серным источникам"},
+ {id:"avla",  n:"Авлабари",       ka:"ავლაბარი",    lat:41.6931, lon:44.8158, alt:433, d:"is", since:575,  grown:1400, r:0.55, why:"араб.-перс. «хавли» — двор, ограда; имя с 1398 года"},
+ {id:"seid",  n:"Сеидабад",       ka:"სეიდაბადი",   lat:41.6875, lon:44.8110, alt:410, d:"kr", since:1620, grown:1780, r:0.28, why:"в XVII веке сюда переселилось племя сеидов"},
+ {id:"kharp", n:"Кхарпухи",       ka:"ხარფუხი",     lat:41.6875, lon:44.8050, alt:474, d:"kr", since:1620, grown:1850, r:0.30, why:"этимология не установлена"},
+ {id:"garet", n:"Гаретубани",     ka:"გარეთუბანი",  lat:41.6990, lon:44.7965, alt:442, d:"mt", since:1700, grown:1845, r:0.55, why:"«загородный квартал» — посад за стеной Калы"},
+ {id:"ortach",n:"Ортачала",       ka:"ორთაჭალა",    lat:41.6790, lon:44.8230, alt:409, d:"kr", since:1800, grown:1900, r:0.85, why:"«орта» — средний, «чала» — прибрежная пойма"},
+ {id:"chugur",n:"Чугурети",       ka:"ჩუღურეთი",    lat:41.7150, lon:44.8020, alt:431, d:"ch", since:1817, grown:1890, r:0.80, why:"версия: тюрк.-перс. «чухур» — яма, низина"},
+ {id:"kukia", n:"Кукия",          ka:"კუკია",       lat:41.7230, lon:44.8050, alt:498, d:"ch", since:1830, grown:1900, r:0.50, why:"этимология не установлена"},
+ {id:"navtl", n:"Навтлуги",       ka:"ნავთლუღი",    lat:41.6850, lon:44.8420, alt:432, d:"is", since:1830, grown:1940, r:0.80, why:"«навти» — нефть, с тюркским суффиксом места"},
+ {id:"solol", n:"Сололаки",       ka:"სოლოლაკი",    lat:41.6920, lon:44.7990, alt:443, d:"mt", since:1850, grown:1910, r:0.50, why:"от араб. «Сулулах» — акведук эпохи эмирата"},
+ {id:"mtats", n:"Мтацминда",      ka:"მთაწმინდა",   lat:41.6964, lon:44.7906, alt:514, d:"mt", since:1850, grown:1940, r:0.55, why:"«Святая гора» — по монастырю Давида Гареджийского"},
+ {id:"vera",  n:"Вера",           ka:"ვერა",        lat:41.7050, lon:44.7830, alt:473, d:"mt", since:1855, grown:1915, r:0.65, why:"по реке Вере, притоку Куры"},
+ {id:"didube",n:"Дидубе",         ka:"დიდუბე",      lat:41.7480, lon:44.7860, alt:437, d:"dd", since:1872, grown:1960, r:0.95, why:"«диди убани» — большой квартал"},
+ {id:"nadz",  n:"Надзаладеви",    ka:"ნაძალადევი",  lat:41.7360, lon:44.7930, alt:443, d:"nz", since:1872, grown:1950, r:1.00, why:"русская Нахаловка — самозахватная рабочая слобода"},
+ {id:"isani", n:"Исани",          ka:"ისანი",       lat:41.6935, lon:44.8232, alt:453, d:"is", since:1880, grown:1975, r:1.00, why:"по левобережной крепости Исани, снесённой в 1802"},
+ {id:"vake",  n:"Ваке",           ka:"ვაკე",        lat:41.7100, lon:44.7650, alt:479, d:"vk", since:1933, grown:1975, r:1.25, why:"«вакэ» — равнина, ровное место"},
+ {id:"sabur", n:"Сабуртало",      ka:"საბურთალო",   lat:41.7250, lon:44.7430, alt:480, d:"sb", since:1935, grown:1985, r:1.70, why:"«место для игры в мяч»"},
+ {id:"krtsan",n:"Крцаниси",       ka:"კრწანისი",    lat:41.6700, lon:44.8230, alt:489, d:"kr", since:1935, grown:1985, r:0.85, why:"древний топоним; в истории — по битве 1795 года"},
+ {id:"temka", n:"Темка",          ka:"თემქა",       lat:41.7690, lon:44.8040, alt:530, d:"nz", since:1957, grown:1988, r:0.95, why:"этимология не установлена; посёлок при заводе ТЭВЗ"},
+ {id:"digomi",n:"Дигоми",         ka:"დიღომი",      lat:41.7650, lon:44.7620, alt:463, d:"dd", since:1960, grown:1988, r:1.20, why:"старое село, известно с раннего Средневековья"},
+ {id:"samgor",n:"Самгори",        ka:"სამგორი",     lat:41.7037, lon:44.9143, alt:538, d:"sm", since:1962, grown:1990, r:1.70, why:"«сами гора» — три холма"},
+ {id:"nutsu", n:"Плато Нуцубидзе",ka:"ნუცუბიძის ფლატე", lat:41.7280, lon:44.7250, alt:560, d:"vk", since:1974, grown:1986, r:0.70, why:"дома с воздушными мостами 1974–1976 годов"},
+ {id:"gldani",n:"Глдани",         ka:"გლდანი",      lat:41.7900, lon:44.8050, alt:449, d:"gl", since:1970, grown:1990, r:1.80, why:"старое село, известно с XII века; этимология не установлена"},
+ {id:"vazis", n:"Вазисубани",     ka:"ვაზისუბანი",  lat:41.7060, lon:44.8480, alt:580, d:"is", since:1972, grown:1990, r:1.00, why:"«виноградный квартал»"},
+ {id:"mukhia",n:"Мухиани",        ka:"მუხიანი",     lat:41.7990, lon:44.8130, alt:504, d:"gl", since:1975, grown:1992, r:0.90, why:"от «муха» — дуб: дубовое место"},
+ {id:"varket",n:"Варкетили",      ka:"ვარკეთილი",   lat:41.6988, lon:44.8818, alt:508, d:"sm", since:1981, grown:1998, r:1.25, why:"по легенде, от «вар кетили», «я добрый», но это спорно"},
+ {id:"bagebi",n:"Багеби",         ka:"ბაგები",      lat:41.7180, lon:44.7200, alt:546, d:"vk", since:1985, grown:2005, r:0.70, why:"от «бага» — ясли, кормушка"},
+ {id:"ddigom",n:"Диди Дигоми",    ka:"დიდი დიღომი", lat:41.7850, lon:44.7580, alt:456, d:"sb", since:1986, grown:2020, r:1.30, why:"«Большой Дигоми»"}
+];
+
+</script>
+<script>
+/* 14 периодов, нарезанных по изменениям городской ткани, а не по политической истории.
+   y — год, на который рисуется карта (конец периода или характерный момент). */
+window.PERIODS = [
+ {id:1, y0:360, y1:736, y:700, t:"Крепость, бани, первая стена",
+  sub:"IV–VIII вв.",
+  txt:"Около 364 года при Вараз-Бакуре на Сололакском хребте строят укрепление, будущую Нарикалу. У тёплых серных источников в теснине Куры живут люди. Вахтанг Горгасали перестраивает уже готовый город. Стену вокруг него достраивает сын Вахтанга Дачи, он же переносит сюда столицу из Мцхеты.",
+  pop:null, area:null, key:"Город: цитадель, Кала внутри стен и банный посад"},
+ {id:2, y0:736, y1:1122, y:1100, t:"Арабский эмират: двухбережный город",
+  sub:"736–1122",
+  txt:"Город стоит уже на обоих берегах, их связывает наплавной мост. Вокруг двойная стена с тремя воротами. Вдоль Сололакского хребта прорыт канал Сулулах, у него растут городские сады, будущее Сололаки. В IX веке это второй город Кавказа после Дербента.",
+  pop:50000, area:null, key:"Не менее 50 тысяч жителей"},
+ {id:3, y0:1122, y1:1226, y:1200, t:"Столица объединённой Грузии",
+  sub:"1122–1226",
+  txt:"Давид Строитель берёт город в 1122 году и переезжает сюда из Кутаиси. Оба берега окончательно становятся одним городом. На улице Пушкина уцелел участок стены XI–XIII веков: 110 м и пять башен.",
+  pop:100000, area:null, key:"Больше всего жителей за Средние века: около 100 тысяч"},
+ {id:4, y0:1226, y1:1530, y:1400, t:"Цикл разрушений: город сжимается в стены",
+  sub:"1226–1520-е",
+  txt:"Джалал ад-Дин в 1226-м, монголы, чума 1366 года, Тимур в 1386-м. Потом Джахан-шах в 1444-м и Ак-Коюнлу в 1477-м. Город раз за разом стирают до основания, и люди живут внутри стен Калы и на Авлабаре.",
+  pop:null, area:null, key:"Имя «Авлабар» впервые записано в 1398 году"},
+ {id:5, y0:1530, y1:1795, y:1750, t:"Персидский город-крепость",
+  sub:"с 1520-х до 1795",
+  txt:"Большинство уцелевших укреплений Нарикалы построено в XVI–XVII веках. В 1675 году шах Сулейман I строит стену вокруг города. В городе четыре части: Нарикала, Кала, Гаретубани за стеной и Авлабар. Ворот восемь. Таким его рисовали Шарден и Вахушти.",
+  pop:20000, area:null, key:"Рисунок Шардена 1671, карта Вахушти 1735, план Пищевича 1785"},
+ {id:6, y0:1795, y1:1845, y:1840, t:"Пепелище и «новый город» за стеной",
+  sub:"1795–1845",
+  txt:"Ага-Мохаммед-хан сжигает город дотла. В 1803 году здесь 11 800 жителей, после чумы 1811-го 8200. Город растёт не внутри стен, а к северо-западу: Гаретубани становится новым городом с прямыми улицами. В 1817–1818 годах появляются немецкие колонии Ной-Тифлис и Александерсдорф.",
+  pop:11800, area:3, key:"1844 год: застроено всего 3 км²"},
+ {id:7, y0:1845, y1:1872, y:1870, t:"Наместничество: регулярная сетка",
+  sub:"1845–1872",
+  txt:"С 1845 года здесь живёт наместник. Город, писал современник, «начал застраиваться по понятиям европейского градостроительства». В 1851-м Воронцов утверждает план Чугурети с прямыми улицами, в 1853-м Чугурети входит в черту города. С 1850-х вырубают сады Сололаки.",
+  pop:60000, area:null, key:"Головинский проспект становится главной улицей"},
+ {id:8, y0:1872, y1:1917, y:1915, t:"Железная дорога и промышленный пояс",
+  sub:"1872–1917",
+  txt:"В 1872 году приходит первый поезд, вокзал строят на краю Чугурети. Железная дорога рассекла Дидубе, и его начинают застраивать. Город тянется вдоль путей на северо-запад, рядом рабочие сами строят Нахаловку. Конка ходит с 1883-го, трамвай с 1904-го, фуникулёр с 1905-го.",
+  pop:194000, area:null, key:"Одна линия на карте изменила форму города"},
+ {id:9, y0:1918, y1:1932, y:1930, t:"Пауза и уплотнение",
+  sub:"1918–1932",
+  txt:"Новых земель город почти не занимает, он живёт в границах 1910-х годов. В 1926 году жилья 2,9 млн м², а за пять лет с 1927-го построили всего 118 тысяч. Стиль времени — конструктивизм.",
+  pop:294000, area:8, key:"1924 год: 8 км² застройки против 3 км² в 1844-м"},
+ {id:10, y0:1933, y1:1941, y:1940, t:"«Большая реконструкция» и генплан 1934",
+  sub:"1933–1941",
+  txt:"Первый советский генплан велит сохранить старый город и расти на запад вдоль Куры. Построили набережную, парк на Мтацминде и Дом правительства. Мост Челюскинцев сократил путь в Ваке с 7 км до 2. Появляются Ваке и Сабуртало.",
+  pop:519220, area:null, key:"Каляевский подъём расширен с 6 до 24 метров"},
+ {id:11, y0:1945, y1:1960, y:1958, t:"Вода, Ваке и Сабуртало",
+  sub:"1945–1960",
+  txt:"В 1952 году три солёных озера затапливают водой Иори. Получается Тбилисское море, новая восточная граница города. С 1957-го строят первые массовые серии домов. Появляется посёлок при заводе ТЭВЗ, будущая Темка.",
+  pop:703000, area:null, key:"Второй генплан: 1953 или 1957 год, источники расходятся"},
+ {id:12, y0:1960, y1:1975, y:1974, t:"Микрорайоны и метро",
+  sub:"1960–1975",
+  txt:"11 января 1966 года открывают метро. Застраивают кварталы Важа-Пшавела, с 1960-х Дигомский массив. Город переходит на левый берег, лезет на плато и съедает пашню.",
+  pop:889000, area:null, key:"Площадь в границах 1975 года: 348,6 км²"},
+ {id:13, y0:1975, y1:1991, y:1989, t:"Позднесоветский максимум",
+  sub:"1975–1991",
+  txt:"Глдани построили по проекту Темура Бочоришвили: дома встали к концу 1970-х, общественного центра так и нет. В 1981-м заложили Варкетили. На плато Нуцубидзе строят дома с воздушными мостами. Метро доходит до Варкетили и Ахметелис Театри.",
+  pop:1246936, area:118.54, key:"1987 год: 118,5 км² застройки, промзоны занимают 17,4 %"},
+ {id:14, y0:1991, y1:2026, y:2024, t:"Коллапс, самострой, расползание",
+  sub:"с 1991",
+  txt:"В 1990-х почти не строят, зато к квартирам массово лепят самовольные пристройки. В 2006 году к городу присоединяют сёла, и он разом вырастает с 356 до 502 км². Тянется он на северо-запад, к Диди Дигоми.",
+  pop:1331485, area:190.97, key:"2016 год: застроен 191 км², около 38 % площади города"}
+];
+
+</script>
+<script>
+/* Разрезы. Все высоты — точечные замеры SRTM 30 м, не реконструкция.
+   Поперечник — ломаная юго-запад → северо-восток с изломом на Нарикале. */
+window.SECTIONS = {
+  cross: {
+    title: "Поперёк долины: Мтацминда, Старый город, Кура, Махата",
+    note: "Ломаная длиной 8,31 км с изломом на Нарикале: Мтацминда, Старый город и Махата не лежат на одной прямой.",
+    pts: [
+      [0,    943, "Коджорско-Цавкисский гребень"],
+      [511,  894, "верх Мтацминдского массива"],
+      [1185, 851, "западный склон Мтацминды"],
+      [1860, 779, "вершина Мтацминды", 1],
+      [2360, 708, "парк Мтацминда, верх фуникулёра"],
+      [2861, 536, "крутой восточный обрыв"],
+      [3362, 474, "верх Сололаки"],
+      [3863, 496, "гребень Сололакского хребта, Мать Картли"],
+      [4281, 493, "хребет над Кхарпухи"],
+      [4581, 461, "Нарикала", 1],
+      [4788, 404, "Абанотубани, серные бани"],
+      [4913, 400, "русло Куры", 2],
+      [5235, 432, "Метехская скала"],
+      [5540, 436, "плато Авлабари, собор Самеба"],
+      [5914, 469, "восточный край Авлабари"],
+      [6261, 496, "склон к Махате, район Элиа"],
+      [6608, 510, "средний склон Махаты"],
+      [6955, 546, "верхний склон Махаты"],
+      [7234, 609, "гора Махата", 1],
+      [7559, 628, "гребень за вершиной"],
+      [7932, 639, "Махатский хребет"],
+      [8306, 639, "водораздел к Тбилисскому морю"]
+    ],
+    facts: [
+      ["Мтацминда → русло", "379 м на 3,05 км", "средний уклон 12,4 %"],
+      ["Нарикала → русло", "61 м на 332 м", "уклон 18 %, обрыв"],
+      ["русло → Махата", "209 м на 2,32 км", ""],
+      ["полный размах", "543 м", "943 м на гребне, 400 м в русле"],
+      ["дно долины у Старого города", "около 600 м", "полоса ниже 420 м"]
+    ]
+  },
+  along: {
+    title: "Вдоль реки: 27,7 км по руслу с северо-запада на юго-восток",
+    note: "Высота воды взята из съёмки SRTM. Ступень на Ортачале и ровный участок в центре сделала плотина.",
+    pts: [
+      [0.00,  440, "вход в город, Земо-Авчала"],
+      [0.87,  426, "ниже плотины ЗАГЭС"],
+      [3.31,  419, "западный край Глдани"],
+      [4.47,  413, "напротив Диди Дигоми"],
+      [6.79,  422, "Дигомский массив"],
+      [9.04,  402, "Дидубе"],
+      [10.17, 409, ""],
+      [11.98, 399, "мост Вахушти Багратиони"],
+      [13.64, 400, "устье Вере"],
+      [16.25, 399, "Мост Мира, Старый город"],
+      [16.66, 400, "Метехи, теснина"],
+      [18.86, 386, "Ортачала, ниже плотины ГЭС"],
+      [20.59, 395, "Соганлуги"],
+      [23.15, 387, "Понийчальская пойма"],
+      [26.15, 389, ""],
+      [27.71, 381, "выход из города, Понийчала"]
+    ],
+    facts: [
+      ["вход → мост Вахушти", "41 м на 12,0 км", "3,4 м/км"],
+      ["мост Вахушти → Метехи", "около нуля на 4,7 км", "подпор Ортачальской ГЭС"],
+      ["Метехи → выход", "19 м на 11,0 км", "1,7 м/км"],
+      ["итого по городу", "59 м на 27,7 км", "2,1 м/км"],
+      ["средний расход у Тбилиси", "205 м³/с", "для сравнения: в Вере 0,97 м³/с"]
+    ]
+  }
+};
+
+</script>
+<script>
+/* Типология жилья. Все размеры в метрах, для рисования в одном масштабе.
+   h — полная высота над землёй, sunk — заглубление, w — ширина в плане,
+   fl — этажей, fh — высота этажа. Где источник даёт диапазон, взято
+   характерное значение, диапазон вынесен в подпись. */
+window.HOUSES = [
+ {id:"darbazi", n:"Дарбази", years:"до середины XIX века", fl:1, h:2.2, sunk:2.4, w:7.0, fh:4.3,
+  range:"зал от 5×5 до 8×8 м, пролёт венца 3–4 м",
+  txt:"Дом, врытый в землю, со световым отверстием наверху. Перекрыт он венцом, ступенчатым сводом из брёвен, высотой 2,0 м. Греет его очаг под этим отверстием.",
+  cert:"венец известен точно, остальное — оценка"},
+ {id:"balkon", n:"Дом с деревянным балконом", years:"вторая половина XIX века", fl:3, h:10.0, sunk:0, w:9.0, fh:3.2,
+  range:"участок 6–12 м шириной, вылет балкона 1,2–1,8 м",
+  txt:"Балкон держат не стены, а выпущенные балки перекрытия. Он остеклён, потому что это тёплая комната. Дом развёрнут во двор, на улицу выходит глухой стеной.",
+  cert:"оценка"},
+ {id:"italian", n:"Итальянский двор", years:"дома 1870–1910-х, термин советский", fl:3, h:12.0, sunk:0, w:20.0, fh:3.5,
+  range:"двор от 6×8 до 20×25 м",
+  txt:"Галереи по периметру двора, одна общая лестница, один кран и общая уборная. Построили его, чтобы сдавать жильё, коммунальным он стал позже.",
+  cert:"устройство известно точно, размеры — оценка"},
+ {id:"modern", n:"Доходный дом модерна", years:"с 1890-х до 1914", fl:4, h:15.0, sunk:0, w:14.0, fh:3.8,
+  range:"корпус 12–16 м глубиной, высота этажа 3,2–4,5 м",
+  txt:"Так застроено Сололаки: дом стоит прямо на улице, двор уходит внутрь квартала, парадная лестница отделена от чёрной.",
+  cert:"адреса, годы и архитекторы известны точно"},
+ {id:"karavan", n:"Караван-сарай", years:"с XVII века до 1920-х", fl:3, h:14.0, sunk:0, w:30.0, fh:4.0,
+  range:"Тамамшевский 78×48 м; двор типового 15×20–25×35 м",
+  txt:"Внизу лавки и склады, наверху комнаты. Двор — разгрузочная площадка: туда заходил караван целиком.",
+  cert:"Тамамшевский известен точно, остальное — оценка"},
+ {id:"konstr", n:"Конструктивизм", years:"с 1920-х до 1941", fl:5, h:17.0, sunk:0, w:18.0, fh:3.1,
+  range:"рекорд периода — 11 этажей, длина 165 м",
+  txt:"Впервые жильё строил не хозяин, а ведомство. Поэтому корпуса такие длинные: секции повторяются.",
+  cert:"этажность, длина и годы известны точно"},
+ {id:"stalin", n:"Сталинский дом", years:"1935–1955", fl:6, h:21.0, sunk:0, w:14.0, fh:3.5,
+  range:"длина 40–165 м, глубина 12–16 м",
+  txt:"Две квартиры на этаже, пять-шесть комнат, гостиная около 30 м². Столько жилья на семью город больше не строил никогда.",
+  cert:"площади квартир известны точно, высоты — оценка"},
+ {id:"khrush", n:"Хрущёвка", years:"1957–1968", fl:5, h:14.5, sunk:0, w:12.0, fh:2.75,
+  range:"секция около 12×12–14 м, дом 48–70 м длиной",
+  txt:"Потолок 2,4–2,5 м, рассчитан дом на двадцать пять лет. Серии 1-319С, 1г-450С, 1-464АС: буква «С» означает защиту от землетрясений.",
+  cert:"серии, потолок и срок службы известны точно"},
+ {id:"panel", n:"Панельный дом", years:"с конца 1960-х до 1991", fl:9, h:26.0, sunk:0, w:12.0, fh:2.8,
+  range:"9, 12 и 16 этажей; шестнадцатиэтажный — 45–48 м",
+  txt:"Из таких домов собраны Глдани, Варкетили, Мухиани и Темка. В Глдани десять микрорайонов нанизаны на общую ось в 2,5 км. Живёт там около 200 тысяч человек, каждый шестой горожанин.",
+  cert:"этажность и потолок известны точно"},
+ {id:"tower", n:"Постсоветская высотка", years:"2016–2023", fl:37, h:128.0, sunk:0, w:22.0, fh:3.2,
+  range:"32–42 этажа, 110–147 м",
+  txt:"Её ставят там, где земля уже занята: в старых кварталах, на месте снесённого или во дворах. Потолки снова становятся ниже.",
+  cert:"высоты и годы известны точно"}
+];
+
+</script>
+<script>
+/* Слои имён: цепочки переименований. Даты — по краеведческим сводам,
+   которые восходят к одному исходнику, поэтому подаются как «по сводам». */
+window.NAMES = [
+ {now:"улица Котэ Абхази", n:6, chain:[["Шуабазари","средний базар"],["Армянский базар","с 1856 или 1867 до 1929"],["улица Потребкооперации","1933–1944"],["улица Берии",""],["улица Леселидзе",""],["улица Котэ Абхази","2006 или 2007"]]},
+ {now:"площадь Свободы", n:6, chain:[["Караван-сарайская","средневековье"],["Дровяная, затем Штабная","начало XIX века"],["площадь Паскевича-Эриванского","1827"],["площадь Свободы","1918"],["площадь Берии, затем Ленина","1940 и 1956"],["площадь Свободы","1991"]]},
+ {now:"улица Дадиани", n:5, chain:[["Вельяминовская","1851–1913"],["Ладо Думбадзе","1923–1929"],["Закфедерации","1929–1933"],["Чавчавадзе","1933–1959"],["Дадиани",""]]},
+ {now:"проспект Царицы Тамар", n:4, chain:[["Бульварная, затем Вокзальная","1863 и 1899"],["проспект Сталина","1933–1935"],["улица Челюскинцев",""],["проспект Царицы Тамар",""]]},
+ {now:"улица Галактиона Табидзе", n:4, chain:[["Дамская, она же Ханская",""],["Гановская",""],["Акакия Церетели",""],["Галактиона Табидзе",""]]},
+ {now:"проспект Руставели", n:2, chain:[["Головинский проспект","с 1840-х, по генералу Головину, командующему на Кавказе"],["проспект Руставели","1918"]]},
+ {now:"проспект Агмашенебели", n:3, chain:[["Михайловская улица, затем проспект","с 1851, по великому князю Михаилу, сыну Николая I"],["проспект Плеханова",""],["проспект Давида Агмашенебели","1987"]]},
+ {now:"площадь Кетеван Цамебули", n:4, chain:[["Кахетинская площадь","1851–1867"],["Авлабарская площадь","1896–1933"],["площадь Шаумяна","1933"],["Кетеван Цамебули",""]]},
+ {now:"площадь Первой Республики", n:3, chain:[["площадь Республики","1983–2005"],["площадь Революции роз","2005–2018"],["площадь Первой Республики","2018"]]},
+ {now:"площадь Саарбрюккена", n:3, chain:[["Воронцовская площадь","1899–1926"],["площадь Карла Маркса","1926"],["площадь Саарбрюккена","по городу-побратиму"]]},
+ {now:"площадь Гудиашвили", n:3, chain:[["Аббас-Аббадская площадь","1851–1923"],["площадь Алавердова","1926–1996"],["площадь Гудиашвили","1996"]]},
+ {now:"улица Гудиашвили", n:3, chain:[["Атаманская, она же Лорис-Меликовская",""],["улица Кецховели","1922–1986"],["улица Гудиашвили","1986"]]},
+ {now:"улица Мераба Костава", n:3, chain:[["Ольгинская",""],["улица Ленина",""],["улица Мераба Костава","1990-е"]]},
+ {now:"улица Георгия Леонидзе", n:3, chain:[["Сололакская",""],["улица Кирова",""],["улица Леонидзе","1990-е"]]},
+ {now:"улица Джавахишвили", n:3, chain:[["Николаевская",""],["улица Калинина",""],["улица Джавахишвили","1990-е"]]},
+ {now:"улица Узнадзе", n:3, chain:[["Набережная, она же Великокняжеская","1899–1913"],["улица Камо",""],["улица Узнадзе","1990-е"]]},
+ {now:"улица Гии Чантурия", n:3, chain:[["Барятинская","1867–1913"],["улица Джорджиашвили",""],["улица Гии Чантурия","после 1994"]]},
+ {now:"площадь Горгасали", n:3, chain:[["Татарский майдан","по гарнизону Нижней Калы"],["Шейтан-базар, Крепостная площадь",""],["площадь Вахтанга Горгасали","год не найден"]]},
+ {now:"улица Шавтели", n:2, chain:[["Анчисхатская","1851–1913"],["улица Шавтели","1923"]]},
+ {now:"набережная Гейдара Алиева", n:2, chain:[["набережная Звиада Гамсахурдия",""],["набережная Гейдара Алиева","2007"]]},
+ {now:"улица Пушкина", n:1, chain:[["Пушкинская","названа в XIX веке и не менялась ни разу"]]}
+];
+window.NAME_WAVES = [
+ {y:"1918–1921", t:"Первая республика", txt:"Головинский становится Руставели, Эриванская — площадью Свободы. Имена царских генералов уходят первыми."},
+ {y:"1920-е", t:"Советизация", txt:"Воронцовская становится площадью Карла Маркса, Анчисхатская — Шавтели. Церковные имена меняют на литературные, имперские — на партийные."},
+ {y:"1930-е", t:"Тридцатые", txt:"Появляются проспект Сталина и площадь Берии. Авлабарская становится площадью Шаумяна."},
+ {y:"конец 1950-х", t:"Десталинизация", txt:"Площадь Берии становится площадью Ленина. Имена снимают тихо, без объяснений."},
+ {y:"1990-е", t:"Независимость", txt:"Уходят Ленин, Киров, Калинин, Камо, Энгельс. Возвращаются грузинские имена, часто не прежние, а новые."},
+ {y:"2007", t:"Волна Угулавы", txt:"31 января мэр объявляет, что переименуют 130 улиц. Это единственная точная цифра во всей истории тбилисских переименований. Появляются улица Джорджа Буша и набережная Гейдара Алиева."}
+];
+
+</script>
+<script>
+/* Население и этнический состав. В 1897 году учёт вёлся по родному языку,
+   а не по национальности, — это отмечено флагом lang. */
+window.POP = [
+ {y:1701, tot:20000,   lang:0, src:"оценка Турнефора", g:2000,   a:14000,  r:null,   note:"3000 мусульман, 500 католиков"},
+ {y:1780, tot:75000,   lang:0, src:"оценка",           g:50000,  a:10000,  r:null,   note:"подсчёт Закарии Чичинадзе, изданный в 1917 году, метод неизвестен"},
+ {y:1790, tot:72000,   lang:0, src:"оценка",           g:44000,  a:12000,  r:null,   note:"подсчёт Закарии Чичинадзе, изданный в 1917 году, метод неизвестен"},
+ {y:1803, tot:20000,   lang:0, src:"перепись",         g:4300,   a:14860,  r:null,   note:"после разорения 1795 года; другой подсчёт даёт 11 800 жителей"},
+ {y:1865, tot:60085,   lang:0, src:"перепись, зима",   g:14878,  a:28404,  r:12462},
+ {y:1876, tot:104024,  lang:0, src:"перепись",         g:22156,  a:37610,  r:30813},
+ {y:1897, tot:159590,  lang:1, src:"перепись",         g:42206,  a:47133,  r:44823},
+ {y:1916, tot:346766,  lang:0, src:"«Кавказский календарь»", g:37584,  a:149294, r:91997,  note:"грузин всего 10,8 %, и цифра эта спорная: это не перепись, а подсчёт «Кавказского календаря»"},
+ {y:1926, tot:294044,  lang:0, src:"перепись",         g:112014, a:100148, r:45937,  note:"первая перепись, где грузины — самая большая группа города"},
+ {y:1939, tot:519220,  lang:0, src:"перепись",         g:228394, a:137331, r:93337},
+ {y:1959, tot:694664,  lang:0, src:"перепись",         g:336257, a:149258, r:125674},
+ {y:1970, tot:889020,  lang:0, src:"перепись",         g:511379, a:150205, r:124316, note:"первая перепись, где грузин больше половины города"},
+ {y:1979, tot:1052734, lang:0, src:"перепись",         g:653242, a:152767, r:129122},
+ {y:1989, tot:1246936, lang:0, src:"перепись",         g:824412, a:150138, r:124867, note:"рекорд, который держался до переписи 2024 года"},
+ {y:2002, tot:1081679, lang:0, src:"перепись",         g:910712, a:82586,  r:32580},
+ {y:2014, tot:1108717, lang:0, src:"перепись",         g:996804, a:53409,  r:13350}, {y:2024, tot:1331485, lang:0, src:"перепись", g:1136586, a:54580, r:22760, note:"новый рекорд: жителей впервые больше, чем в 1989 году"}
+];
+
+</script>
+<script>
+/* Разрушения и вода. kind: "ruin" — разрушение, "water" — вода,
+   "quake" — землетрясение. Средневековые числа жертв — хроникальные оценки. */
+window.EVENTS = [
+ {y:1226, kind:"ruin", t:"Джалал ад-Дин", lat:41.6920, lon:44.8065,
+  txt:"Хорезмийцы берут город. Путеводители называют сто тысяч убитых. Цифра идёт из анонимной «Хроники столетия» XIV века, записанной через сто лет. Держится она на одном старом слове, которое сегодня по-грузински значит просто «много». Казни подтверждают и Ибн аль-Асир, и секретарь самого Джалал ад-Дина, число убитых не подтверждает никто.",
+  flag:"оценка летописца"},
+ {y:1386, kind:"ruin", t:"Тимур", lat:41.6920, lon:44.8065,
+  txt:"Первый из восьми приходов. Город берут, разоряют и оставляют. К следующему разу он отстраивается настолько, чтобы его стоило брать снова."},
+ {y:1795, kind:"ruin", t:"Ага-Мохаммед-хан", lat:41.6880, lon:44.8100,
+  txt:"После Крцанисской битвы город сожжён дотла. Погибли семь грузинских церквей, пять армянских и три мечети. В 1803 году здесь 11 800 жителей, в 1807-м 16 000, после чумы и холеры 1811-го 8200. Через восемь лет после разорения столица меньше уездного города.",
+  flag:"цифры из служебных отчётов"},
+ {y:1802, kind:"ruin", t:"Снос Исанской крепости", lat:41.6935, lon:44.8232,
+  txt:"Крепость на левом берегу разбирают вскоре после присоединения к России. Стены Калы повреждены ещё в 1801-м. В 1827-м их добивают землетрясение и взрыв порохового склада в Нарикале. Нижние стены разбирают позже, и дома XIX века закрывают их остатки.",
+  flag:"когда точно снесли стену, мы не нашли"},
+ {y:1921, kind:"ruin", t:"Февраль 1921", lat:41.6934, lon:44.8015,
+  txt:"Красная армия входит в город. О событии известно всё, кроме одного: что оно разрушило в самом Тбилиси.",
+  flag:"данных о разрушениях мы не нашли"},
+ {y:1956, kind:"ruin", t:"9 марта 1956", lat:41.6975, lon:44.7990,
+  txt:"Разгоняют демонстрацию. По людям стреляют и из окон Дома связи на проспекте Руставели. К тому времени здание уже поменяло облик: конструктивизм 1932–1933 годов перестроили в неоклассику в 1953–1954-м."},
+ {y:1989, kind:"ruin", t:"9 апреля 1989", lat:41.6975, lon:44.7990,
+  txt:"Войска разгоняют мирный митинг на проспекте Руставели, у Дома правительства."},
+ {y:1992, kind:"ruin", t:"Война на Руставели", lat:41.6975, lon:44.7990,
+  txt:"Декабрь 1991 — январь 1992. Дом связи выгорает на три четверти. К 2018 году 65 % его конструкций разрушены полностью. В августе 2026-го исторический фасад сносят ради одиннадцатиэтажного отеля."},
+ {y:1817, kind:"water", t:"Ной-Тифлис и Александерсдорф", lat:41.7150, lon:44.8020,
+  txt:"Пиетисты, строгие протестанты из Вюртемберга, основывают колонии в Чугурети и Дидубе. У них первая пивоварня Грузии, кирха на нынешней площади Марджанишвили и свой архитектор. В октябре 1941-го немцев Грузии, 23 580 человек, выселяют в Казахстан.",
+  flag:"постановление ГКО № 744сс от 8 октября 1941"},
+ {y:1900, kind:"water", t:"Город на бурдюках", lat:41.6900, lon:44.8112,
+  txt:"В 1870-е воду по городу развозят 240 тулухчи, водовозов с бурдюками по 16 литров. Сегодня на каждого жителя уходит 800 литров в сутки."},
+ {y:1952, kind:"water", t:"Тбилисское море", lat:41.7500, lon:44.8700,
+  txt:"Три солёных озера затопили водой Иори для Самгорской оросительной системы. Площадь 11,6 км², глубина до 45 м, длина канала с Иори 42 км. У города появилась новая восточная граница.",
+  flag:"объём водохранилища мы не нашли"},
+ {y:1956, kind:"water", t:"Ортачальская ГЭС", lat:41.6800, lon:44.8340,
+  txt:"Построена в 1952–1956 годах. Она подпирает Куру, и на 4,7 км через центр города горная река стоит почти горизонтально."},
+ {y:2002, kind:"quake", t:"Землетрясение 2002", lat:41.7100, lon:44.7900,
+  txt:"После него меняются требования к строительству. Дома в городе рассчитывают на девять баллов. Буква «С» в названиях советских серий означала то же самое: защиту от землетрясений."},
+ {y:2015, kind:"water", t:"Наводнение 13–14 июня 2015", lat:41.7116, lon:44.7893,
+  txt:"Оползень у Ахалдабы, 1 млн м³, дважды перегородил русло Вере. Ручей, который обычно несёт 0,97 м³/с, поднялся на 8 м и убил двадцать с лишним человек. В 2009–2010 годах реку убрали в стальные трубы, и затопление стало от этого только хуже. Зоопарк смыло, бегемот вышел на площадь Героев.",
+  flag:"для сравнения: Кура у Тбилиси несёт 205 м³/с"}
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+var h = React.createElement;
+var GEO=window.GEO, Q=window.QUARTERS, P=window.PERIODS, S=window.SECTIONS,
+    HS=window.HOUSES, NM=window.NAMES, WV=window.NAME_WAVES, POP=window.POP, EV=window.EVENTS;
+
+/* ---------- проекция ---------- */
+var B=GEO.bbox, V=GEO.view;
+var KY = V.h/(B.lat1-B.lat0);                 /* единиц SVG на градус широты */
+var COS = Math.cos(GEO.latMid*Math.PI/180);
+function px(lon){ return (lon-B.lon0)*COS*KY; }
+function py(lat){ return (B.lat1-lat)*KY; }
+var MW = px(B.lon1);
+function kmy(km){ return km/110.57*KY; }      /* километры в единицы SVG */
+
+function dec(n){ return String(n).replace(".",","); } function fmt(n){ if(n==null) return "—";
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+function yr(y){ return y<0 ? (-y+" до н. э.") : String(y); }
+
+/* ---------- отсечение многоугольника полуплоскостью (для районов) ---------- */
+function clipHalf(poly, ax, ay, bx, by){
+  /* оставляем то, что ближе к a, чем к b */
+  var mx=(ax+bx)/2, my=(ay+by)/2, dx=bx-ax, dy=by-ay;
+  function inside(p){ return (p[0]-mx)*dx + (p[1]-my)*dy <= 0; }
+  function isect(p,q){
+    var d1=(p[0]-mx)*dx+(p[1]-my)*dy, d2=(q[0]-mx)*dx+(q[1]-my)*dy;
+    var t=d1/(d1-d2); return [p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t];
+  }
+  var out=[];
+  for(var i=0;i<poly.length;i++){
+    var cur=poly[i], prv=poly[(i+poly.length-1)%poly.length];
+    var ci=inside(cur), pi=inside(prv);
+    if(ci){ if(!pi) out.push(isect(prv,cur)); out.push(cur); }
+    else if(pi){ out.push(isect(prv,cur)); }
+  }
+  return out;
+}
+var DISTRICT_CELLS = (function(){
+  var sites = GEO.districts.map(function(d){ return {id:d.id, x:px(d.lon), y:py(d.lat)}; });
+  var frame = [[0,0],[MW,0],[MW,V.h],[0,V.h]];
+  return sites.map(function(s){
+    var poly = frame.slice();
+    sites.forEach(function(o){ if(o.id!==s.id) poly = clipHalf(poly, s.x,s.y, o.x,o.y); });
+    return {id:s.id, pts: poly.map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ")};
+  });
+})();
+
+/* плотность населения района — порядковая шкала непрозрачности */
+var DENS = (function(){
+  var v = GEO.districts.map(function(d){ return d.pop/d.area; });
+  var lo = Math.min.apply(null,v), hi = Math.max.apply(null,v), out={};
+  GEO.districts.forEach(function(d){
+    var t = (Math.log(d.pop/d.area)-Math.log(lo))/(Math.log(hi)-Math.log(lo));
+    out[d.id] = 0.12 + 0.56*t;
+  });
+  return out;
+})();
+
+/* ---------- радиус квартала на год ---------- */
+function qr(q, year){
+  if(year < q.since) return 0;
+  if(year >= q.grown) return q.r;
+  var t = (year-q.since)/(q.grown-q.since);
+  return 0.15 + (q.r-0.15)*t*t;           /* растёт медленно, потом быстро */
+}
+
+/* ---------- дно долины ---------- */
+function riverLonAt(lat){
+  var R=GEO.river;
+  for(var i=0;i<R.length-1;i++){
+    var a=R[i], b=R[i+1];
+    if((lat<=a[0] && lat>=b[0]) || (lat>=a[0] && lat<=b[0])){
+      var t=(lat-a[0])/((b[0]-a[0])||1e-9);
+      return a[1]+(b[1]-a[1])*t;
+    }
+  }
+  return R[R.length-1][1];
+}
+var FLOOR = (function(){
+  var v = GEO.valley.slice().sort(function(a,b){ return b[0]-a[0]; });
+  var L=[], Rr=[];
+  v.forEach(function(row){
+    var lat=row[0], halfKm=row[1]/2, lon=riverLonAt(lat);
+    var dx = kmy(halfKm);
+    L.push([px(lon)-dx, py(lat)]);
+    Rr.push([px(lon)+dx, py(lat)]);
+  });
+  return L.concat(Rr.reverse()).map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ");
+})();
+
+/* ================= КАРТА ================= */
+function Map(props){
+  var year=props.year, grid=props.grid, sel=props.sel, onSel=props.onSel;
+  var shown = Q.filter(function(q){ return year>=q.since; });
+  var evs = EV.filter(function(e){ return e.y<=year; });
+
+  var blob = shown.map(function(q){
+    return h("circle",{key:q.id, cx:px(q.lon).toFixed(1), cy:py(q.lat).toFixed(1),
+      r:Math.max(1.2, kmy(qr(q,year))).toFixed(1)});
+  });
+
+  var kids=[];
+  kids.push(h("rect",{key:"bg", x:0,y:0,width:MW,height:V.h, fill:"var(--surface2)"}));
+
+  /* дно долины */
+  kids.push(h("polygon",{key:"floor", points:FLOOR, fill:"var(--stone)", opacity:".07"}));
+
+  /* гребни */
+  GEO.ridges.forEach(function(rg){
+    kids.push(h("polyline",{key:"rg"+rg.id, fill:"none", stroke:"var(--rule2)", strokeWidth:"1.6",
+      strokeLinecap:"round", strokeLinejoin:"round", opacity:".9",
+      points: rg.pts.map(function(p){ return px(p[1]).toFixed(1)+","+py(p[0]).toFixed(1); }).join(" ")}));
+  });
+
+  GEO.ridges.forEach(function(rg){
+    var top = rg.pts.reduce(function(a,b){ return b[2]>a[2]?b:a; }, rg.pts[0]);
+    var x=px(top[1]), y=py(top[0]);
+    kids.push(h("path",{key:"rp"+rg.id, d:"M"+x.toFixed(1)+","+(y-4.6).toFixed(1)+" l3.8,6.6 h-7.6 z",
+      fill:"var(--rule2)"}));
+    kids.push(h("text",{key:"rl"+rg.id, x:x.toFixed(1), y:(y-7.4).toFixed(1),
+      textAnchor:"middle", fontFamily:"JetBrains Mono,monospace", fontSize:"7.8",
+      fill:"var(--muted)", stroke:"var(--surface2)", strokeWidth:"2.2", paintOrder:"stroke"},
+      top[2]+" м"));
+  });
+
+  /* застройка */
+  if(grid==="relief"){
+    kids.push(h("g",{key:"blob", fill:"var(--red)", opacity:".30"}, blob));
+  } else {
+    kids.push(h("defs",{key:"defs"}, h("clipPath",{id:"builtclip"}, blob)));
+    kids.push(h("g",{key:"cells", clipPath:"url(#builtclip)"}, DISTRICT_CELLS.map(function(c){
+      var d = GEO.districts.filter(function(x){ return x.id===c.id; })[0];
+      return h("polygon",{key:c.id, points:c.pts, fill:"var(--stone)",
+        opacity:DENS[c.id].toFixed(3), stroke:"var(--surface2)", strokeWidth:"1.2"},
+        h("title",null, d.name+": "+fmt(d.pop)+" человек на "+dec(d.area)+" км², "
+          + Math.round(d.pop/d.area) + " на км²"));
+    })));
+  }
+
+  /* река */
+  kids.push(h("polyline",{key:"riv", fill:"none", stroke:"var(--w3)", strokeWidth:"3.2",
+    strokeLinecap:"round", strokeLinejoin:"round",
+    points: GEO.river.map(function(p){ return px(p[1]).toFixed(1)+","+py(p[0]).toFixed(1); }).join(" ")}));
+
+  /* события */
+  evs.forEach(function(e,i){
+    var x=px(e.lon), y=py(e.lat);
+    var col = e.kind==="ruin" ? "var(--red)" : (e.kind==="quake" ? "var(--h3)" : "var(--w3)");
+    kids.push(h("g",{key:"ev"+i, style:{cursor:"pointer"}, onClick:function(){ onSel("ev"+i); }},
+      h("path",{d:"M"+x.toFixed(1)+","+(y-5).toFixed(1)+" l4.4,7.6 h-8.8 z", fill:col,
+        stroke:"var(--surface2)", strokeWidth:"1"})));
+  });
+
+  /* подписи кварталов или районов */
+  var HALO = {stroke:"var(--surface2)", strokeWidth:"2.6", paintOrder:"stroke", strokeLinejoin:"round"};
+  if(grid==="relief"){
+    var placed=[];
+    function free(bx){
+      for(var i=0;i<placed.length;i++){ var o=placed[i];
+        if(bx[0]<o[2] && o[0]<bx[2] && bx[1]<o[3] && o[1]<bx[3]) return false; }
+      return true;
+    }
+    shown.slice().sort(function(a,b){ return qr(b,year)-qr(a,year); }).forEach(function(q){
+      var x=px(q.lon), y=py(q.lat);
+      kids.push(h("circle",{key:"dot"+q.id, cx:x.toFixed(1), cy:y.toFixed(1), r:"2.2",
+        fill:"var(--stone)", style:{cursor:"pointer"}, onClick:function(){ onSel(q.id); }}));
+      var w=q.n.length*4.9+7, box=[x+4, y-6, x+4+w, y+5];
+      if(!free(box) || box[2]>MW-2) return;
+      placed.push(box);
+      kids.push(h("text",Object.assign({key:"lb"+q.id, x:(x+6).toFixed(1), y:(y+3.2).toFixed(1),
+        fontFamily:"Oswald,sans-serif", fontSize:"9.6", style:{cursor:"pointer"},
+        onClick:function(){ onSel(q.id); },
+        fill: sel===q.id? "var(--redink)" : "var(--stone)"}, HALO), q.n));
+    });
+  } else {
+    GEO.districts.forEach(function(d){
+      var x=px(d.lon), y=py(d.lat);
+      kids.push(h("g",{key:"dl"+d.id},
+        h("rect",{x:(x-2.4).toFixed(1), y:(y-2.4).toFixed(1), width:"4.8", height:"4.8", fill:"var(--stone)"}),
+        h("text",Object.assign({x:(x+6).toFixed(1), y:(y+3).toFixed(1), fontFamily:"Oswald,sans-serif",
+          fontSize:"10.4", fill:"var(--stone)"}, HALO), d.name)));
+    });
+  }
+
+  return h("svg",{className:"mapsvg", viewBox:"0 0 "+MW.toFixed(0)+" "+V.h, role:"img",
+    "aria-label":"Карта Тбилиси на "+yr(year)+" год: застроенная часть, долина Куры и хребты."}, kids);
+}
+
+/* ================= РАЗРЕЗ ================= */
+function Profile(props){
+  var d=props.data, W=760, Hh=props.h||250, L=44, R=14, T=16, Bm=30;
+  var xs=d.pts.map(function(p){ return p[0]; }), ys=d.pts.map(function(p){ return p[1]; });
+  var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs);
+  var y0=Math.floor((Math.min.apply(null,ys)-25)/50)*50, y1=Math.ceil((Math.max.apply(null,ys)+35)/50)*50;
+  function X(v){ return L+(v-x0)/(x1-x0)*(W-L-R); }
+  function Y(v){ return T+(y1-v)/(y1-y0)*(Hh-T-Bm); }
+  var line=d.pts.map(function(p){ return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1); }).join(" ");
+  var area="M"+X(x0).toFixed(1)+","+Y(y0).toFixed(1)+" L"+line.split(" ").join(" L")+" L"+X(x1).toFixed(1)+","+Y(y0).toFixed(1)+" Z";
+  var kids=[];
+  for(var v=y0; v<=y1; v+=100){
+    kids.push(h("line",{key:"g"+v, x1:L, x2:W-R, y1:Y(v).toFixed(1), y2:Y(v).toFixed(1),
+      stroke:"var(--rule)", strokeWidth:".8"}));
+    kids.push(h("text",{key:"gl"+v, x:L-6, y:(Y(v)+3.4).toFixed(1), textAnchor:"end",
+      fontFamily:"JetBrains Mono,monospace", fontSize:"9.4", fill:"var(--muted)"}, v));
+  }
+  kids.push(h("path",{key:"ar", d:area, fill:"var(--stone)", opacity:".16"}));
+  kids.push(h("polyline",{key:"ln", points:line, fill:"none", stroke:"var(--stone)", strokeWidth:"1.8",
+    strokeLinejoin:"round", strokeLinecap:"round"}));
+  var HALO={stroke:"var(--surface2)", strokeWidth:"2.6", paintOrder:"stroke", strokeLinejoin:"round"};
+  var placed=[], order = d.pts.map(function(p,i){ return [p,i]; })
+    .sort(function(a,b){ return (b[0][3]||0)-(a[0][3]||0); });
+  function fits(bx){
+    for(var k=0;k<placed.length;k++){ var o=placed[k];
+      if(bx[0]<o[2] && o[0]<bx[2] && bx[1]<o[3] && o[1]<bx[3]) return false; }
+    return true;
+  }
+  order.forEach(function(pair){
+    var p=pair[0], i=pair[1], x=X(p[0]), y=Y(p[1]);
+    kids.push(h("circle",{key:"pt"+i, cx:x.toFixed(1), cy:y.toFixed(1), r:p[3]?"3":"1.8",
+      fill:p[3]?"var(--red)":"var(--stone)"}));
+    var el=String(p[1]), ew=el.length*5.4+4;
+    var ebox=[x-ew/2, y+5, x+ew/2, y+16];
+    if(fits(ebox)){ placed.push(ebox);
+      kids.push(h("text",Object.assign({key:"el"+i, x:x.toFixed(1), y:(y+13).toFixed(1),
+        textAnchor:"middle", fontFamily:"JetBrains Mono,monospace", fontSize:"8.8",
+        fill:"var(--muted)"}, HALO), el)); }
+    if(!p[2]) return;
+    var tw=p[2].length*4.7+6, cx=Math.min(Math.max(x, L+tw/2+2), W-R-tw/2-2);
+    var tbox=[cx-tw/2, y-18, cx+tw/2, y-5];
+    if(!fits(tbox)) return;
+    placed.push(tbox);
+    kids.push(h("text",Object.assign({key:"tx"+i, x:cx.toFixed(1), y:(y-8).toFixed(1),
+      textAnchor:"middle", fontFamily:"Oswald,sans-serif", fontSize:"9.4",
+      fill:p[3]===2?"var(--redink)":"var(--stone)"}, HALO), p[2]));
+  });
+  kids.push(h("text",{key:"xl", x:L, y:Hh-8, fontFamily:"JetBrains Mono,monospace", fontSize:"9.4",
+    fill:"var(--muted)"}, props.unit));
+  return h("svg",{viewBox:"0 0 "+W+" "+Hh, role:"img", "aria-label":d.title}, kids);
+}
+
+/* ================= ДОМА ================= */
+function HouseWall(){
+  var PPM = 1.95;
+  var below = 16;
+  var figs = HS.map(function(o){
+    var w=o.w*PPM, hh=o.h*PPM, sk=(o.sunk||0)*PPM;
+    var W=Math.max(w+24, 60), ground=hh+6, Hh=ground+Math.max(sk,below)+4;
+    var x=(W-w)/2, yTop=ground-hh;
+    var body=[];
+    body.push(h("rect",{key:"gr", x:0, y:ground, width:W, height:Hh-ground, fill:"var(--sink)"}));
+    body.push(h("line",{key:"gl", x1:0, x2:W, y1:ground, y2:ground, stroke:"var(--rule2)", strokeWidth:".9"}));
+    if(sk>0) body.push(h("rect",{key:"sk", x:x, y:ground, width:w, height:sk,
+      fill:"var(--stone)", opacity:".72"}));
+    body.push(h("rect",{key:"bd", x:x, y:yTop, width:w, height:hh, fill:"var(--stone)"}));
+    if(o.fl>1 && hh/o.fl > 3.2){
+      for(var i=1;i<o.fl;i++){
+        var yy=yTop+hh*i/o.fl;
+        body.push(h("line",{key:"f"+i, x1:x, x2:x+w, y1:yy.toFixed(1), y2:yy.toFixed(1),
+          stroke:"var(--surface2)", strokeWidth:".6", opacity:".5"}));
+      }
+    }
+    if(o.id==="balkon") body.push(h("rect",{key:"bl", x:x+w, y:yTop+hh*0.34, width:1.5*PPM,
+      height:hh*0.3, fill:"var(--stone)", opacity:".6"}));
+    return h("figure",{key:o.id},
+      h("svg",{width:W, height:Hh, viewBox:"0 0 "+W+" "+Hh, role:"img",
+        "aria-label":o.n+", высота "+dec(o.h)+" м"}, body),
+      h("figcaption",null, h("b",null,o.n), dec(o.h)+" м · "+o.fl+(o.fl===1?" этаж":o.fl<5?" этажа":" этажей")));
+  });
+  /* масштабная линейка: 20 метров */
+  var sb = h("figure",{key:"scale"},
+    h("svg",{width:26, height:20*PPM+22, viewBox:"0 0 26 "+(20*PPM+22), role:"img",
+      "aria-label":"масштабная линейка, 20 метров"},
+      h("line",{x1:13,x2:13,y1:4,y2:4+20*PPM, stroke:"var(--redink)", strokeWidth:"1.4"}),
+      h("line",{x1:8,x2:18,y1:4,y2:4, stroke:"var(--redink)", strokeWidth:"1.4"}),
+      h("line",{x1:8,x2:18,y1:4+20*PPM,y2:4+20*PPM, stroke:"var(--redink)", strokeWidth:"1.4"})),
+    h("figcaption",null, h("b",null,"20 м"), "масштаб"));
+  return h("div",{className:"hwall"}, [sb].concat(figs));
+}
+
+/* ================= ЛЮДИ ================= */
+function PopBars(props){
+  var maxT=Math.max.apply(null, POP.map(function(p){ return p.tot; }));
+  return h("div",{className:"bars"}, POP.map(function(p){
+    var oth=p.tot-(p.g||0)-(p.a||0)-(p.r||0);
+    var segs=[["g",p.g||0,"var(--red)",1],["a",p.a||0,"var(--stone)",.58],["r",p.r||0,"var(--stone)",.34],["o",oth,"var(--stone)",.15]];
+    return h("div",{key:p.y, className:"row"+(props.hi===p.y?" hi":""),
+        onMouseEnter:function(){ props.onHi(p.y); }, onFocus:function(){ props.onHi(p.y); }},
+      h("div",{className:"yl"}, p.y),
+      h("div",{className:"tr", style:{width:(100*p.tot/maxT).toFixed(1)+"%"},
+          title:p.y+": "+fmt(p.tot)+" человек"},
+        segs.map(function(s){
+          return s[1]<=0? null : h("div",{key:s[0], className:"sg",
+            style:{width:(100*s[1]/p.tot).toFixed(2)+"%", background:s[2], opacity:s[3]}});
+        })));
+  }));
+}
+
+/* ================= ПРИЛОЖЕНИЕ ================= */
+function App(){
+  var st=React.useState(13), pi=st[0], setPi=st[1];
+  var s2=React.useState("map"), view=s2[0], setView=s2[1];
+  var s3=React.useState("relief"), grid=s3[0], setGrid=s3[1];
+  var s4=React.useState(null), sel=s4[0], setSel=s4[1];
+  var s5=React.useState(1989), hiY=s5[0], setHiY=s5[1];
+  var s6=React.useState("cross"), prof=s6[0], setProf=s6[1];
+  var per=P[pi], year=per.y;
+
+  var VIEWS=[["map","Карта"],["sect","Разрез"],["house","Дома"],["name","Имена"],["people","Люди"]];
+
+  var head = h("div",{className:"top"}, h("div",{className:"top-in"},
+    h("div",{className:"brand"},
+      h("h1",null,"Тбилиси: как рос город"),
+      h("div",{className:"geo ka"},"თბილისი"),
+      h("div",{className:"sub"},"Четырнадцать периодов, и о каждом один вопрос: что стало с улицами и домами. Город, который считают древним, на девять десятых построен в XX веке.")),
+    h("div",{className:"views", role:"group","aria-label":"Вид"},
+      VIEWS.map(function(v){ return h("button",{key:v[0], "aria-pressed":view===v[0],
+        onClick:function(){ setView(v[0]); }}, v[1]); }))));
+
+  var axis = h("div",{className:"axisbar"},
+    h("span",{className:"lb"},"Сетка карты"),
+    h("div",{className:"sw", role:"group"},
+      [["relief","Рельеф и застройка"],["adm","Районы"]].map(function(g){
+        return h("button",{key:g[0], "aria-pressed":grid===g[0],
+          onClick:function(){ setGrid(g[0]); }}, g[1]); })));
+
+  var tl = h("div",{className:"tl-wrap"}, h("div",{className:"tl"}, P.map(function(p,i){
+    return h("button",{key:p.id, "aria-current":i===pi, onClick:function(){ setPi(i); setSel(null); }},
+      h("span",{className:"n"}, "0"+(i+1)===("0"+(i+1)).slice(-2)?("0"+(i+1)).slice(-2):i+1),
+      h("span",{className:"nm"}, p.t),
+      h("span",{className:"rg"}, p.sub));
+  })));
+
+  var era = h("section",{className:"era"},
+    h("div",{className:"kicker"}, "Период "+(pi+1)+" из 14"),
+    h("h2",null, per.t),
+    h("div",{className:"range"}, per.sub+" · карта на "+yr(year)+" год"),
+    h("p",{className:"lead"}, per.txt),
+    h("div",{className:"wer"},
+      per.pop? h("span",null,"Население: ",h("b",null,fmt(per.pop))) : null,
+      per.area? h("span",null,"Застроено: ",h("b",null,dec(per.area)+" км²")) : null,
+      h("span",null,per.key)));
+
+  var body;
+  if(view==="map"){
+    var q = Q.filter(function(x){ return x.id===sel; })[0];
+    var ev = sel && sel.indexOf("ev")===0 ? EV[+sel.slice(2)] : null;
+    var built = Q.filter(function(x){ return year>=x.since; }).length;
+    body = h("div",{className:"grid"},
+      h("div",{className:"stage"},
+        h("div",{className:"mapwrap"},
+          h(Map,{year:year, grid:grid, sel:sel, onSel:setSel}),
+          h("div",{className:"legend"},
+            h("span",{className:"lg-t"},"На карте:"),
+            h("span",null, grid==="relief" ? "красное — застройка"
+              : "плотнее серое — гуще населён район"),
+            h("span",null,"синяя линия — Кура (Мтквари)"),
+            h("span",null,"полоса — дно долины"),
+            h("span",null,"треугольники — удары по городу")),
+          h("div",{className:"map-note"},
+            "Координаты настоящие, контур застройки условный: он собран из пятен вокруг кварталов по датам их появления. Границы районов проведены по ближайшему центру и обрезаны по нынешней застройке.")),
+        h("div",{className:"slider"},
+          h("span",{className:"lbl"},"Кварталов в черте"),
+          h("span",{className:"yr"}, built),
+          h("span",{className:"lbl"},"из "+Q.length))),
+      h("aside",{className:"panel"},
+        ev ? h("div",{className:"note"}, h("b",null,ev.t+" · "+ev.y), h("p",null,ev.txt),
+               ev.flag? h("p",{className:"wlink"},ev.flag):null)
+        : q ? h("div",null,
+            h("h3",null,q.n," ",h("span",{className:"ka"},q.ka)),
+            h("dl",{className:"kv"},
+              h("dt",null,"Впервые застроен"), h("dd",null, yr(q.since)),
+              h("dt",null,"Нынешний размер к"), h("dd",null, yr(q.grown)),
+              h("dt",null,"Высота"), h("dd",null, q.alt+" м"),
+              h("dt",null,"Район"), h("dd",null, (GEO.districts.filter(function(d){return d.id===q.d;})[0]||{}).name)),
+            h("p",null, q.why))
+        : h("div",null,
+            h("h3",null,"Что показывает карта"),
+            h("p",null,"Двигайте периоды наверху, и застройка вырастет. До 1844 года весь город занимает 3 км². К 1924-му уже 8, к 1987-му 118, к 2016-му 191."),
+            h("p",null,"Выберите квартал или треугольник, чтобы прочитать о них."))));
+  } else if(view==="sect"){
+    var d = prof==="cross" ? S.cross : S.along;
+    body = h("div",{className:"grid"},
+      h("div",{className:"stage"},
+        h("div",{className:"stage-bar"}, h("div",{className:"chips"},
+          [["cross","Поперёк долины"],["along","Вдоль реки"]].map(function(c){
+            return h("button",{key:c[0], "aria-pressed":prof===c[0],
+              onClick:function(){ setProf(c[0]); }}, c[1]); }))),
+        h("div",{className:"mapwrap"},
+          h(Profile,{data:d, h:270, unit: prof==="cross"?"метры от начала профиля":"километры по руслу"}),
+          h("div",{className:"map-note"}, d.note))),
+      h("aside",{className:"panel"},
+        h("h3",null,d.title),
+        h("table",{className:"swtable"}, h("tbody",null, d.facts.map(function(f,i){
+          return h("tr",{key:i}, h("td",null,f[0]), h("td",{className:"num"},f[1]),
+            h("td",{className:"num"},f[2]));
+        }))),
+        h("p",{className:"wlink"},"Высоты взяты из съёмки SRTM с шагом 30 м.")));
+  } else if(view==="house"){
+    body = h("div",{className:"grid solo"},
+      h("div",{className:"stage"},
+        h(HouseWall,null),
+        h("div",{className:"map-note"},
+          "Все десять типов в одном масштабе. Слева дарбази: 2 м над землёй и 2,5 м под ней. Справа высотка 2016–2023 годов, 128 м."),
+        h("div",{className:"cards"}, HS.map(function(o){
+          return h("div",{key:o.id, className:"card"},
+            h("span",{className:"d"}, o.years),
+            h("span",{className:"t"}, o.n),
+            h("span",{className:"r"}, o.txt),
+            h("span",{className:"r"}, h("b",null,"Размеры: "), o.range),
+            h("span",{className:"r"}, h("i",null,o.cert)));
+        }))));
+  } else if(view==="name"){
+    body = h("div",{className:"grid solo"},
+      h("div",{className:"stage"},
+        h("div",{className:"map-note"},
+          "Среди улиц чемпион — Котэ Абхази: шесть табличек. Площадь Свободы сменила восемь. Даты взяты из краеведческих сводов, а те списаны с одного источника, поэтому документом их считать нельзя."),
+        h("div",{className:"chgrid"}, NM.map(function(n){
+          return h("div",{key:n.now, className:"chain"},
+            h("h4",null,n.now),
+            h("ol",null, n.chain.map(function(c,i){
+              return h("li",{key:i}, h("i",null), h("div",null,
+                h("span",{className:"nm"}, c[0]),
+                c[1]? h("span",{className:"yy"}, c[1]) : null));
+            })));
+        })),
+        h("div",{className:"sec"}, h("h3",null,"Волны"),
+          h("div",{className:"cards"}, WV.map(function(w){
+            return h("div",{key:w.y, className:"card"},
+              h("span",{className:"d"}, w.y), h("span",{className:"t"}, w.t),
+              h("span",{className:"r"}, w.txt));
+          })))));
+  } else {
+    var cur = POP.filter(function(p){ return p.y===hiY; })[0] || POP[POP.length-1];
+    var oth = cur.tot-(cur.g||0)-(cur.a||0)-(cur.r||0);
+    body = h("div",{className:"grid"},
+      h("div",{className:"stage"},
+        h("div",{className:"legend"},
+          h("span",{className:"lg-t"},"Доли:"),
+          [["грузины","var(--red)",1],["армяне","var(--stone)",.58],
+           ["русские","var(--stone)",.34],["прочие","var(--stone)",.15]].map(function(g){
+            return h("span",{key:g[0]}, h("i",{style:{display:"inline-block",width:"11px",
+              height:"11px",background:g[1],opacity:g[2],verticalAlign:"-1px",
+              marginInlineEnd:"5px"}}), g[0]); })),
+        h(PopBars,{hi:hiY, onHi:setHiY}),
+        h("div",{className:"map-note"},
+          "Длина полосы — численность города, деления внутри — доли. Перепись 1897 года спрашивала о родном языке, а не о национальности. Это разные вещи: для этого года три источника дают три разные цифры по армянам.")),
+      h("aside",{className:"panel"},
+        h("h3",null, hiY+" год"),
+        h("dl",{className:"kv"},
+          h("dt",null,"Всего"), h("dd",null, fmt(cur.tot)),
+          h("dt",null,"Грузины"), h("dd",null, fmt(cur.g)+(cur.g?" · "+dec((100*cur.g/cur.tot).toFixed(1))+" %":"")),
+          h("dt",null,"Армяне"), h("dd",null, fmt(cur.a)+(cur.a?" · "+dec((100*cur.a/cur.tot).toFixed(1))+" %":"")),
+          h("dt",null,"Русские"), h("dd",null, cur.r?fmt(cur.r)+" · "+dec((100*cur.r/cur.tot).toFixed(1))+" %":"—"),
+          h("dt",null,"Прочие"), h("dd",null, fmt(oth)+" · "+dec((100*oth/cur.tot).toFixed(1))+" %")),
+        cur.lang? h("div",{className:"mark q"},"считали по родному языку") : null,
+        cur.note? h("div",{className:"note"}, cur.note) : null,
+        h("p",null,"Во всех переписях до 1926 года армяне — самая большая группа города. Больше половины жителей грузины составили между 1959 и 1970 годами.")));
+  }
+
+  var foot = h("footer",{className:"foot"},
+    h("p",null,"Высоты взяты из съёмки SRTM с шагом 30 м. Координаты кварталов и районов — из GeoNames, Wikipedia и OSM, часть из них приблизительна."),
+    h("p",null,"Где источники расходятся, стоит пометка. Спорят о годе второго генплана, о длине первой очереди метро, об имени «Надзаладеви» и о числе убитых в 1226 году."));
+
+  return h(React.Fragment,null, head, view==="map"?axis:null, tl,
+    h("div",{className:"shell"}, era, body, foot));
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+
+</script>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+.next{display:block;text-decoration:none;color:var(--c);background:var(--b);padding-block:clamp(30px,4vw,52px)}
+.next span{display:block;font-size:16px;line-height:1.5}
+.next b{display:block;margin:4px 0 8px;font:600 clamp(32px,4.4vw,56px)/1.06 Oswald,sans-serif;text-transform:uppercase;text-wrap:balance}
+.next .d{max-width:62ch;font-size:17px}
+.next:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.all{padding-block:40px 44px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+h2{margin:0 0 6px;font:500 19px/1.2 Oswald,sans-serif}
+.cols a,.cols p{display:block;margin:0;padding-block:5px;color:#CFCABD;text-underline-offset:3px}
+.cols [aria-current]{color:#EFEDE6;text-decoration:none;border-left:4px solid #CB2B26;padding-left:9px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:14px;border-top:1px solid #45423B}
+.foot a{padding-block:12px;text-underline-offset:3px}
+@media(max-width:900px){.in{padding-inline:max(16px,3.2vw)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols a,.cols p{padding-block:12px}}</style><div class="in all"><nav class="cols" aria-label="Все страницы"><div><h2>История</h2><a href="through-time.html">Сакартвело во времени</a><a href="golden-fleece.html">Золотое руно и бегемот</a></div><div><h2>Архитектура</h2><a href="stone-and-plan.html">Камень и план</a><a href="how-it-stands.html">Как это стоит</a></div><div><h2>Кухня и вино</h2><a href="vine-and-table.html">Лоза и стол</a><a href="cloth-and-horn.html">Скатерть и рог</a></div><div><h2>Природа</h2><a href="glacier-and-wormwood.html">Ледник и полынь</a></div><div><h2>Тбилиси</h2><p aria-current="page">Тбилиси: как рос город</p></div></nav><div class="foot"><a href="index.html">На обложку</a><a href="../tbilisi.html" hreflang="en" lang="en">English</a></div></div></template></div>
+</body>
+</html>

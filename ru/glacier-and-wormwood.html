@@ -1,0 +1,2080 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ледник и полынь</title>
+<meta name="description" content="Страна как лестница: от болота ниже уровня моря до вечного снега. Разрезы, виды, реки и календарь года.">
+<meta name="theme-color" content="#1A1A18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CB2B26'/%3E%3Cpath d='M4 27 L15 8 L20 16 L23 12 L29 27 Z' fill='%231A1A18'/%3E%3Cpath d='M15 8 L11.5 14 L15 12.6 L17.6 12.2 Z' fill='%23F8F7F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Georgian:wght@400&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+:root{
+  --bone:#EFEDE6; --surface:#F8F7F2; --surface2:#E7E4DA; --sink:#E2DED2; --stone:#1A1A18;
+  --ink:#2E2B26; --ink2:#4E4A42; --muted:#6E6C66; --rule:#D6D2C6; --rule2:#C2BDAE;
+  --red:#CB2B26; --redink:#A8211D; --focus:#CB2B26;
+  /* осадки */
+  --w0:#E7EFF9; --w1:#B7D3F6; --w2:#86B6EF; --w3:#3987E5; --w4:#1C5CAB;
+  /* высота */
+  --h0:#EDE7D8; --h1:#DCCDA6; --h2:#C4AC74; --h3:#A8884A; --h4:#7E6231;
+  /* счёт объектов */
+  --c0:#E4E0D4; --c1:#D5DFCD; --c2:#B3C9AA; --c3:#84A87C; --c4:#4F7C52;
+  /* статусы МСОП */
+  --iucn-nt:#fab219; --iucn-vu:#ec835a; --iucn-en:#d03b3b; --iucn-cr:#d03b3b;
+  --ice:#8FB8CE; --water:#4E8FCB;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bone:#131311; --surface:#1C1B18; --surface2:#232120; --sink:#201F1B; --stone:#EDEAE1;
+  --ink:#DCD8CE; --ink2:#BFBAAF; --muted:#918C82; --rule:#312E28; --rule2:#433F37;
+  --red:#E2554F; --redink:#E8746D; --focus:#E2554F;
+  --w0:#1E2630; --w1:#24384F; --w2:#2B4E72; --w3:#33699C; --w4:#4E8FCB;
+  --h0:#262218; --h1:#383021; --h2:#4B3F2B; --h3:#61533A; --h4:#7C6A4B;
+  --c0:#22221C; --c1:#2B3226; --c2:#39472F; --c3:#4B613C; --c4:#5F7D4C;
+  --ice:#6E93A8; --water:#5A9AD4;
+}}
+:root[data-theme="dark"]{
+  --bone:#131311; --surface:#1C1B18; --surface2:#232120; --sink:#201F1B; --stone:#EDEAE1;
+  --ink:#DCD8CE; --ink2:#BFBAAF; --muted:#918C82; --rule:#312E28; --rule2:#433F37;
+  --red:#E2554F; --redink:#E8746D; --focus:#E2554F;
+  --w0:#1E2630; --w1:#24384F; --w2:#2B4E72; --w3:#33699C; --w4:#4E8FCB;
+  --h0:#262218; --h1:#383021; --h2:#4B3F2B; --h3:#61533A; --h4:#7C6A4B;
+  --c0:#22221C; --c1:#2B3226; --c2:#39472F; --c3:#4B613C; --c4:#5F7D4C;
+  --ice:#6E93A8; --water:#5A9AD4;
+}
+*{box-sizing:border-box}
+body{background:var(--bone);color:var(--ink);font-family:"Golos Text",system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.58;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;text-wrap:balance;color:var(--stone)}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--redink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ka{font-family:"Noto Serif Georgian",Georgia,serif}
+
+.shell{max-width:1220px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+@media (min-width:760px){.shell{padding-inline:28px}}
+.top{background:var(--stone);color:var(--bone);padding:18px 16px 16px}
+@media (min-width:760px){.top{padding:22px 28px 18px}}
+.top-in{max-width:1164px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:3px}
+.brand h1{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(24px,5.4vw,34px);
+  text-transform:uppercase;letter-spacing:.035em;line-height:1;color:var(--bone)}
+.brand .geo{font-family:"Noto Serif Georgian",serif;color:var(--red);font-size:13px}
+.brand .sub{font-size:12.5px;color:#A29D93;max-width:62ch}
+.views{display:flex;flex-wrap:wrap;border:1px solid #3B3A36;border-radius:2px;overflow:hidden;flex-shrink:0}
+.views button{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  padding:7px 12px;color:#A29D93;border-inline-end:1px solid #3B3A36}
+.views button:last-child{border-inline-end:0}
+.views button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+.axisbar{background:var(--stone);padding:0 16px 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (min-width:760px){.axisbar{padding:0 28px 8px}}
+.axisbar .lb{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#75716A}
+.axisbar .sw{display:flex;border:1px solid #3B3A36;border-radius:2px;overflow:hidden}
+.axisbar .sw button{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 11px;color:#A29D93;border-inline-end:1px solid #3B3A36}
+.axisbar .sw button:last-child{border-inline-end:0}
+.axisbar .sw button[aria-pressed="true"]{background:#3B3A36;color:#EFEDE6}
+
+.tl-wrap{background:var(--stone);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tl{display:flex;min-width:max-content;padding:0 16px 10px}
+@media (min-width:760px){.tl{padding:0 28px 10px}}
+.tl button{display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:7px 11px;
+  border-inline-end:1px solid #2E2D2A;min-width:124px;text-align:start}
+.tl button:last-child{border-inline-end:0}
+.tl .n{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#75716A}
+.tl .nm{font-family:"Oswald",sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#C9C4B9;line-height:1.15}
+.tl .rg{font-size:10px;color:#75716A;white-space:nowrap}
+.tl button[aria-current="true"]{background:var(--red)}
+.tl button[aria-current="true"] .nm,.tl button[aria-current="true"] .rg{color:#fff}
+.tl button[aria-current="true"] .n{color:rgba(255,255,255,.72)}
+
+.era{padding-block:22px 14px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:9px}
+.era .kicker{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--redink)}
+.era h2{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(26px,5.6vw,40px);text-transform:uppercase;line-height:1.03}
+.era .range{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.era .lead{font-size:16.5px;max-width:66ch;color:var(--ink2)}
+.era .body{display:grid;gap:10px;max-width:74ch;color:var(--ink2);font-size:14.5px}
+@media (min-width:900px){.era .body{display:block;columns:2;column-gap:32px;max-width:none}
+  .era .body p{break-inside:avoid;margin-bottom:10px}}
+.wer{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
+.wer b{font-weight:500;color:var(--ink2)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:20px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1.38fr) minmax(310px,.88fr);gap:26px}
+  .grid.solo{grid-template-columns:minmax(0,1fr)}
+  .grid.solo .panel{max-width:520px}}
+.stage{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{font-size:11.5px;padding:5px 10px;border:1px solid var(--rule2);background:var(--surface);color:var(--ink2);border-radius:2px}
+.chips button[aria-pressed="true"]{background:var(--stone);color:var(--bone);border-color:var(--stone)}
+
+.mapwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px}
+.mapwrap svg{display:block;width:100%;height:auto;max-width:100%}
+.map-note{font-size:10.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--ink2);align-items:center}
+.legend .lg-t{color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend i{width:13px;height:11px;flex:0 0 13px;border:1px solid var(--rule2)}
+.legend i.dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;border:0}
+
+/* --- разрез --- */
+.secwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px;display:flex;flex-direction:column;gap:8px}
+.svscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.secwrap svg{display:block;width:100%;min-width:620px;height:auto}
+.sechead{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.sechead b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--stone)}
+.sechead span{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted)}
+
+/* --- стена видов --- */
+.swall{display:flex;flex-direction:column;gap:14px}
+.sgroup{display:flex;flex-direction:column;gap:7px}
+.sgroup>h4{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:5px}
+.sgroup>h4 em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10px}
+.stiles{display:grid;gap:6px;grid-template-columns:1fr}
+@media (min-width:620px){.stiles{grid-template-columns:1fr 1fr}}
+@media (min-width:1300px){.stiles{grid-template-columns:1fr 1fr 1fr}}
+.stile{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:start;
+  padding:7px 9px;border:1px solid transparent;border-radius:2px;background:var(--surface);min-width:0}
+.stile:hover,.stile:focus-visible{border-color:var(--rule2)}
+.stile[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+.stile.off{opacity:.38}
+.stile b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;line-height:1.14;
+  color:var(--stone);overflow-wrap:anywhere}
+.stile .lat{font-size:10.5px;color:var(--muted);font-style:italic;line-height:1.3}
+.stile .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:1px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:9px;padding:1px 5px;border:1px solid var(--rule2);
+  border-radius:2px;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
+.tag.end{border-color:var(--redink);color:var(--redink)}
+.tag.iu{color:#fff;border:0;padding:2px 6px}
+.tag.iu-LC{background:none;color:var(--muted);border:1px solid var(--rule2);padding:1px 5px}
+.tag.iu-NT{background:var(--iucn-nt);color:#2E2B26}
+.tag.iu-VU{background:var(--iucn-vu);color:#2E2B26}
+.tag.iu-EN{background:var(--iucn-en)}
+.tag.iu-CR{background:var(--iucn-cr)}
+.tag.iu-EX{background:var(--stone);color:var(--bone)}
+.tag.iu-DD{background:none;color:var(--muted);border:1px dashed var(--rule2);padding:1px 5px}
+.empty{font-size:13px;color:var(--muted);background:var(--surface);border:1px dashed var(--rule2);padding:12px;border-radius:2px}
+
+/* --- вода --- */
+.rivlist{display:grid;gap:5px;grid-template-columns:1fr}
+@media (min-width:700px){.rivlist{grid-template-columns:1fr 1fr}}
+.riv{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:9px;align-items:center;
+  padding:6px 9px;border:1px solid transparent;border-radius:2px;text-align:start;background:var(--surface)}
+.riv:hover,.riv:focus-visible{border-color:var(--rule2)}
+.riv[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+.riv .nm{display:flex;flex-direction:column;min-width:0}
+.riv .nm b{font-family:"Oswald",sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;line-height:1.14;color:var(--stone)}
+.riv .nm span{font-size:10.5px;color:var(--muted)}
+.riv .bar{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.riv .track{width:88px;height:6px;background:var(--sink);border-radius:3px;overflow:hidden}
+.riv .track i{display:block;height:6px;border-radius:3px;background:var(--water)}
+.riv .num{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* --- календарь --- */
+.calwrap{background:var(--surface2);border:1px solid var(--rule2);padding:10px;display:flex;flex-direction:column;gap:6px;overflow-x:auto}
+.calgrid{min-width:880px;display:grid;grid-template-columns:104px repeat(12,minmax(0,1fr));gap:3px;align-items:center}
+.calgrid .mh{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);text-align:center;padding-bottom:2px}
+.calgrid .mh.on{color:var(--redink);font-weight:500}
+.calgrid .th{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);grid-column:1;padding-block:6px 2px}
+.calbar{grid-column:var(--c0)/var(--c1);height:24px;border-radius:2px;background:var(--sink);border:1px solid var(--rule2);
+  display:flex;align-items:center;padding-inline:6px;overflow:hidden;text-align:start}
+.calbar b{font-family:"Golos Text",sans-serif;font-weight:500;font-size:10.5px;color:var(--ink2);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.calbar:hover,.calbar:focus-visible{border-color:var(--stone)}
+.calbar[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.calbar[aria-pressed="true"] b{color:#fff}
+.calbar[data-th="bird"]{box-shadow:inset 3px 0 0 var(--w3)}
+.calbar[data-th="flora"]{box-shadow:inset 3px 0 0 var(--c3)}
+.calbar[data-th="mount"]{box-shadow:inset 3px 0 0 var(--ice)}
+.calbar[data-th="human"]{box-shadow:inset 3px 0 0 var(--h3)}
+.calbar[aria-pressed="true"]{box-shadow:none!important}
+.calbar.lbl{grid-column:1;background:none;border:0;padding:0}
+.calspacer{height:2px;grid-column:1/-1}
+.calmonths{display:flex;flex-wrap:wrap;gap:4px}
+.calmonths button{font-family:"JetBrains Mono",monospace;font-size:11px;padding:4px 9px;border:1px solid var(--rule2);
+  background:var(--surface);color:var(--ink2);border-radius:2px}
+.calmonths button[aria-pressed="true"]{background:var(--stone);color:var(--bone);border-color:var(--stone)}
+
+.panel{border:1px solid var(--rule);background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.panel .ptag{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel .ptag.mini{margin-bottom:3px}
+.panel h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;line-height:1.1}
+.panel .sub{font-size:13.5px;color:var(--muted)}
+.panel .hint{font-size:12.5px;color:var(--muted)}
+.redbar{width:40px;height:4px;background:var(--red)}
+.panel p{font-size:14px;color:var(--ink2)}
+.altbox{background:var(--surface2);border:1px solid var(--rule2);padding:10px 12px;display:grid;
+  grid-template-columns:1fr 1fr;gap:4px 12px;align-items:start}
+.altbox .v{font-family:"Oswald",sans-serif;font-size:24px;line-height:1.05;color:var(--stone)}
+.altbox.rng .v{font-size:15px;letter-spacing:.01em}
+.altbox .u{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted)}
+.altbox>span:last-child{text-align:end}
+.back{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--redink);
+  align-self:flex-start;border-bottom:1px solid currentColor;padding-bottom:1px}
+.minilist{display:flex;flex-wrap:wrap;gap:4px}
+.minilist button{font-size:11.5px;padding:4px 8px;border:1px solid var(--rule2);background:var(--bone);border-radius:2px;color:var(--ink2)}
+.minilist button:hover{border-color:var(--stone)}
+dl.kv{display:flex;flex-direction:column;margin:0}
+dl.kv>div{display:flex;justify-content:space-between;gap:12px;padding-block:5px;border-bottom:1px solid var(--rule);font-size:12.5px}
+dl.kv dt{color:var(--muted);flex:0 0 auto;max-width:50%}
+dl.kv dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.wlink{font-size:12px;color:var(--redink);display:inline-flex;gap:6px;align-items:baseline;align-self:flex-start;flex-wrap:wrap}
+.mark{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:var(--red);padding:2px 7px;border-radius:2px;align-self:flex-start}
+.mark.q{background:var(--muted)}
+.note{background:var(--surface2);border-inline-start:3px solid var(--red);padding:9px 11px;font-size:13px;color:var(--ink2)}
+
+.sec{padding-block:22px 0;border-top:1px solid var(--rule);margin-top:22px}
+.sec>h3{font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;gap:9px;align-items:baseline}
+.sec>h3 em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.cards{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--rule);background:var(--surface);padding:11px 12px;display:flex;flex-direction:column;gap:4px;text-align:start}
+.card:hover,.card:focus-visible{border-color:var(--stone)}
+.card .d{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--redink)}
+.card .t{font-family:"Oswald",sans-serif;font-size:15px;text-transform:uppercase;line-height:1.15}
+.card .r{font-size:11.5px;color:var(--muted)}
+.card[aria-pressed="true"]{border-color:var(--stone);box-shadow:inset 3px 0 0 var(--red)}
+
+footer.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);max-width:78ch}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+:host{border-bottom:1px solid #45423B}
+nav{display:flex;align-items:center;gap:8px 18px;min-height:52px}
+nav>a{text-decoration:none}
+.home{display:flex;align-items:center;gap:10px;min-height:44px;font:500 19px/1 Oswald,sans-serif}
+.home svg{flex:none}
+.subject{padding-block:12px;color:#CFCABD}
+.home:hover,.subject:hover{text-decoration:underline;text-underline-offset:5px}
+.pair{display:flex;border:1px solid #77736A;border-radius:3px}
+.pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
+.pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
+.pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
+.lang{margin-left:auto;border:1px solid #77736A;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Сакартвело</span></a><a class="subject" href="index.html#nature">Природа</a><a class="lang" href="../glacier-and-wormwood.html" hreflang="en" lang="en">English</a></nav></template></div>
+<div id="root"></div>
+
+<script src="../assets/react.production.min.js"></script>
+<script src="../assets/react-dom.production.min.js"></script>
+<script>
+if (typeof React === "undefined" || typeof ReactDOM === "undefined") {
+  document.getElementById("root").innerHTML =
+    '<div style="padding:28px;max-width:60ch;line-height:1.6">'
+    + '<b>Страница не загрузилась: браузер не получил один из файлов сайта.</b><br>'
+    + 'Обновите страницу. Если не поможет, зайдите позже.</div>';
+}
+</script>
+<script>
+/* Две сетки на одном поле. viewBox 0 0 400 232.
+   Контуры условные: они передают взаимное расположение, а не очертания.
+   PHYS — физико-географические области, ADM — административные регионы. */
+window.GEO = {
+  viewBox: "0 0 400 232",
+
+  /* --- физико-географическая сетка --- */
+  phys: [
+    { id:"kolkh",  pts:"32,54 104,68 152,86 184,100 150,112 96,120 58,106 60,78" },
+    { id:"kolkhf", pts:"104,68 176,64 230,58 224,78 198,94 184,100 152,86" },
+    { id:"guradj", pts:"58,106 96,120 100,142 76,154 44,148" },
+    { id:"bkw",    pts:"32,54 58,18 118,26 186,18 240,16 230,58 176,64 104,68" },
+    { id:"bke",    pts:"240,16 296,24 344,52 338,80 290,74 244,86 230,58" },
+    { id:"likhi",  pts:"230,58 244,86 214,116 196,106 198,94 224,78" },
+    { id:"kartli", pts:"244,86 290,74 296,120 268,126 250,128 214,116" },
+    { id:"alaz",   pts:"290,74 338,80 348,114 304,134 268,126 296,120" },
+    { id:"iori",   pts:"268,126 304,134 318,156 280,162 250,150 250,128" },
+    { id:"shirak", pts:"304,134 348,114 352,142 314,166 280,162 318,156" },
+    { id:"kvemo",  pts:"214,116 250,128 250,150 248,170 196,180 172,166 178,140" },
+    { id:"javakh", pts:"120,142 178,140 172,166 104,172" },
+    { id:"adjtri", pts:"96,120 150,112 184,100 196,106 214,116 178,140 120,142 100,142" }
+  ],
+
+  /* --- административная сетка (та же, что на соседних страницах) --- */
+  adm: [
+    { id:"ab", pts:"32,54 58,18 118,26 106,70 60,78" },
+    { id:"sz", pts:"106,70 118,26 186,18 176,64 120,84" },
+    { id:"rl", pts:"176,64 186,18 240,16 232,58" },
+    { id:"mm", pts:"232,58 240,16 296,24 288,74 244,86" },
+    { id:"gu", pts:"60,78 106,70 120,84 100,112 58,106" },
+    { id:"im", pts:"120,84 176,64 232,58 244,86 176,122 124,116" },
+    { id:"sk", pts:"244,86 288,74 296,120 236,126 176,122" },
+    { id:"aj", pts:"58,106 100,112 92,150 44,148" },
+    { id:"sj", pts:"92,150 100,112 124,116 176,122 170,166 104,172" },
+    { id:"kk", pts:"170,166 176,122 236,126 248,170 196,180" },
+    { id:"ke", pts:"236,126 296,120 288,74 296,24 344,52 352,112 312,166 248,170" }
+  ],
+
+  /* фон за пределами страны */
+  sea:  "0,44 32,54 60,78 58,106 44,148 40,196 0,180",
+  out: [
+    { id:"n",  pts:"0,0 400,0 400,50 344,52 296,24 240,16 186,18 118,26 58,18 32,54 0,44" },
+    { id:"e",  pts:"344,52 400,50 400,200 314,166 352,142 352,112" },
+    { id:"s",  pts:"40,196 44,148 76,154 104,172 172,166 196,180 248,170 314,166 400,200 400,232 0,232 0,180" }
+  ],
+
+  /* гребень Большого Кавказа и Лихский водораздел */
+  ridge: "M26,40 C96,14 210,12 300,26 C336,32 356,44 372,56",
+  likhiLine: "M232,54 L244,88 L214,120 L196,106",
+  seaLabel: { x:20, y:104, text:"ЧЁРНОЕ МОРЕ" },
+  city: { x:239, y:129, r:4.2, label:"ТБИЛИСИ" }
+};
+
+</script>
+<script>
+/* Физико-географические области и административные регионы.
+   prec — типичные годовые осадки, мм; hmid — характерная высота, м;
+   обе цифры сводные и нужны для раскраски карты, точные значения — в карточке. */
+window.PHYS = [
+{id:"kolkh",name:"Колхидская низменность",ka:"კოლხეთის დაბლობი",wiki:"კოლხეთის დაბლობი",
+ prec:1500,hmid:100,hrange:"0–150 м",precNote:"~1500 мм",
+ prof:"Треугольник: основание лежит на берегу моря, вершина у Зестафони. Средняя высота 100–150 м, а кое-где земля ниже уровня моря.",
+ text:["Низменность намыли Риони, Ингури, Хоби, Супса и Чорох за последние сто с лишним тысяч лет. Другой такой в стране нет: здесь влажные субтропики, болота, а земля продолжает прогибаться.",
+ "Главная местная редкость: переточные болота. Вода в них не стоит, она медленно просачивается сквозь подушку мха-сфагнума. Слой торфа в Испани, Имнати, Чурии и Набаде достигает 4–12 м. Он копился 4000–6000 лет, и его низ лежит под уровнем моря."],
+ facts:[["Осадки","~1500 мм"],["Высоты","0–150 м"],["Торф","4–12 м"],["Под охраной","28 940 га, национальный парк Колхети"]]},
+
+{id:"kolkhf",name:"Колхидские предгорья и карст",ka:"იმერეთის დაბლობი",wiki:"იმერეთის დაბლობი",
+ prec:1400,hmid:400,hrange:"150–600 м",precNote:"1360 мм в Кутаиси",
+ prof:"Лес из каштана, граба и дуба с вечнозелёным подлеском. Здесь же главный карстовый пояс страны, то есть пояс пещер в известняке: Асхи, Мигария, Цхалтубо.",
+ text:["Такого названия в учебниках нет: грузинские географы делят эту полосу на Одиш-Гурийскую, Имеретинскую и Кобулетскую низины. Для природы это одна ступень между болотом и горой.",
+ "Здешним известнякам больше ста миллионов лет. Вода промыла в них длинные горизонтальные галереи с подземными реками: Прометееву, Сатаплиа, Цуцхвати. Глубоких шахт здесь нет."],
+ facts:[["Осадки","1360 мм (Кутаиси)"],["Высоты","150–600 м"],["Породы","известняки нижнего мела"]]},
+
+{id:"guradj",name:"Гурийско-Аджарский приморский склон",ka:"მესხეთის ქედი",wiki:"მესხეთის ქედი",
+ prec:2500,hmid:900,hrange:"0–2850 м",precNote:"2435 мм в Батуми, 4520 мм на Мтирала",
+ prof:"Наветренная стена страны. Влажный воздух с моря упирается в Месхетский хребет и проливается дождём.",
+ text:["На гору Мтирала выпадает около 4500 мм осадков в год. Это самое влажное место Кавказа, и имя у горы подходящее: «плачущая».",
+ "Пояса сменяются быстро. До 1200 м стоит листопадный лес, от 1200 до 1800 м хвойный, выше начинаются альпийские луга. Около 14 % площади Месхетского хребта под охраной.",
+ "Осенью над этим склоном пролетает больше миллиона хищных птиц. Место зовут «батумским бутылочным горлышком»."],
+ facts:[["Осадки","2435–4520 мм"],["Высшая точка","Мепискаро 2850 м"],["Длина хребта","150 км"],["Под охраной","~14 %"]]},
+
+{id:"bkw",name:"Большой Кавказ, западный склон",ka:"კავკასიონი",wiki:"კავკასიონი",
+ prec:1600,hmid:2200,hrange:"500–5203 м",precNote:"1200–2000 мм",
+ prof:"Сванети, Рача, Абхазия. Здесь есть все пояса от колхидского леса до вечного снега и почти все ледники страны.",
+ text:["Ледники тянутся от истоков Бзыби до Мамисонского перевала. В бассейне одной Ингури лежат 42 % ледников Грузии, а по площади почти 63 %.",
+ "Здесь же главный пещерный рекорд планеты, массив Арабика. Его известняки полого спускаются к морю и уходят ниже уровня воды. От плато до места, где подземная вода выходит к морю, больше двух километров по высоте. Отсюда и глубина пещер."],
+ facts:[["Осадки","1200–2000 мм"],["Высшая точка","Шхара 5203 м"],["Снеговая линия","2800–2900 м"],["Доля ледников","бассейн Ингури — 63 % площади"]]},
+
+{id:"bke",name:"Большой Кавказ, восточный склон",ka:"კავკასიონი",wiki:"კავკასიონი",
+ prec:800,hmid:2000,hrange:"400–4493 м",precNote:"600–900 мм",
+ prof:"Хеви, Хевсурети, Тушети. Высоты те же, что на западе, но здесь втрое суше, и ландшафт другой.",
+ text:["Вместо тёмной хвойной тайги стоят сосновые и берёзовые редколесья. Снеговая линия на 700–800 м выше, ледников почти нет. Восток и потерял больше всего льда: 67 % площади за столетие против 34 % в центральной части.",
+ "В Тушети сохранился последний нетронутый дом безоарового козла в Грузии. Здесь же в 2021 году фотоловушка снова сняла переднеазиатского леопарда."],
+ facts:[["Осадки","600–900 мм"],["Высшая точка","Тебулосмта 4493 м"],["Снеговая линия","до 3600 м"],["Потеря льда 1911→2014","−67 %"]]},
+
+{id:"likhi",name:"Лихский хребет",ka:"ლიხის ქედი",wiki:"ლიხის ქედი",
+ prec:1100,hmid:1200,hrange:"600–2470 м",precNote:"переходная зона",
+ prof:"Ключ ко всей этой странице. Хребет тянется с севера на юг и один соединяет Большой и Малый Кавказ. Он делит страну дважды: реки на черноморские и каспийские, климат на влажный и сухой.",
+ text:["К западу от хребта выпадает 1000–2000 мм осадков в год, к востоку 400–800 мм. Вся разница укладывается в сотню километров.",
+ "Влажный воздух с Чёрного моря проливается дождём на западных склонах Лихского и Месхетского хребтов. Восточная Грузия остаётся в дождевой тени. Поэтому на востоке другой лес, выше снеговая линия и по-другому сменяются пояса. Это видно на разрезе страны.",
+ "Высшая точка хребта, Рибиси, поднимается на 2470 м. Сурамский перевал лежит всего на 949 м, и через него идут железная дорога и шоссе."],
+ facts:[["Высшая точка","Рибиси 2470 м"],["Сурамский перевал","949 м"],["Запад от хребта","1000–2000 мм"],["Восток от хребта","400–800 мм"]]},
+
+{id:"kartli",name:"Внутрикартлийская равнина",ka:"შიდა ქართლის ვაკე",wiki:"შიდა ქართლის ვაკე",
+ prec:560,hmid:600,hrange:"473–800 м",precNote:"563–800 мм",
+ prof:"Равнина между влажным западом и сухим востоком. Колхидских растений здесь уже нет, зато есть главные сады страны.",
+ text:["Самое низкое место лежит у Каспи, на 473 м: там Ксани впадает в Куру. Больше всего дождей выпадает в мае и июне.",
+ "Чем дальше от Лихского хребта, тем суше и теплее. Средняя температура года растёт с запада на восток от 9 до 12 °C."],
+ facts:[["Осадки","563–800 мм"],["Низшая точка","473 м (Каспи)"],["Средняя t°","9 → 12,2 °C с запада на восток"]]},
+
+{id:"alaz",name:"Алазанская долина",ka:"ალაზნის ვაკე",wiki:"ალაზნის ვაკე",
+ prec:750,hmid:450,hrange:"200–800 м",precNote:"755 мм в Телави",
+ prof:"Здесь заметно влажнее, чем на соседнем Иорском плоскогорье. Большой Кавказ собирает дождь и снег и отдаёт их долине реками.",
+ text:["Алазани начинается на высоте 2995 м и через 391 км впадает в Мингечаурское водохранилище, уже на 78 м. Нрав у реки резкий: зимой она почти пересыхает, весной разливается.",
+ "На левом берегу стоят тугаи, пойменные леса из лапины и дуба. В Грузии это один из самых уязвимых типов леса."],
+ facts:[["Осадки","755 мм (Телави)"],["Алазани","391 км"],["Исток → устье","2995 м → 78 м"],["Бассейн","11 455 км²"]]},
+
+{id:"iori",name:"Иорское плоскогорье",ka:"ივრის ზეგანი",wiki:"ივრის ზეგანი",
+ prec:450,hmid:550,hrange:"200–900 м",precNote:"ниже 400 мм в долине Иори",
+ prof:"Междуречье Куры и Алазани, которое рассекает Иори. Сухой климат, чернозёмы, степи и полупустыни.",
+ text:["Здесь лучше всего видно, что делает со степью избыток овец. В 2019 году в долине Иори обследовали 750 га и не нашли ни одного нетронутого участка. На 11 % площади не росло ничего.",
+ "Осадков теперь меньше 400 мм в год, а засуха длится 72 дня вместо прежних 54. Отары проходят к реке по 3–4 км в день и вытаптывают леса вдоль берегов."],
+ facts:[["Осадки","< 400 мм в долине Иори"],["Высоты","200–900 м"],["Почвы","преимущественно чернозёмы"],["Деградация пастбищ","11 % земли мертвы"]]},
+
+{id:"shirak",name:"Ширакская степь и Вашловани",ka:"შირაქის ვაკე",wiki:"შირაქის ვაკე",
+ prec:490,hmid:550,hrange:"90–700 м",precNote:"490 мм",
+ prof:"Широкий прогиб, который заполнили молодые наносы: 35 на 15 км, высота 500–700 м. Житница страны и её зимнее пастбище.",
+ text:["В январе в среднем −3,8 °C, в июле +22,8 °C. Средняя температура года около 10 °C. Осадков 490 мм, и год на год не приходится.",
+ "С сентября по апрель на 57 000 га Шираки пасётся больше 400 000 овец. Южнее, в Вашловани, начинается полупустыня. Там растут фисташка и можжевельник, стоят изрезанные водой глиняные «Острые стены» и булькают грязевые вулканы Тахти-Тепха."],
+ facts:[["Осадки","490 мм"],["Размер","~35 × 15 км"],["Овец зимой","> 400 000 на 57 000 га"],["Тахти-Тепха","620 м, памятник природы 9,7 га"]]},
+
+{id:"kvemo",name:"Квемо-Картлийская равнина",ka:"ქვემო ქართლის მხარე",wiki:"ქვემო ქართლის მხარე",
+ prec:500,hmid:550,hrange:"300–900 м",precNote:"~500 мм",
+ prof:"Сухая равнина вдоль Куры и Храми. Здесь есть солёные озёра и уцелевшие куски степи.",
+ text:["На реке Храми стоят две старейшие крупные ГЭС страны. Выше по течению лежит каньон Дашбаши, 7 км в длину и около 300 м в глубину. Другие каньоны на этой карте известняковые, а этот вода прорезала в вулканическом плато.",
+ "На границе с Азербайджаном лежит озеро Джандари: 10,6 км² на высоте 291 м."],
+ facts:[["Осадки","~500 мм"],["Дашбаши","~7 км, глубина ~300 м"],["Джандари","10,6 км², 291 м"]]},
+
+{id:"javakh",name:"Джавахетское нагорье",ka:"ჯავახეთის ზეგანი",wiki:"ჯავახეთის ზეგანი",
+ prec:565,hmid:2050,hrange:"1500–3301 м",precNote:"565 мм в Ахалкалаки",
+ prof:"Вулканическое плато, в основном выше 2000 м. Леса здесь почти нет: слишком высоко, зима суровая, почвы вулканические.",
+ text:["В Ахалкалаки, на 1700 м, выпадает 565 мм осадков. Для такой высоты это мало, поэтому вместо леса и лугов здесь горная степь.",
+ "Высшая точка нагорья, потухший вулкан Диди Абули, поднимается на 3301 м. На плато лежат шесть из восьми крупнейших озёр страны: Паравани, Карцахи, Табацкури, Ханчали, Мадатапа, Сагамо. Осенью через них пролетает около 39 000 водоплавающих птиц."],
+ facts:[["Осадки","565 мм (Ахалкалаки, 1700 м)"],["Диди Абули","3301 м"],["Озёр из восьми крупнейших","6"],["Водоплавающих за сезон","~39 000"]]},
+
+{id:"adjtri",name:"Аджаро-Триалетская система",ka:"თრიალეთის ქედი",wiki:"თრიალეთის ქედი",
+ prec:1200,hmid:1600,hrange:"600–2850 м",precNote:"убывает с запада на восток",
+ prof:"Два хребта одной горной системы: Месхетский на западе, Триалетский на востоке. На них в миниатюре видно, как Лихский хребет делит климат.",
+ text:["Триалетский хребет тянется на 144 км, в ширину достигает 30 км. Его высшая точка Шавиклде поднимается на 2850 м. Хребет сложен древними вулканическими породами, на западе их покрыли молодые лавы.",
+ "На западе растут пихта, ель и сосна вместе с буком и дубом. В центре и на востоке остаются дуб, бук и граб. Горы одни, леса два, и делит их влага.",
+ "Здесь же Боржомское ущелье с минеральными источниками и древней сосной Сосновского. Через него прошли двадцать спорных километров нефтепровода Баку — Тбилиси — Джейхан."],
+ facts:[["Триалетский хребет","144 км, Шавиклде 2850 м"],["Месхетский хребет","150 км, Мепискаро 2850 м"],["Породы","древние вулканические породы"]]}
+];
+
+window.ADM = [
+{id:"ab",name:"Абхазия",ka:"აფხაზეთი",wiki:"აფხაზეთი",
+ prof:"Глубочайшие пещеры планеты под Арабикой, Бзыбский хребет, пицундская сосна, озеро Рица. Почти все данные получены в советское время или в экспедициях."},
+{id:"sz",name:"Самегрело-Земо Сванети",ka:"სამეგრელოს და ზემო სვანეთის მხარე",wiki:"სამეგრელოს და ზემო სვანეთის მხარე",
+ prof:"От колхидского болота на уровне моря до Шхары, 5203 м. Здесь самые большие ледники страны и самая высокая плотина."},
+{id:"rl",name:"Рача-Лечхуми",ka:"რაჭა",wiki:"რაჭა",
+ prof:"Здесь собирают шишки пихты Нордмана. Здесь же ледник Буба, сель в Шови 2023 года и эпицентр землетрясения 1991 года."},
+{id:"mm",name:"Мцхета-Мтианети",ka:"მცხეთა-მთიანეთი",wiki:"მცხეთა-მთიანეთი",
+ prof:"Казбек, ледник Девдораки с его обвалами, Жинвальское водохранилище и Пшав-Хевсуретский национальный парк."},
+{id:"gu",name:"Гурия",ka:"გურია",wiki:"გურია",
+ prof:"Григолети и Имнати: два из семи участков, которые охраняет ЮНЕСКО. Торфяники, ольшаники, дюны высотой 2–3 м."},
+{id:"im",name:"Имерети",ka:"იმერეთი",wiki:"იმერეთი",
+ prof:"Столица пещер: Прометеева, Сатаплиа со следами динозавров, рядом каньоны Мартвили и Окаце. В Аджаметском заказнике растёт древняя дзельква."},
+{id:"sk",name:"Шида Картли",ka:"შიდა ქართლი",wiki:"შიდა ქართლი",
+ prof:"Самая ровная и умеренная часть страны: садовая равнина между предгорьями Большого Кавказа и Триалетским хребтом."},
+{id:"aj",name:"Аджария",ka:"აჭარა",wiki:"აჭარა",
+ prof:"Дождливая Мтирала, перелёт хищных птиц над Батуми, колхидский цикламен. Отсюда по стране разошлась самшитовая огнёвка."},
+{id:"sj",name:"Самцхе-Джавахети",ka:"სამცხე-ჯავახეთი",wiki:"სამცხე-ჯავახეთი",
+ prof:"Боржоми-Харагаульский парк и вулканическое плато с озёрами. Под охраной больше 14 % региона."},
+{id:"kk",name:"Квемо Картли",ka:"ქვემო ქართლის მხარე",wiki:"ქვემო ქართლის მხარე",
+ prof:"Каньон Дашбаши в вулканическом плато, озеро Джандари, Алгетский парк. Дальше парка на восток ель и пихта не идут."},
+{id:"ke",name:"Кахети",ka:"კახეთი",wiki:"კახეთი",
+ prof:"Весь восток сразу: Лагодехи, тисовая роща Бацара, Тушети, Ширакская степь, Вашловани с гиеной и следами леопарда."}
+];
+
+</script>
+<script>
+/* Десять высотных поясов — главная ось страницы.
+   w / e — диапазоны по литературе для влажного запада и сухого востока;
+   bw / be — непересекающиеся полосы для разреза (null — пояса здесь нет). */
+window.BELTS = [
+{id:"sea",name:"Море, лиман и дюна",ka:"შავი ზღვა",wiki:"შავი ზღვა",tag:"0 м",
+ w:"0 м",e:null,bw:[-40,4],be:null,
+ lead:"Страна начинается не с нуля, а с минуса: часть Колхиды лежит ниже уровня моря.",
+ text:["Палеостоми когда-то было морским заливом. Это озеро площадью 18 км² и глубиной около трёх метров, с морем его соединяет узкая протока. Вода в нём стоит сантиметров на тридцать ниже уровня моря. Гряда дюн вдоль берега поднимается всего на 2–3 м, но она держит за собой все болота.",
+ "Чёрное море греет берег всю зиму и не пускает мороз в низину. Поэтому лес, который в Европе вымерз в ледниковое время, здесь дожил до наших дней.",
+ "В море попадает всё, что страна сбрасывает в реки. Мусора в Чёрном море примерно вдвое больше, чем в Средиземном. На некоторых грузинских пляжах до 95 % его составляет пластик."],
+ facts:[["Палеостоми","18,2 км², глубина 3,2 м"],["Уровень озера","≈ −0,3 м"],["Дюнная гряда","2–3 м"],["Пластик в пляжном мусоре","до 95 %"]]},
+
+{id:"wet",name:"Болото и ольшаник",ka:"კოლხეთის ჭაობები",wiki:"კოლხეთის ტროპიკული ტყეები და ჭაობები",tag:"0–100 м",
+ w:"0–100 м",e:null,bw:[4,100],be:null,
+ lead:"Единственное место в мире, где вода в болоте не стоит, а течёт сквозь торф.",
+ text:["Такое болото называют переточным или перколяционным, и нигде, кроме Колхиды, его не нашли. Подушка мха-сфагнума работает как губка: вода просачивается сквозь неё и медленно уходит вбок. Торф при этом растёт вверх, пологим куполом. В Испани, Имнати, Чурии и Набаде его слой достигает 4–12 м и копился 4000–6000 лет.",
+ "Дерево этого пояса, ольха бородатая, растёт прямо в воде. 26 июля 2021 года эти леса и болота вошли в список ЮНЕСКО. «Колхидские дождевые леса и водно-болотные угодья» стали в нём первым природным объектом Грузии.",
+ "Этот же пояс человек уничтожал упорнее всего. С конца 1920-х Колхиду осушали «от Анаклии до Кобулети» под чай, мандарины и лимоны. Сколько гектаров ушло, не знает никто: цифры мы не нашли. Под охраной сегодня около 29 000 га."],
+ facts:[["Торф","4–12 м, возраст 4000–6000 лет"],["Объект ЮНЕСКО","31 253 га, 7 участков, 2021"],["Рамсарская конвенция","33 710 га, 1997"],["Осушено","цифры мы не нашли"]]},
+
+{id:"semi",name:"Полупустыня и глиняные обрывы",ka:"ნახევრადუდაბნო",wiki:"ვაშლოვანის ეროვნული პარკი",tag:"90–600 м · восток",
+ w:null,e:"150–600 м",bw:null,be:[0,400],
+ lead:"На западе на этой высоте стоит болото. На востоке — полынь и солянки.",
+ text:["Полупустыня Эльдари и Вашловани: самый сухой пояс страны. Здесь растут полынь и солянки, а глину вода изрезала в обрывы, которые зовут «Острыми стенами». Осадков меньше 500 мм, и год на год не приходится.",
+ "Здесь же работают грязевые вулканы Тахти-Тепха. Они занимают 9,7 га на высоте 620 м. Самый крупный кратер в поперечнике 3,5–4 м, из него идут грязь, нефть и газ.",
+ "Соседи в этом поясе особенные: гюрза, полосатая гиена, чёрный гриф. Сюда же зимой 2003 года, после полувека отсутствия, вернулся переднеазиатский леопард."],
+ facts:[["Осадки","< 500 мм"],["Тахти-Тепха","620 м, 9,7 га"],["Национальный парк Вашловани","25 114 га, 2007"],["Рептилий в парке","25 видов"]]},
+
+{id:"step",name:"Степь и аридное редколесье",ka:"სტეპი",wiki:"შირაქის ვაკე",tag:"300–800 м · восток",
+ w:null,e:"300–800 м",bw:null,be:[400,600],
+ lead:"Бородач, фисташка, можжевельник и четыреста тысяч овец сверху.",
+ text:["Главная трава степи зовётся бородачом. В сухом редколесье к нему добавляются фисташка и можжевельник. Эта же степь кормит страну хлебом, а зимой кормит овец.",
+ "С 1990 года овец в Грузии стало на 40 % меньше, а пастбища страдают сильнее. После распада СССР чабаны потеряли зимние выгоны у Каспия, и все отары теперь зимуют в Кахети.",
+ "В Лагодехи на гектар приходится от 2,2 до 37,9 овцы. В Вашловани разрушено 20 % пастбищ. Прогноз для Дедоплисцкаро к 2100 году: на 3 °C теплее и на 14 % меньше осадков. Съедобные злаки там уступят место солянкам, которых овцы не едят."],
+ facts:[["Пастбищ всего","1 796 000 га"],["Шираки","57 000 га, > 400 000 овец"],["Сезон","сентябрь — апрель"],["Овец 1990 → 2017","1,62 млн → 0,91 млн"]]},
+
+{id:"broad",name:"Широколиственный лес",ka:"ფართოფოთლოვანი ტყე",wiki:"ფართოფოთლოვანი ტყე",tag:"0–1200 м",
+ w:"0–1000 м",e:"600–1200 м",bw:[100,600],be:[600,1200],
+ lead:"Колхиду узнают по вечнозелёному подлеску под листопадным лесом. Так же устроены леса Восточной Азии.",
+ text:["Наверху каштан, дуб, граб, бук, лапина. Внизу рододендрон, лавровишня, падуб, самшит, иглица и плющ, чей лист вырастает до 25 см в длину. Все они реликты: остатки леса, который покрывал Западную Евразию до оледенений.",
+ "Сходство с Восточной Азией измерили. Леса Аджарии и японского острова Якусима совпадают на 0,83 из 1 по индексу Мориситы — Хорна.",
+ "На востоке этот пояс начинается на 600 м выше. Там растут грузинский дуб и граб, а вечнозелёного подлеска нет."],
+ facts:[["Сходство с Якусимой","индекс 0,83"],["Видов сосудистых растений в Колхиде","2903"],["Местных видов на известняках","~70 %"],["Лесистость страны","~40 %, ~3 млн га"]]},
+
+{id:"beech",name:"Буково-пихтовый пояс",ka:"აღმოსავლური წიფელი",wiki:"აღმოსავლური წიფელი",tag:"600–1900 м",
+ w:"600–1300 м",e:"1200–1900 м",bw:[600,1300],be:[1200,1900],
+ lead:"Бук и пихта растут здесь вперемежку. Отсюда же главный лесной экспорт страны.",
+ text:["Пихта Нордмана растёт там, где выпадает больше 1000 мм осадков в год. Её рекорд 85 м: это самое высокое дерево Европы.",
+ "Каждый год Европа ставит 75 млн рождественских ёлок, и около 45 млн из них пихты Нордмана. Семена для них собирают в Раче, в сёлах вокруг Амбролаури. В сентябре сборщик лезет по верёвке на 40 м. Меньше чем за час он снимает с дерева около 40 кг шишек. Обычно ему платят 21 цент за фунт, то есть 46 центов за килограмм. Сборщики гибнут регулярно, но погибших никто не считает.",
+ "В этом же поясе растёт крупнейшая в мире тисовая роща, Бацара. Она занимает 270 га, деревья в ней выше 30 м, им от 500 до 2000 лет."],
+ facts:[["Рекорд пихты","85 м — выше всех деревьев Европы"],["Ёлок из нордмана","~45 млн из 75 млн в год"],["Шишек в год","~10 т → ~1 т семян"],["Тисовая роща Бацара","270 га, деревья 500–2000 лет"]]},
+
+{id:"dark",name:"Тёмнохвойная тайга",ka:"აღმოსავლეთის ნაძვი",wiki:"აღმოსავლეთის ნაძვი",tag:"1300–1900 м · запад",
+ w:"1300–1900 м",e:null,bw:[1300,1900],be:null,
+ lead:"Дождевая тайга из пихты Нордмана и ели восточной. На востоке этого пояса нет вообще.",
+ text:["Здесь лучше всего видно, как Лихский хребет делит страну. На той же высоте в Восточной Грузии стоят редкие сосны и берёзы, сухие, светлые, с травой под ногами.",
+ "Дальше всего на восток ель и пихта дошли в Алгетском национальном парке. За ним их нет, сколько ни поднимайся.",
+ "Мариамджварский заповедник в 1935 году создали ради другого дерева, древней сосны Сосновского."],
+ facts:[["Пояс","1300–1900 м, запад"],["На востоке","сосново-берёзовое редколесье"],["Алгети","дальше на восток ели и пихты нет"],["Мариамджвари","1935, 18,41 км²"]]},
+
+{id:"sub",name:"Субальпийское криволесье",ka:"სუბალპური სარტყელი",wiki:"დეკა (მცენარე)",tag:"1900–2500 м",
+ w:"1900–2500 м",e:"1900–2500 м",bw:[1900,2500],be:[1900,2500],
+ lead:"Верхняя граница леса — не линия, а полоса кривых стволов и сплошного рододендрона.",
+ text:["Бук и берёза здесь стелются по земле, а выше смыкаются заросли кавказского рододендрона, по-грузински «декиани». В них живёт кавказский тетерев, которого больше нет нигде в мире.",
+ "Весной самцы токуют почти без звука: молча прыгают, переворачиваются в воздухе и показывают белую изнанку крыла. Обычный тетерев в это время «бормочет». Здесь тишина.",
+ "Источники проводят верхнюю границу леса где угодно между 1800 и 2400 м, и все правы. Граница ходит вверх и вниз: ей важно, куда смотрит склон, сколько здесь влаги и сколько веков пасли скот."],
+ facts:[["Граница леса","~1900 м, разброс 1800–2400"],["Кавказский тетерев","30 203–63 034 особей (2010)"],["Летний выпас","май — октябрь"],["Тушети","70 000 га альпийских лугов"]]},
+
+{id:"alp",name:"Альпийский луг",ka:"ალპური მდელო",wiki:"კავკასიური შურთხი",tag:"2500–3100 м",
+ w:"2500–3100 м",e:"2500–3000 м",bw:[2500,3100],be:[2500,3000],
+ lead:"Здесь живут оба кавказских тура, и провести между ними границу не удалось.",
+ text:["Западный и восточный туры живут на высоте от 800 до 4000 м, чаще около 3000 м. У Эльбруса встречается промежуточная форма. Зоологи прямо пишут, что западная граница восточного тура неясна: земли двух видов перекрываются. Реки, которая их будто бы разделяет, нет.",
+ "Восточных туров вместе с промежуточными около 35 000, западных всего 3000–4000. Западным осталось примерно 4500 км².",
+ "Кавказский улар живёт на высоте 2000–4000 м и почти не летает, только планирует вниз по склону. Поэтому он так и остался заперт в своих горах."],
+ facts:[["Тур восточный","~35 000 особей"],["Тур западный","3000–4000, вымирающий вид"],["Серна в Грузии","~3000 особей"],["Улар","гнездится на 2600–3500 м"]]},
+
+{id:"niv",name:"Предснежный и снежный",ka:"საქართველოს მყინვარები",wiki:"საქართველოს მყინვარები",tag:"выше 3000 м",
+ w:"3100–3600 м и выше",e:"3000–3500 м и выше",bw:[3100,5400],be:[3000,5400],
+ lead:"На западе снег не тает уже с 2800–2900 м, на крайнем востоке только с 3600 м.",
+ text:["Страна одна, а вечный снег на западе лежит на 700–800 м ниже. Запад получает влагу с моря, до востока она не доходит.",
+ "Ледники пересчитывали не раз, и сравнивать числа трудно: снимки становились всё подробнее. В 1911 году насчитали 515 ледников площадью 613,6 км². В 1960-м их было 786 на 563,7 км², в 2014-м 637 на 355,8 км². В 2025-м ледников стало 873, а льда осталось 313,5 км². Крупные распадаются на мелкие.",
+ "С 1911 по 2014 год площадь ледников сократилась на 42 %. До 1960 года ушло 8 %, потом ещё 37 % от оставшегося. С 2020 по 2025 год лёд терял по 1,83 % площади в год. Быстрее он не таял за всё время наблюдений."],
+ facts:[["Снеговая линия","2800–2900 м запад → 3600 м восток"],["Ледники 1911","515 ледников, 613,6 км²"],["Ледники 2025","873 ледника, 313,5 км²"],["1911 → 2014","−42,0 ± 2,0 %"],["2020 → 2025","−1,83 % в год, рекорд"]]}
+];
+
+</script>
+<script>
+/* Второй слой — время. Восемь эпох, в которые высотная лестница
+   оставалась той же, а всё остальное менялось. */
+window.ERAS = [
+{id:"t1",name:"Карман без зимы",range:"15–3 млн лет назад",tag:"Рефугиум",wiki:"კოლხეთის ტროპიკული ტყეები და ჭაობები",
+ lead:"Горы закрывают Колхиду с трёх сторон. Открыта она только на запад, к тёплому морю.",
+ text:["С севера стоит Большой Кавказ высотой до пяти километров, с юга Малый Кавказ и Месхетский хребет, с востока Лихский. Выход один, на запад.",
+ "Влажный воздух с моря упирается в горы и проливается дождём: в среднем 1500–2500 мм в год, местами больше 4000 мм. Море греет низину зимой, хребты не пускают холод с севера и востока.",
+ "По оценке ЮНЕСКО, жизнь в этом убежище не прерывалась 10–15 млн лет. Такие убежища учёные называют рефугиумами. Колхидские леса и гирканские на Талыше остались последними осколками древнего леса Западной Евразии."],
+ facts:[["Непрерывность","10–15 млн лет"],["Осадки","1500–2500 мм, местами > 4000"],["Нижний порог колхидской флоры","не менее 1500 мм"],["Средняя t° низин","~13 °C"]]},
+
+{id:"t2",name:"Лес, который сжался и вернулся",range:"115–12 тыс. лет назад",tag:"Оледенения",wiki:"კავკასიონი",
+ lead:"Даже в самые холодные времена ледники не спускались в низину. Лес не вымер, он сжался в пятна.",
+ text:["В Европе горы тянутся с запада на восток, и растениям некуда было отступать на юг. Колхида открыта к тёплому морю, и здесь отступать было куда.",
+ "Климатические модели обещают мягкую зиму всей Колхиде, но находки скромнее. В последнее оледенение лес удержался на небольшом клочке у юго-восточного берега, где сейчас сходятся Грузия и Турция. На Западном Кавказе предполагают три крупных убежища и ещё несколько мелких в речных долинах.",
+ "Поэтому на Кавказе 2810 эндемиков: видов и подвидов растений, которых больше нет нигде. Это четверть всей здешней флоры и 17 целых родов. Другого такого места в умеренном поясе Северного полушария нет."],
+ facts:[["Эндемиков Кавказа","2810"],["Эндемичных родов","17"],["Доля эндемиков","~¼ флоры"],["Убежищ леса на Западном Кавказе","3 крупных и мелкие в долинах"]]},
+
+{id:"t3",name:"Первая расчистка",range:"VI тыс. до н. э. — III в. н. э.",tag:"Неолит и античность",wiki:"გაუტყეურება",
+ lead:"Человек с первых шагов сдвигает границы поясов: расчищает лес и выпускает скот на луга над ним.",
+ text:["Отгонное скотоводство пользуется горой как лестницей: зима внизу, лето наверху. Путь из Шираки в Тушети и сегодня занимает около 200 км и ведёт через Абанский перевал, на высоте 3000 м.",
+ "С тех пор верхнюю границу леса ведёт не только природа. Где веками пасли скот, лес кончается ниже, чем позволяет климат. Поэтому источники и называют то 1800, то 2400 м.",
+ "Первое письменное свидетельство о здешней природе рассказывает об отравлении: греки наелись мёда с рододендронов. Дело было на Понте, по соседству, но растение то же самое."],
+ facts:[["Маршрут отгона","~200 км"],["Абанский перевал","~2900–3000 м"],["Летний выпас","май — октябрь"],["Зимний выпас","сентябрь — апрель"]]},
+
+{id:"t4",name:"Лес как материал",range:"IV–XIX вв.",tag:"Средневековье",wiki:"საქართველოს ტყეები",
+ lead:"Дерево идёт на топливо, крепости, корабли и опоры для лозы. Счёта никто не ведёт.",
+ text:["Лес рубят на стройку, на обжиг извести для храмов, на выплавку металла и на дрова. Сколько срубили, неизвестно: измерять начнут только в XX веке.",
+ "След остался на карте. Тисовая роща Бацара, дзельквовый лес Аджамети и сосны Мариамджвари уцелели там, куда трудно добраться или где рубить запрещал хозяин.",
+ "Вербное воскресенье по-грузински зовётся бзоба, от слова «бза», самшит. Ветки резали каждую весну. Через восемьсот лет это станет бедой."],
+ facts:[["Лесистость сегодня","~40 % территории"],["Естественных лесов","> 90 %"],["Аджамети","4723 га дубрав, дубы > 250 лет"],["Бацара","тис 500–2000 лет"]]},
+
+{id:"t5",name:"Наука приходит в горы",range:"1860–1917",tag:"Опись",wiki:"ლევან მარუაშვილი",
+ lead:"Горы впервые описывают, измеряют и берут под охрану.",
+ text:["В 1868 году Фрешфилд, Мур и Такер первыми поднялись на Казбек. В 1887-м Фрешфилд поднялся на Тетнульди, в 1888-м Альмер и Кокин взяли Шхару и северную Ушбу. 26 июля 1903 года экспедиция Рикмерса взяла южную Ушбу. Это восхождение до сих пор считают труднейшим на Кавказе.",
+ "В 1909 году Александр Крубер начал изучать массив Арабика. Позже отсюда пойдут мировые рекорды глубины.",
+ "С 1889 года Людвик Млокосевич просил охранять лес у Лагодехи. Заповедник, первый на Кавказе, создали в 1912-м, через три года после его смерти. Сегодня он занимает 24 451 га и поднимается от 590 до 3500 м.",
+ "В 1911 году впервые сосчитали ледники: их было 515, а льда 613,6 км². От этой цифры отсчитывают всё таяние."],
+ facts:[["Лагодехи","1912, первый заповедник Кавказа"],["Инвентаризация 1911","515 ледников, 613,6 км²"],["Арабика","работы с 1909 года"],["Южная Ушба","26 июля 1903"]]},
+
+{id:"t6",name:"Советское преобразование",range:"1920–1980-е",tag:"Переделка",wiki:"კოლხეთის დაბლობი",
+ lead:"Болота осушают, реки перегораживают, малярию выводят, заповедники создают. Всё одновременно и одними руками.",
+ text:["В 1920-х малярией болело около 30 % населения Грузии. Колхиду осушали ради двух целей: покончить с малярией и вырастить советские чай, мандарины и лимоны. Строили Рионский канал, сажали эвкалипты, которые пьют воду как насосы, а в Поти проложили прямые улицы.",
+ "У малярии есть точный счёт: тропическую победили в 1953 году, четырёхдневную в 1960-м, трёхдневную в 1970-м. Болотам счёта не вели.",
+ "Тогда же одну за другой строили гидростанции: ЗАГЭС (1927), Храми I (1947), Гумати (1956–1958), Ладжанури (1960), Варцихе (1970–1980-е), Ингури (1978–1987), Жинвали (1985). После Варцихе осетрам остались только нижние 100 км Риони.",
+ "В те же годы создавали заповедники. Боржомский открыли в 1929 году, Вашловани, Аджамети, Мариамджвари и Сатаплиа в 1935-м. Тбилисский появился в 1973-м, Казбеги в 1976-м."],
+ facts:[["Малярия в 1920-х","~30 % населения"],["Ингурская плотина","271,5 м, 1300 МВт"],["Свободно для осетра на Риони","только нижние 100 км"],["Заповедников в 1935 году","Вашловани, Аджамети, Мариамджвари, Сатаплиа"]]},
+
+{id:"t7",name:"Дрова и обвал",range:"1987–2003",tag:"Разлом",wiki:"რაჭის მიწისძვრა",
+ lead:"Три катастрофы подряд. А когда кончается электричество, страна возвращается к дровам.",
+ text:["Январь 1987 года, Сванети. После сорока шести дней снегопада, с 9 по 31 января, сошло 330 лавин. Погибли 105 человек. Село Жамуши засыпало целиком, местами снега было 16 м. Пострадало больше 2000 домов, около 8500 человек переселили.",
+ "29 апреля 1991 года в Раче произошло землетрясение магнитудой 7. Погибли 270 человек, пострадали 700 сёл, разрушены 46 000 домов. Обвал накрыл село Хохети и на время перегородил долину стеной в сто метров.",
+ "25 апреля 2002 года тряхнуло Тбилиси, магнитуда была около 5. Пострадали в основном старые невысокие дома из кирпича и камня, железобетон почти не тронуло.",
+ "Всё это время лес уходит в печи. Без вреда для себя он может отдавать 300–400 тыс. м³ дров в год. В 2018 году сожгли 1,4 млн м³, и около 75 % из них нигде не учли."],
+ facts:[["Лавины 1987","330 лавин, 105 погибших"],["Рачинское землетрясение","магнитуда 7,0, 270 погибших"],["Сколько лес может отдать","300–400 тыс. м³/год"],["Сколько сожгли в 2018 году","1,4 млн м³"]]},
+
+{id:"t8",name:"Опись, потери и статус",range:"2004–2026",tag:"Сейчас",wiki:"საქართველოს დაცული ტერიტორიები",
+ lead:"Страна получает мировые титулы и одновременно теряет самшит, лёд и осетра.",
+ text:["Титулы. В 2004 году люди впервые в истории спустились под землю глубже двух километров, в пещере Крубера-Воронья. 26 июля 2021 года колхидские леса и болота вошли в список ЮНЕСКО. 23 января 2025 года Всемирная организация здравоохранения признала Грузию свободной от малярии, сорок шестой в мире.",
+ "Потери. Самшитовую огнёвку завезли с итальянскими саженцами на олимпийскую стройку в Сочи. В 2014 году она добралась до Грузии и за два года охватила весь запад страны. В Абхазии она съела 99,9 % самшита. 17 мая 2014 года с ледника Девдораки сошла лавина льда и камня, погибли девять человек. 3 августа 2023 года сель накрыл Шови, погибли 32 человека.",
+ "Споры. С 2016 года в парк Шекветили свезли около двухсот вековых деревьев. Ради этого строили дороги и причалы, расширяли русло реки, разбирали железнодорожные пути. Подрядчика оштрафовали примерно на 570 долларов. В 2020–2021 годах «Хранители Риони» больше двухсот дней стояли палаточным лагерем против Намахванской ГЭС. Проект отменили, но страна проиграла арбитраж.",
+ "Счёт идёт дальше. В 2025 году ледники пересчитали снова: осталось 313,5 км², и тают они быстрее, чем когда-либо."],
+ facts:[["ЮНЕСКО","26 июля 2021, 31 253 га"],["Малярия","признана свободной 23 января 2025"],["Огнёвка в Грузии","с 2014, вся страна за 2 года"],["Деревья в Шекветили","~200 с 2016 года"]]}
+];
+
+</script>
+<script>
+/* Места на карте. x,y — координаты в схеме 400×232; alt — высота, м;
+   b — высотный пояс; t — эпохи; ph — физгеографическая область. */
+window.PLACES = [
+/* --- вершины --- */
+{id:"p_shkhara",name:"Шхара",ka:"შხარა",wiki:"შხარა",kind:"вершина",x:182,y:24,alt:5203,b:"niv",ph:"bkw",t:["t2","t5","t8"],
+ text:["Высшая точка Грузии. Источники дают то 5193, то 5201, то 5203 м. Десять метров разницы держатся десятилетиями и никого не смущают.",
+ "Северная стена поднимается на полтора километра. Первыми на вершину вышли в 1888 году Альмер, Кокин и Рот. Отсюда же течёт Ингури."],
+ facts:[["Высота","5203 м (спорно: 5193–5203)"],["Первовосхождение","1888"],["Северная стена","1500 м"],["Относительная высота","1357 м"]]},
+{id:"p_jangi",name:"Джангитау",ka:"ჯანღა",wiki:"ჯანღა",kind:"вершина",x:188,y:22,alt:5085,b:"niv",ph:"bkw",t:["t5"],
+ text:["Три вершины: главная 5085 м, западная 5059 м, восточная 5034 м. Гора входит в Безенгийскую стену, самый высокий и длинный участок Большого Кавказа."],
+ facts:[["Главная вершина","5085 м"],["Западная","5059 м"],["Восточная","5034 м"]]},
+{id:"p_kazbek",name:"Казбек (Мкинварцвери)",ka:"მყინვარწვერი",wiki:"მყინვარწვერი",kind:"вершина",x:292,y:32,alt:5054,b:"niv",ph:"bke",t:["t5","t8"],
+ text:["Спящий вулкан с двумя вершинами. Последний раз он извергался около 750 года до н. э.",
+ "В 2019 году высоту измерили по GPS: 5053,927 м, с точностью до пяти миллиметров. Собственный рост мы обычно знаем хуже.",
+ "На высоте 4000 м прячется пещерный скит Бетлеми. Первыми на вершину поднялись в 1868 году Фрешфилд, Мур и Такер. Возможно, местный житель Иосиф Бузуртанов опередил их на восемьдесят лет."],
+ facts:[["Высота","5054 м (GPS-2019: 5053,927 ± 0,005)"],["Последнее извержение","~750 г. до н. э."],["Бетлеми","скит на ~4000 м"],["Относительная высота","2353 м"]]},
+{id:"p_ushba",name:"Ушба",ka:"უშბა",wiki:"უშბა",kind:"вершина",x:168,y:32,alt:4710,b:"niv",ph:"bkw",t:["t5"],
+ text:["Её зовут «Маттерхорном Кавказа». Северную вершину взяли в 1888 году Кокин и Альмер, южную 26 июля 1903 года экспедиция Рикмерса.",
+ "Южную Ушбу до сих пор называют самым трудным восхождением Кавказа."],
+ facts:[["Южная","4710 м"],["Северная","4690 м"],["Южная взята","26 июля 1903"]]},
+{id:"p_tetnuldi",name:"Тетнульди",ka:"თეთნულდი",wiki:"თეთნულდი",kind:"вершина",x:176,y:28,alt:4858,b:"niv",ph:"bkw",t:["t5"],
+ text:["Выше 3000 м гора лежит подо льдом, главный её ледник зовётся Адиши. Первым на вершину поднялся Фрешфилд в 1887 году."],
+ facts:[["Высота","4858 м"],["Оледенение","выше 3000 м"],["Главный ледник","Адиши"]]},
+{id:"p_tebulo",name:"Тебулосмта",ka:"თებულოსმთა",wiki:"თებულოსმთა",kind:"вершина",x:320,y:46,alt:4493,b:"niv",ph:"bke",t:["t8"],
+ text:["Высшая точка Тушети и всего восточного Кавказа в Грузии. Гора почти в 4500 м, а ледников на ней почти нет: на востоке снег не тает только выше 3600 м."],
+ facts:[["Высота","4493 м"],["Снеговая линия здесь","~3600 м"]]},
+{id:"p_abuli",name:"Диди Абули",ka:"დიდი აბული",wiki:"დიდი აბული",kind:"вулкан",x:140,y:152,alt:3301,b:"alp",ph:"javakh",t:["t2","t8"],
+ text:["Потухший вулкан, высшая точка Джавахетского нагорья и всей Южной Грузии.",
+ "Вокруг с севера на юг тянется цепь вулканов, Абули-Самсарский хребет."],
+ facts:[["Высота","3301 м"],["Относительная высота","1314 м"],["Тип","потухший вулкан"]]},
+{id:"p_ribisi",name:"Рибиси и Сурамский перевал",ka:"ლიხის ქედი",wiki:"ლიხის ქედი",kind:"вершина",x:228,y:74,alt:2470,b:"sub",ph:"likhi",t:["t1","t6"],
+ text:["Высшая точка Лихского хребта поднимается на 2470 м, но важнее перевал. Сурамский лежит всего на 949 м, и через него идут железная дорога с тоннелем и шоссе Зестафони — Хашури.",
+ "Сплошная стена с одним низким проходом сделала хребет сразу и границей климата, и главными воротами между западом и востоком."],
+ facts:[["Рибиси","2470 м"],["Сурамский перевал","949 м"],["Рикотский перевал","~996 м"],["Водораздел","Чёрное ↔ Каспийское море"]]},
+{id:"p_mepiskaro",name:"Мепискаро",ka:"მესხეთის ქედი",wiki:"მესხეთის ქედი",kind:"вершина",x:80,y:130,alt:2850,b:"alp",ph:"guradj",t:["t1","t3"],
+ text:["Высшая точка Месхетского хребта, той самой стены, о которую разбиваются черноморские тучи. Хребет тянется на 150 км, около 14 % его площади под охраной."],
+ facts:[["Высота","2850 м"],["Длина хребта","150 км"],["Под охраной","~14 %"]]},
+{id:"p_shavikde",name:"Шавиклде",ka:"თრიალეთის ქედი",wiki:"თრიალეთის ქედი",kind:"вершина",x:168,y:132,alt:2850,b:"alp",ph:"adjtri",t:["t1","t3"],
+ text:["Высшая точка Триалетского хребта, той же высоты, что Мепискаро на западе. Но там растут пихта с елью, а здесь дуб с грабом. Всё дело во влаге."],
+ facts:[["Высота","2850 м"],["Длина хребта","144 км"],["Породы","древние вулканические породы"]]},
+
+/* --- ледники --- */
+{id:"p_lekhziri",name:"Ледник Лехзири",ka:"ლეხზირი",wiki:"ლეხზირი",kind:"ледник",x:172,y:32,alt:1950,b:"niv",ph:"bkw",t:["t2","t5","t8"],
+ text:["Самый длинный ледник Грузии: 11,5 км, площадь 33,4 км². Его язык спускается до 1950 м, ниже верхней границы леса.",
+ "Он собирается из трёх: Северного, Восточного и Западного Лехзири. Сверху лёд покрыт камнем, как бронёй, и тает медленнее, чем у соседей."],
+ facts:[["Длина","11,4–11,5 км"],["Площадь","33,4 км²"],["Конец языка","1950 м"]]},
+{id:"p_tsaneri",name:"Ледник Цаннери",ka:"ცანერი",wiki:"",kind:"ледник",x:180,y:26,alt:2600,b:"niv",ph:"bkw",t:["t2","t5","t8"],
+ text:["В 1887 году ледник вместе с соседним Нагеба занимал около 49 км², в 1960-м 28 км². К 2014 году он распался на два: южный 12,6 км² и северный 11,5 км².",
+ "Так по всей стране: большие ледники распадаются, поэтому самих ледников всё больше, а льда всё меньше."],
+ facts:[["1887","~48,9 км²"],["1960","~28,3 км²"],["2014","распался: 12,6 + 11,5 км²"]]},
+{id:"p_devdoraki",name:"Ледник Девдораки",ka:"დევდარაკი",wiki:"დევდარაკი",kind:"ледник",x:294,y:38,alt:2300,b:"niv",ph:"bke",t:["t5","t8"],
+ mark:"уточнение",
+ text:["Самый известный ледник страны, и прославили его обвалы. Длина 5,5 км, площадь 7,13 км², язык кончается на 2300 м.",
+ "17 мая 2014 года по долинам Амилишка и Кабахи сошла лавина льда и камня, от 2 до 5 млн м³. Погибли девять человек. Лавина разрушила Транскавказский газопровод, Дарьяльскую ГЭС и Военно-Грузинскую дорогу. Остановил её крутой поворот у Дарьяльского ущелья.",
+ "Исследователи настаивают, что это была лавина, сам ледник с места не сдвинулся. С 1776 по 1876 год таких обвалов было не меньше шести. Самый большой, 18 июня 1776 года, перекрыл Терек на трое суток.",
+ "Английская Википедия называет другую дату, 20 августа 2014 года, и семь погибших. Видимо, лавину спутали с повторным селем в августе. Мы верим научной статье: 17 мая, девять человек."],
+ facts:[["Длина","5,5 км"],["Площадь","7,13 км²"],["Обвал","17 мая 2014, 9 погибших"],["Объём отрыва","2–5 млн м³"],["Обвалов за 1776–1876","не менее шести"]]},
+{id:"p_shovi",name:"Шови и ледник Буба",ka:"შოვის ტრაგედია",wiki:"შოვის ტრაგედია",kind:"событие",x:206,y:34,alt:1520,b:"beech",ph:"bkw",t:["t8"],
+ text:["3 августа 2023 года, около 16 часов, у ледника Буба обрушилась скала: от 0,5 до 1 млн м³ камня. Удар пришёлся по леднику Тбилиса на высоте 3850 м, и вниз пошёл сель, поток воды, грязи и камней.",
+ "Курорт Шови ушёл под несколько метров грязи. Погибли 32 человека, один пропал без вести, больше двухсот вывезли.",
+ "Позже выяснилось: предупредить людей можно было примерно за два часа."],
+ facts:[["Дата","3 августа 2023, ~16:00"],["Объём обрушения","0,5–1 млн м³"],["Погибших","32 + 1 пропавший"],["Возможное время предупреждения","~2 часа"]]},
+{id:"p_zhamushi",name:"Лавины Сванети 1987",ka:"ზვავი",wiki:"ზვავი",kind:"событие",x:160,y:38,alt:1400,b:"beech",ph:"bkw",t:["t7"],
+ text:["Снег шёл сорок шесть дней. С 9 по 31 января 1987 года сошло 330 лавин.",
+ "Погибли 105 человек, из них 26 в селе Жамуши: его засыпало целиком. Пострадали Чубери, Ушгули, Мулахи, Кала, Хаиши. Местами снега было 16 м.",
+ "Лавины повредили больше 2000 домов. Около 8500 человек переселили. Ущерб оценили в 300 млн долларов."],
+ facts:[["Лавин","330 за 22 дня"],["Погибших","105"],["Снега","до 16 м"],["Переселено","~8500 человек"]]},
+
+/* --- карст и пещеры --- */
+{id:"p_krubera",name:"Крубера-Воронья",ka:"კრუბერის გამოქვაბული",wiki:"კრუბერის გამოქვაბული",kind:"пещера",x:52,y:44,alt:2256,b:"alp",ph:"bkw",t:["t5","t6","t7","t8"],
+ text:["Глубина 2224 м, длина ходов 16 км. Главный вход лежит в долине Орто-Балаган на высоте 2256 м, а всего входов шесть, и все выше границы леса.",
+ "Пещеру открыли грузинские спелеологи в 1960 году, с 1980-го её изучала Украинская спелеологическая ассоциация. В 2001 году дошли до 1710 м, и пещера стала глубочайшей в мире. В 2004-м люди впервые прошли два километра: 2080 м. В 2007 году Геннадий Самохин нырнул в затопленные ходы и достиг 2191 м. В 2012-м глубина выросла до 2197 м.",
+ "Известняки Арабики полого спускаются к Чёрному морю и уходят ниже его уровня. Вода входит в них на плато, а выходит у моря. Перепад между входом и выходом и есть рекорд."],
+ facts:[["Глубина","2224 м"],["Длина","16,058 км"],["Вход","2256 м"],["Рубеж 2000 м","2004, впервые в мире"]]},
+{id:"p_veryovkina",name:"Верёвкина",ka:"ვერიოვკინის მღვიმე",wiki:"ვერიოვკინის მღვიმე",kind:"пещера",x:57,y:40,alt:2285,b:"alp",ph:"bkw",t:["t7","t8"],
+ text:["Глубина 2209 м, длина ходов 17,5 км. Пещеру нашли красноярцы в 1968 году, в 1982-м её заново открыл московский клуб «Перово». В 1986 году её назвали в память Александра Верёвкина.",
+ "После 2015 года пещера стремительно росла в глубину. В феврале 2017 года прошли 1832 м, в августе уже 2204 м, в августе 2024-го 2209 м.",
+ "С 2018 по 2024 год первой в мире считали её, после новых измерений впереди снова Крубера. Две глубочайшие пещеры планеты лежат в одном массиве, и первенство между ними менялось несколько раз."],
+ facts:[["Глубина","2209 м"],["Длина","17,5 км"],["Названа","1986, в честь А. Верёвкина"],["Первенство","переходило несколько раз"]]},
+{id:"p_arabika",name:"Массив Арабика",ka:"არაბიკის მასივი",wiki:"არაბიკის მასივი",kind:"пещера",x:62,y:38,alt:2656,b:"alp",ph:"bkw",t:["t2","t5"],
+ text:["Часть Гагрского хребта длиной 13 км, высшая точка 2656 м. Исследовать массив начал Александр Крубер в 1909 году.",
+ "Здесь лежат три глубочайшие пещеры мира, а по последним спискам четыре. Другого такого места на планете нет.",
+ "Породы с пещерами и пустотами, то есть карст, занимают 12 454 км², почти 18 % Грузии. На сами известняки приходится 10,2 %. Пещер известно больше полутора тысяч."],
+ facts:[["Карст в Грузии","12 454 км², 17,9 % страны"],["Из них известняки","7120 км², 10,2 % страны"],["Известно пещер","> 1500"],["Работы начаты","1909, А. Крубер"]]},
+{id:"p_snezhnaya",name:"Снежная и Бзыбский массив",ka:"ბზიფის მასივი",wiki:"ბზიფის მასივი",kind:"пещера",x:78,y:40,alt:1970,b:"sub",ph:"bkw",t:["t8"],
+ text:["Бзыбский хребет тянется примерно на 50 км, его высшая точка Химса поднимается на 3032 м. Известняк здесь весь изъеден водой: колодцы, шахты, пещеры.",
+ "Снежная соединяется с пещерами Меженного и Иллюзия. На постсоветском пространстве её считают самой трудной для прохождения, а по глубине она входит в мировую десятку."],
+ facts:[["Химса","3032 м"],["Длина хребта","~50 км"],["Снежная","в первой десятке мира"]]},
+{id:"p_afon",name:"Новоафонская пещера",ka:"ახალი ათონის მღვიმე",wiki:"ახალი ათონის მღვიმე",kind:"пещера",x:70,y:54,alt:220,b:"broad",ph:"bkw",t:["t4","t6"],
+ text:["Длина 1900 м, глубина 183 м, девять больших залов. Местные жители звали её «Бездонной ямой».",
+ "В 1961 году в неё спустились четверо: Зураб Таташидзе, Арсен Окроджанашвили, Борис Гергедава и Гиви Смыр. С 1975 года сюда пускают туристов, и возит их собственная подземная железная дорога."],
+ facts:[["Длина","1900 м"],["Глубина","183 м"],["Залов","9"],["Открыта","1961, для туристов с 1975"]]},
+{id:"p_prometheus",name:"Прометеева пещера",ka:"პრომეთეს მღვიმე",wiki:"პრომეთეს მღვიმე",kind:"пещера",x:144,y:78,alt:120,b:"broad",ph:"kolkhf",t:["t7","t8"],
+ text:["Пещеру открыла в начале 1980-х группа Джумбера Джишкариани. В ней около 11 км ходов и 22 зала, для посетителей открыты шесть. Подземную реку проследили на 30 км.",
+ "Пещеру готовили для туристов в 1985–1989 годах, в 1990-м закрыли, а 26 мая 2011 года открыли снова. Маршрут длиной 1800 м идёт на глубине около 80 м.",
+ "На Арабике пещеры уходят вглубь, здесь тянутся вдоль: перепад высот маленький."],
+ facts:[["Длина","~11 км"],["Залов","22, доступно 6"],["Маршрут","1800 м на глубине ~80 м"],["Открыта заново","26 мая 2011"]]},
+{id:"p_sataplia",name:"Сатаплиа и следы динозавров",ka:"სათაფლიის კარსტული მღვიმეები",wiki:"სათაფლიის დინოზავრების ნაკვალევი",kind:"пещера",x:150,y:82,alt:420,b:"broad",ph:"kolkhf",t:["t4","t5","t6"],
+ text:["Потухший вулкан в 7 км от Кутаиси. Следы нашёл в 1933 году натуралист и учитель Петре Чабукиани. Лео Габуния изучил их в 1949-м и через два года описал новый род динозавров, сатаплиазавра.",
+ "Всего здесь 163 следа в двух слоях известняка. В нижнем около тридцати динозавров трёх видов оставили 150 следов, в верхнем прошли родичи игуанодона. Следам больше ста миллионов лет.",
+ "Сатаплиа значит «место мёда»."],
+ facts:[["Следов","163 в двух слоях"],["В нижнем слое","150 следов, ~30 особей"],["Найдены","1933, П. Чабукиани"],["Описан род","Sathapliasaurus, 1951"]]},
+{id:"p_martvili",name:"Мартвильский каньон",ka:"მარტვილის კანიონი",wiki:"მარტვილის კანიონი",kind:"каньон",x:130,y:76,alt:120,b:"broad",ph:"kolkhf",t:["t8"],
+ text:["Длина 2400 м, ширина 5–7 м, глубина 50–70 м. Каньон прорезала река Абаша в известняках массива Асхи. В его стенах нашли следы динозавров и окаменелости мелового периода.",
+ "Здесь купались князья Дадиани: сохранилась их каменная лестница в тридцать ступеней. С октября 2010 года каньон считается памятником природы.",
+ "Официальный сайт даёт другие цифры: 1400 м длины и 25–30 м глубины. Они относятся к соседнему Балдскому каньону."],
+ facts:[["Длина","2400 м"],["Глубина","50–70 м"],["Река","Абаша"],["Статус","памятник природы, 2010"]]},
+{id:"p_okatse",name:"Каньон Окаце",ka:"ოკაცეს კანიონი",wiki:"ოკაცეს კანიონი",kind:"каньон",x:136,y:76,alt:520,b:"broad",ph:"kolkhf",t:["t8"],
+ text:["Тропы проложены на двух километрах из четырнадцати. Ширина каньона 3–6 м, местами до 20 м, глубина от 20 до 100 м.",
+ "Каньон прорезала река, а питают её воды из пещер, и это редкое сочетание. Над обрывом висит тропа длиной 780 м, вниз ведёт спуск в 989 ступеней. Рядом водопад Кинчха."],
+ facts:[["Оборудовано","2 км из 14"],["Глубина","20–100 м"],["Навесная тропа","780 м"],["Статус","памятник природы, 2007"]]},
+{id:"p_dashbashi",name:"Каньон Дашбаши",ka:"წალკის კანიონი",wiki:"წალკის კანიონი",kind:"каньон",x:196,y:158,alt:1300,b:"broad",ph:"kvemo",t:["t8"],
+ text:["Семь километров в длину, около 300 м в глубину, внизу течёт Храми. Другие каньоны на этой карте известняковые, а этот прорезан в вулканическом плато.",
+ "Памятник природы с 2013 года. В 2022-м над каньоном построили «Бриллиантовый мост»: 240 м в длину, 280 м над дном."],
+ facts:[["Длина","~7 км"],["Средняя глубина","300 м"],["Порода","вулканическое плато, не известняк"],["Мост","2022, длина 240 м, 280 м над дном"]]},
+
+/* --- озёра --- */
+{id:"p_ritsa",name:"Озеро Рица",ka:"რიწა",wiki:"რიწა",kind:"озеро",x:80,y:44,alt:950,b:"beech",ph:"bkw",t:["t2","t6"],
+ text:["Озеро родилось, когда обвал перегородил долину. Площадь около 1,5 км². О глубине и высоте источники спорят: 101 или 116 м в глубину, 884 или 950 м над уровнем моря.",
+ "Впадает шесть рек, главная из них Лашипсе, вытекает одна, Юпшара."],
+ facts:[["Площадь","~1,5 км²"],["Глубина","101 или 116 м, источники расходятся"],["Высота","884 или 950 м, источники расходятся"],["Тип","долину перегородил обвал"]]},
+{id:"p_paravani",name:"Озеро Паравани",ka:"ფარავანი",wiki:"ფარავანი",kind:"озеро",x:134,y:156,alt:2073,b:"alp",ph:"javakh",t:["t3","t8"],
+ text:["Крупнейшее озеро Грузии: 37,5 км², а глубина всего 3,3 м. Лежит на вулканическом Джавахетском плато.",
+ "Зимой лёд нарастает до 47–73 см. Вода уходит рекой Паравани в Куру и дальше в Каспий."],
+ facts:[["Площадь","37,5 км² — крупнейшее"],["Глубина","3,3 м"],["Высота","2073 м"],["Лёд зимой","47–73 см"]]},
+{id:"p_tabatskuri",name:"Озеро Табацкури",ka:"ტაბაწყური",wiki:"ტაბაწყური",kind:"озеро",x:154,y:148,alt:1991,b:"alp",ph:"javakh",t:["t8"],
+ text:["Самое глубокое из больших озёр плато: до 40 м при площади 14 км². Воды в нём 221 млн м³.",
+ "Здесь гнездятся последние на Кавказе турпаны, крупные чёрные утки."],
+ facts:[["Площадь","14,2 км²"],["Глубина","до 40,2 м"],["Высота","1991 м"],["Турпан","последние гнёзда на Кавказе"]]},
+{id:"p_khanchali",name:"Озеро Ханчали",ka:"ხანჩალის ტბა",wiki:"ხანჩალის ტბა",kind:"озеро",x:124,y:160,alt:1928,b:"alp",ph:"javakh",t:["t3","t8"],
+ text:["Озеро-блюдце: 13 км², а глубина 70 см, и оно продолжает мелеть. Из шести озёр Джавахети, где считают птиц, здесь видов больше всего.",
+ "Птиц считают раз в две недели со второй половины августа до начала декабря. За сезон через плато проходит около 39 000 водоплавающих."],
+ facts:[["Площадь","13,3 км²"],["Глубина","0,7 м"],["Высота","1928 м"],["Водоплавающих за сезон (6 озёр)","~39 000"]]},
+{id:"p_paliastomi",name:"Озеро Палеостоми",ka:"პალიასტომი",wiki:"პალიასტომი",kind:"озеро",x:64,y:94,alt:0,b:"sea",ph:"kolkh",t:["t6","t8"],
+ text:["Лиман, бывший морской залив, внутри национального парка Колхети. Площадь 18 км², средняя глубина около трёх метров. Вода стоит сантиметров на тридцать ниже уровня моря, с которым озеро соединяет узкая протока.",
+ "Вода солоноватая: сколько соли зайдёт с моря, столько и будет."],
+ facts:[["Площадь","18,2 км²"],["Глубина","в среднем 3,2 м, до 6 м"],["Уровень","≈ −0,3 м"],["Тип","лиман"]]},
+{id:"p_jandari",name:"Озеро Джандари",ka:"ჯანდარის ტბა",wiki:"ჯანდარის ტბა",kind:"озеро",x:232,y:164,alt:291,b:"step",ph:"kvemo",t:["t8"],
+ text:["Озеро на границе с Азербайджаном: 10,6 км², глубина 7 м. Один из немногих больших водоёмов сухого юго-востока."],
+ facts:[["Площадь","10,6 км²"],["Глубина","7,2 м"],["Высота","291 м"]]},
+{id:"p_bazaleti",name:"Озеро Базалети",ka:"ბაზალეთის ტბა",wiki:"ბაზალეთის ტბა",kind:"озеро",x:252,y:98,alt:878,b:"broad",ph:"kartli",t:["t8"],
+ mark:"уточнение",
+ text:["Небольшое озеро, из которого вода уходит под землю. Глубину справочник указывает дважды, и по-разному: 30 м и 7 м."],
+ facts:[["Площадь","1,22 км²"],["Глубина","7 или 30 м, источники расходятся"],["Высота","878 м"]]},
+{id:"p_abudelauri",name:"Абуделаурские озёра",ka:"აბუდელაურის ტბა",wiki:"აბუდელაურის ტბა",kind:"озеро",x:274,y:48,alt:2650,b:"alp",ph:"bke",t:["t2","t8"],
+ text:["Три озера под горой Чаухи в Хевсурети: зелёное, синее и белое. Ледник насыпал вал камней, за ним и скопилась вода. Цвет зависит от глубины и от каменной пыли, которую ледник оставил в воде."],
+ facts:[["Озёр","3"],["Тип","за валом ледниковых камней"],["Высота","~2650 м"]]},
+
+/* --- вода и плотины --- */
+{id:"p_enguri",name:"Ингурская ГЭС",ka:"ენგურის ჰიდროელექტროსადგური",wiki:"ენგურის ჰიდროელექტროსადგური",kind:"плотина",x:146,y:62,alt:510,b:"broad",ph:"bkw",t:["t6","t7"],
+ text:["Плотина поднимается на 271,5 м. Среди бетонных арочных плотин это пятая высота в мире: четыре более высокие построил в XXI веке Китай. Мощность станции 1300 МВт, за год она даёт около 4,3 ТВт·ч.",
+ "Строить начали в 1961 году. Часть станции пустили в 1978 году, всю целиком в 1987-м. В каскад входят сама плотина и четыре станции. По соглашению 1992 года Абхазия получает 40 % энергии, остальная Грузия 60 %. Линия конфликта разделила станцию, но турбины работают.",
+ "В бассейне Ингури лежат 42 % ледников страны, а по площади почти 63 %. Плотину питает лёд, и он тает."],
+ facts:[["Высота плотины","271,5 м, пятая среди арочных"],["Мощность","1300 МВт"],["Пуск","1978 частично, 1987 полностью"],["Раздел выработки","40 % / 60 % с 1992"]]},
+{id:"p_zhinvali",name:"Жинвальское водохранилище",ka:"ჟინვალის წყალსაცავი",wiki:"ჟინვალის წყალსაცავი",kind:"плотина",x:256,y:74,alt:810,b:"broad",ph:"bke",t:["t6"],
+ text:["Высота плотины 102 м, мощность 130 МВт, воды за ней 520 млн м³. Станцию пустили в 1985 году, водохранилище наполнили в 1986-м.",
+ "Важнее электричества вода: отсюда в Тбилиси идёт питьевой водовод длиной 36,7 км. На берегу осталась стоять крепость Ананури."],
+ facts:[["Высота","102 м"],["Мощность","130 МВт"],["Объём","0,52 км³"],["Водовод в Тбилиси","36,7 км"]]},
+{id:"p_zages",name:"ЗАГЭС",ka:"ზემო ავჭალის ჰიდროელექტროსადგური",wiki:"ზემო ავჭალის ჰიდროელექტროსადგური",kind:"плотина",x:243,y:118,alt:430,b:"broad",ph:"kartli",t:["t6"],
+ text:["Земо-Авчальская ГЭС 1927 года, первенец советской энергетики в Закавказье. Невысокая плотина стоит на Куре у Мцхеты, где в неё впадает Арагви. Мощность 38,6 МВт.",
+ "Водохранилище вмещает 12 млн м³ и занимает 11 км русла. С этой станции начинается история грузинских ГЭС."],
+ facts:[["Пуск","1927"],["Мощность","38,6 МВт"],["Использует русла","11 км"],["Водохранилище","12,0 млн м³"]]},
+{id:"p_vartsikhe",name:"Каскад Варцихе",ka:"ვარციხის ჰიდროელექტროსადგურების კასკადი",wiki:"ვარციხის ჰიდროელექტროსადგურების კასკადი",kind:"плотина",x:134,y:92,alt:70,b:"broad",ph:"kolkh",t:["t6","t7","t8"],
+ mark:"уточнение",
+ text:["Несколько станций на Риони ниже Кутаиси. Пустили их то ли в 1970 году, то ли в 1970–1980-х. Мощность называют то 184, то 256 МВт.",
+ "Зато последствия известны точно: осетрам остались только нижние 100 км Риони. В реке шесть видов осетровых. Один вымер, остальные на грани.",
+ "Здесь же скапливается мусор: около четырёх предметов на квадратный метр, в восемь раз больше европейской нормы."],
+ facts:[["Пуск","1970 год или 1970–1980-е (спорно)"],["Мощность","184 или 256 МВт (спорно)"],["Осетру доступно","только нижние 100 км Риони"],["Мусор","~4 шт./м² при норме 0,5"]]},
+{id:"p_khudoni",name:"Худони — недостроенная",ka:"ხუდონჰესი",wiki:"",kind:"плотина",x:152,y:56,alt:650,b:"broad",ph:"bkw",t:["t6","t7","t8"],
+ text:["По проекту плотина на Ингури должна была подняться на 200,5 м и давать 700 МВт. Место для неё выбрали в Верхней Сванети, которую с 1996 года охраняет ЮНЕСКО.",
+ "Стройку начали в 1979 году и бросили в 1989-м. В 2005-м проект попробовали оживить, но он не сдвинулся. Пришлось бы переселить около 2000 человек, а план переселения так и не опубликовали.",
+ "В марте 2018 года в Местиа собрался лалхор, традиционный сванский совет. Пришли все семнадцать общин Верхней Сванети: они выступили против полусотни проектов ГЭС в своих горах."],
+ facts:[["Проектная высота","200,5 м"],["Мощность","700 МВт"],["Стройка","1979 → остановлена 1989"],["Переселению подлежит","~2000 человек"]]},
+{id:"p_namakhvani",name:"Намахвани — отменённая",ka:"ნამახვანის ჰიდროელექტროსადგური",wiki:"ნამახვანის ჰიდროელექტროსადგური",kind:"плотина",x:170,y:80,alt:220,b:"broad",ph:"kolkhf",t:["t8"],
+ text:["Две ГЭС на Риони севернее Кутаиси. Турецкая компания ENKA вкладывала в них 800 млн долларов. Станции должны были закрыть около 20 % пикового спроса страны.",
+ "Осенью 2020 года «Хранители Риони» разбили в ущелье палаточный лагерь и простояли больше двухсот дней. Они говорили о плохо изученных последствиях для природы, о землетрясениях и о кабальном для страны договоре.",
+ "В июне 2021 года стороны сели за переговоры при посредничестве ЕС и не договорились. 22 сентября ENKA разорвала договор. Потом компания выиграла арбитраж, и Грузии присудили выплатить около 383 млн долларов."],
+ facts:[["Мощность проекта","333 + 100 МВт (данные расходятся)"],["Протест","> 200 дней, 2020–2021"],["Расторжение","22 сентября 2021"],["Арбитраж","~$383 млн с Грузии"]]},
+{id:"p_shuakhevi",name:"Шуахеви ГЭС",ka:"შუახევის ჰიდროელექტროსადგური",wiki:"",kind:"плотина",x:84,y:136,alt:520,b:"broad",ph:"guradj",t:["t8"],
+ text:["Станцию пустили в апреле 2021 года. Мощность 185 МВт, длина тоннелей 32,7 км, цена 417 млн долларов.",
+ "Воду забирают из Аджарисцкали, Схалты и Чирухисцкали и ведут к турбинам по тоннелям. В самих реках остаётся 10 % воды. Плотины низкие: Схалта 22 м, Дидачара 39 м."],
+ facts:[["Пуск","апрель 2021"],["Мощность","185 МВт"],["Тоннелей","32,7 км"],["В реках остаётся","10 % воды"]]},
+{id:"p_khrami",name:"Храми I и Цалкское водохранилище",ka:"ხრამის ჰიდროელექტროსადგური",wiki:"ხრამი",kind:"плотина",x:200,y:154,alt:1450,b:"beech",ph:"kvemo",t:["t6"],
+ text:["Строить начали в 1938 году, пустили в конце 1947-го. В 1963-м к ней добавилась Храми II. Запас воды для обеих держит Цалкское водохранилище.",
+ "На той же реке, ниже водохранилища, лежит каньон Дашбаши. На 60 км Храми уместились памятник природы и станция сороковых годов."],
+ facts:[["Храми I","стройка с 1938, пуск 1947"],["Храми II","1963"],["Река","Храми (Кциа), 220 км"]]},
+
+/* --- охраняемые территории --- */
+{id:"p_lagodekhi",name:"Лагодехи",ka:"ლაგოდეხის ნაკრძალი",wiki:"ლაგოდეხი",kind:"заповедник",x:332,y:72,alt:1800,b:"beech",ph:"bke",t:["t5","t8"],
+ text:["Первый заповедник Кавказа, основан в 1912 году. Его добивался Людвик Млокосевич, польский офицер. Он остался в Лагодехи, всю жизнь изучал местные растения и зверей и с 1889 года просил охранять лес. До заповедника он не дожил трёх лет.",
+ "Заповедник занимает 24 451 га и поднимается от 590 до 3500 м. В одном месте здесь собрана почти вся высотная лестница востока.",
+ "Имя Лагодехи носит подснежник, который растёт только на Кавказе."],
+ facts:[["Основан","1912, первый на Кавказе"],["Площадь","24 451 га"],["Высоты","590–3500 м"],["Кто добивался","Людвик Млокосевич, с 1889 года"]]},
+{id:"p_kolkheti",name:"Национальный парк Колхети",ka:"კოლხეთის ეროვნული პარკი",wiki:"კოლხეთის ეროვნული პარკი",kind:"заповедник",x:60,y:100,alt:5,b:"wet",ph:"kolkh",t:["t6","t7","t8"],
+ text:["Парк создали в 1998–1999 годах на деньги Всемирного банка и Глобального экологического фонда. На 28 940 га лежат озеро Палеостоми, торфяники, ольшаники и дюны высотой 2–3 м.",
+ "Птиц здесь 194 вида, 21 из них перелётный. В лесу живут косули, в реках выдры, у берега плавают дельфины.",
+ "С 7 февраля 1997 года болота Центральной Колхиды, 33 710 га, охраняет Рамсарская конвенция. В её же документах перечислено, что им вредит: туризм, рыбалка, сельское хозяйство, рубка леса, добыча торфа, охота."],
+ facts:[["Площадь","28 940 га"],["Создан","1998–1999"],["Птиц","194 вида"],["Рамсарская конвенция","33 710 га, 1997"]]},
+{id:"p_vashlovani",name:"Вашловани",ka:"ვაშლოვანის ეროვნული პარკი",wiki:"ვაშლოვანის ეროვნული პარკი",kind:"заповедник",x:322,y:148,alt:400,b:"semi",ph:"shirak",t:["t3","t4","t6","t8"],
+ text:["Заповедник с 1935 года, национальный парк с 2007-го, 25 114 га. Полупустыня, сухое редколесье, глиняные обрывы «Острых стен», пойма Алазани.",
+ "Здесь живут 25 видов змей, ящериц и черепах и 46 видов зверей. Птиц больше ста видов, среди них орёл-могильник, чёрный гриф и чёрный аист.",
+ "Зимой 2003 года здесь впервые за полвека нашли следы леопарда и поставили фотоловушки. За молодым самцом по кличке Ноа зоологи следили почти пять лет. Последний его след относится к 2009 году, в 2019-м леопарда искали и не нашли."],
+ facts:[["Заповедник","1935"],["Национальный парк","2007, 25 114 га"],["Рептилий","25 видов"],["Леопард","следы 2003, последний след 2009"]]},
+{id:"p_borjomi",name:"Боржоми-Харагаули",ka:"ბორჯომ-ხარაგაულის ეროვნული პარკი",wiki:"ბორჯომ-ხარაგაულის ეროვნული პარკი",kind:"заповедник",x:150,y:130,alt:1300,b:"beech",ph:"adjtri",t:["t4","t5","t6","t8"],
+ text:["Парк создали в 1995 году и открыли в 2001-м. Внутри него лежит старый Боржомский заповедник 1929 года, 23 750 га.",
+ "Здесь же прошли двадцать спорных километров нефтепровода Баку — Тбилиси — Джейхан. Разрешение выдали 1 декабря 2002 года, на следующий день после встречи BP с Шеварднадзе. Экологи боялись за подземные воды Бакурианского плато: из них берётся и питьевая вода, и минеральная. В опросе 73 % жителей высказались против маршрута.",
+ "15 августа 2008 года здесь начался пожар. Огонь прошёл больше 950 га, 250 га сгорели дотла."],
+ facts:[["Национальный парк","1995, открыт 2001"],["Боржомский заповедник","1929, 23 750 га"],["Нефтепровод через ущелье","~20 км, разрешение 1 декабря 2002"],["Пожар 2008","250 га сгорело, 950 га охвачено"]]},
+{id:"p_tusheti",name:"Тушети",ka:"თუშეთის ეროვნული პარკი",wiki:"თუშეთი",kind:"заповедник",x:312,y:44,alt:2400,b:"sub",ph:"bke",t:["t3","t8"],
+ text:["Национальный парк с 2003 года, 83 453 га. Вместе с заповедником и охраняемым ландшафтом выходит 113 660 га. Земля здесь поднимается от 900 м почти до 4500 м.",
+ "На месте тёмной тайги запада здесь растут редкие сосны и берёзы. Только в Тушети безоаровый козёл живёт на нетронутой земле.",
+ "В 2021 году пастух рассказал, что зверь задрал его алабая. 25 августа фотоловушка показала, кто это был: переднеазиатский леопард. В августе 2022-го его сняли снова.",
+ "Парк остаётся и пастбищем: с мая по октябрь на 70 000 га альпийских лугов приходят отары пятидесяти общин."],
+ facts:[["Национальный парк","2003, 83 453 га"],["Весь комплекс","113 660 га"],["Высоты","900–4493 м"],["Леопард","25 августа 2021 и август 2022"]]},
+{id:"p_batsara",name:"Бацара — тисовая роща",ka:"ბაცარის ნაკრძალი",wiki:"ურთხელი",kind:"заповедник",x:300,y:70,alt:900,b:"broad",ph:"bke",t:["t3","t4","t6"],
+ text:["Ущелье в Панкиси, Кахети. Заповедник площадью 55,48 км² основали в 1935 году.",
+ "Тисовая роща занимает 270 га и считается крупнейшей в мире. Деревья в ней выше 30 м, им от 500 до 2000 лет.",
+ "Тис растёт медленно, а молодые деревца съедает скот. Эта роща уцелела потому, что в ущелье было неудобно ходить."],
+ facts:[["Площадь","55,48 км²"],["Тисовая роща","270 га"],["Возраст деревьев","500–2000 лет"],["Высота деревьев","> 30 м"]]},
+{id:"p_ajameti",name:"Аджаметский заказник",ka:"აჯამეთის აღკვეთილი",wiki:"რცხილაფოთლიანი ძელქვა",kind:"заповедник",x:158,y:100,alt:150,b:"broad",ph:"kolkh",t:["t4","t5","t6"],
+ text:["Заказник основали в 1935 году, он занимает 48,48 км². Здесь берегут сразу два дерева из доледникового леса: имеретинский дуб и дзелькву.",
+ "Дубравы тянутся на 4723 га, отдельным дубам больше 250 лет. Дзельква уцелела на планете в двух местах: у Каспия, в Иране и Азербайджане, и здесь."],
+ facts:[["Площадь","48,48 км²"],["Основан","1935"],["Дубрав","4723 га"],["Дзельква","уязвима, два очага в мире"]]},
+{id:"p_ispani",name:"Испани, переточный торфяник",ka:"ისპანის ჭაობი",wiki:"კოლხეთის ტროპიკული ტყეები და ჭაობები",kind:"болото",x:62,y:118,alt:2,b:"wet",ph:"guradj",t:["t6","t8"],
+ text:["Кобулетский заповедник 1998 года, 5,7 км². Здесь лучше всего видно переточное болото, которого нет нигде, кроме Колхиды.",
+ "Один из семи участков, которые охраняет ЮНЕСКО. По таким болотам учёные понимают, как земля накапливает углерод."],
+ facts:[["Заповедник","1998, 5,7 км²"],["Тип","переточное болото"],["Статус","участок объекта ЮНЕСКО, 2021"]]},
+{id:"p_mtirala",name:"Мтирала",ka:"მტირალას ეროვნული პარკი",wiki:"მტირალას ეროვნული პარკი",kind:"заповедник",x:74,y:124,alt:1300,b:"beech",ph:"guradj",t:["t8"],
+ text:["Национальный парк с 2006 года, 15 698 га. За год здесь выпадает 4520 мм осадков, больше, чем где-либо на Кавказе. Название горы значит «плачущая».",
+ "Осенью над парком пролетает больше миллиона хищных птиц 35 видов. Среди них больше половины всех орлов-карликов и осоедов мира.",
+ "Здесь же в 2014 году впервые в Грузии нашли самшитовую огнёвку."],
+ facts:[["Площадь","15 698 га"],["Осадки","4520 мм/год"],["Пролёт хищников","> 1 000 000 за сезон"],["Огнёвка","обнаружена в 2014"]]},
+{id:"p_kazbegi",name:"Национальный парк Казбеги",ka:"ყაზბეგის ეროვნული პარკი",wiki:"ყაზბეგის ეროვნული პარკი",kind:"заповедник",x:288,y:42,alt:2200,b:"sub",ph:"bke",t:["t6","t8"],
+ text:["Парк создали в 1976 году, он занимает около 8700 га. Английская Википедия даёт ему 144 617 га, в семнадцать раз больше.",
+ "Здесь же измерили, что делает с горами потепление. Травы на альпийских лугах стало почти вдвое меньше, и цветёт она раньше."],
+ facts:[["Основан","1976"],["Площадь","≈ 8700 га"],["В справочниках","144 617 га, ошибка в 17 раз"],["Травы на альпийских лугах","почти вдвое меньше"]]},
+{id:"p_algeti",name:"Алгетский национальный парк",ka:"ალგეთის ეროვნული პარკი",wiki:"ალგეთის ეროვნული პარკი",kind:"заповедник",x:206,y:150,alt:1500,b:"dark",ph:"kvemo",t:["t6"],
+ text:["Заповедник с 1965 года, национальный парк с 2007-го, около 6800 га. Высшая точка, гора Клдекари, поднимается до 2000 м.",
+ "Дальше на восток ель и пихта не растут ни на какой высоте: не хватает влаги."],
+ facts:[["Заповедник","1965, парк 2007"],["Площадь","≈ 6822 га"],["Высота","до 2000 м"],["Значение","восточный предел ели и пихты"]]},
+{id:"p_mariamjvari",name:"Мариамджвари",ka:"მარიამჯვრის ნაკრძალი",wiki:"სოსნოვსკის ფიჭვი",kind:"заповедник",x:296,y:114,alt:1200,b:"beech",ph:"alaz",t:["t6"],
+ text:["Заповедник площадью 18,41 км² основали в 1935 году ради одного дерева, древней сосны Сосновского.",
+ "В 1930-е так делали часто: в том же году появились Вашловани, Аджамети и Сатаплиа."],
+ facts:[["Основан","1935"],["Площадь","18,41 км²"],["Ради чего","древняя сосна Сосновского"]]},
+{id:"p_javakheti",name:"Джавахетский национальный парк",ka:"ჯავახეთის ეროვნული პარკი",wiki:"ჯავახეთის ზეგანი",kind:"заповедник",x:128,y:166,alt:2000,b:"alp",ph:"javakh",t:["t8"],
+ text:["Парк создали в 2011 году. В него входят пять заповедных участков у воды: Карцахи, Сулда, Ханчали, Бугдашени и Мадатапа. Три из этих озёр входят в первую восьмёрку страны.",
+ "Здесь видят кудрявого и розового пеликанов, аистов, краснокрылого чечевичника, завирушку Радде. Осенью птиц считают раз в две недели, со второй половины августа до начала декабря."],
+ facts:[["Создан","2011"],["Участков внутри","5"],["Из восьми крупнейших озёр","3 здесь"],["Водоплавающих за сезон","~39 000"]]},
+{id:"p_shekvetili",name:"Парк Шекветили",ka:"შეკვეთილი",wiki:"შეკვეთილი",kind:"событие",x:66,y:108,alt:5,b:"wet",ph:"kolkh",t:["t8"],
+ mark:"разоблачение",
+ text:["С 2016 года сюда свезли около двухсот вековых деревьев: эвкалипты, лириодендроны, кипарисы, магнолии. Их везли морем на баржах и по суше на тяжёлых машинах.",
+ "Ради этого строили дороги и причалы, расширяли русло реки, чтобы прошла баржа, разбирали железнодорожные пути. Платил за всё Бидзина Иванишвили из своих денег.",
+ "Директор парка говорит, что в дороге погибло только одно дерево. Экологи возражают о другом: «Главная экологическая проблема — уничтожение верхнего слоя почвы и ландшафта». На месте выкопанных деревьев остались воронки, похожие на лунные. Подрядчика оштрафовали примерно на 570 долларов.",
+ "Парк открылся 15 июля 2020 года, и за две недели в нём побывало около 250 000 человек. Саломе Джаши сняла об этих деревьях фильм «Укрощение сада» (Taming the Garden), в 2021 году его показали на «Сандэнсе». Закадрового текста в нём нет, и хозяин парка в кадре ни разу не появляется."],
+ facts:[["Деревьев","~200 с 2016 года"],["Открытие","15 июля 2020"],["Штраф подрядчику","~$570"],["Фильм","«Укрощение сада», С. Джаши, 2021"]]},
+{id:"p_takhti",name:"Грязевые вулканы Тахти-Тепха",ka:"ტახტითეფას ტალახის ვულკანები",wiki:"ტახტითეფას ტალახის ვულკანები",kind:"вулкан",x:326,y:144,alt:620,b:"semi",ph:"shirak",t:["t8"],
+ text:["Памятник природы внутри Вашловани: 9,7 га на высоте 620 м. Самый крупный кратер в поперечнике 3,5–4 м.",
+ "Кратеры не затихают: из них идут грязь, нефть и газ. С настоящими вулканами их роднит только форма. Здесь газ выдавливает наверх размокшую породу."],
+ facts:[["Площадь","9,7 га"],["Высота","620 м"],["Крупнейший кратер","3,5–4 м"],["Извергает","грязь, нефть, газ"]]},
+{id:"p_batumi",name:"Батумское бутылочное горлышко",ka:"ფრინველთა მიმოფრენა",wiki:"ფრინველთა მიმოფრენა",kind:"событие",x:56,y:128,alt:300,b:"broad",ph:"guradj",t:["t8"],
+ text:["Между морем и Месхетским хребтом остаётся узкий коридор. Осенью через него летят с севера хищные птицы, больше миллиона за сезон, 35 видов.",
+ "Их считают с 12 августа по 21 октября в сёлах Сахалвашо и Шуамта над Батуми. Пробные учёты шли в 2008–2010 годах, постоянные с 2011-го. С 2012 года миллион набирался каждый сезон, кроме 2024-го. Рекорд поставил 2025 год: 1 383 512 птиц.",
+ "В лучший день пролетает больше ста тысяч птиц, в обычный сентябрьский не меньше двадцати тысяч."],
+ facts:[["Птиц за сезон","> 1 000 000"],["Видов","35"],["Окно учёта","12 августа — 21 октября"],["Рекорд","1 383 512 птиц в 2025 году"]]}
+];
+
+</script>
+<script>
+/* Стена видов. grp — группа, b — пояс, alt — характерная высота для разреза,
+   end — эндемизм, iucn — глобальный статус МСОП (где известен). */
+window.SPECIES = [
+/* ---------- деревья и кустарники ---------- */
+{id:"s_buxus",name:"Самшит колхидский",lat:"Buxus colchica",ka:"კოლხური ბზა",wiki:"კოლხური ბზა",
+ grp:"дерево",b:"broad",alt:400,end:"Колхида",iucn:"NT",t:["t1","t3","t4","t8"],
+ note:"Вечнозелёное дерево доледникового леса. В Абхазии огнёвка за два года съела 99,9 % самшита. Уцелевшим деревьям около ста лет, а ростом они чуть выше человека: самшит растёт очень медленно.",
+ facts:[["Пояс","0–1000 м"],["Потери в Абхазии","99,9 % за два года"],["Грузинское Вербное воскресенье","ბზობა — от ბზა, самшит"]]},
+{id:"s_taxus",name:"Тис ягодный",lat:"Taxus baccata",ka:"ურთხელი",wiki:"ურთხელი",
+ grp:"дерево",b:"broad",alt:900,end:"—",iucn:"LC",t:["t2","t4","t6","t7"],
+ note:"Дерево тенистых ущелий. Роща Бацара занимает 270 га и считается крупнейшей в мире. Деревья в ней выше 30 м, им от 500 до 2000 лет.",
+ facts:[["Пояс","500–1500 м"],["Бацара","270 га"],["Возраст","500–2000 лет"]]},
+{id:"s_laurocerasus",name:"Лавровишня",lat:"Prunus laurocerasus",ka:"წყავი",wiki:"წყავი",
+ grp:"дерево",b:"broad",alt:500,end:"—",iucn:"LC",t:["t1"],
+ note:"Растёт в вечнозелёном подлеске, по которому узнают колхидский лес. ЮНЕСКО и справочники называют лавровишню реликтом третичного периода, то есть времени до оледенений.",
+ facts:[["Пояс","0–1200 м"],["Тип","вечнозелёный подлесок"]]},
+{id:"s_rhodo_pont",name:"Рододендрон понтийский",lat:"Rhododendron ponticum",ka:"შქერი",wiki:"შქერი",
+ grp:"дерево",b:"broad",alt:800,end:"—",iucn:"LC",t:["t1","t3"],
+ note:"Из его нектара получается «безумный мёд» с ядом граянотоксином. Греки Ксенофонта отравились им на Понте, за пределами нынешней Грузии, но растение то же и действует так же.",
+ facts:[["Пояс","до ~1800 м"],["Токсины","граянотоксины в нектаре"]]},
+{id:"s_rhodo_cauc",name:"Рододендрон кавказский",lat:"Rhododendron caucasicum",ka:"დეკა",wiki:"დეკა (მცენარე)",
+ grp:"дерево",b:"sub",alt:2200,end:"Кавказ",iucn:"LC",t:["t1","t2","t8"],
+ note:"Выше границы леса он растёт сплошными зарослями, по-грузински «декиани». В них живёт кавказский тетерев: где нет рододендрона, нет и его.",
+ facts:[["Пояс","1800–3000 м"],["Роль","дом кавказского тетерева"]]},
+{id:"s_ilex",name:"Падуб колхидский",lat:"Ilex colchica",ka:"კოლხური ბაძგი",wiki:"კოლხური ბაძგი",
+ grp:"дерево",b:"broad",alt:600,end:"Колхида",iucn:"",t:["t1","t2"],
+ note:"Вечнозелёный житель подлеска. По-грузински его зовут то ბაძგი, то ხეჭრელი, и путаются в этом даже справочники.",
+ facts:[["Пояс","вечнозелёный подлесок"],["Эндемизм","Колхида"]]},
+{id:"s_zelkova",name:"Дзельква граболистная",lat:"Zelkova carpinifolia",ka:"რცხილაფოთლიანი ძელქვა",wiki:"რცხილაფოთლიანი ძელქვა",
+ grp:"дерево",b:"broad",alt:150,end:"—",iucn:"VU",t:["t1","t2","t4","t6"],
+ note:"Дерево доледникового леса. На планете уцелело в двух местах: у Каспия, в Иране и Азербайджане, и здесь, в Аджаметском заказнике. Высота 20–35 м, ствол до двух метров в поперечнике.",
+ facts:[["Очагов в мире","2"],["Высота","20–35 м"],["Статус","уязвимый вид (2018)"]]},
+{id:"s_quercus_im",name:"Дуб имеретинский",lat:"Quercus imeretina",ka:"იმერული მუხა",wiki:"",
+ grp:"дерево",b:"broad",alt:150,end:"Грузия",iucn:"",t:["t4","t6"],
+ note:"Растёт только в Грузии, в низинах Имерети, со времён до оледенений. Вместе с дзельквой его берегут в Аджаметском заказнике: 4723 га дубрав, некоторым деревьям больше 250 лет.",
+ facts:[["Эндемизм","Грузия"],["Дубрав в Аджамети","4723 га"]]},
+{id:"s_quercus_hart",name:"Дуб Гартвиса",lat:"Quercus hartwissiana",ka:"ჰარტვისის მუხა",wiki:"",
+ grp:"дерево",b:"broad",alt:300,end:"Колхида",iucn:"DD",t:["t1"],
+ note:"В мировом Красном списке о нём стоит: «данных недостаточно». В грузинском он уязвимый. Дома о нём знают больше.",
+ facts:[["В мире","данных недостаточно"],["В Грузии","уязвимый вид"]]},
+{id:"s_abies",name:"Пихта Нордмана",lat:"Abies nordmanniana",ka:"კავკასიური სოჭი",wiki:"კავკასიური სოჭი",
+ grp:"дерево",b:"dark",alt:1600,end:"Кавказ",iucn:"LC",t:["t6","t7","t8"],
+ note:"Самое высокое дерево Европы: рекорд 85 м. И главная рождественская ёлка: из 75 млн ёлок, которые ставит Европа, около 45 млн пихты Нордмана. Семена для них собирают в Раче.",
+ facts:[["Рекорд высоты","85 м"],["Пояс","900–2200 м"],["Ёлок в год","~45 млн из 75 млн"],["Оплата сборщику","~21 цент за фунт (0,45 кг)"]]},
+{id:"s_picea",name:"Ель восточная",lat:"Picea orientalis",ka:"აღმოსავლეთის ნაძვი",wiki:"აღმოსავლეთის ნაძვი",
+ grp:"дерево",b:"dark",alt:1800,end:"Кавказ",iucn:"LC",t:["t6"],
+ note:"Вместе с пихтой составляет «дождевую тайгу» Западной Грузии. Дальше всего на восток она дошла в Алгетском парке, и там её охраняют.",
+ facts:[["Пояс","1500–2200 м"],["Восточный предел","Алгетский парк"]]},
+{id:"s_fagus",name:"Бук восточный",lat:"Fagus orientalis",ka:"აღმოსავლური წიფელი",wiki:"აღმოსავლური წიფელი",
+ grp:"дерево",b:"beech",alt:1200,end:"—",iucn:"LC",t:["t4","t7"],
+ note:"Главное лесное дерево страны. Леса из бука и ели на высоте около 1600 м охраняет ЮНЕСКО.",
+ facts:[["Пояс","1000–1500 м"],["Роль","главное лесное дерево"]]},
+{id:"s_castanea",name:"Каштан посевной",lat:"Castanea sativa",ka:"წაბლი",wiki:"წაბლი",
+ grp:"дерево",b:"broad",alt:700,end:"—",iucn:"LC",t:["t2","t4","t7"],
+ note:"В мире ему ничто не грозит, в Грузии он уязвим. Оледенение пережил здесь, в колхидском убежище.",
+ facts:[["Пояс","300–1200 м"],["В мире","вне опасности"],["В Грузии","уязвимый вид"]]},
+{id:"s_pterocarya",name:"Лапина крылоплодная",lat:"Pterocarya pterocarpa",ka:"ლაფანი",wiki:"ლაფანი",
+ grp:"дерево",b:"broad",alt:300,end:"—",iucn:"VU",t:["t1","t2","t8"],
+ note:"Дерево до 30 м, лист длиннее 60 см и собран из 7–27 листочков. Растёт только у рек, на глубокой влажной почве, поэтому первой страдает от плотин.",
+ facts:[["Высота","до 30 м"],["Лист","> 60 см"],["Статус","уязвимый вид"]]},
+{id:"s_alnus",name:"Ольха бородатая",lat:"Alnus barbata",ka:"მურყანი",wiki:"მურყანი",
+ grp:"дерево",b:"wet",alt:30,end:"Колхида",iucn:"",t:["t1","t6"],
+ note:"Главное дерево колхидских болот, растёт прямо в воде. Когда Колхиду осушали, такие леса уничтожали упорнее всего.",
+ facts:[["Пояс","0–600 м"],["Тип леса","заболоченный ольшаник"]]},
+{id:"s_pinus_sosn",name:"Сосна Сосновского",lat:"Pinus sosnowskyi",ka:"სოსნოვსკის ფიჭვი",wiki:"სოსნოვსკის ფიჭვი",
+ grp:"дерево",b:"beech",alt:1400,end:"Кавказ",iucn:"",t:["t6"],
+ note:"Древняя сосна Боржомского ущелья и Гомборского хребта. Ради неё в 1935 году основали Мариамджварский заповедник.",
+ facts:[["Пояс","1000–2000 м"],["Заповедник","Мариамджвари, 1935"]]},
+{id:"s_pinus_pit",name:"Сосна пицундская",lat:"Pinus pityusa",ka:"ბიჭვინთის ფიჭვი",wiki:"",
+ grp:"дерево",b:"sea",alt:40,end:"Колхида",iucn:"",t:["t1","t6"],
+ note:"Древняя сосна морского берега. Бичвинта-Мюссерский заповедник создали в 1965 году, пицундский участок занимает 1296 га. Что с сосной сейчас, почти неизвестно.",
+ facts:[["Пояс","приморские террасы"],["Заповедник","1965, 75,33 км²"]]},
+{id:"s_staphylea",name:"Клекачка колхидская",lat:"Staphylea colchica",ka:"კოლხური ჯონჯოლი",wiki:"კოლხური ჯონჯოლი",
+ grp:"дерево",b:"broad",alt:500,end:"Колхида",iucn:"",t:["t1","t4"],
+ note:"Тот самый джонджоли: соцветия маринуют и подают как закуску. Растёт только в Колхиде, а на столе бывает каждый день.",
+ facts:[["Пояс","колхидский подлесок"],["Употребление","маринованные соцветия"]]},
+{id:"s_betula_megr",name:"Берёза мегрельская",lat:"Betula megrelica",ka:"",wiki:"",
+ grp:"дерево",b:"sub",alt:2000,end:"Грузия",iucn:"EN",t:["t2","t8"],
+ note:"Растёт на известняках массива Мигария и больше нигде. Рядом живёт её родня, берёза Медведева, в Грузии она уязвима.",
+ facts:[["Ареал","массив Мигария"],["Статус","вымирающий вид"]]},
+{id:"s_hedera",name:"Плющ колхидский",lat:"Hedera colchica",ka:"კოლხური სურო",wiki:"",
+ grp:"дерево",b:"broad",alt:400,end:"Колхида",iucn:"",t:["t1"],
+ note:"Плющ с самыми большими листьями, до 25 см. Растёт только в Колхиде.",
+ facts:[["Лист","до 25 см"],["Эндемизм","Колхида"]]},
+{id:"s_smilax",name:"Сассапариль высокий",lat:"Smilax excelsa",ka:"ეკალღიჭი",wiki:"ეკალღიჭი",
+ grp:"дерево",b:"broad",alt:200,end:"—",iucn:"",t:["t1"],
+ note:"Колючая лиана. Вместе с плющом и ежевикой она превращает колхидский лес в джунгли, о которых пишут все путешественники.",
+ facts:[["Пояс","низины и поймы"],["Форма","лиана"]]},
+{id:"s_ruscus",name:"Иглица колхидская",lat:"Ruscus colchicus",ka:"ძმერხლი",wiki:"ძმერხლი",
+ grp:"дерево",b:"broad",alt:400,end:"Колхида",iucn:"",t:["t1"],
+ note:"Вечнозелёный кустик подлеска. По-грузински иглица ძმერხლი, а ბაძგი, с которой её путают, — это падуб.",
+ facts:[["Пояс","вечнозелёный подлесок"],["Эндемизм","Колхида"]]},
+{id:"s_epigaea",name:"Эпигея гаультериевидная",lat:"Epigaea gaultherioides",ka:"კეწერა",wiki:"",
+ grp:"дерево",b:"broad",alt:800,end:"—",iucn:"",t:["t1","t2"],
+ note:"Вечнозелёный кустик до полуметра, листья кожистые, цветы розовые, как маленькие воронки. Растёт только в Закавказье и соседней Турции.",
+ facts:[["Высота","до 0,5 м"],["Лист","60–110 мм"]]},
+{id:"s_diospyros",name:"Хурма кавказская",lat:"Diospyros lotus",ka:"ჩვეულებრივი ხურმა",wiki:"ჩვეულებრივი ხურმა",
+ grp:"дерево",b:"broad",alt:300,end:"—",iucn:"",t:["t1","t4"],
+ note:"Дикая родня садовой хурмы: на неё садовую прививают. Пережила ледники и дожила до работы в саду.",
+ facts:[["Пояс","низины до 600 м"]]},
+{id:"s_corylus",name:"Лещина колхидская",lat:"Corylus colchica",ka:"კოლხური თხილი",wiki:"კოლხური თხილი",
+ grp:"дерево",b:"broad",alt:800,end:"Колхида",iucn:"",t:["t1"],
+ note:"Растёт в подлеске средних гор, только в Колхиде. Её родня, фундук, вытеснила в Западной Грузии изрядную часть виноградников.",
+ facts:[["Пояс","подлесок среднегорья"]]},
+
+/* ---------- травы и геофиты ---------- */
+{id:"s_cyclamen",name:"Цикламен колхидский",lat:"Cyclamen colchicum",ka:"კოლხური ყოჩივარდა",wiki:"კოლხური ყოჩივარდა",
+ grp:"трава",b:"broad",alt:550,end:"Грузия",iucn:"",t:["t1","t8"],
+ note:"Растёт только в Аджарии, на тенистых известняках, на высоте 300–800 м. До ближайшего родственника 1900 км.",
+ facts:[["Ареал","только Аджария"],["Высоты","300–800 м"],["До ближайшего родственника","~1900 км"]]},
+{id:"s_galanthus_wor",name:"Подснежник Воронова",lat:"Galanthus woronowii",ka:"ვორონოვის თეთრყვავილა",wiki:"ვორონოვის თეთრყვავილა",
+ grp:"трава",b:"broad",alt:300,end:"Колхида",iucn:"",t:["t8"],
+ note:"С 1990 года его вывоз ограничивает международная конвенция СИТЕС. Грузии разрешено продавать 15 млн диких луковиц в год и ещё 3–7 млн выращенных. Сборщику платят около лари за 250 луковиц, примерно полтора доллара за тысячу.",
+ facts:[["СИТЕС","вывоз ограничен с 1990"],["Квота","15 млн дикорастущих луковиц в год"],["Оплата","≈ $1,6 за 1000 луковиц"],["Популяция","стабильна: обследования 2009, 2014 и 2018 годов"]]},
+{id:"s_galanthus_lag",name:"Подснежники-эндемики",lat:"Galanthus lagodechianus и др.",ka:"ენძელა",wiki:"ენძელა",
+ grp:"трава",b:"broad",alt:800,end:"Кавказ",iucn:"",t:["t3","t5"],
+ note:"Только на Кавказе растут подснежники лагодехский, Краснова и широколистный. Первый назван по Лагодехи, где в 1912 году появился первый заповедник Кавказа.",
+ facts:[["Видов-эндемиков","несколько"],["Пояс","лесной"]]},
+{id:"s_lilium",name:"Лилия Кессельринга",lat:"Lilium kesselringianum",ka:"კესელრინგის შროშანი",wiki:"კესელრინგის შროშანი",
+ grp:"трава",b:"sub",alt:2000,end:"Кавказ",iucn:"",t:["t1"],
+ note:"Растёт на горных лугах и опушках Западной Грузии. Рядом живут ещё две местные лилии, грузинская и кавказская горная.",
+ facts:[["Пояс","горные луга запада"]]},
+{id:"s_erythronium",name:"Кандык кавказский",lat:"Erythronium caucasicum",ka:"კაბაჭრელა",wiki:"კაბაჭრელა",
+ grp:"трава",b:"broad",alt:900,end:"Кавказ",iucn:"",t:["t1"],
+ note:"Цветёт в феврале и марте по тающему снегу, пока не распустились листья и в лесу светло. Весь его год укладывается в шесть недель.",
+ facts:[["Пояс","300–1800 м"],["Цветение","февраль — март"]]},
+{id:"s_heracleum",name:"Борщевик Сосновского",lat:"Heracleum sosnowskyi",ka:"სოსნოვსკის დიყი",wiki:"დიყი",
+ grp:"трава",b:"sub",alt:2100,end:"Кавказ",iucn:"",t:["t6","t8"],mark:"уточнение",
+ note:"Дома, на горных лугах Кавказа, это обычное растение. Чудовищем, от сока которого на солнце горит кожа, он стал там, куда его в 1940–1970-х завезли на корм скоту.",
+ facts:[["На Кавказе","местный вид"],["За его пределами","главный инвазивный сорняк"],["Как попал","завезён на корм скоту"]]},
+{id:"s_dioscorea",name:"Диоскорея кавказская",lat:"Dioscorea caucasica",ka:"",wiki:"",
+ grp:"трава",b:"broad",alt:600,end:"Колхида",iucn:"",t:["t6"],
+ note:"Растёт только в колхидских лесах. Из неё получают диосгенин, сырьё для гормональных лекарств, поэтому в СССР её выкапывали в промышленных количествах.",
+ facts:[["Ареал","Абхазия и прилегающие районы"],["Причина сокращения","заготовка сырья"]]},
+
+/* ---------- звери ---------- */
+{id:"s_tur_w",name:"Тур западнокавказский",lat:"Capra caucasica",ka:"დასავლეთკავკასიური ჯიხვი",wiki:"დასავლეთკავკასიური ჯიხვი",
+ grp:"зверь",b:"alp",alt:2800,end:"Кавказ",iucn:"EN",t:["t2","t5","t8"],
+ note:"Осталось 3000–4000 туров примерно на 4500 км². Большинство живёт за границей, в российском Кавказском заповеднике.",
+ facts:[["Численность","3000–4000"],["Ареал","~4500 км²"],["Статус","вымирающий вид"]]},
+{id:"s_tur_e",name:"Тур восточнокавказский",lat:"Capra cylindricornis",ka:"აღმოსავლეთკავკასიური ჯიხვი",wiki:"აღმოსავლეთკავკასიური ჯიხვი",
+ grp:"зверь",b:"alp",alt:3000,end:"Кавказ",iucn:"NT",t:["t5","t8"],mark:"уточнение",
+ note:"Восточных и промежуточных туров около 35 000, западных всего 3000–4000. Часто пишут, что виды разделяет река. На деле их земли перекрываются у Эльбруса, и точной границы никто не провёл.",
+ facts:[["Численность","~35 000"],["Плотность в заповедниках","5–16 на км²"],["Граница с западным","земли перекрываются, линии нет"]]},
+{id:"s_chamois",name:"Серна кавказская",lat:"Rupicapra rupicapra caucasica",ka:"კავკასიური არჩვი",wiki:"კავკასიური არჩვი",
+ grp:"зверь",b:"sub",alt:2200,end:"Кавказ",iucn:"LC",t:["t5"],
+ note:"В грузинской части Большого Кавказа около 3000 серн. Они держатся на границе леса и скал, а эта полоса первой страдает от выпаса.",
+ facts:[["В Грузии","~3000 особей"],["Пояс","1000–3000 м"]]},
+{id:"s_bezoar",name:"Безоаровый козёл",lat:"Capra aegagrus",ka:"ნიამორი",wiki:"ნიამორი",
+ grp:"зверь",b:"alp",alt:2600,end:"регион",iucn:"NT",t:["t8"],
+ note:"В Грузии не больше трёхсот козлов, все в Тушети и Хевсурети. Нетронутой их земля осталась только в Тушети.",
+ facts:[["В Грузии","до ~300 особей"],["Где","Тушети и Хевсурети"]]},
+{id:"s_bear",name:"Бурый медведь",lat:"Ursus arctos",ka:"მურა დათვი",wiki:"მურა დათვი",
+ grp:"зверь",b:"beech",alt:1400,end:"—",iucn:"LC",t:["t4","t7","t8"],
+ note:"Живёт на любой высоте от 300 до 2500 м, то есть пользуется всей лестницей. ЮНЕСКО считает его одним из главных зверей колхидского леса.",
+ facts:[["Пояс","300–2500 м"],["Статус вида","вне опасности"]]},
+{id:"s_leopard",name:"Переднеазиатский леопард",lat:"Panthera pardus tulliana",ka:"ჯიქი",wiki:"ჯიქი",
+ grp:"зверь",b:"semi",alt:500,end:"регион",iucn:"EN",t:["t8"],
+ note:"С 1954 года его считали истреблённым. Зимой 2003-го в Вашловани нашли следы, потом сняли молодого самца по кличке Ноа. За ним следили почти пять лет, но после 2009 года следов там не видели. А 25 августа 2021 года фотоловушка сняла леопарда в Тушети, на другом краю Кахети, и в августе 2022-го снова.",
+ facts:[["Статус","под угрозой, < 1100 взрослых в мире"],["На Большом Кавказе","менее 15 особей"],["Возвращение","2003 Вашловани, 2021 Тушети"]]},
+{id:"s_hyena",name:"Полосатая гиена",lat:"Hyaena hyaena",ka:"ზოლებიანი აფთარი",wiki:"ზოლებიანი აფთარი",
+ grp:"зверь",b:"semi",alt:350,end:"—",iucn:"NT",t:["t8"],
+ note:"Живёт в полупустынях Иорского плоскогорья и Вашловани. Сколько её в Грузии, никто не считал.",
+ facts:[["Пояс","150–600 м"],["Численность в Грузии","не установлена"]]},
+{id:"s_lynx",name:"Рысь кавказская",lat:"Lynx lynx dinniki",ka:"ფოცხვერი",wiki:"ფოცხვერი",
+ grp:"зверь",b:"beech",alt:1500,end:"Кавказ",iucn:"LC",t:["t8"],
+ note:"Самый мелкий и самый южный подвид рыси. В Чачуне она впервые попала в фотоловушку, когда отарам оставили к реке только узкие проходы.",
+ facts:[["Подвид","самый южный, dinniki"],["Пояс","500–2500 м"]]},
+{id:"s_deer",name:"Благородный олень",lat:"Cervus elaphus",ka:"კეთილშობილი ირემი",wiki:"კეთილშობილი ირემი",
+ grp:"зверь",b:"beech",alt:1200,end:"—",iucn:"LC",t:["t4","t7","t8"],
+ note:"В мире оленей много, в Грузии их почти не осталось. Живут в Боржоми-Харагаули, Лагодехи и Тушети, точного числа нет.",
+ facts:[["Статус вида","вне опасности"],["В Грузии","почти исчез"]]},
+{id:"s_otter",name:"Выдра",lat:"Lutra lutra",ka:"წავი",wiki:"წავი",
+ grp:"зверь",b:"broad",alt:400,end:"—",iucn:"NT",t:["t8"],
+ note:"Живёт в реках на любой высоте, поэтому первой чувствует плотины: вода за ними поднимается и падает каждый день.",
+ facts:[["Статус","почти уязвимый вид"],["Где","реки всех поясов"]]},
+{id:"s_bats",name:"Летучие мыши подземелий",lat:"Chiroptera",ka:"ღამურა",wiki:"ღამურა",
+ grp:"зверь",b:"broad",alt:300,end:"—",iucn:"",t:["t8"],
+ note:"В Грузии тридцать видов летучих мышей, двадцать из них нашли под землёй. Подземелий в стране около двух тысяч, обследовано примерно 15 %. Большую часть пещерных жителей ещё просто не открыли.",
+ facts:[["Видов в стране","30"],["Найдено в пещерах","20"],["Обследовано полостей","~15 % из ~2000"]]},
+{id:"s_gazelle",name:"Джейран",lat:"Gazella subgutturosa",ka:"ქურციკი",wiki:"",
+ grp:"зверь",b:"step",alt:450,end:"—",iucn:"VU",t:["t8"],
+ note:"Исчез и вернулся. С 2014 года джейранов снова выпускают в Вашловани и Ширакской степи, к 2020-му родилось шестое поколение.",
+ facts:[["Программа","с 2014"],["К 2020","шестое поколение"]]},
+{id:"s_tiger",name:"Каспийский тигр",lat:"Panthera tigris virgata",ka:"ვეფხვი",wiki:"ვეფხვი",
+ grp:"зверь",b:"step",alt:300,end:"вымер",iucn:"EX",t:["t5"],
+ note:"Последнего тигра в Грузии убили под Тбилиси в 1922 году, когда он задрал домашний скот. В Азербайджане последнего убили в 1932-м.",
+ facts:[["Последний в Грузии","1922, под Тбилиси"],["В Азербайджане","1932"]]},
+{id:"s_lion",name:"Лев и другие исчезнувшие",lat:"Panthera leo и др.",ka:"ლომი",wiki:"ლომი",
+ grp:"зверь",b:"step",alt:300,end:"вымер",iucn:"",t:["t3","t4"],
+ note:"Из Грузии исчезли лев, кулан, кавказский зубр, азиатский гепард, лось, тарпан, тюлень-монах и европейская норка. Когда именно, почти ни про кого не известно: никто не записал.",
+ facts:[["Исчезнувших видов","не менее восьми"],["Даты","по большинству неизвестны"]]},
+
+/* ---------- птицы ---------- */
+{id:"s_grouse",name:"Кавказский тетерев",lat:"Lyrurus mlokosiewiczi",ka:"კავკასიური როჭო",wiki:"კავკასიური როჭო",
+ grp:"птица",b:"sub",alt:2200,end:"Кавказ",iucn:"NT",t:["t5","t8"],
+ note:"По-латыни он носит имя Людвика Млокосевича, который добивался Лагодехского заповедника. Самцы токуют почти без звука: молча прыгают, переворачиваются в воздухе и показывают белую изнанку крыла.",
+ facts:[["Мировая численность","30 203–63 034 (2010)"],["Среда","заросли рододендрона"],["Ток","беззвучный"]]},
+{id:"s_snowcock",name:"Кавказский улар",lat:"Tetraogallus caucasicus",ka:"კავკასიური შურთხი",wiki:"კავკასიური შურთხი",
+ grp:"птица",b:"alp",alt:3000,end:"Кавказ",iucn:"LC",t:["t5"],
+ note:"Птица в 50–60 см, а летать почти не может, только планирует вниз по склону. Поэтому улар так и остался заперт в своих горах: подняться обратно он должен пешком.",
+ facts:[["Пояс","2000–4000 м"],["Гнездится","2600–3500 м"],["Длина","50–60 см"]]},
+{id:"s_bearded",name:"Бородач",lat:"Gypaetus barbatus",ka:"ბატკანძერი",wiki:"ბატკანძერი",
+ grp:"птица",b:"alp",alt:2500,end:"—",iucn:"NT",t:["t8"],
+ note:"Единственная в мире птица, которая живёт костями: бросает их на скалы, чтобы расколоть, и ест костный мозг.",
+ facts:[["Пояс","1500–3500 м"],["Питание","кости"]]},
+{id:"s_vulture",name:"Чёрный гриф",lat:"Aegypius monachus",ka:"სვავი",wiki:"სვავი",
+ grp:"птица",b:"semi",alt:500,end:"—",iucn:"NT",t:["t8"],
+ note:"В Вашловани одна из немногих гнездовых колоний в регионе. Грифы держатся возле отар: полупустыня кормит их павшим скотом.",
+ facts:[["Где","Вашловани, Иорское плоскогорье"],["Статус","почти уязвимый вид"]]},
+{id:"s_pheasant",name:"Колхидский фазан",lat:"Phasianus colchicus colchicus",ka:"კოლხური ხოხობი",wiki:"კოლხური ხოხობი",
+ grp:"птица",b:"wet",alt:60,end:"—",iucn:"LC",t:["t3","t4","t8"],
+ note:"По-латыни фазан Phasianus colchicus, «колхидский с Фазиса», а Фазисом греки звали Риони. Вид описан по здешним птицам, поэтому все фазаны мира по документам родом из Колхиды. В Британию фазана завезли около 1059 года, в Северную Америку с 1773-го.",
+ facts:[["Имя","от реки Фазис (Риони)"],["В Британии","с ~1059 года"],["В Северной Америке","с 1773 года"]]},
+{id:"s_cormorant",name:"Малый баклан",lat:"Microcarbo pygmaeus",ka:"მცირე ჩვამა",wiki:"მცირე ჩვამა",
+ grp:"птица",b:"wet",alt:10,end:"—",iucn:"LC",t:["t8"],
+ note:"Хорошая новость: раньше он считался уязвимым, с 2019 года ему ничто не грозит. В мире 85–180 тысяч малых бакланов, и большинство живёт в Европе.",
+ facts:[["Статус","вне опасности с 2019, прежде уязвимый"],["Популяция","85 000–180 000"]]},
+{id:"s_bustard",name:"Дрофа и стрепет",lat:"Otis tarda, Tetrax tetrax",ka:"გარიელი",wiki:"გარიელი",
+ grp:"птица",b:"step",alt:500,end:"—",iucn:"VU",t:["t8"],
+ note:"Сколько стрепетов прилетит зимовать в Самухи и на Иори, не угадать. Зимой 2020/21 их было около 10 000, в 2022/23 от 20 000 до 70 000, в 2023/24 всего одна-две тысячи. Штраф за убитую птицу 400 лари.",
+ facts:[["Зимовка 2022/23","20 000–70 000"],["Зимовка 2023/24","1000–2000"],["Штраф","400 лари"]]},
+{id:"s_raptors",name:"Поток хищников",lat:"Accipitriformes",ka:"მტაცებელი ფრინველები",wiki:"მტაცებელი ფრინველები",
+ grp:"птица",b:"broad",alt:300,end:"—",iucn:"",t:["t8"],
+ note:"Осенью над Батуми пролетает больше миллиона хищных птиц 35 видов. В конце августа и начале сентября до 98 % из них осоеды. Луни идут в начале сентября, степные канюки с 25 сентября по 2 октября.",
+ facts:[["За сезон","> 1 000 000 птиц"],["Видов","35"],["Пик осоеда","28 августа — 4 сентября"],["Пик канюка","25 сентября — 2 октября"]]},
+
+/* ---------- амфибии, рептилии, рыбы ---------- */
+{id:"s_salamander",name:"Кавказская саламандра",lat:"Mertensiella caucasica",ka:"კავკასიური სალამანდრა",wiki:"კავკასიური სალამანდრა",
+ grp:"гад",b:"beech",alt:1400,end:"Грузия",iucn:"NT",t:["t1","t2","t8"],mark:"уточнение",
+ note:"Живёт только в Грузии и Турции, в быстрых ручьях, до высоты 2400 м. Черноморские и боржомские саламандры разошлись ещё до оледенений и ледники пережили порознь.",
+ facts:[["Эндемизм","Грузия и Турция"],["До высоты","2400 м"],["Линии разошлись","до оледенений"],["Статус","близка к уязвимым, ЮНЕСКО называет её уязвимой"]]},
+{id:"s_pelodytes",name:"Кавказская крестовка",lat:"Pelodytes caucasicus",ka:"ჯვრიანა",wiki:"ჯვრიანა",
+ grp:"гад",b:"broad",alt:900,end:"Кавказ",iucn:"NT",t:["t1"],
+ note:"Летом эта лягушка прячется в пещерах, чаще в тех, где живут летучие мыши. Вероятно, её привлекают насекомые в их помёте.",
+ facts:[["Где летом","известняковые пещеры"],["Почему там","насекомые в помёте летучих мышей"]]},
+{id:"s_vipera_din",name:"Гадюка Динника",lat:"Vipera dinniki",ka:"დინიკის გველგესლა",wiki:"დინიკის გველგესლა",
+ grp:"гад",b:"alp",alt:2200,end:"Кавказ",iucn:"VU",t:["t8"],
+ note:"Змея высокогорья, живёт на высоте 1500–2800 м. Вид описали по змеям из Сванети, пойманным на 2134 м. Её земли разбросаны кусками, всего меньше 20 000 км².",
+ facts:[["Пояс","1500–2800 м"],["Ареал","< 20 000 км²"],["Размер","самцы ~41 см, самки ~49 см"]]},
+{id:"s_vipera_kaz",name:"Гадюка Казнакова",lat:"Vipera kaznakovi",ka:"კავკასიური გველგესლა",wiki:"კავკასიური გველგესლა",
+ grp:"гад",b:"broad",alt:600,end:"Колхида",iucn:"",t:["t1"],
+ note:"Живёт только в низких горах Колхиды и больше нигде. Одна из четырёх «визитных карточек» колхидского убежища.",
+ facts:[["Эндемизм","Колхида"],["Пояс","низкие горы"]]},
+{id:"s_gyurza",name:"Гюрза",lat:"Macrovipera lebetina obtusa",ka:"გიურზა",wiki:"გიურზა",
+ grp:"гад",b:"semi",alt:400,end:"—",iucn:"LC",t:["t8"],
+ note:"Самая крупная и самая опасная змея Грузии. Живёт в сухих редколесьях и глиняных обрывах Вашловани, по соседству с гиеной и грифом.",
+ facts:[["Пояс","150–800 м"],["Где","Вашловани, глиняные обрывы"]]},
+{id:"s_sturgeon",name:"Колхидский осётр",lat:"Acipenser colchicus",ka:"ზუთხი",wiki:"ზუთხი",
+ grp:"гад",b:"sea",alt:0,end:"—",iucn:"CR",t:["t6","t8"],
+ note:"Риони — одна из последних рек мира, где осетры сами мечут икру. После плотин Варцихе им доступны только нижние 100 км. В Грузии шесть видов осетровых, и все в Красном списке. Атлантического осетра в Чёрном море считают вымершим: последний раз его поймали в 2002 году.",
+ facts:[["Статус","вид на грани"],["Доступно русла","100 км из 327"],["Видов осетровых","6, все в Красном списке"],["Атлантический осётр","вымер, последний пойман в 2002"]]},
+{id:"s_beluga",name:"Белуга",lat:"Huso huso",ka:"თართი",wiki:"თართი",
+ grp:"гад",b:"sea",alt:0,end:"—",iucn:"CR",t:["t6","t8"],
+ note:"Рыба до семи метров и полутора тонн, живёт больше ста лет. Заходит в Риони — заходила. Плотины закрыли ей дорогу быстрее, чем успело вырасти новое поколение.",
+ facts:[["Размер","до 1,5 т и 7 м"],["Возраст","> 100 лет"],["Статус","вид на грани"]]},
+{id:"s_trout",name:"Ручьевая форель",lat:"Salmo labrax, S. caspius и др.",ka:"მდინარის კალმახი",wiki:"მდინარის კალმახი",
+ grp:"гад",b:"beech",alt:1200,end:"—",iucn:"VU",t:["t7","t8"],mark:"уточнение",
+ note:"Под этим именем живёт несколько видов, и учёные до сих пор их делят. В реках Чёрного моря один, в Куре другой, в Тереке третий, а недавно в Риони нашли четвёртый. Ходовое название «форель Эйхвальда» наука не подтверждает.",
+ facts:[["Пояс","500–2500 м"],["Статус в Грузии","уязвимый вид (2014)"],["Угрозы","браконьерство, малые ГЭС"]]},
+
+/* ---------- пришельцы ---------- */
+{id:"s_cydalima",name:"Самшитовая огнёвка",lat:"Cydalima perspectalis",ka:"",wiki:"",
+ grp:"пришелец",b:"broad",alt:400,end:"инвазив",iucn:"",t:["t8"],mark:"разоблачение",
+ note:"В Европу бабочка попала в 2006 году, сначала в Германию. В сентябре 2012-го биолог Наталья Ширяева нашла её в Сочи, на самшите из Италии, который привезли для олимпийской стройки. В 2014-м огнёвка появилась в Аджарии, летом 2015-го в Самегрело и Гурии, осенью в Имерети. На всю страну ей хватило двух лет.",
+ facts:[["В Грузии","с 2014, Аджария"],["Поколений в год","2–3, в Сочи до 4"],["Яиц от одной самки","> 200"],["Потери в Абхазии","99,9 % самшита"]]},
+{id:"s_hyphantria",name:"Американская белая бабочка",lat:"Hyphantria cunea",ka:"ამერიკული თეთრი პეპელა",wiki:"ამერიკული თეთრი პეპელა",
+ grp:"пришелец",b:"broad",alt:200,end:"инвазив",iucn:"",t:["t6","t8"],
+ note:"В Европу её завезли в 1939–1940 годах, в СССР она появилась в Закарпатье в 1952-м. Ест листья 230 видов растений и на юге даёт два поколения в год. Идеальный вредитель для садов и тутовников.",
+ facts:[["Кормовых растений","до 230 видов"],["Поколений","2 в год на юге"]]},
+{id:"s_raccoon",name:"Енот-полоскун",lat:"Procyon lotor",ka:"ენოტი",wiki:"ენოტი",
+ grp:"пришелец",b:"broad",alt:500,end:"инвазив",iucn:"LC",t:["t8"],
+ note:"В СССР енотов выпускали нарочно, в том числе в Азербайджане. Оттуда во второй половине XX века они пришли в Грузию. Первая научная статья о них опирается на фотоловушки любителей и посты в соцсетях, а называется «Начало вторжения?». Под Тбилиси еноты уже размножаются.",
+ facts:[["Откуда","выпущен в СССР"],["Где","поймы Восточной Грузии, окрестности Тбилиси"]]},
+{id:"s_jackal",name:"Шакал",lat:"Canis aureus",ka:"ტურა",wiki:"ტურა",
+ grp:"пришелец",b:"step",alt:300,end:"—",iucn:"LC",t:["t8"],mark:"уточнение",
+ note:"В Грузии шакал не пришелец, он здесь дома. «Вторжением» его расселение зовут в Центральной Европе: туда он и правда пришёл недавно.",
+ facts:[["В Грузии","местный вид"],["В Европе","новосёл"]]}
+];
+
+</script>
+<script>
+/* Реки: два бассейна, разделённые Лихским хребтом.
+   pts — схематическая линия русла в координатах карты 400×232,
+   len — длина в км, area — площадь бассейна в км². */
+window.RIVERS = [
+/* --- бассейн Чёрного моря --- */
+{id:"r_rioni",name:"Риони",ka:"რიონი",wiki:"რიონი",bas:"ч",len:327,area:13400,
+ pts:"214,42 200,56 186,70 162,80 132,88 98,90 74,91 58,92",
+ note:"Начинается на высоте 2960 м, на южном склоне Большого Кавказа, впадает в море севернее Поти. Длина то 327, то 333 км, смотря какой справочник открыть.",
+ facts:[["Длина","327 или 333 км"],["Бассейн","13 400 км²"],["Исток","2960 м"],["Свободно для осетра","нижние 100 км"]]},
+{id:"r_enguri",name:"Ингури",ka:"ენგური",wiki:"ენგური",bas:"ч",len:213,area:4080,
+ pts:"180,26 168,38 150,50 124,62 96,72 74,76 59,78",
+ note:"Начинается у Шхары, высшей точки страны, кончается у Анаклии. В её бассейне 42 % ледников Грузии, а по площади почти 63 %. На ней же стоит пятая по высоте арочная плотина мира.",
+ facts:[["Длина","213 или 206 км"],["Бассейн","~4080 км²"],["Исток","ледники Шхары"],["Ледников в бассейне","42 % от всех в стране"]]},
+{id:"r_kvirila",name:"Квирила",ka:"ყვირილა",wiki:"ყვირილა",bas:"ч",len:152,area:3600,
+ pts:"238,80 224,84 198,84 176,83 162,80",
+ note:"Левый приток Риони, течёт вдоль подножия Лихского хребта. На этих двух реках считали мусор. На Квириле его в среднем 1,77 предмета на квадратный метр, в три с половиной раза больше европейской нормы.",
+ facts:[["Длина","152 км"],["Бассейн","3600 км²"],["Мусор","1,77 шт./м², норма ~0,5"]]},
+{id:"r_tskhenis",name:"Цхенисцкали",ka:"ცხენისწყალი",wiki:"ცხენისწყალი (მდინარე)",bas:"ч",len:184,area:2100,
+ pts:"196,32 188,48 178,62 168,74 162,80",
+ note:"Правый приток Риони, течёт из Лечхуми. На её притоке Ладжанури в 1960 году построили одну из первых высоких плотин страны.",
+ facts:[["Длина","184 км"],["Бассейн","2100 км²"],["Ладжанурская ГЭС","1960, плотина 69 м"]]},
+{id:"r_kodori",name:"Кодори",ka:"კოდორი",wiki:"კოდორი",bas:"ч",len:110,area:2000,
+ pts:"142,28 122,40 100,50 76,57 58,60",
+ note:"Река в Абхазии, рождается там, где сливаются Сакени и Чхалта. В её бассейне почти 23 % всех ледников страны, больше только у Ингури.",
+ facts:[["Длина","110 км"],["Бассейн","2000 км²"],["Ледников","22,76 % от всех"]]},
+{id:"r_bzyp",name:"Бзыбь",ka:"ბზიფი",wiki:"ბზიფი",bas:"ч",len:110,area:1500,
+ pts:"100,30 84,38 66,44 46,50",
+ note:"Стекает с Бзыбского хребта, под которым лежит пещера Снежная. Вода сначала копится в подземных пустотах, поэтому река течёт необычно ровно.",
+ facts:[["Длина","110 км"],["Бассейн","1500 км²"],["Питание","во многом из пещер"]]},
+{id:"r_chorokhi",name:"Чорох",ka:"ჭოროხი",wiki:"ჭოროხი",bas:"ч",len:438,area:22100,
+ pts:"74,172 66,158 58,146 50,136 46,130",
+ note:"Длина 438 км, из них в Грузии всего 26 км. Река почти целиком турецкая, а устье грузинское. Бассейн 22 100 км², больше, чем у Риони.",
+ facts:[["Длина","438 км, в Грузии 26 км"],["Бассейн","22 100 км²"],["Исток","горы Месчит, Турция"]]},
+{id:"r_adjaris",name:"Аджарисцкали",ka:"აჭარისწყალი",wiki:"აჭარისწყალი (მდინარე)",bas:"ч",len:90,area:1500,
+ pts:"96,144 84,138 68,136 50,134",
+ note:"Приток Чороха, на нём построена ГЭС Шуахеви. Воду уводят в тоннели, в русле остаётся десятая часть.",
+ facts:[["Длина","90 км"],["Бассейн","1500 км²"],["В русле остаётся","10 % воды"]]},
+{id:"r_khobi",name:"Хоби",ka:"ხობისწყალი",wiki:"ხობისწყალი",bas:"ч",len:150,area:1340,
+ pts:"126,70 106,78 84,83 59,85",
+ note:"Одна из рек, которые намыли Колхидскую низменность. В её низовьях лежат те самые болота и ольшаники, которые осушали с конца 1920-х.",
+ facts:[["Длина","150 км"],["Бассейн","1340 км²"]]},
+{id:"r_supsa",name:"Супса",ka:"სუფსა",wiki:"სუფსა",bas:"ч",len:117,area:1100,
+ pts:"110,104 94,102 78,100 59,99",
+ note:"Дала имя нефтяному терминалу: здесь к морю выходит трубопровод Баку — Супса.",
+ facts:[["Длина","117 км"],["Бассейн","1100 км²"]]},
+
+/* --- бассейн Каспия --- */
+{id:"r_mtkvari",name:"Кура (Мтквари)",ka:"მტკვარი",wiki:"მტკვარი",bas:"к",len:1515,area:198300,
+ pts:"118,170 144,158 170,144 194,134 220,124 240,126 258,134 278,142 300,152 318,160",
+ note:"Длина 1515 км, от истока в Турции до Каспия. Сколько из них приходится на Грузию, справочник не решил: в таблице 351 км, в тексте той же статьи 435 км.",
+ facts:[["Длина","1515 км"],["В Грузии","351 или 435 км"],["Исток","2740 м, Турция"],["Устье","−26,5 м, Каспий"]]},
+{id:"r_alazani",name:"Алазани",ka:"ალაზანი",wiki:"ალაზანი",bas:"к",len:391,area:11455,
+ pts:"278,42 292,58 306,76 320,94 334,112 346,128",
+ note:"Начинается на высоте 2995 м, впадает в Мингечаурское водохранилище на высоте 78 м. Зимой почти пересыхает, весной разливается.",
+ facts:[["Длина","391 км"],["Бассейн","11 455 км²"],["Исток → устье","2995 м → 78 м"]]},
+{id:"r_iori",name:"Иори",ka:"იორი",wiki:"იორი",bas:"к",len:320,area:4700,
+ pts:"264,54 274,74 284,94 294,114 304,134 314,152",
+ note:"Длина 320 км, из них 183 км в Грузии. Другой воды в самой сухой части страны почти нет. Поэтому отары идут к реке по 3–4 км в день и вытаптывают леса на её берегах.",
+ facts:[["Длина","320 км, в Грузии 183 км"],["Бассейн","4700 км²"],["Осадки в долине","< 400 мм"]]},
+{id:"r_khrami",name:"Храми",ka:"ხრამი",wiki:"ხრამი",bas:"к",len:220,area:8300,
+ pts:"162,176 184,170 206,163 228,157 250,151 272,140",
+ note:"Длина 220 км, из них 187 км в Грузии. На одной реке уместились Цалкское водохранилище, каньон Дашбаши и две станции, сороковых и шестидесятых годов.",
+ facts:[["Длина","220 км, в Грузии 187 км"],["Бассейн","8300 км²"],["Храми I","пуск 1947"]]},
+{id:"r_aragvi",name:"Арагви",ka:"არაგვი",wiki:"არაგვი",bas:"к",len:112,area:2740,
+ pts:"272,38 266,58 258,82 248,104 240,126",
+ note:"Собирается из Белой и Чёрной Арагви на высоте 1045 м, ниже к ним добавляются Пшавская и Хевсурская. Впадает в Куру в Мцхете, на 445 м. На Арагви стоит Жинвали, откуда Тбилиси пьёт воду.",
+ facts:[["Длина","112 км"],["Бассейн","2740 км²"],["Исток → устье","1045 м → 445 м"],["Жинвали","102 м, 130 МВт"]]},
+{id:"r_ksani",name:"Ксани",ka:"ქსანი",wiki:"ქსანი",bas:"к",len:84,area:885,
+ pts:"250,46 248,68 244,90 240,110 236,125",
+ note:"Левый приток Куры. Там, где они сливаются, у Каспи, лежит самое низкое место Внутрикартлийской равнины, 473 м.",
+ facts:[["Длина","84 км"],["Бассейн","885 км²"]]},
+{id:"r_liakhvi",name:"Большая Лиахви",ka:"ლიახვი",wiki:"ლიახვი",bas:"к",len:115,area:2311,
+ pts:"226,40 228,62 230,86 228,106 224,123",
+ note:"Левый приток Куры, впадает у Гори. Вместе с Малой Лиахви собирает воду с самых сухих южных склонов Большого Кавказа.",
+ facts:[["Длина","115 км"],["Бассейн","2311 км²"]]},
+{id:"r_tergi",name:"Терек (Терги)",ka:"თერგი",wiki:"თერგი",bas:"к",len:623,area:43200,
+ pts:"294,38 297,28 299,18 300,8",
+ note:"Единственная большая река страны, которая течёт на север. Она уходит в Россию и только там поворачивает к Каспию. Её долина и есть Дарьяльское ущелье, куда сходят лавины Девдораки.",
+ facts:[["Длина","623 км"],["Бассейн","43 200 км²"],["Направление","на север, в обход Кавказа"]]}
+];
+
+</script>
+<script>
+/* Календарь года. m0..m1 — месяцы (1—12); если m0 > m1, событие переходит через зиму.
+   th — тема строки. */
+window.MONTHS = ["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"];
+window.THEMES = [
+  {id:"bird",name:"Птицы"},
+  {id:"flora",name:"Цветение и лист"},
+  {id:"mount",name:"Горы и вода"},
+  {id:"human",name:"Человек"}
+];
+window.CALEVENTS = [
+/* --- птицы --- */
+{id:"c_batumi",th:"bird",m0:8,m1:10,name:"Батумское горлышко",sub:"12 августа — 21 октября",
+ text:["Больше миллиона хищных птиц 35 видов за сезон. Их считают в сёлах Сахалвашо и Шуамта над Батуми, постоянно с 2011 года.",
+ "С 2012 года миллион набирался каждый сезон, кроме 2024-го. Рекорд 2025 года: 1 383 512 птиц. В лучший день пролетает больше ста тысяч, в обычный сентябрьский не меньше двадцати тысяч."],
+ facts:[["Окно учёта","12 августа — 21 октября"],["Видов","35"],["Рекорд","1 383 512 птиц в 2025 году"]],pl:["p_batumi"],sp:["s_raptors"]},
+{id:"c_honey",th:"bird",m0:8,m1:9,name:"Пик осоеда",sub:"28 августа — 4 сентября",
+ text:["В конце августа осоеды составляют около 98 % потока: всё небо занято одним видом. Через Батуми пролетает больше половины осоедов мира."],
+ facts:[["Пик","28 августа — 4 сентября"],["Доля в потоке","~98 %"]],sp:["s_raptors"]},
+{id:"c_buzzard",th:"bird",m0:9,m1:10,name:"Пик степного канюка",sub:"25 сентября — 2 октября",
+ text:["Через месяц после осоедов идёт вторая волна, степные канюки. Порядок не меняется из года в год: у каждого вида своя неделя."],
+ facts:[["Пик","25 сентября — 2 октября"],["Змееяд за сезон","~2500 особей"]],sp:["s_raptors"]},
+{id:"c_spring",th:"bird",m0:4,m1:5,name:"Весенний пролёт",sub:"апрель — май",
+ text:["Весной птицы летят обратно на север, уже в брачном наряде. В Батуми считают только осенний поток, поэтому о весеннем известно куда меньше."],
+ facts:[["Сроки","апрель — май"],["Учёт","постоянного нет"]]},
+{id:"c_waterfowl",th:"bird",m0:8,m1:12,name:"Водоплавающие на Джавахети",sub:"вторая половина августа — начало декабря",
+ text:["Птиц считают раз в две недели на шести озёрах: Мадатапа, Бугдашени, Ханчали, Сагамо, Паравани, Карцахи. За сезон выходит около 39 000.",
+ "Птиц прибывает с конца августа до второй половины октября, потом их число держится до начала декабря. Больше всего видов на Ханчали."],
+ facts:[["Озёр под учётом","6"],["Птиц за сезон","~39 000"],["Массовые виды","лысуха, огарь, широконоска, кряква"]],pl:["p_khanchali","p_paravani","p_javakheti"]},
+
+/* --- цветение --- */
+{id:"c_ephemer",th:"flora",m0:2,m1:3,name:"Цветение по тающему снегу",sub:"февраль — март",
+ text:["Кандык кавказский и подснежники зацветают прежде, чем распустится листва. Весь их год укладывается в несколько недель, пока в лесу ещё светло."],
+ facts:[["Кандык","февраль — март"],["Пояс","300–1800 м"]],sp:["s_erythronium","s_galanthus_wor"]},
+{id:"c_orchard",th:"flora",m0:3,m1:4,name:"Сады низин",sub:"март — апрель",
+ text:["Вишня, слива и персик зацветают в низинах и на равнине Удабно: зима кончается там раньше всего."],
+ facts:[["Сроки","март — апрель"]]},
+{id:"c_orchid",th:"flora",m0:4,m1:5,name:"Орхидеи, пионы, кувшинки",sub:"апрель — май",
+ text:["В апреле и мае в Бакуриани цветут дикие орхидеи, пионы и коровяк. Тогда же в парке Колхети под Поти раскрываются лютики и кувшинки."],
+ facts:[["Орхидеи","Бакуриани, апрель — май"],["Колхети","лютики и кувшинки"]],pl:["p_kolkheti"]},
+{id:"c_poppy",th:"flora",m0:5,m1:6,name:"Маки и травы предгорий",sub:"май — июнь",
+ text:["В мае цветут маки в Марнеули, с конца мая по июнь ромашка, шалфей и чабрец в Алгетском парке. Цветение поднимается в горы примерно на 600 м в месяц."],
+ facts:[["Маки","Марнеули, май"],["Алгети","конец мая — июнь"]],pl:["p_algeti"]},
+{id:"c_rhodo",th:"flora",m0:6,m1:8,name:"Рододендроны и альпийские луга",sub:"июнь — август",
+ text:["В Тушети рододендроны зацветают в июне и держатся до августа. В конце июня и в июле цветут жёлтая азалия и анемоны Верхней Сванети, горечавки, примулы и колокольчики Казбеги и Джуты.",
+ "Высокие луга Джавахети, Верхней Аджарии и Лагодехи отстают на месяц: там лучшее время июль и август."],
+ facts:[["Тушети","с июня"],["Сванети и Казбеги","конец июня — июль"],["Джавахети и Лагодехи","июль — август"]],
+ pl:["p_tusheti","p_kazbegi","p_lagodekhi"],sp:["s_rhodo_cauc"]},
+{id:"c_colchicum",th:"flora",m0:8,m1:9,name:"Безвременник",sub:"август — сентябрь",
+ text:["Цветёт без листьев, когда всё остальное уже отцвело. По-латыни он Colchicum, от слова «Колхида»."],
+ facts:[["Сроки","август — сентябрь"],["Имя рода","от Колхиды"]]},
+
+/* --- горы и вода --- */
+{id:"c_avalanche",th:"mount",m0:12,m1:4,name:"Лавинный сезон",sub:"декабрь — апрель",mark:"уточнение",
+ text:["Точных границ сезона мы в источниках не нашли, эти месяцы знают по опыту. Самый тяжёлый случай известен точно: с 9 по 31 января 1987 года в Сванети сошло 330 лавин, погибли 105 человек.",
+ "В стране есть лавинная служба. За участком Гудаури — Коби на Военно-Грузинской дороге следят отдельно."],
+ facts:[["Январь 1987","330 лавин, 105 погибших"],["Снега","до 16 м"]],pl:["p_zhamushi"]},
+{id:"c_melt",th:"mount",m0:7,m1:8,name:"Ледниковое половодье",sub:"июль — август",mark:"уточнение",
+ text:["Реки, которые питает ледник, полнее всего в июле и августе. Днём воды в них больше, ночью меньше, потому что лёд тает на солнце. Реки запада живут дождём и снегом и разливаются весной и в начале лета.",
+ "Так пишут учебники, но чисел по грузинским рекам мы не нашли."],
+ facts:[["Ледниковые реки","максимум июль — август"],["Дождевые","весна и начало лета"]]},
+{id:"c_debris",th:"mount",m0:5,m1:8,name:"Сели и обвалы",sub:"май — август",
+ text:["На эти месяцы пришлись обе большие беды последних лет. 17 мая 2014 года с Девдораки сошла лавина льда и камня, погибли девять человек. 3 августа 2023 года сель накрыл Шови, погибли 32 человека.",
+ "Летом талая вода и ливни пропитывают склон, и он едет вниз."],
+ facts:[["Девдораки","17 мая 2014, 9 погибших"],["Шови","3 августа 2023, 32 погибших"]],pl:["p_devdoraki","p_shovi"]},
+{id:"c_fire",th:"mount",m0:7,m1:8,name:"Пожарный сезон",sub:"июль — август",
+ text:["Опаснее всего июль и август. Примерно девять пожаров из десяти устраивают люди. Жечь остатки урожая запретили в 2015 году, но следят за этим слабо.",
+ "В Самцхе-Джавахети за пятнадцать лет 34 пожара прошли 2425 га, около 2 % лесов региона."],
+ facts:[["Пик","июль — август"],["По вине людей","~90 %"],["Боржоми 2008","250 га сгорело, 950 охвачено"]],pl:["p_borjomi"]},
+
+/* --- человек --- */
+{id:"c_up",th:"human",m0:5,m1:6,name:"Отгон вверх: Шираки → Тушети",sub:"конец мая — июнь",
+ text:["Около 200 км пути через Абанский перевал, на высоте 3000 м. В отаре обычно от 1200 овец и восемь пастушьих собак, за день она проходит до 50 км.",
+ "Опаснее всего сам перевал: 70 км грунтовой дороги, внезапный снег, камнепады, густой туман. В 2022 году в тумане потерялись девять овец и собака."],
+ facts:[["Маршрут","~200 км"],["Абанский перевал","~2900–3000 м"],["Отара","от 1200 голов"]],pl:["p_tusheti"]},
+{id:"c_alpine",th:"human",m0:5,m1:10,name:"Летний выпас на альпийских лугах",sub:"май — октябрь",
+ text:["Отары уходят на 70 000 га альпийских лугов Тушети и на 10 700 га в Боржоми-Харагаульском парке. Это около четверти его площади.",
+ "Из-за выпаса лес кончается ниже, чем позволяет климат: скот веками съедал молодые деревья."],
+ facts:[["Тушети","70 000 га"],["Боржоми-Харагаули","10 700 га ≈ ¼ парка"],["Сезон","май — октябрь"]],pl:["p_tusheti","p_borjomi"]},
+{id:"c_cones",th:"human",m0:9,m1:9,name:"Сбор шишек пихты Нордмана",sub:"сентябрь",
+ text:["Рача, сёла вокруг Амбролаури. Сборщик лезет по верёвке на высоту до 40 м и выкручивает шишки руками. С одного дерева выходит около 40 кг, меньше чем за час.",
+ "Одна компания собирает за год около 10 т шишек, семян из них выходит чуть больше тонны. Их везут за три с лишним тысячи километров, в питомники Европы. Обычно за фунт шишек платят 21 цент. Программы справедливой торговли дают 90 центов, верёвку, каску и страховку. Сборщики гибнут регулярно, но погибших никто не считает."],
+ facts:[["Сезон","сентябрь"],["С дерева","~40 кг за час"],["Шишек в год","~10 т → ~1 т семян"],["Оплата","21 цент за фунт, у Fair Trees 90"]],sp:["s_abies"]},
+{id:"c_down",th:"human",m0:9,m1:10,name:"Отгон вниз",sub:"сентябрь — октябрь",
+ text:["Отары идут обратно, на зимние пастбища у Вашловани. После СССР овец в Тушети стало вчетверо меньше, 50 000 вместо 200 000. Склоны всё равно осыпаются и ползут: перегоном никто не управляет."],
+ facts:[["Сроки","сентябрь — октябрь"],["Тушети","200 000 → 50 000 голов"]],pl:["p_vashlovani"]},
+{id:"c_winter",th:"human",m0:9,m1:4,name:"Зимний выпас в Шираки",sub:"сентябрь — апрель",
+ text:["Больше 400 000 овец семь с лишним месяцев живут на 57 000 га. Дедоплисцкаройский район принимает на зиму около 50 000 голов.",
+ "Последствия измерили. В 2019 году в долине Иори обследовали 750 га и не нашли ни одного нетронутого участка. На 11 % площади не росло ничего."],
+ facts:[["Шираки","57 000 га, > 400 000 овец"],["Сезон","сентябрь — апрель"],["Мёртвой поверхности","11 %"]],pl:["p_vashlovani","p_takhti"]},
+{id:"c_bzoba",th:"human",m0:4,m1:4,name:"Бзоба",sub:"Вербное воскресенье",
+ text:["Вербное воскресенье по-грузински бзоба, от слова ბზა, самшит. В церковь несут самшитовые ветки, и так было веками.",
+ "После нашествия огнёвки людей просят покупать самшит в горшке вместо срезанных веток. Обычай пережил всё, дерево может не пережить."],
+ facts:[["Название","ბზობა, от ბზა — самшит"],["Сейчас","просят брать в горшке"]],sp:["s_buxus","s_cydalima"]}
+];
+
+</script>
+<script>
+/* Два разреза через страну с общей вертикальной осью.
+   prof — профиль: [км от начала, высота в метрах].
+   Профиль схематичен: он передаёт последовательность и перепад, а не точный рельеф. */
+window.SECTIONS = [
+{id:"west",name:"Влажный запад",sub:"Поти → Колхида → Сванети → Шхара",len:180,side:"w",
+ snow:2850,tree:2050,prec:"1500–4500 мм",
+ from:"Чёрное море, 0 м",to:"Шхара, 5203 м",
+ prof:[[0,0],[6,2],[14,6],[26,40],[40,110],[52,180],[62,420],[72,560],[84,820],[96,1240],
+       [108,1660],[118,1880],[126,1450],[134,1520],[144,2120],[152,2560],[160,3080],
+       [168,3820],[174,4500],[180,5203]],
+ marks:[
+  {km:4,alt:2,t:"Испани: переточное болото",pl:"p_ispani"},
+  {km:22,alt:0,t:"Палеостоми, −0,3 м",pl:"p_paliastomi"},
+  {km:62,alt:420,t:"Карст: Прометеева",pl:"p_prometheus"},
+  {km:84,alt:820,t:"Колхидский лес с вечнозелёным подлеском",sp:"s_buxus"},
+  {km:108,alt:1660,t:"Тёмнохвойная тайга",sp:"s_abies"},
+  {km:126,alt:1450,t:"Ингури и плотина 271,5 м",pl:"p_enguri"},
+  {km:144,alt:2120,t:"Ушгули, верхняя граница леса"},
+  {km:158,alt:2900,t:"Альпийский луг, тур",sp:"s_tur_w"},
+  {km:167,alt:3700,t:"Ледник Лехзири, язык на 1950 м",pl:"p_lekhziri"},
+  {km:180,alt:5203,t:"Шхара",pl:"p_shkhara"}
+ ]},
+{id:"east",name:"Сухой восток",sub:"Ширакская степь → Иори → Алазани → Тебулосмта",len:155,side:"e",
+ snow:3600,tree:1900,prec:"400–900 мм",
+ from:"Ширакская степь, 550 м",to:"Тебулосмта, 4493 м",
+ prof:[[0,560],[8,600],[14,430],[22,290],[28,360],[36,720],[44,1500],[50,1700],
+       [58,900],[66,420],[74,310],[82,480],[92,880],[102,1480],[112,2000],
+       [122,2560],[132,3100],[142,3800],[150,4200],[155,4493]],
+ marks:[
+  {km:2,alt:560,t:"Степь: бородач, фисташка, можжевельник",sp:"s_bustard"},
+  {km:20,alt:290,t:"Обрывы Иори, гиена и гюрза",sp:"s_hyena"},
+  {km:48,alt:1690,t:"Гомборский хребет, сосна Сосновского",sp:"s_pinus_sosn"},
+  {km:72,alt:310,t:"Алазанская долина, лапина",sp:"s_pterocarya"},
+  {km:92,alt:880,t:"Лагодехи: первый заповедник Кавказа, 1912",pl:"p_lagodekhi"},
+  {km:104,alt:1520,t:"Буковый лес, тис Бацара",sp:"s_taxus"},
+  {km:116,alt:2200,t:"Горный луг: рододендрон и тетерев",sp:"s_grouse"},
+  {km:130,alt:3050,t:"Альпийский луг: безоаровый козёл",sp:"s_bezoar"},
+  {km:142,alt:3800,t:"Снеговая линия здесь — 3600 м"},
+  {km:155,alt:4493,t:"Тебулосмта",pl:"p_tebulo"}
+ ]}
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+var h = React.createElement, useState = React.useState, useMemo = React.useMemo,
+    useCallback = React.useCallback;
+
+function wikiUrl(t){ return "https://ka.wikipedia.org/wiki/" + encodeURIComponent(String(t).replace(/ /g,"_")); }
+function WikiLink(p){ return p.title ? h("a",{className:"wlink",href:wikiUrl(p.title),target:"_blank",rel:"noopener noreferrer"},
+  h("span",null,"ka.wikipedia"), h("span",{className:"ka"},p.title)) : null; }
+function KV(p){ return (!p.rows||!p.rows.length) ? null : h("dl",{className:"kv"}, p.rows.map(function(r,i){
+  return h("div",{key:i}, h("dt",null,r[0]), h("dd",null,r[1])); })); }
+var idx = function(a){ var m={}; a.forEach(function(x){m[x.id]=x;}); return m; };
+var PH = idx(window.PHYS), AD = idx(window.ADM), BL = idx(window.BELTS),
+    ER = idx(window.ERAS), PL = idx(window.PLACES), SP = idx(window.SPECIES),
+    RV = idx(window.RIVERS), CE = idx(window.CALEVENTS);
+function nfmt(n){ return n==null ? "—" : Number(n).toLocaleString("ru-RU"); }
+
+/* Каждое место относим к региону геометрически: точка в многоугольнике.
+   Так карта регионов не требует ручного дублирования привязки. */
+window.PLACE_ADM = (function(){
+  function parse(s){ return s.trim().split(/\s+/).map(function(t){ var a=t.split(","); return [+a[0],+a[1]]; }); }
+  function inside(x,y,poly){ var ok=false;
+    for(var i=0,j=poly.length-1;i<poly.length;j=i++){
+      var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+      if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) ok=!ok; }
+    return ok; }
+  var polys = window.GEO.adm.map(function(g){ return {id:g.id,p:parse(g.pts)}; });
+  var out = {};
+  window.PLACES.forEach(function(pl){
+    for(var i=0;i<polys.length;i++) if(inside(pl.x,pl.y,polys[i].p)){ out[pl.id]=polys[i].id; return; }
+  });
+  return out;
+})();
+
+/* --- какие места и виды относятся к текущему шагу оси --- */
+function stepPlaces(axis, cur){
+  return window.PLACES.filter(function(p){
+    return axis==="alt" ? p.b===cur.id : (p.t||[]).indexOf(cur.id)>=0; });
+}
+function stepSpecies(axis, cur){
+  return window.SPECIES.filter(function(s){
+    return axis==="alt" ? s.b===cur.id : (s.t||[]).indexOf(cur.id)>=0; });
+}
+
+var KINDICON = {"вершина":"tri","ледник":"tri","вулкан":"tri","пещера":"sq","каньон":"sq",
+  "озеро":"dot","болото":"dot","плотина":"bar","заповедник":"ring","событие":"x"};
+
+var PLBL = {
+  kolkh:{x:96,y:92,l:["КОЛХИДСКАЯ","НИЗМЕННОСТЬ"]}, kolkhf:{x:166,y:80,l:["ПРЕДГОРЬЯ","И КАРСТ"],small:true},
+  guradj:{x:72,y:134,l:["ГУРИЯ","И АДЖАРИЯ"],small:true}, bkw:{x:120,y:44,l:["БОЛЬШОЙ КАВКАЗ — ЗАПАД"]},
+  bke:{x:292,y:52,l:["БОЛЬШОЙ КАВКАЗ","ВОСТОК"],small:true}, likhi:{x:222,y:96,l:["ЛИХИ"],small:true},
+  kartli:{x:262,y:104,l:["ВНУТРЕННЯЯ","КАРТЛИ"],small:true}, alaz:{x:318,y:104,l:["АЛАЗАНСКАЯ","ДОЛИНА"],small:true},
+  iori:{x:280,y:142,l:["ИОРСКОЕ","ПЛОСКОГОРЬЕ"],small:true}, shirak:{x:326,y:134,l:["ШИРАКИ"],small:true},
+  kvemo:{x:214,y:158,l:["КВЕМО КАРТЛИ"],small:true}, javakh:{x:140,y:156,l:["ДЖАВАХЕТИ"],small:true},
+  adjtri:{x:158,y:124,l:["АДЖАРО-ТРИАЛЕТСКАЯ СИСТЕМА"],small:true}
+};
+var ALBL = {
+  ab:{x:73,y:48,l:["АБХАЗИЯ"]}, sz:{x:142,y:50,l:["САМЕГРЕЛО"]}, rl:{x:210,y:30,l:["РАЧА"]},
+  mm:{x:264,y:46,l:["МЦХЕТА-","МТИАНЕТИ"]}, gu:{x:82,y:84,l:["ГУРИЯ"]}, im:{x:180,y:76,l:["ИМЕРЕТИ"]},
+  sk:{x:238,y:94,l:["ШИДА","КАРТЛИ"]}, aj:{x:74,y:114,l:["АДЖАРИЯ"]},
+  sj:{x:132,y:160,l:["САМЦХЕ-","ДЖАВАХЕТИ"]}, kk:{x:206,y:172,l:["КВЕМО","КАРТЛИ"]}, ke:{x:330,y:92,l:["КАХЕТИ"]}
+};
+
+var METRICS = {
+  prec:{name:"Осадки",unit:"мм/год",pre:"w",
+    bands:[[500,"< 500"],[800,"500–800"],[1300,"800–1300"],[2000,"1300–2000"],[1e9,"> 2 000"]],
+    val:function(a){ return a.prec; }},
+  alt:{name:"Высота",unit:"м",pre:"h",
+    bands:[[300,"< 300"],[700,"300–700"],[1500,"700–1500"],[2100,"1500–2100"],[1e9,"> 2 100"]],
+    val:function(a){ return a.hmid; }},
+  count:{name:"Мест здесь",unit:"шт.",pre:"c",
+    bands:[[1,"0"],[2,"1"],[4,"2–3"],[7,"4–6"],[1e9,"7+"]],
+    val:null}
+};
+function bandIndex(m, v){
+  if(v==null) return 0;
+  for(var i=0;i<m.bands.length;i++) if(v < m.bands[i][0]) return i;
+  return 4;
+}
+
+/* ================= карта ================= */
+function MapView(props){
+  var grid = props.grid, metric = props.grid==="adm" ? "count" : props.metric,
+      sel = props.sel, places = props.places;
+  var M = METRICS[metric];
+  var counts = useMemo(function(){
+    var c={}; places.forEach(function(p){
+      var k = grid==="phys" ? p.ph : window.PLACE_ADM[p.id];
+      if(k) c[k] = (c[k]||0)+1; });
+    return c;
+  },[places,grid]);
+  function fillOf(id){
+    var v = metric==="count" ? (counts[id]||0) : M.val(grid==="phys"?PH[id]:AD[id]);
+    return "var(--"+M.pre+bandIndex(M,v)+")";
+  }
+  var shapes = grid==="phys" ? window.GEO.phys : window.GEO.adm;
+  var store  = grid==="phys" ? PH : AD;
+  var LBL    = grid==="phys" ? PLBL : ALBL;
+  function poly(g){
+    var isSel = sel && sel.t==="area" && sel.id===g.id, nm = store[g.id] ? store[g.id].name : g.id;
+    var n = counts[g.id]||0;
+    var title = nm + (metric==="count" ? " — объектов: "+n
+      : metric==="prec" ? " — " + nfmt(PH[g.id]?PH[g.id].prec:null) + " мм/год"
+      : " — характерная высота " + nfmt(PH[g.id]?PH[g.id].hmid:null) + " м");
+    return h("polygon",{key:g.id,points:g.pts,fill:fillOf(g.id),
+      stroke:isSel?"var(--stone)":"var(--surface2)",strokeWidth:isSel?2.6:1.6,
+      tabIndex:0,role:"button","aria-pressed":!!isSel,"aria-label":title,
+      style:{cursor:"pointer",outline:"none"},
+      onClick:function(){ props.onArea(g.id); },
+      onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onArea(g.id);} }},
+      h("title",null,title));
+  }
+  var labels = Object.keys(LBL).map(function(id){
+    var L=LBL[id], fs=L.small?5.6:7.2;
+    return h("text",{key:"t"+id,x:L.x,y:L.y,textAnchor:"middle",fontFamily:"Oswald, sans-serif",
+      fontSize:fs,letterSpacing:"0.06em",fill:"#F6F4EE",stroke:"rgba(20,18,14,.55)",strokeWidth:1.5,
+      paintOrder:"stroke",style:{pointerEvents:"none"}},
+      L.l.map(function(x,i){ return h("tspan",{key:i,x:L.x,dy:i===0?0:fs+1},x); }));
+  });
+  function marker(p){
+    var on = sel && sel.t==="place" && sel.id===p.id;
+    var col = on ? "var(--red)" : "var(--stone)", k = KINDICON[p.kind]||"dot", s = on?1.35:1;
+    var shape = k==="tri" ? h("polygon",{points:(p.x)+","+(p.y-4.6*s)+" "+(p.x+4.2*s)+","+(p.y+3*s)+" "+(p.x-4.2*s)+","+(p.y+3*s),fill:col})
+      : k==="sq" ? h("rect",{x:p.x-3.1*s,y:p.y-3.1*s,width:6.2*s,height:6.2*s,fill:col})
+      : k==="bar" ? h("rect",{x:p.x-4.4*s,y:p.y-1.8*s,width:8.8*s,height:3.6*s,fill:col})
+      : k==="ring"? h("circle",{cx:p.x,cy:p.y,r:3.6*s,fill:"none",stroke:col,strokeWidth:2})
+      : k==="x"   ? h("g",null,h("line",{x1:p.x-3.6*s,y1:p.y-3.6*s,x2:p.x+3.6*s,y2:p.y+3.6*s,stroke:col,strokeWidth:2}),
+                                h("line",{x1:p.x-3.6*s,y1:p.y+3.6*s,x2:p.x+3.6*s,y2:p.y-3.6*s,stroke:col,strokeWidth:2}))
+      : h("circle",{cx:p.x,cy:p.y,r:3.4*s,fill:col});
+    return h("g",{key:p.id,style:{cursor:"pointer"},tabIndex:0,role:"button","aria-label":p.name+", "+p.kind,
+        onClick:function(){props.onPlace(p.id);},
+        onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onPlace(p.id);} }},
+      h("title",null,p.name+" · "+p.kind+(p.alt!=null?" · "+nfmt(p.alt)+" м":"")),
+      h("circle",{cx:p.x,cy:p.y,r:6.2,fill:"var(--surface2)",opacity:.85}), shape);
+  }
+  return h("div",{className:"mapwrap"},
+    h("svg",{viewBox:window.GEO.viewBox,role:"img","aria-label":"Схематическая карта: "+(grid==="phys"?"физико-географические области":"регионы")},
+      h("polygon",{points:window.GEO.sea,fill:"var(--w1)",opacity:.55}),
+      window.GEO.out.map(function(g){ return h("polygon",{key:g.id,points:g.pts,fill:"var(--sink)",opacity:.75}); }),
+      shapes.map(poly),
+      h("path",{d:window.GEO.ridge,fill:"none",stroke:"var(--ice)",strokeWidth:1.3,strokeDasharray:"4 3",opacity:.9}),
+      grid==="phys" ? h("path",{d:window.GEO.likhiLine,fill:"none",stroke:"var(--red)",strokeWidth:2,
+        strokeDasharray:"5 3",opacity:.95}) : null,
+      labels,
+      h("text",{x:window.GEO.seaLabel.x,y:window.GEO.seaLabel.y,fontFamily:"Oswald, sans-serif",fontSize:6,
+        fill:"var(--muted)",letterSpacing:"0.14em",textAnchor:"middle",
+        transform:"rotate(-90 "+window.GEO.seaLabel.x+" "+window.GEO.seaLabel.y+")",
+        style:{pointerEvents:"none"}}, window.GEO.seaLabel.text),
+      places.map(marker)
+    ),
+    h("div",{className:"legend"},
+      h("span",{className:"lg-t"}, M.name + (metric==="count" ? "" : ", "+M.unit) + ":"),
+      M.bands.map(function(b,i){ return h("span",{key:i}, h("i",{style:{background:"var(--"+M.pre+i+")"}}), b[1]); })),
+    h("div",{className:"legend"},
+      h("span",{className:"lg-t"},"Значки:"),
+      [["tri","вершина, ледник"],["sq","пещера, каньон"],["dot","озеро, болото"],
+       ["bar","плотина"],["ring","охраняемая территория"],["x","событие"]].map(function(k,i){
+        return h("span",{key:i},
+          h("svg",{width:13,height:13,"aria-hidden":"true"},
+            k[0]==="tri" ? h("polygon",{points:"6.5,2 11,11 2,11",fill:"var(--stone)"})
+            : k[0]==="sq" ? h("rect",{x:3,y:3,width:7,height:7,fill:"var(--stone)"})
+            : k[0]==="bar"? h("rect",{x:1.5,y:5,width:10,height:3.5,fill:"var(--stone)"})
+            : k[0]==="ring"?h("circle",{cx:6.5,cy:6.5,r:4,fill:"none",stroke:"var(--stone)",strokeWidth:2})
+            : k[0]==="x"  ? h("g",null,h("line",{x1:3,y1:3,x2:10,y2:10,stroke:"var(--stone)",strokeWidth:2}),
+                                       h("line",{x1:3,y1:10,x2:10,y2:3,stroke:"var(--stone)",strokeWidth:2}))
+            : h("circle",{cx:6.5,cy:6.5,r:3.4,fill:"var(--stone)"})), k[1]); }),
+      grid==="phys" ? h("span",null,
+        h("svg",{width:15,height:13,"aria-hidden":"true"},
+          h("line",{x1:1,y1:11,x2:13,y2:2,stroke:"var(--red)",strokeWidth:2,strokeDasharray:"4 2"})),"Лихский водораздел") : null),
+    h("div",{className:"map-note"}, grid==="phys"
+      ? "Это схема, а не географическая карта: она показывает, что с чем граничит. Границы областей проведены по общим описаниям. Осадки и высота для раскраски округлены, точные цифры стоят в карточке области."
+      : "Это схема, а не географическая карта: очертания регионов условны. Регион у каждого места определён по точке на этой схеме.")
+  );
+}
+
+/* ================= разрез ================= */
+var SEC_W = 720, SEC_H = 196, SEC_L = 40, SEC_R = 16, SEC_TOP = 10, SEC_BOT = 22, ALT_MAX = 5400;
+function SectionView(props){
+  var sel = props.sel;
+  function panel(sc, oy){
+    var pw = SEC_W - SEC_L - SEC_R, ph = SEC_H - SEC_TOP - SEC_BOT;
+    function X(km){ return SEC_L + km/sc.len*pw; }
+    function Y(m){ return oy + SEC_TOP + (1 - Math.max(0,m)/ALT_MAX)*ph; }
+    var bands = [], bandLbl = [];
+    window.BELTS.forEach(function(b,i){
+      var r = sc.side==="w" ? b.bw : b.be; if(!r) return;
+      var y0 = Y(Math.min(r[1],ALT_MAX)), y1 = Y(Math.max(r[0],0));
+      bands.push(h("rect",{key:b.id,x:SEC_L,y:y0,width:pw,height:Math.max(1,y1-y0),
+        fill:"var(--h"+Math.min(4,Math.round(i*4/9))+")",opacity:.55}));
+      if((y1-y0) > 10) bandLbl.push(h("text",{key:b.id,x:SEC_W-SEC_R-4,y:(y0+y1)/2+3,textAnchor:"end",
+        fontFamily:"Oswald, sans-serif",fontSize:8,letterSpacing:"0.06em",fill:"var(--ink2)",
+        stroke:"var(--surface2)",strokeWidth:2.4,paintOrder:"stroke",
+        style:{pointerEvents:"none"}}, b.name));
+    });
+    var d = "M"+X(0)+","+Y(sc.prof[0][1]);
+    sc.prof.forEach(function(p,i){ if(i) d += " L"+X(p[0])+","+Y(p[1]); });
+    var fill = d + " L"+X(sc.len)+","+Y(0)+" L"+X(0)+","+Y(0)+" Z";
+    var ticks = [0,1000,2000,3000,4000,5000].map(function(m){
+      return h("g",{key:m},
+        h("line",{x1:SEC_L,y1:Y(m),x2:SEC_W-SEC_R,y2:Y(m),stroke:"var(--rule2)",strokeWidth:.5,opacity:.55}),
+        h("text",{x:SEC_L-5,y:Y(m)+3,textAnchor:"end",fontFamily:"JetBrains Mono, monospace",
+          fontSize:7.5,fill:"var(--muted)"}, m===0?"0":nfmt(m)));
+    });
+    var marks = sc.marks.map(function(mk,i){
+      var id = mk.pl || mk.sp, on = sel && (sel.t==="place"||sel.t==="species") && sel.id===id;
+      var cx = X(mk.km), cy = Y(mk.alt);
+      return h("g",{key:i,style:{cursor:id?"pointer":"default"},
+          tabIndex:id?0:-1,role:id?"button":null,"aria-label":mk.t,
+          onClick:function(){ if(mk.pl) props.onPlace(mk.pl); else if(mk.sp) props.onSpecies(mk.sp); },
+          onKeyDown:function(e){ if(id&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); mk.pl?props.onPlace(mk.pl):props.onSpecies(mk.sp);} }},
+        h("title",null,mk.t),
+        h("circle",{cx:cx,cy:cy,r:on?8:7,fill:on?"var(--red)":"var(--stone)"}),
+        h("text",{x:cx,y:cy+3,textAnchor:"middle",fontFamily:"JetBrains Mono, monospace",
+          fontSize:8,fill:on?"#fff":"var(--bone)",style:{pointerEvents:"none"}}, String(i+1)));
+    });
+    return h("g",{key:sc.id},
+      h("rect",{x:SEC_L,y:oy+SEC_TOP,width:pw,height:ph,fill:"var(--surface)"}),
+      bands, ticks,
+      h("path",{d:fill,fill:"var(--stone)",opacity:.88}),
+      h("path",{d:d,fill:"none",stroke:"var(--stone)",strokeWidth:1.6}),
+      h("line",{x1:SEC_L,y1:Y(sc.snow),x2:SEC_W-SEC_R,y2:Y(sc.snow),stroke:"var(--ice)",strokeWidth:1.8,strokeDasharray:"6 3"}),
+      h("line",{x1:SEC_L,y1:Y(sc.tree),x2:SEC_W-SEC_R,y2:Y(sc.tree),stroke:"var(--red)",strokeWidth:1.3,strokeDasharray:"3 3",opacity:.85}),
+      bandLbl,
+      h("text",{x:SEC_L+4,y:Y(sc.snow)-4,fontFamily:"JetBrains Mono, monospace",fontSize:8,fill:"var(--ice)",
+        stroke:"var(--surface2)",strokeWidth:2.6,paintOrder:"stroke"},
+        "снеговая линия "+nfmt(sc.snow)+" м"),
+      h("text",{x:SEC_L+4,y:Y(sc.tree)-4,fontFamily:"JetBrains Mono, monospace",fontSize:8,fill:"var(--redink)",
+        stroke:"var(--surface2)",strokeWidth:2.6,paintOrder:"stroke"},
+        "граница леса ~"+nfmt(sc.tree)+" м"),
+      marks,
+      h("text",{x:SEC_L,y:oy+SEC_H-6,fontFamily:"JetBrains Mono, monospace",fontSize:8,fill:"var(--muted)"}, sc.from),
+      h("text",{x:SEC_W-SEC_R,y:oy+SEC_H-6,textAnchor:"end",fontFamily:"JetBrains Mono, monospace",fontSize:8,fill:"var(--muted)"},
+        sc.to + " · " + sc.len + " км")
+    );
+  }
+  return h("div",{className:"secwrap"},
+    window.SECTIONS.map(function(sc,i){
+      return h("div",{key:sc.id,style:{display:"flex",flexDirection:"column",gap:"6px"}},
+        h("div",{className:"sechead"},
+          h("b",null, sc.name), h("span",null, sc.sub), h("span",null, "осадки " + sc.prec)),
+        h("div",{className:"svscroll"},
+          h("svg",{viewBox:"0 0 "+SEC_W+" "+SEC_H,role:"img","aria-label":"Разрез: "+sc.name}, panel(sc,0))),
+        h("div",{className:"legend"}, sc.marks.map(function(mk,j){
+          var id = mk.pl || mk.sp;
+          return h("span",{key:j},
+            h("b",{style:{fontFamily:"JetBrains Mono, monospace",fontSize:"10px",color:"var(--muted)",fontWeight:400}}, (j+1)+"."),
+            id ? h("button",{style:{fontSize:"11px",color:"var(--redink)",textAlign:"start",padding:0},
+                  onClick:function(){ mk.pl?props.onPlace(mk.pl):props.onSpecies(mk.sp); }}, mk.t)
+               : h("span",{style:{fontSize:"11px",color:"var(--ink2)"}}, mk.t));
+        })));
+    }),
+    h("div",{className:"map-note"},"Высота на обоих разрезах в одном масштабе, длина у каждого своя. Профиль упрощён: он показывает порядок поясов и перепад высот. Пояса проведены по книге «The Vegetation of Georgia». На востоке снизу добавляются полупустыня и степь, которых на западе нет, а снеговая линия проходит на 700–800 м выше.")
+  );
+}
+
+/* ================= стена видов ================= */
+var GROUPS = [
+  {id:"дерево",name:"Деревья, кустарники и лианы"},
+  {id:"трава",name:"Травы и геофиты"},
+  {id:"зверь",name:"Звери"},
+  {id:"птица",name:"Птицы"},
+  {id:"гад",name:"Амфибии, рептилии, рыбы"},
+  {id:"пришелец",name:"Пришельцы и спорные случаи"}
+];
+var IUCN = {LC:"вне опасности",NT:"почти уязвимый вид",VU:"уязвимый вид",EN:"вымирающий вид",CR:"вид на грани",EX:"вымерший вид",DD:"данных мало"}; var ENDNAME = {"Грузия":"эндемик Грузии","Колхида":"эндемик Колхиды","Кавказ":"эндемик Кавказа",
+  "регион":"эндемик региона","вымер":"исчез в Грузии","инвазив":"инвазивный вид"};
+function Wall(props){
+  var sel = props.sel, cur = props.cur, axis = props.axis, scope = props.scope,
+      end = props.end, thr = props.thr;
+  var here = useMemo(function(){
+    var m = {}; stepSpecies(axis,cur).forEach(function(s){ m[s.id]=1; }); return m;
+  },[axis,cur]);
+  var list = useMemo(function(){
+    return window.SPECIES.filter(function(s){
+      if(scope==="step" && !here[s.id]) return false;
+      if(end==="end" && (s.end==="—"||s.end==="инвазив")) return false;
+      if(end==="colch" && s.end!=="Колхида") return false;
+      if(thr==="thr" && ["VU","EN","CR"].indexOf(s.iucn)<0) return false;
+      return true;
+    });
+  },[scope,end,thr,here]);
+  var byGrp = {}, nHere = 0;
+  list.forEach(function(s){ (byGrp[s.grp] = byGrp[s.grp] || []).push(s); if(here[s.id]) nHere++; });
+  if(!list.length) return h("div",{className:"empty"},
+    "По этим условиям видов нет. Для пояса вечного снега так и должно быть: выше снеговой линии почти никто не живёт.");
+  return h("div",{className:"swall"},
+    (nHere===0 && scope==="all") ? h("div",{className:"empty"},
+      axis==="alt"
+        ? "В этом поясе нет ни одного вида: выше снеговой линии почти никто не живёт. Ниже бледным показаны все виды."
+        : "С этой эпохой не связан ни один вид. Ниже бледным показаны все.") : null,
+    GROUPS.map(function(g){
+    var arr = byGrp[g.id]; if(!arr||!arr.length) return null;
+    return h("section",{key:g.id,className:"sgroup"},
+      h("h4",null, g.name, h("em",null,String(arr.length))),
+      h("div",{className:"stiles"}, arr.map(function(s){
+        var on = sel && sel.t==="species" && sel.id===s.id;
+        var dim = scope==="all" && !here[s.id];
+        return h("button",{key:s.id,className:"stile"+(dim?" off":""),"aria-pressed":!!on,
+            onClick:function(){ props.onSpecies(s.id); }},
+          h("b",null,s.name),
+          h("span",{className:"lat"}, s.lat),
+          h("span",{className:"row"},
+            s.iucn ? h("span",{className:"tag iu iu-"+s.iucn}, IUCN[s.iucn]) : null,
+            s.end!=="—" ? h("span",{className:"tag end"}, ENDNAME[s.end]||s.end) : null,
+            h("span",{className:"tag"}, BL[s.b] ? BL[s.b].name : s.b)));
+      })));
+  }));
+}
+
+/* ================= вода ================= */
+var LENMAX = 1515;
+function WaterView(props){
+  var sel = props.sel, bas = props.bas;
+  var rivers = window.RIVERS.filter(function(r){ return bas==="all" || r.bas===bas; });
+  var dams = window.PLACES.filter(function(p){ return p.kind==="плотина"; });
+  function riverPath(r){
+    var on = sel && sel.t==="river" && sel.id===r.id;
+    var w = Math.max(1, Math.min(4.2, Math.sqrt(r.area)/42));
+    return h("g",{key:r.id,style:{cursor:"pointer"},tabIndex:0,role:"button","aria-label":r.name,
+        onClick:function(){ props.onRiver(r.id); },
+        onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onRiver(r.id);} }},
+      h("title",null,r.name+" · "+r.len+" км · бассейн "+nfmt(r.area)+" км²"),
+      h("polyline",{points:r.pts,fill:"none",stroke:"transparent",strokeWidth:8}),
+      h("polyline",{points:r.pts,fill:"none",stroke:on?"var(--red)":"var(--water)",
+        strokeWidth:on?w+1.6:w,strokeLinecap:"round",strokeLinejoin:"round",opacity:on?1:.92}));
+  }
+  return h("div",{style:{display:"flex",flexDirection:"column",gap:"10px"}},
+    h("div",{className:"mapwrap"},
+      h("svg",{viewBox:window.GEO.viewBox,role:"img","aria-label":"Реки и бассейны"},
+        h("polygon",{points:window.GEO.sea,fill:"var(--w2)",opacity:.6}),
+        window.GEO.out.map(function(g){ return h("polygon",{key:g.id,points:g.pts,fill:"var(--sink)",opacity:.75}); }),
+        window.GEO.phys.map(function(g){
+          var side = ["kolkh","kolkhf","guradj","bkw"].indexOf(g.id)>=0 ? "ч"
+                   : g.id==="adjtri" ? "оба" : "к";
+          var dimmed = bas!=="all" && side!==bas && side!=="оба";
+          return h("polygon",{key:g.id,points:g.pts,
+            fill:side==="ч"?"var(--w0)":side==="к"?"var(--h0)":"var(--sink)",
+            opacity:dimmed?.35:1,stroke:"var(--surface2)",strokeWidth:1.4});
+        }),
+        h("path",{d:window.GEO.likhiLine,fill:"none",stroke:"var(--red)",strokeWidth:2,strokeDasharray:"5 3"}),
+        rivers.map(riverPath),
+        dams.map(function(p){
+          var on = sel && sel.t==="place" && sel.id===p.id;
+          return h("g",{key:p.id,style:{cursor:"pointer"},tabIndex:0,role:"button","aria-label":p.name,
+              onClick:function(){ props.onPlace(p.id); },
+              onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onPlace(p.id);} }},
+            h("title",null,p.name),
+            h("circle",{cx:p.x,cy:p.y,r:6,fill:"var(--surface2)",opacity:.9}),
+            h("rect",{x:p.x-4.6,y:p.y-2,width:9.2,height:4,fill:on?"var(--red)":"var(--stone)"}));
+        }),
+        h("text",{x:110,y:56,textAnchor:"middle",fontFamily:"Oswald, sans-serif",fontSize:7,
+          letterSpacing:"0.1em",fill:"#F6F4EE",stroke:"rgba(20,18,14,.55)",strokeWidth:1.5,paintOrder:"stroke",
+          style:{pointerEvents:"none"}},"БАССЕЙН ЧЁРНОГО МОРЯ"),
+        h("text",{x:296,y:100,textAnchor:"middle",fontFamily:"Oswald, sans-serif",fontSize:7,
+          letterSpacing:"0.1em",fill:"#F6F4EE",stroke:"rgba(20,18,14,.55)",strokeWidth:1.5,paintOrder:"stroke",
+          style:{pointerEvents:"none"}},"БАССЕЙН КАСПИЯ")),
+      h("div",{className:"legend"},
+        h("span",null,h("i",{style:{background:"var(--w0)"}}),"сток в Чёрное море"),
+        h("span",null,h("i",{style:{background:"var(--h0)"}}),"сток в Каспий"),
+        h("span",null,h("i",{style:{background:"var(--sink)"}}),"обе стороны"),
+        h("span",null,h("svg",{width:15,height:13,"aria-hidden":"true"},
+          h("line",{x1:1,y1:11,x2:13,y2:2,stroke:"var(--red)",strokeWidth:2,strokeDasharray:"4 2"})),"Лихский водораздел"),
+        h("span",null,h("svg",{width:13,height:13,"aria-hidden":"true"},
+          h("rect",{x:1.5,y:5,width:10,height:3.5,fill:"var(--stone)"})),"плотина")),
+      h("div",{className:"map-note"},"Чем больше бассейн реки, тем толще линия. Сколько воды несут реки, здесь не показано: таких данных мы не нашли ни для одной, кроме Куры ниже Аракса. С Аджаро-Триалетских гор вода течёт в обе стороны: с западной половины в Чёрное море, с восточной в Куру.")),
+    h("div",{className:"rivlist"}, rivers.slice().sort(function(a,b){ return b.len-a.len; }).map(function(r){
+      var on = sel && sel.t==="river" && sel.id===r.id;
+      return h("button",{key:r.id,className:"riv","aria-pressed":!!on,onClick:function(){ props.onRiver(r.id); }},
+        h("span",{className:"nm"}, h("b",null,r.name),
+          h("span",null, (r.bas==="ч"?"Чёрное море":"Каспий") + " · бассейн " + nfmt(r.area) + " км²")),
+        h("span",{className:"bar"},
+          h("span",{className:"track"}, h("i",{style:{width:Math.max(4, r.len/LENMAX*100)+"%"}})),
+          h("span",{className:"num"}, nfmt(r.len)+" км")));
+    }))
+  );
+}
+
+/* ================= календарь года ================= */
+function YearView(props){
+  var sel = props.sel, mon = props.mon;
+  var rows = [], r = 2;
+  window.THEMES.forEach(function(th){
+    var evs = window.CALEVENTS.filter(function(e){ return e.th===th.id; });
+    evs.forEach(function(e,i){
+      var on = sel && sel.t==="cal" && sel.id===e.id, row = r++;
+      if(i===0) rows.push(h("div",{key:"L"+th.id,className:"th",style:{gridRow:row}}, th.name));
+      function bar(a,b,k){
+        return h("button",{key:e.id+k,className:"calbar","aria-pressed":!!on,"data-th":e.th,
+          title:e.name+" — "+e.sub,"aria-label":e.name+", "+e.sub,
+          style:{gridRow:row,gridColumn:(a+1)+" / "+(b+2)},
+          onClick:function(){ props.onCal(e.id); }},
+          h("b",null, e.name));
+      }
+      if(e.m0 <= e.m1) rows.push(bar(e.m0,e.m1,0));
+      else { rows.push(bar(e.m0,12,0)); rows.push(bar(1,e.m1,1)); }
+    });
+    rows.push(h("div",{key:"S"+th.id,className:"calspacer",style:{gridRow:r++}}));
+  });
+  var monthEv = window.CALEVENTS.filter(function(e){
+    return e.m0<=e.m1 ? (mon>=e.m0 && mon<=e.m1) : (mon>=e.m0 || mon<=e.m1); });
+  return h("div",{style:{display:"flex",flexDirection:"column",gap:"10px"}},
+    h("div",{className:"calwrap"},
+      h("div",{className:"calgrid"},
+        window.MONTHS.map(function(m,i){
+          return h("div",{key:"h"+i,className:"mh"+(mon===i+1?" on":""),style:{gridRow:1,gridColumn:i+2}}, m); }),
+        rows),
+      h("div",{className:"map-note"},"Полоса показывает примерный срок. Где источники называют точные даты, они стоят в карточке. Где срок известен только по опыту, стоит пометка «уточнение».")),
+    h("div",{className:"calmonths",role:"group","aria-label":"Месяц"},
+      window.MONTHS.map(function(m,i){
+        return h("button",{key:i,"aria-pressed":mon===i+1,onClick:function(){ props.onMon(i+1); }}, m); })),
+    h("div",{className:"cards"}, monthEv.map(function(e){
+      var on = sel && sel.t==="cal" && sel.id===e.id;
+      return h("button",{key:e.id,className:"card","aria-pressed":!!on,onClick:function(){ props.onCal(e.id); }},
+        h("span",{className:"d"}, e.sub),
+        h("span",{className:"t"}, e.name),
+        h("span",{className:"r"}, (window.THEMES.filter(function(t){return t.id===e.th;})[0]||{}).name));
+    }))
+  );
+}
+
+/* ================= панели ================= */
+function StepPanel(p){
+  var c = p.cur, alt = p.axis==="alt";
+  return h("div",{className:"panel"},
+    h("div",{className:"ptag"}, alt ? "Высотный пояс" : "Эпоха"),
+    h("h3",null,c.name), c.ka?h("div",{className:"ka sub"},c.ka):null, h("div",{className:"redbar"}),
+    alt ? h("div",{className:"altbox rng"},
+      h("span",null, h("div",{className:"u"},"Влажный запад"), h("div",{className:"v"}, c.w || "пояса нет")),
+      h("span",null, h("div",{className:"u"},"Сухой восток"), h("div",{className:"v"}, c.e || "пояса нет"))) : null,
+    h("p",null,c.lead),
+    h(KV,{rows:[["Мест на карте",String(p.np)],["Видов здесь",String(p.ns)]].concat(c.facts||[])}),
+    h("p",{className:"hint"},"Выберите область на карте, место, вид или событие: здесь откроется карточка."),
+    h(WikiLink,{title:c.wiki}));
+}
+function AreaPanel(p){
+  var a = p.grid==="phys" ? PH[p.id] : AD[p.id]; if(!a) return null;
+  var here = p.places.filter(function(x){ return p.grid==="phys" ? x.ph===p.id : window.PLACE_ADM[x.id]===p.id; });
+  var all  = window.PLACES.filter(function(x){ return p.grid==="phys" ? x.ph===p.id : window.PLACE_ADM[x.id]===p.id; });
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← назад"),
+    h("div",{className:"ptag"}, p.grid==="phys" ? "Физико-географическая область" : "Регион"),
+    h("h3",null,a.name), a.ka?h("div",{className:"ka sub"},a.ka):null, h("div",{className:"redbar"}),
+    h("p",null,a.prof),
+    (a.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    a.hrange ? h(KV,{rows:[["Высоты",a.hrange],["Осадки",a.precNote||"—"]].concat(a.facts||[])})
+             : h(KV,{rows:[["Мест на карте",String(all.length)]]}),
+    all.length ? h("div",null, h("div",{className:"ptag mini"}, here.length ? "Отмеченные здесь места" : "Места области"),
+      h("div",{className:"minilist"}, (here.length?here:all).map(function(x){
+        return h("button",{key:x.id,onClick:function(){ p.onPlace(x.id); }}, x.name); }))) : null,
+    h(WikiLink,{title:a.wiki}));
+}
+function PlacePanel(p){
+  var x = PL[p.id]; if(!x) return null;
+  var ph = PH[x.ph];
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← назад"),
+    h("div",{className:"ptag"}, x.kind), h("h3",null,x.name),
+    x.ka?h("div",{className:"ka sub"},x.ka):null, h("div",{className:"redbar"}),
+    x.mark ? h("span",{className:"mark"+(x.mark==="уточнение"?" q":"")}, x.mark) : null,
+    x.alt!=null ? h("div",{className:"altbox"},
+      h("span",null, h("div",{className:"u"},"Высота"), h("div",{className:"v"}, nfmt(x.alt)+" м")),
+      h("span",null, h("div",{className:"u"},"Пояс"),
+        h("div",{style:{fontSize:"13px"}}, BL[x.b]?BL[x.b].name:x.b))) : null,
+    (x.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    h(KV,{rows:(x.facts||[]).concat(ph?[["Область",ph.name]]:[])}),
+    h(WikiLink,{title:x.wiki}));
+}
+function SpeciesPanel(p){
+  var s = SP[p.id]; if(!s) return null;
+  var inSec = [];
+  window.SECTIONS.forEach(function(sc){ sc.marks.forEach(function(m){ if(m.sp===s.id) inSec.push(sc.name); }); });
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← назад"),
+    h("div",{className:"ptag"}, (GROUPS.filter(function(g){return g.id===s.grp;})[0]||{}).name || s.grp),
+    h("h3",null,s.name),
+    h("div",{className:"sub",style:{fontStyle:"italic"}}, s.lat),
+    s.ka?h("div",{className:"ka sub"},s.ka):null, h("div",{className:"redbar"}),
+    s.mark ? h("span",{className:"mark"+(s.mark==="уточнение"?" q":"")}, s.mark) : null,
+    h("span",{className:"row",style:{display:"flex",flexWrap:"wrap",gap:"4px"}},
+      s.iucn ? h("span",{className:"tag iu iu-"+s.iucn}, IUCN[s.iucn]) : null,
+      s.end!=="—" ? h("span",{className:"tag end"}, ENDNAME[s.end]||s.end) : null),
+    h("p",null,s.note),
+    h(KV,{rows:[["Пояс", BL[s.b]?BL[s.b].name:s.b]].concat(s.facts||[])
+      .concat(inSec.length?[["На разрезе", inSec.join(", ")]]:[])}),
+    h(WikiLink,{title:s.wiki}));
+}
+function RiverPanel(p){
+  var r = RV[p.id]; if(!r) return null;
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← назад"),
+    h("div",{className:"ptag"}, r.bas==="ч" ? "Бассейн Чёрного моря" : "Бассейн Каспия"),
+    h("h3",null,r.name), r.ka?h("div",{className:"ka sub"},r.ka):null, h("div",{className:"redbar"}),
+    h("div",{className:"altbox"},
+      h("span",null, h("div",{className:"u"},"Длина"), h("div",{className:"v"}, nfmt(r.len)+" км")),
+      h("span",null, h("div",{className:"u"},"Бассейн"), h("div",{className:"v"}, nfmt(r.area)))),
+    h("p",null,r.note),
+    h(KV,{rows:r.facts}),
+    h(WikiLink,{title:r.wiki}));
+}
+function CalPanel(p){
+  var e = CE[p.id]; if(!e) return null;
+  var th = (window.THEMES.filter(function(t){return t.id===e.th;})[0]||{}).name;
+  return h("div",{className:"panel"},
+    h("button",{className:"back",onClick:p.onBack},"← назад"),
+    h("div",{className:"ptag"}, th), h("h3",null,e.name),
+    h("div",{className:"sub"}, e.sub), h("div",{className:"redbar"}),
+    e.mark ? h("span",{className:"mark q"}, e.mark) : null,
+    (e.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
+    h(KV,{rows:e.facts}),
+    (e.pl&&e.pl.length) ? h("div",null, h("div",{className:"ptag mini"},"Места"),
+      h("div",{className:"minilist"}, e.pl.map(function(id){
+        var x = PL[id]; return x ? h("button",{key:id,onClick:function(){p.onPlace(id);}}, x.name) : null; }))) : null,
+    (e.sp&&e.sp.length) ? h("div",null, h("div",{className:"ptag mini"},"Виды"),
+      h("div",{className:"minilist"}, e.sp.map(function(id){
+        var s = SP[id]; return s ? h("button",{key:id,onClick:function(){p.onSpecies(id);}}, s.name) : null; }))) : null);
+}
+
+function CardList(p){
+  if(!p.items || !p.items.length) return null;
+  return h("section",{className:"sec"},
+    h("h3",null, p.title, h("em",null,String(p.items.length))),
+    h("div",{className:"cards"}, p.items.map(function(it){
+      var on = p.sel && p.sel.t===p.t && p.sel.id===it.id;
+      return h("button",{key:it.id,className:"card","aria-pressed":!!on,onClick:function(){ p.onOpen(p.t,it.id); }},
+        h("span",{className:"d"}, p.top(it)),
+        h("span",{className:"t"}, it.name),
+        h("span",{className:"r"}, p.bot(it)));
+    })));
+}
+
+/* ================= приложение ================= */
+var VIEWS = [["map","Карта"],["cut","Разрез"],["wall","Виды"],["water","Вода"],["year","Год"]];
+function App(){
+  var a=useState("alt"), axis=a[0], setAxis=a[1];
+  var b=useState(4), bi=b[0], setBi=b[1];
+  var c=useState(7), ei=c[0], setEi=c[1];
+  var d=useState("map"), view=d[0], setView=d[1];
+  var tlRef = React.useRef(null);
+  var e=useState("phys"), grid=e[0], setGrid=e[1];
+  var f=useState("prec"), metric=f[0], setMetric=f[1];
+  var g=useState("all"), scope=g[0], setScope=g[1];
+  var i2=useState("all"), end=i2[0], setEnd=i2[1];
+  var j=useState("all"), thr=j[0], setThr=j[1];
+  var k=useState("all"), bas=k[0], setBas=k[1];
+  var l=useState(9), mon=l[0], setMon=l[1];
+  var m=useState(null), sel=m[0], setSel=m[1];
+
+  var cur = axis==="alt" ? window.BELTS[bi] : window.ERAS[ei];
+  React.useEffect(function(){
+    var el = tlRef.current; if(!el) return;
+    var btn = el.querySelector('[aria-current="true"]');
+    if(btn && btn.scrollIntoView) btn.scrollIntoView({block:"nearest",inline:"center"});
+  },[axis]);
+  var places  = useMemo(function(){ return stepPlaces(axis,cur); },[axis,cur]);
+  var species = useMemo(function(){ return stepSpecies(axis,cur); },[axis,cur]);
+
+  var jump = useCallback(function(){
+    if(window.innerWidth<980){ var el=document.getElementById("panelTop"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+  },[]);
+  function toggler(t){ return function(id){ setSel(function(s){ return (s&&s.t===t&&s.id===id)?null:{t:t,id:id}; }); jump(); }; }
+  var onArea = useCallback(toggler("area"),[jump]);
+  var onPlace = useCallback(toggler("place"),[jump]);
+  var onSpecies = useCallback(toggler("species"),[jump]);
+  var onRiver = useCallback(toggler("river"),[jump]);
+  var onCal = useCallback(toggler("cal"),[jump]);
+  var back = useCallback(function(){ setSel(null); },[]);
+  var open = useCallback(function(t,id){ setSel({t:t,id:id}); jump(); },[jump]);
+
+  var panel = !sel ? h(StepPanel,{cur:cur,axis:axis,np:places.length,ns:species.length})
+    : sel.t==="area"   ? h(AreaPanel,{id:sel.id,grid:grid,places:places,onBack:back,onPlace:onPlace})
+    : sel.t==="place"  ? h(PlacePanel,{id:sel.id,onBack:back})
+    : sel.t==="species"? h(SpeciesPanel,{id:sel.id,onBack:back})
+    : sel.t==="river"  ? h(RiverPanel,{id:sel.id,onBack:back})
+    : h(CalPanel,{id:sel.id,onBack:back,onPlace:onPlace,onSpecies:onSpecies});
+
+  var steps = axis==="alt" ? window.BELTS : window.ERAS;
+  var curIdx = axis==="alt" ? bi : ei;
+
+  var bar = view==="map" ? h(React.Fragment,null,
+        h("div",{className:"chips",role:"group","aria-label":"Сетка"},
+          [["phys","Области"],["adm","Регионы"]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":grid===v[0],
+              onClick:function(){ setGrid(v[0]); setSel(null); }}, v[1]); })),
+        grid==="phys" ? h("div",{className:"chips",role:"group","aria-label":"Что показывает цвет"},
+          [["prec","Осадки"],["alt","Высота"],["count","Мест здесь"]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":metric===v[0],onClick:function(){ setMetric(v[0]); }}, v[1]); })) : null)
+    : view==="wall" ? h(React.Fragment,null,
+        h("div",{className:"chips",role:"group","aria-label":"Охват"},
+          [["all","Все виды"],["step","Только этот "+(axis==="alt"?"пояс":"период")]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":scope===v[0],onClick:function(){ setScope(v[0]); }}, v[1]); })),
+        h("div",{className:"chips",role:"group","aria-label":"Эндемизм"},
+          [["all","Любые"],["end","Только эндемики"],["colch","Колхидские"]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":end===v[0],onClick:function(){ setEnd(v[0]); }}, v[1]); })),
+        h("div",{className:"chips",role:"group","aria-label":"Угроза"},
+          [["all","Любой статус"],["thr","Под угрозой"]].map(function(v){
+            return h("button",{key:v[0],"aria-pressed":thr===v[0],onClick:function(){ setThr(v[0]); }}, v[1]); })))
+    : view==="water" ? h("div",{className:"chips",role:"group","aria-label":"Бассейн"},
+        [["all","Оба бассейна"],["ч","Чёрное море"],["к","Каспий"]].map(function(v){
+          return h("button",{key:v[0],"aria-pressed":bas===v[0],onClick:function(){ setBas(v[0]); }}, v[1]); }))
+    : null;
+
+  var stage = view==="map" ? h(MapView,{grid:grid,metric:metric,sel:sel,places:places,onArea:onArea,onPlace:onPlace})
+    : view==="cut"  ? h(SectionView,{sel:sel,onPlace:onPlace,onSpecies:onSpecies})
+    : view==="wall" ? h(Wall,{sel:sel,cur:cur,axis:axis,scope:scope,end:end,thr:thr,onSpecies:onSpecies})
+    : view==="water"? h(WaterView,{sel:sel,bas:bas,onRiver:onRiver,onPlace:onPlace})
+    : h(YearView,{sel:sel,mon:mon,onCal:onCal,onMon:setMon});
+
+  return h(React.Fragment,null,
+    h("header",{className:"top"}, h("div",{className:"top-in"},
+      h("div",{className:"brand"},
+        h("h1",null,"Ледник и полынь"),
+        h("div",{className:"geo"},"მყინვარიდან ველამდე"),
+        h("div",{className:"sub"},"Природа Грузии по высотной лестнице: от болота ниже уровня моря до вечного снега. Две карты, разрез через страну, стена видов, реки и календарь года.")),
+      h("div",{className:"views",role:"group","aria-label":"Режим"},
+        VIEWS.map(function(v){
+          return h("button",{key:v[0],"aria-pressed":view===v[0],onClick:function(){ setView(v[0]); }}, v[1]); })))),
+    h("div",{className:"axisbar"},
+      h("span",{className:"lb"},"Ось"),
+      h("div",{className:"sw",role:"group","aria-label":"Главная ось"},
+        [["alt","По высоте"],["time","По времени"]].map(function(v){
+          return h("button",{key:v[0],"aria-pressed":axis===v[0],
+            onClick:function(){ setAxis(v[0]); setSel(null); }}, v[1]); })),
+      h("span",{className:"lb"}, axis==="alt" ? "десять поясов снизу вверх" : "восемь эпох одной лестницы")),
+    h("nav",{className:"tl-wrap","aria-label":axis==="alt"?"Высотные пояса":"Эпохи"},
+      h("div",{className:"tl",ref:tlRef}, steps.map(function(s,i){
+        return h("button",{key:s.id,"aria-current":i===curIdx,
+            onClick:function(ev){ axis==="alt"?setBi(i):setEi(i); setSel(null);
+              var t=ev.currentTarget; if(t&&t.scrollIntoView) t.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}); }},
+          h("span",{className:"n"},String(i+1).padStart(2,"0")),
+          h("span",{className:"nm"},s.name),
+          h("span",{className:"rg"}, axis==="alt" ? s.tag : s.range)); }))),
+    h("div",{className:"shell"},
+      h("section",{className:"era"},
+        h("div",{className:"kicker"}, axis==="alt" ? "Высотный пояс" : cur.tag),
+        h("h2",null,cur.name),
+        h("div",{className:"range"}, axis==="alt" ? cur.tag : cur.range),
+        axis==="alt" ? h("div",{className:"wer"},
+          h("span",null,"Влажный запад: ", h("b",null, cur.w || "пояса нет")),
+          h("span",null,"Сухой восток: ", h("b",null, cur.e || "пояса нет"))) : null,
+        h("p",{className:"lead"},cur.lead),
+        h("div",{className:"body"}, cur.text.map(function(t,i){ return h("p",{key:i},t); })),
+        h(WikiLink,{title:cur.wiki})),
+      h("div",{className:"grid"+(view==="year"?" solo":"")},
+        h("div",{className:"stage"},
+          bar ? h("div",{className:"stage-bar"}, bar) : null,
+          stage),
+        h("div",{id:"panelTop"}, panel)),
+      h(CardList,{title:axis==="alt"?"Места этого пояса":"Места этой эпохи",items:places,t:"place",sel:sel,onOpen:open,
+        top:function(x){ return x.kind; },
+        bot:function(x){ return (x.alt!=null ? nfmt(x.alt)+" м · " : "") + (PH[x.ph]?PH[x.ph].name:""); }}),
+      h(CardList,{title:axis==="alt"?"Виды этого пояса":"Виды этой эпохи",items:species,t:"species",sel:sel,onOpen:open,
+        top:function(s){ return (s.iucn ? s.iucn+" · " : "") + (s.end!=="—" ? (ENDNAME[s.end]||s.end) : s.grp); },
+        bot:function(s){ return s.lat; }}),
+      h("footer",{className:"foot"},
+        h("p",null,"Высотные пояса взяты из книги Нахуцришвили «The Vegetation of Georgia (South Caucasus)», к ним добавлены данные о снеговой линии и ледниках. Ледники даны по работам Тиелидзе и соавторов: 1911, 1960, 2000, 2014, 2020 и 2025 годы. Сравнивать эти числа напрямую нельзя, потому что снимки становились всё подробнее."),
+        h("p",null,"Площади заповедников и парков взяты из официальных источников: таблицы Википедии завышают их в 5–17 раз. Иногда источники спорят: о высоте Шхары, глубине Базалети, годе пуска Варцихе, числе погибших на Девдораки. Тогда на странице стоят обе цифры."),
+        h("p",null,"Если известное утверждение не подтверждается, в карточке стоит пометка «разоблачение» или «уточнение». Если цифры нет вовсе, так и написано."),
+        h("p",null,"Соседние страницы серии: ",
+          h("a",{href:"stone-and-plan.html"},"«Камень и план»"),
+          " — зодчество; ",
+          h("a",{href:"vine-and-table.html"},"«Лоза и стол»"),
+          " — кухня и виноделие. Книги: ",
+          h("a",{href:"how-it-stands.html"},"«Как это стоит»"),
+          " и ",
+          h("a",{href:"golden-fleece.html"},"«Золотое руно и бегемот»"),
+          "."))
+  ));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+
+</script>
+<div><template shadowrootmode="open"><style>:host{display:block;background:#1A1A18;color:#EFEDE6;font:400 15px/20px "Golos Text",system-ui,sans-serif;text-align:left}
+*{box-sizing:border-box;min-width:0}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
+:focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
+.next{display:block;text-decoration:none;color:var(--c);background:var(--b);padding-block:clamp(30px,4vw,52px)}
+.next span{display:block;font-size:16px;line-height:1.5}
+.next b{display:block;margin:4px 0 8px;font:600 clamp(32px,4.4vw,56px)/1.06 Oswald,sans-serif;text-transform:uppercase;text-wrap:balance}
+.next .d{max-width:62ch;font-size:17px}
+.next:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.all{padding-block:40px 44px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+h2{margin:0 0 6px;font:500 19px/1.2 Oswald,sans-serif}
+.cols a,.cols p{display:block;margin:0;padding-block:5px;color:#CFCABD;text-underline-offset:3px}
+.cols [aria-current]{color:#EFEDE6;text-decoration:none;border-left:4px solid #CB2B26;padding-left:9px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:14px;border-top:1px solid #45423B}
+.foot a{padding-block:12px;text-underline-offset:3px}
+@media(max-width:900px){.in{padding-inline:max(16px,3.2vw)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols a,.cols p{padding-block:12px}}</style><a class="next" style="--b:#CB2B26;--c:#FFFFFF" href="tbilisi.html"><div class="in"><span>Дальше</span><b>Тбилиси: как рос город</b><span class="d">Четырнадцать периодов улиц и стен. Город считают древним, но на девять десятых он построен в XX веке.</span></div></a><div class="in all"><nav class="cols" aria-label="Все страницы"><div><h2>История</h2><a href="through-time.html">Сакартвело во времени</a><a href="golden-fleece.html">Золотое руно и бегемот</a></div><div><h2>Архитектура</h2><a href="stone-and-plan.html">Камень и план</a><a href="how-it-stands.html">Как это стоит</a></div><div><h2>Кухня и вино</h2><a href="vine-and-table.html">Лоза и стол</a><a href="cloth-and-horn.html">Скатерть и рог</a></div><div><h2>Природа</h2><p aria-current="page">Ледник и полынь</p></div><div><h2>Тбилиси</h2><a href="tbilisi.html">Тбилиси: как рос город</a></div></nav><div class="foot"><a href="index.html">На обложку</a><a href="../glacier-and-wormwood.html" hreflang="en" lang="en">English</a></div></div></template></div>
+</body>
+</html>
