@@ -208,8 +208,8 @@ nav>a{text-decoration:none}
 .pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
 .pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
 .pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
-.lang{margin-left:auto;border:1px solid #77736A;border-radius:3px}
-@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Sakartvelo"><a class="home" href="index.html" aria-label="Sakartvelo"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Sakartvelo</span></a><a class="subject" href="index.html#food">Food and wine</a><div class="pair"><a href="vine-and-table.html" aria-current=page>Interactive</a><a href="cloth-and-horn.html">Book</a></div><a class="lang" href="ru/vine-and-table.html" hreflang="ru" lang="ru">Русский</a></nav></template></div>
+.lang{margin-left:auto;min-width:46px;border:1px solid #77736A;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Sakartvelo"><a class="home" href="index.html" aria-label="Sakartvelo"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Sakartvelo</span></a><a class="subject" href="index.html#food">Food and wine</a><div class="pair"><a href="vine-and-table.html" aria-current=page>Interactive</a><a href="cloth-and-horn.html">Book</a></div><a class="lang" href="ru/vine-and-table.html" hreflang="ru" lang="ru" title="Русский">Ru</a></nav></template></div>
 <div id="root"></div>
 
 <script src="assets/react.production.min.js"></script>
@@ -339,7 +339,7 @@ window.PERIODS = [
 {id:"p12",name:"Samtrest: a plan in tons",range:"1921–1955",tag:"Early USSR",wiki:"ქართული ღვინო",
  lead:"The vineyard and the winery ended up in different account books, and the link between them broke.",
  text:["From 1924 Samtrest ran Georgian wine. There were more vineyards, but the grower had a plan in tons, and the winemaker did not choose what to make wine from. Quality was given up on purpose. In answer people drank homemade wine instead of factory wine, and this was considered patriotism.",
- "In 1930 Kipiani’s wine from Racha was given the name of its place: Khvanchkara. Later people would say of almost every famous brand that Stalin loved it. The documents say something else: in 1943 the wine was confiscated from the family.",
+ "In 1930 Kipiani’s wine from Racha was given the name of its place: Khvanchkara. Later people would say of almost every famous brand that Stalin loved it.",
  "In 1938 Beria opened the restaurant Aragvi in Moscow, and Georgian cooking got onto the table of the Soviet elite. Stalin himself invented the dish “Aragvi,” mutton with eggplant and potatoes. It was served at the Kuntsevo dinners, where the tamada was often Beria."],
  zones:["z_khvanchkara","z_tvishi","z_atenuri","z_lagidze"],grapes:["g_aleksandrouli","g_mujuretuli","g_tsolikouri","g_chinuri"],items:["i_samtresti","i_aragvi","i_beria"]},
 
@@ -660,8 +660,8 @@ window.ZONES = [
  per:["p11","p12","p15"],grapes:["g_aleksandrouli","g_mujuretuli"],dims:"450–750 m, 903 ha",src:"s",
  facts:[["Registered","No. 1, the first entry in the register"],["Height","450–750 m"],["Sugar at harvest","at least 24%"],["Grapes","Aleksandrouli + Mujuretuli"]],
  text:["The slopes of the Lechkhumi and Racha ranges along the Rioni. The mountain covers the valley from the north wind, the valley stores warmth by day, and the height gives cold nights. The grapes gather sugar and do not lose acid, and the fermentation stops by itself.",
- "The Kipiani were making this wine for themselves at the end of the 19th century. In 1907 it won the Grand Prix in Belgium, and in 1930 it was renamed after the place. In about 1943 the wine was confiscated from the family.",
- "People say of almost every famous Georgian brand that Stalin loved it. The only document is about the confiscation."]},
+ "The Kipiani were making this wine for themselves at the end of the 19th century. In 1907 it won the Grand Prix in Belgium, and in 1930 it was renamed after the place.",
+ "People say of almost every famous Georgian brand that Stalin loved it."]},
 
 {id:"z_tvishi",name:"Tvishi",ka:"ტვიში",wiki:"ტვიში (ღვინო)",kind:"wine",reg:"rl",x:196,y:47,r:5,
  per:["p12","p15"],grapes:["g_tsolikouri"],dims:"400–600 m",src:"s",
