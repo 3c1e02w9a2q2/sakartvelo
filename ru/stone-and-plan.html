@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Камень и план</title>
 <meta name="description" content="Карта памятников и стена планов в одном масштабе: от базилик V века до стеклянного моста.">
-<meta name="theme-color" content="#1A1A18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CB2B26'/%3E%3Cpath d='M4 27 L15 8 L20 16 L23 12 L29 27 Z' fill='%231A1A18'/%3E%3Cpath d='M15 8 L11.5 14 L15 12.6 L17.6 12.2 Z' fill='%23F8F7F2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cg fill='%23CB2B26'%3E%3Cpath d='M12.8 0h6.4v32h-6.4zM0 12.8h32v6.4H0z'/%3E%3Cg transform='translate%286.40 6.40%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%2825.60 6.40%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%286.40 25.60%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%2825.60 25.60%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Georgian:wght@400&display=swap">
@@ -159,19 +159,21 @@ footer.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;di
 *{box-sizing:border-box;min-width:0}a{color:inherit}
 .in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
 :focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
-:host{border-bottom:1px solid #45423B}
+/* шапка под флаг: белое поле, красная полоса снизу */
+:host{background:#fff;color:#1A1A18;border-bottom:4px solid #CB2B26}
+:focus-visible{outline-color:#1A1A18}
 nav{display:flex;align-items:center;gap:8px 18px;min-height:52px}
 nav>a{text-decoration:none}
 .home{display:flex;align-items:center;gap:10px;min-height:44px;font:500 19px/1 Oswald,sans-serif}
-.home svg{flex:none}
-.subject{padding-block:12px;color:#CFCABD}
-.home:hover,.subject:hover{text-decoration:underline;text-underline-offset:5px}
-.pair{display:flex;border:1px solid #77736A;border-radius:3px}
+.home svg{flex:none;outline:1px solid #C2BDAE}
+.subject{padding-block:12px;color:#4E4A42}
+.home:hover,.subject:hover{text-decoration:underline;text-decoration-color:#CB2B26;text-decoration-thickness:2px;text-underline-offset:5px}
+.pair{display:flex;border:1px solid #1A1A18;border-radius:3px}
 .pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
-.pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
-.pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
-.lang{margin-left:auto;min-width:46px;border:1px solid #77736A;border-radius:3px}
-@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Сакартвело</span></a><a class="subject" href="index.html#architecture">Архитектура</a><div class="pair"><a href="stone-and-plan.html" aria-current=page>Интерактивная</a><a href="how-it-stands.html">Книга</a></div><a class="lang" href="../stone-and-plan.html" hreflang="en" lang="en" title="English">En</a></nav></template></div>
+.pair a[aria-current]{background:#CB2B26;color:#fff}
+.pair a:not([aria-current]):hover,.lang:hover{background:#EFEDE6}
+.lang{margin-left:auto;min-width:46px;border:1px solid #1A1A18;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg width="42" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 28"><path fill="#fff" d="M0 0h42v28H0z"/><g fill="#CB2B26"><path d="M18.2 0h5.6v28h-5.6zM0 11.2h42v5.6H0z"/><g transform="translate(9.10 5.60) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(32.90 5.60) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(9.10 22.40) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(32.90 22.40) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g></g></svg><span>Сакартвело</span></a><a class="subject" href="index.html#architecture">Архитектура</a><div class="pair"><a href="stone-and-plan.html" aria-current=page>Интерактивная</a><a href="how-it-stands.html">Книга</a></div><a class="lang" href="../stone-and-plan.html" hreflang="en" lang="en" title="English">En</a></nav></template></div>
 <div id="root"></div>
 
 <script src="../assets/react.production.min.js"></script>
@@ -297,30 +299,27 @@ function crossDome(L, W, o){
 
 /* ---- триконх: три выступающие апсиды и купол ---- */
 function triconch(L, W, o){
-  o = o||{}; var t = o.t||1.5, p = o.p||1.8;
-  var rE = o.rE||W*0.20, rS = o.rS||W*0.20;
-  var Lb = L - rE, Wb = W - 2*rS, y0 = rS, cx = Lb*0.66, cy = y0 + Wb/2;
-  var outer = "M0,"+F(y0)+" L"+F(cx-rS)+","+F(y0)+
-    " A"+F(rS)+","+F(rS)+" 0 0 1 "+F(cx+rS)+","+F(y0)+
-    " L"+F(Lb)+","+F(y0)+
-    " L"+F(Lb)+","+F(cy-rE)+" A"+F(rE)+","+F(rE)+" 0 0 1 "+F(Lb)+","+F(cy+rE)+
-    " L"+F(Lb)+","+F(y0+Wb)+
-    " L"+F(cx+rS)+","+F(y0+Wb)+" A"+F(rS)+","+F(rS)+" 0 0 1 "+F(cx-rS)+","+F(y0+Wb)+
-    " L0,"+F(y0+Wb)+" Z";
-  var re = rE-t, rs = rS-t;
-  var inner = "M"+F(t)+","+F(y0+t)+" "+
-    apseAt(cx, y0+t, 1, 0, rs, t)+
-    "L"+F(Lb-t)+","+F(y0+t)+" "+
-    apseAt(Lb-t, cy, 0, 1, re, t)+
-    "L"+F(Lb-t)+","+F(y0+Wb-t)+" "+
-    apseAt(cx, y0+Wb-t, -1, 0, rs, t)+
-    "L"+F(t)+","+F(y0+Wb-t)+" Z";
-  var piers = [];
-  [cx-Wb*0.30, cx+Wb*0.30].forEach(function(x){
-    [cy-Wb*0.30, cy+Wb*0.30].forEach(function(y){ piers.push({x:x-p/2,y:y-p/2,w:p,h:p}); });
-  });
-  return {w:L, h:W, walls:outer+" "+inner, piers:piers,
-          dome:{cx:cx, cy:cy, r:Wb*0.32}};
+  /* рукава снаружи прямые, внутри на севере, юге и востоке апсиды, по бокам комнаты; размеры в метрах */
+  var cx = o.cx, r = o.r, arm = o.arm, nave = o.nave, east = o.east, t = o.t, p = o.p;
+  var cy = W/2, c = r+1.4, a = nave-t;
+  function at(x, y){ return F(x)+","+F(y); }
+  function ring(q){ return "M"+q.map(function(v){ return at(v[0], v[1]); }).join(" L")+" Z"; }
+  function bow(x, y){ return " A"+F(r)+","+F(r)+" 0 0 1 "+at(x, y); }
+  function to(x, y){ return " L"+at(x, y); }
+  var walls = ring([[0,cy-nave],[cx-arm,cy-nave],[cx-arm,0],[cx+arm,0],[cx+arm,cy-east],[L,cy-east],
+    [L,cy+east],[cx+arm,cy+east],[cx+arm,W],[cx-arm,W],[cx-arm,cy+nave],[0,cy+nave]]);
+  walls += " M"+at(t,cy-a)+to(cx-c,cy-a)+to(cx-c,cy-c)+to(cx-r,cy-c)+to(cx-r,t+r)+bow(cx+r,t+r)+
+    to(cx+r,cy-c)+to(cx+c,cy-c)+to(cx+c,cy-r)+to(L-t-r,cy-r)+bow(L-t-r,cy+r)+
+    to(cx+c,cy+r)+to(cx+c,cy+c)+to(cx+r,cy+c)+to(cx+r,W-t-r)+bow(cx-r,W-t-r)+
+    to(cx-r,cy+c)+to(cx-c,cy+c)+to(cx-c,cy+a)+to(t,cy+a)+" Z";
+  function room(x, y, w, h){ if(Math.min(w, h) > 1.2) walls += " "+ring([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]); }
+  var side = arm-r-2*t+0.4, deep = Math.min(5.6, cy-c-2*t);
+  [cx-arm+t, cx+arm-t-side].forEach(function(x){ [t, W-t-deep].forEach(function(y){ room(x, y, side, deep); }); });
+  side = east-r-2*t+0.4; deep = Math.min(5.6, L-cx-arm-t+1);
+  [cy-east+t, cy+east-t-side].forEach(function(y){ room(L-t-deep, y, deep, side); });
+  var piers = [], q = r+0.1;
+  [-1, 1].forEach(function(sx){ [-1, 1].forEach(function(sy){ piers.push({x:cx+sx*q-p/2, y:cy+sy*q-p/2, w:p, h:p}); }); });
+  return {w:L, h:W, walls:walls, piers:piers, dome:{cx:cx, cy:cy, r:r-p/4}};
 }
 
 /* ---- зальная церковь ---- */
@@ -462,7 +461,7 @@ window.PERIODS = [
 {id:"p5",name:"Строят на окраине",range:"645–975",tag:"Раздробленность",wiki:"ტაო-კლარჯეთი",
  lead:"Пока в Тбилиси сидит эмир, лучшие постройки страны возводят в Тао, на территории нынешней Турции.",
  text:["Центр разорён и обложен податью, зато окраины строят. При Давиде III Куропалате в Тао-Кларджети поднимаются Ошки (963–973) и Хахули, перестраивают Ишхани. Исследователи считают их одними из самых сложных храмов восточного христианства того времени.",
- "Появляются имена. Зодчий Григол подписал Ошки, зодчий Сакоцари подписал Кумурдо 964 года. Подписывались редко и почти всегда униженно: «моею рукою — грешного».",
+ "Появляются имена. Григол, надзиратель работ, подписал Ошки, зодчий Сакоцари подписал Кумурдо 964 года. Подписывались редко и почти всегда униженно: «моею рукою — грешного».",
  "Почти всё, что построили тогда, сегодня за границей, в турецких провинциях Артвин и Эрзурум. Одна из главных церквей, Хахули, служит мечетью."],
  mons:["o_oshki","o_ishkhani","o_khakhuli","o_kumurdo","o_pitsunda","o_narikala"],ppl:["f_davidIII","f_grigol","f_sakotsari"]},
 {id:"p6",name:"Большой стиль",range:"975–1089",tag:"Объединение",wiki:"სვეტიცხოველი",
@@ -542,7 +541,7 @@ window.TERMS = [
 {id:"t_arcature",name:"Аркатура",ka:"არკატურა",wiki:"ნიკორწმინდა",
  text:["Ряд арок на тонких колонках, который опоясывает фасад. Появляется в X веке, а в XI без неё не обходится ни один большой храм.",
  "Она ничего не держит: аркатура разбивает большую стену ритмом и даёт тени. Значит, стену начали воспринимать как поверхность."]},
-{id:"t_minankari",name:"Минанкари",ka:"მინანქარი",wiki:"ხახულის კარედი",
+{id:"t_minankari",name:"Минанкари",ka:"მინანქარი",wiki:"ხახულის ხატი",
  text:["Перегородчатая эмаль. На золотую пластину напаивают тончайшие перегородки, ячейки заполняют стеклянной массой и обжигают. В X–XII веках грузинские мастерские работали не хуже константинопольских.",
  "Главный памятник — Хахульский триптих: 115 грузинских и византийских эмалей VIII–XII веков, высота 1,47 м. В 1859 году его украли из Гелати, золото и камни выломали и распродали. Оригинал вернулся в Грузию в 1923-м, в обломках."]},
 {id:"t_chasing",name:"Чеканка",ka:"ჭედურობა",wiki:"ანჩისხატი",
@@ -646,7 +645,7 @@ window.REGIONS = [
 {id:"ke",name:"Кахети",ka:"კახეთი",wiki:"კახეთი",kind:"core",
  prof:"Монастыри «сирийских отцов», высокий Алаверди и государственная стена Сигнахи.",
  p:{p4:"Приходят «сирийские отцы» и основывают Икалто, Алаверди, Давид-Гареджи.",
-    p6:"Алавердский собор XI века: выше 55 м, рекорд страны до 2004 года.",
+    p6:"Алавердский собор XI века: выше 50 м, рекорд страны до 2004 года.",
     p7:"В Икалто открывают академию, вторую после Гелати. По преданию, здесь учился Руставели.",
     p10:"Походы шаха Аббаса: стройка прекращается, монастыри пустеют.",
     p11:"Сигнахи обнесён стеной с двадцатью тремя башнями, по башне на село.",
@@ -662,7 +661,7 @@ window.REGIONS = [
     p15:"Самеба 1995–2004, Мост Мира 2010 и бесконечный спор о застройке центра."}},
 {id:"tao",name:"Тао-Кларджети",ka:"ტაო-კლარჯეთი",wiki:"ტაო-კლარჯეთი",kind:"outer",
  prof:"Лучшее, что построила Грузия в X веке, стоит сегодня в турецких провинциях Артвин и Эрзурум.",
- p:{p5:"Ошки (963–973) с подписью зодчего Григола, Хахули и перестроенный Ишхани: лучшие стройки страны.",
+ p:{p5:"Ошки (963–973) с подписью Григола, надзирателя работ, Хахули и перестроенный Ишхани: лучшие стройки страны.",
     p6:"Династия уходит собирать государство в центр, и стройка здесь затухает.",
     p10:"В XVI веке край завоёвывают османы. Главная церковь Хахули становится мечетью и служит ею до сих пор.",
     p15:"Изучать памятники можно с 1990-х. Часть в руинах, часть укреплена."}},
@@ -748,12 +747,12 @@ window.MONUMENTS = [
 
 {id:"o_oshki",name:"Ошки",ka:"ოშკი",wiki:"ოშკი",reg:"tao",x:70,y:176,
  kind:"храм",dates:"963–973",per:["p5","p6"],state:"стоит, Турция",
- plan:{type:"triconch",L:38,W:31,exact:false,o:{rE:6.2,rS:6.0,t:1.6,p:2.0}},dims:"≈38 × 31 м",src:"о",
- text:["Заказали храм Баграт II и Давид III Куропалат, построил зодчий Григол: его имя сохранила надпись. Это триконх, храм с тремя апсидами, куполом и боковыми приделами. Исследователи считают Ошки одной из самых крупных и сложных построек восточного христианства своего времени.",
+ plan:{type:"triconch",L:38.5,W:36,exact:false,o:{cx:24,r:4.2,arm:9.2,nave:8,east:9.6,t:1.6,p:1.9}},dims:"≈38 × 36 м",src:"о",
+ text:["Заказали храм Баграт II и Давид III Куропалат, работами ведал Григол: его имя сохранила надпись, а имя зодчего неизвестно. Это триконх, храм с тремя апсидами, куполом и боковыми приделами. Исследователи считают Ошки одной из самых крупных и сложных построек восточного христианства своего времени.",
  "На южном фасаде вырезаны орёл с добычей, знак победы, архангелы Михаил и Гавриил и сами заказчики, Багратиони. Всё это стоит в турецкой деревне Чамлыямач. До 1990-х попасть сюда было почти нельзя."],
- facts:[["Построен","963–973"],["Зодчий","Григол"],["Тип","триконх с куполом"],["Где","Узундере, Эрзурум, Турция"]]},
+ facts:[["Построен","963–973"],["Надзиратель работ","Григол"],["Тип","триконх с куполом"],["Где","Узундере, Эрзурум, Турция"]]},
 
-{id:"o_khakhuli",name:"Хахули",ka:"ხახული",wiki:"ხახულის მონასტერი",reg:"tao",x:64,y:169,
+{id:"o_khakhuli",name:"Хахули",ka:"ხახული",wiki:"ხახული",reg:"tao",x:64,y:169,
  kind:"монастырь",dates:"2-я половина X в.",per:["p5","p6"],state:"действует как мечеть",
  plan:{type:"crossDome",L:26,W:18,exact:false,o:{apses:1,t:1.4,p:1.7,px:[11,18],rA:3.2}},dims:"≈26 × 18 м",src:"о",
  text:["Основан Давидом III Куропалатом. Купол опирается на углы апсиды и две свободные опоры. Это переход от храма с четырьмя апсидами к храму с четырьмя опорами.",
@@ -770,7 +769,7 @@ window.MONUMENTS = [
 
 {id:"o_bagrati",name:"Храм Баграта",ka:"ბაგრატის ტაძარი",wiki:"ბაგრატის ტაძარი",reg:"im",x:167,y:92,
  kind:"храм",dates:"освящён 1003",per:["p6","p11","p15"],state:"восстановлен, спорно",
- plan:{type:"crossDome",L:37,W:27,exact:false,o:{apses:3,t:1.7,p:2.2,px:[16,25],rA:3.6}},dims:"≈37 × 27 м",src:"о",
+ plan:{type:"triconch",L:43,W:35,exact:false,o:{cx:27.5,r:4.6,arm:9,nave:9.2,east:9.6,t:1.7,p:2.2}},dims:"≈43 × 35 м",src:"о",
  text:["Памятник объединения страны. Освящён в 1003 году при Баграте III в Кутаиси, тогдашней столице. В 1691 году его взорвали османы, и три столетия он стоял руиной. Руиной он и попал в список ЮНЕСКО.",
  "В 2009–2012 годах собор достроили. ЮНЕСКО решила, что работы повредили целостности и подлинности памятника, и в 2017 году исключила его из списка. Так она поступает крайне редко. Соседний Гелати в списке остался."],
  facts:[["Освящён","1003"],["Разрушен","1691"],["Восстановлен","2009–2012"],["Исключён из ЮНЕСКО","2017"]]},
@@ -798,10 +797,10 @@ window.MONUMENTS = [
 
 {id:"o_alaverdi",name:"Алавердский собор",ka:"ალავერდი",wiki:"ალავერდის ეპარქია",reg:"ke",x:291,y:94,
  kind:"храм",dates:"XI в.",per:["p6","p7","p15"],state:"стоит",
- plan:{type:"crossDome",L:44,W:26,exact:false,o:{apses:3,t:1.7,p:2.2,px:[20,30],rA:3.4}},dims:"≈44 × 26 м, высота свыше 55 м",src:"о",
- text:["Построен в XI веке при Квирике III на месте обители Иосифа Алавердского, одного из «сирийских отцов» VI века. Высота больше 55 м. Выше в Грузии не строили до тбилисской Самебы 2004 года.",
+ plan:{type:"triconch",L:41.7,W:26.4,exact:false,o:{cx:27.5,r:4.1,arm:7.8,nave:8.8,east:9.6,t:1.5,p:1.8}},dims:"≈42 × 26 м, высота свыше 50 м",src:"о",
+ text:["Построен в XI веке при Квирике III на месте обители Иосифа Алавердского, одного из «сирийских отцов» VI века. Высота больше 50 м. Выше в Грузии не строили до тбилисской Самебы 2004 года.",
  "В монастыре погреб X–XII веков. В 2006 году монахи снова стали делать здесь вино в квеври."],
- facts:[["Высота","свыше 55 м"],["Основатель обители","Иосиф Алавердский, VI в."],["Рекорд высоты","до 2004 года"],["Марани","погреб X–XII вв."]]},
+ facts:[["Высота","свыше 50 м"],["Основатель обители","Иосиф Алавердский, VI в."],["Рекорд высоты","до 2004 года"],["Марани","погреб X–XII вв."]]},
 
 {id:"o_gelati",name:"Гелатский монастырь",ka:"გელათის მონასტერი",wiki:"გელათის მონასტერი",reg:"im",x:175,y:88,
  kind:"монастырь",dates:"основан 1106, храм завершён 1130",per:["p7"],state:"стоит, ЮНЕСКО",
@@ -831,7 +830,7 @@ window.MONUMENTS = [
  "По ней удобно мерить богатство эпохи. В «золотой век» такой ангел был по карману провинциальному монастырю. Через полвека, после монголов, такие фрески перестанут заказывать."],
  facts:[["Время","начало XIII в."],["Материал стен","кирпич, редкость для Грузии"],["Фреска","«кинцвисский ангел», ляпис-лазурь"]]},
 
-{id:"o_tsalenjikha",name:"Цаленджиха",ka:"ცალენჯიხა",wiki:"ცალენჯიხის ტაძარი",reg:"sz",x:140,y:70,
+{id:"o_tsalenjikha",name:"Цаленджиха",ka:"წალენჯიხა",wiki:"წალენჯიხის საკათედრო ტაძარი",reg:"sz",x:140,y:70,
  kind:"храм",dates:"XII–XIV вв.",per:["p7","p9"],state:"стоит",
  plan:{type:"crossDome",L:23,W:17,exact:false,o:{apses:1,t:1.2,p:1.5,px:[9.5,15.5],rA:2.6}},dims:"≈23 × 17 м",src:"о",
  text:["Храм князей Дадиани славен фресками. В 1380-х их писал Мануил Евгеник, приглашённый из Константинополя. Его имя стоит в надписи. Византийские мастера, которые работали за пределами империи, подписывались крайне редко.",
@@ -845,7 +844,7 @@ window.MONUMENTS = [
  "За полвека после Джвари его схему повторили и в Картли, и в Эгриси. Архитектура расходилась по стране быстрее, чем власть."],
  facts:[["Тип","тетраконх"],["Время","VII в., перестройка X в."],["Место","бывшее языческое святилище"]]},
 
-{id:"o_pitsunda",name:"Бичвинта (Пицунда)",ka:"ბიჭვინტა",wiki:"ბიჭვინტის ტაძარი",reg:"ab",x:66,y:47,
+{id:"o_pitsunda",name:"Бичвинта (Пицунда)",ka:"ბიჭვინთა",wiki:"ბიჭვინთის ტაძარი",reg:"ab",x:66,y:47,
  kind:"храм",dates:"X в.",per:["p5","p6"],state:"стоит",
  plan:{type:"crossDome",L:37,W:25,exact:false,o:{apses:3,t:1.6,p:2.0,px:[16,25],rA:3.2}},dims:"≈37 × 25 м",src:"о",
  text:["Кафедральный храм на месте античного Питиунта. Епископская кафедра была здесь уже в IV веке: епископ Стратофил участвовал в Первом Никейском соборе 325 года.",
@@ -982,7 +981,7 @@ window.MONUMENTS = [
  "Метод назывался «город в пространстве» и был запатентован под № 1538. Автор, Георгий Чахава, был ещё и заместителем министра, то есть сам себе заказчиком. Здание почти не касается земли, и природа течёт под ним, как под кронами леса. С 2007 года это памятник культурного наследия, в нём работает Банк Грузии."],
  facts:[["Построено","1972–1975"],["Архитекторы","Георгий Чахава, Зураб Джалагания"],["Метод","«город в пространстве», патент № 1538"],["Статус","памятник, № 4013"]]},
 
-{id:"o_philharmonic",name:"Концертный зал филармонии",ka:"თბილისის საკონცერტო დარბაზი",wiki:"თბილისის საკონცერტო დარბაზი",reg:"tb",x:228,y:120,
+{id:"o_philharmonic",name:"Концертный зал филармонии",ka:"თბილისის საკონცერტო დარბაზი",wiki:"",reg:"tb",x:228,y:120,
  kind:"светское",dates:"1971",per:["p14"],state:"действует",
  plan:null,dims:"зал на 2500 мест",src:"о",
  text:["Круглое здание с рёбрами-подпорками снаружи, одно из самых узнаваемых в Тбилиси.",
@@ -1040,9 +1039,9 @@ window.PEOPLE = [
  text:["Имя человека, который построил главный собор страны, известно из двух надписей на самом здании. На восточном фасаде сказано: храм построен рукой «жалкого раба твоего Арсукисдзе», да упокоится его душа. Значит, до конца работ в 1029 году он не дожил.",
  "На северной стене вырезаны правая рука с наугольником каменщика и подпись: «Рука раба божьего Арсукисдзе, да будет ему прощение». Легенду об отрубленной руке знают все. Придумал её Константине Гамсахурдия в романе 1939 года, документов под ней нет."],
  facts:[["Работа","Светицховели, 1010–1029"],["Умер","до 1029"],["Легенда","роман 1939 года"]],mark:"предание"},
-{id:"f_grigol",name:"Григол",ka:"გრიგოლი",wiki:"ოშკი",role:"Зодчий Ошки",years:"вторая половина X в.",per:["p5"],
+{id:"f_grigol",name:"Григол",ka:"გრიგოლი",wiki:"ოშკი",role:"Надзиратель работ в Ошки",years:"вторая половина X в.",per:["p5"],
  text:["Имя сохранила надпись на храме в Ошки, одной из самых крупных и сложных построек восточного христианства своего времени.",
- "О самом Григоле не известно ничего, кроме того, что он подписался. Этого достаточно: подписывались редко."],
+ "О самом Григоле известно только то, что он оставил на стенах: подпись и счёт расходов. Зодчего он не назвал."],
  facts:[["Работа","Ошки, 963–973"],["Подпись","надпись письмом асомтаврули"]]},
 {id:"f_sakotsari",name:"Сакоцари",ka:"საკოცარი",wiki:"კუმურდოს ტაძარი",role:"Зодчий Кумурдо",years:"X в.",per:["p5"],
  text:["Надпись 964 года на храме в Джавахети: «С Божьей помощью епископ Иоване заложил эту церковь моею рукою — грешного Сакоцари».",
@@ -1072,7 +1071,7 @@ window.PEOPLE = [
  text:["Золотых дел мастер из монастыря Опиза в Кларджети, работал при Тамар. Главная из уцелевших его вещей — оклад Анчийской иконы Спасителя. По этой иконе названа тбилисская церковь Анчисхати.",
  "Чеканка по серебру и золоту — вершина прикладного искусства «золотого века». Чеканщики подписывались охотно, не то что зодчие: имя мастера поднимало цену вещи."],
  facts:[["Работа","оклад Анчийского Спаса"],["Откуда","монастырь Опиза, Кларджети"],["Время","при царице Тамар"]]},
-{id:"f_manuel",name:"Мануил Евгеник",ka:"მანუელ ევგენიკოსი",wiki:"ცალენჯიხის ტაძარი",role:"Византийский живописец",years:"работал в 1380-х",per:["p9"],
+{id:"f_manuel",name:"Мануил Евгеник",ka:"მანუელ ევგენიკოსი",wiki:"წალენჯიხის საკათედრო ტაძარი",role:"Византийский живописец",years:"работал в 1380-х",per:["p9"],
  text:["Дадиани пригласили его из Константинополя расписать храм в Цаленджихе. Его имя стоит в надписи. Византийские мастера, которые работали вне империи, подписывались крайне редко.",
  "Константинополю оставалось семьдесят лет. Живопись времён Палеологов доживала там последние десятилетия, а мегрельское село её законсервировало."],
  facts:[["Работа","фрески Цаленджихи, 1380-е"],["Откуда","Константинополь"],["Стиль","палеологовский"]]},
@@ -1492,7 +1491,7 @@ function App(){
         h("p",null,"Памятники Тао-Кларджети стоят на территории Турции. Часть монастырей Давид-Гареджи лежит на спорном участке границы. Памятники Абхазии и Цхинвальского региона центральные власти не контролируют."),
         h("p",null,"Соседние страницы серии: ",
           h("a",{href:"how-it-stands.html"},"«Как это стоит»"),
-          ", двенадцать задач зодчего и чертежи к ним; ",
+          ", тринадцать задач зодчего и чертежи к ним; ",
           h("a",{href:"golden-fleece.html"},"«Золотое руно и бегемот»"),
           ", исторические анекдоты по эпохам.")))
   );
@@ -1517,6 +1516,6 @@ h2{margin:0 0 6px;font:500 19px/1.2 Oswald,sans-serif}
 .cols [aria-current]{color:#EFEDE6;text-decoration:none;border-left:4px solid #CB2B26;padding-left:9px}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:14px;border-top:1px solid #45423B}
 .foot a{padding-block:12px;text-underline-offset:3px}
-@media(max-width:900px){.in{padding-inline:max(16px,3.2vw)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols a,.cols p{padding-block:12px}}</style><a class="next" style="--b:#EFEDE6;--c:#1A1A18" href="how-it-stands.html"><div class="in"><span>Дальше</span><b>Как это стоит</b><span class="d">Двенадцать задач, которые приходилось решать строителю: от «удержать крышу» до «решить, что считать подлинным».</span></div></a><div class="in all"><nav class="cols" aria-label="Все страницы"><div><h2>История</h2><a href="through-time.html">Сакартвело во времени</a><a href="golden-fleece.html">Золотое руно и бегемот</a></div><div><h2>Архитектура</h2><p aria-current="page">Камень и план</p><a href="how-it-stands.html">Как это стоит</a></div><div><h2>Кухня и вино</h2><a href="vine-and-table.html">Лоза и стол</a><a href="cloth-and-horn.html">Скатерть и рог</a></div><div><h2>Природа</h2><a href="glacier-and-wormwood.html">Ледник и полынь</a><a href="fir-and-leopard.html">Ёлка и леопард</a></div><div><h2>Тбилиси</h2><a href="tbilisi.html">Тбилиси: как рос город</a><a href="bath-and-balcony.html">Баня и балкон</a></div></nav><div class="foot"><a href="index.html">На обложку</a><a href="../stone-and-plan.html" hreflang="en" lang="en">English</a></div></div></template></div>
+@media(max-width:900px){.in{padding-inline:max(16px,3.2vw)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols a,.cols p{padding-block:12px}}</style><a class="next" style="--b:#EFEDE6;--c:#1A1A18" href="how-it-stands.html"><div class="in"><span>Дальше</span><b>Как это стоит</b><span class="d">Тринадцать задач строителя, от первого колышка до последней трещины. В каждой главе за здание отвечает один человек, и вопрос один: на чём это держится?</span></div></a><div class="in all"><nav class="cols" aria-label="Все страницы"><div><h2>История</h2><a href="through-time.html">Сакартвело во времени</a><a href="golden-fleece.html">Золотое руно и бегемот</a></div><div><h2>Архитектура</h2><p aria-current="page">Камень и план</p><a href="how-it-stands.html">Как это стоит</a></div><div><h2>Кухня и вино</h2><a href="vine-and-table.html">Лоза и стол</a><a href="cloth-and-horn.html">Скатерть и рог</a></div><div><h2>Природа</h2><a href="glacier-and-wormwood.html">Ледник и полынь</a><a href="fir-and-leopard.html">Ёлка и леопард</a></div><div><h2>Тбилиси</h2><a href="tbilisi.html">Тбилиси: как рос город</a><a href="bath-and-balcony.html">Баня и балкон</a></div></nav><div class="foot"><a href="index.html">На обложку</a><a href="../stone-and-plan.html" hreflang="en" lang="en">English</a></div></div></template></div>
 </body>
 </html>

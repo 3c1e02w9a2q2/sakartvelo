@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ледник и полынь</title>
 <meta name="description" content="Страна как лестница: от болота ниже уровня моря до вечного снега. Разрезы, виды, реки и календарь года.">
-<meta name="theme-color" content="#1A1A18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CB2B26'/%3E%3Cpath d='M4 27 L15 8 L20 16 L23 12 L29 27 Z' fill='%231A1A18'/%3E%3Cpath d='M15 8 L11.5 14 L15 12.6 L17.6 12.2 Z' fill='%23F8F7F2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cg fill='%23CB2B26'%3E%3Cpath d='M12.8 0h6.4v32h-6.4zM0 12.8h32v6.4H0z'/%3E%3Cg transform='translate%286.40 6.40%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%2825.60 6.40%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%286.40 25.60%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%2825.60 25.60%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Georgian:wght@400&display=swap">
@@ -254,19 +254,21 @@ footer.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;di
 *{box-sizing:border-box;min-width:0}a{color:inherit}
 .in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
 :focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
-:host{border-bottom:1px solid #45423B}
+/* шапка под флаг: белое поле, красная полоса снизу */
+:host{background:#fff;color:#1A1A18;border-bottom:4px solid #CB2B26}
+:focus-visible{outline-color:#1A1A18}
 nav{display:flex;align-items:center;gap:8px 18px;min-height:52px}
 nav>a{text-decoration:none}
 .home{display:flex;align-items:center;gap:10px;min-height:44px;font:500 19px/1 Oswald,sans-serif}
-.home svg{flex:none}
-.subject{padding-block:12px;color:#CFCABD}
-.home:hover,.subject:hover{text-decoration:underline;text-underline-offset:5px}
-.pair{display:flex;border:1px solid #77736A;border-radius:3px}
+.home svg{flex:none;outline:1px solid #C2BDAE}
+.subject{padding-block:12px;color:#4E4A42}
+.home:hover,.subject:hover{text-decoration:underline;text-decoration-color:#CB2B26;text-decoration-thickness:2px;text-underline-offset:5px}
+.pair{display:flex;border:1px solid #1A1A18;border-radius:3px}
 .pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
-.pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
-.pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
-.lang{margin-left:auto;min-width:46px;border:1px solid #77736A;border-radius:3px}
-@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Сакартвело</span></a><a class="subject" href="index.html#nature">Природа</a><div class="pair"><a href="glacier-and-wormwood.html" aria-current=page>Интерактивная</a><a href="fir-and-leopard.html">Книга</a></div><a class="lang" href="../glacier-and-wormwood.html" hreflang="en" lang="en" title="English">En</a></nav></template></div>
+.pair a[aria-current]{background:#CB2B26;color:#fff}
+.pair a:not([aria-current]):hover,.lang:hover{background:#EFEDE6}
+.lang{margin-left:auto;min-width:46px;border:1px solid #1A1A18;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Сакартвело"><a class="home" href="index.html" aria-label="Сакартвело"><svg width="42" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 28"><path fill="#fff" d="M0 0h42v28H0z"/><g fill="#CB2B26"><path d="M18.2 0h5.6v28h-5.6zM0 11.2h42v5.6H0z"/><g transform="translate(9.10 5.60) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(32.90 5.60) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(9.10 22.40) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(32.90 22.40) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g></g></svg><span>Сакартвело</span></a><a class="subject" href="index.html#nature">Природа</a><div class="pair"><a href="glacier-and-wormwood.html" aria-current=page>Интерактивная</a><a href="fir-and-leopard.html">Книга</a></div><a class="lang" href="../glacier-and-wormwood.html" hreflang="en" lang="en" title="English">En</a></nav></template></div>
 <div id="root"></div>
 
 <script src="../assets/react.production.min.js"></script>
