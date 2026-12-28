@@ -19,7 +19,7 @@
 :root{--stone:#1A1A18;--bone:#EFEDE6;--paper:#F8F7F2;--ink:#332F28;--muted:#66635B;--red:#CB2B26;--redink:#A8211D;
 --sky:#9CC9DF;--dry:#E3BE55;--soil:#7B5631;--display:Oswald,"Arial Narrow",sans-serif;--text:"Golos Text",system-ui,sans-serif;--serif:Literata,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:46px}
 body{margin:0;background:var(--bone);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,figure{margin:0}
 h1,h2{font-family:var(--display);font-weight:600;text-transform:uppercase;line-height:1.04;color:var(--stone);text-wrap:balance}
@@ -29,9 +29,14 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .in{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,40px)}
 
-/* шапка: белое поле и вертикальная полоса креста, её ширина 102/1440, как на рисунке ниже */
-.top{background:linear-gradient(90deg,#fff 46.4583%,var(--red) 0 53.5417%,#fff 0);color:var(--stone)}
-.top .in{display:flex;align-items:center;gap:18px}
+/* шапка: белое поле и вертикальная полоса креста, её ширина 102/1440, как на рисунке ниже.
+   Она всегда на экране, а на полосе стоит ссылка к началу обложки */
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#fff 46.4583%,var(--red) 0 53.5417%,#fff 0);color:var(--stone)}
+@supports(animation-timeline:scroll()){.top{animation:lift linear both;animation-timeline:scroll();animation-range:0 90px}}
+@keyframes lift{from{box-shadow:0 4px 0 transparent}to{box-shadow:0 4px 0 var(--red)}}
+.top .up{position:absolute;left:46.4583%;width:7.0833%;text-align:center;color:#fff}
+.top .up:hover{text-decoration-color:#fff}
+.top .in{position:static;display:flex;align-items:center;gap:18px}
 .top nav{flex:1;display:grid;grid-template-columns:calc(50% + 32px) 1fr}
 .top .half{display:flex;gap:clamp(14px,2vw,28px)}
 .top .half:first-child{padding-right:calc(3.6vw + 14px)}.top .half:last-child{padding-left:calc(3.6vw + 22px)}
@@ -137,7 +142,8 @@ footer .end span{font:500 20px "Noto Serif Georgian",serif;color:var(--bone)}
 @media(max-width:1180px){.wide text{font-size:16.5px}}
 @media(max-width:1100px){.pin.c span{display:none}}
 /* шести темам тесно по сторонам креста: шапка белая, ссылки в один ряд */
-@media(max-width:860px){.top{background:#fff}.top nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top .half{display:contents}}
+@media(max-width:960px){.top{background:#fff}.top nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top .half{display:contents}
+.top .up{position:static;order:-1;width:auto;color:var(--red)}.top .up:hover{text-decoration-color:var(--red)}}
 @media(max-width:760px){
 .wide-flag,.arm.ka,.pin{display:none}.tall-flag{display:block}
 h1.arm{left:50%;top:30.9%;font-size:12.4vw;font-size:12.4cqw}
@@ -148,8 +154,8 @@ h1.arm{left:50%;top:30.9%;font-size:12.4vw;font-size:12.4cqw}
 }
 </style>
 </head>
-<body>
-<header class="top"><div class="in"><nav aria-label="Subjects"><div class="half"><a href="#history">History</a><a href="#architecture">Architecture</a><a href="#food">Food and wine</a></div><div class="half"><a href="#nature">Nature</a><a href="#tbilisi">Tbilisi</a><a href="#sources">Sources</a></div></nav><a class="lang" href="ru/" hreflang="ru" lang="ru" title="Русский">Ru</a></div></header>
+<body id="top">
+<header class="top"><div class="in"><nav aria-label="Subjects"><div class="half"><a href="#history">History</a><a href="#architecture">Architecture</a><a href="#food">Food and wine</a></div><a class="up" href="#top">Cover</a><div class="half"><a href="#nature">Nature</a><a href="#tbilisi">Tbilisi</a><a href="#sources">Sources</a></div></nav><a class="lang" href="ru/" hreflang="ru" lang="ru" title="Русский">Ru</a></div></header>
 <main>
 <section class="hero">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="bolnisi"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g id="relief"><rect y="394" width="136" height="26" fill="#2F6F9F"/><path d="M8,404 q5,-3 10,0 q5,3 10,0" stroke="#8FB8CE" stroke-width="1.2" fill="none"/><path d="M36,413 q5,-3 10,0 q5,3 10,0" stroke="#8FB8CE" stroke-width="1.2" fill="none"/><path d="M84,405 q5,-3 10,0 q5,3 10,0" stroke="#8FB8CE" stroke-width="1.2" fill="none"/><path d="M12,416 q5,-3 10,0 q5,3 10,0" stroke="#8FB8CE" stroke-width="1.2" fill="none"/><path d="M76.0,420.0 L116.0,394.0 L129.8,393.9 L148.2,393.6 L175.8,391.5 L208.0,387.0 L235.6,382.6 L258.6,367.4 L281.6,358.5 L309.2,342.0 L336.8,315.4 L364.4,288.7 L387.4,274.8 L405.8,302.0 L424.2,297.6 L447.2,259.5 L465.6,231.6 L484.0,198.7 L502.4,151.7 L516.2,108.6 L530.0,64.0 L541.0,92.0 L550.0,118.0 L557.0,141.0 L566.0,178.0 L573.0,207.0 L581.0,238.0 L598.0,206.0 L606.0,210.5 L627.1,225.0 L648.2,249.3 L663.9,273.3 L679.6,331.3 L695.2,352.2 L710.9,344.8 L724.0,345.8 L733.4,356.6 L739.9,375.8 L743.8,377.1 L753.9,366.3 L763.4,365.0 L775.1,353.9 L786.0,344.8 L796.8,340.0 L807.7,327.9 L816.4,306.6 L826.6,300.2 L838.3,296.5 L850.0,296.5 L862.0,258.0 L874.0,214.0 L884.0,176.0 L894.0,140.0 L905.0,109.0 L918.0,127.6 L938.8,153.0 L964.8,197.4 L990.8,231.6 L1016.8,267.2 L1042.8,300.1 L1068.8,338.2 L1094.8,363.6 L1115.6,374.3 L1136.4,367.4 L1157.2,336.9 L1178.0,286.2 L1193.6,298.9 L1214.4,348.3 L1235.2,371.2 L1250.8,375.6 L1271.6,366.7 L1287.2,355.9 L1308.0,358.5 L1334.0,362.0 L1366.0,357.0 L1402.0,361.0 L1440.0,356.0 L1440.0,422.0 L76.0,422.0 Z" fill="#1A1A18"/><path d="M475.9,213.2 L484.0,198.7 L502.4,151.7 L516.2,108.6 L530.0,64.0 L541.0,92.0 L550.0,118.0 L557.0,141.0 L566.0,178.0 L573.0,207.0 L574.6,213.2 Z" fill="#D6E3E9"/><path d="M530,64 L514.5,213 L503.6,213 L516,130 Z M505,142 L496,213 L486.6,213 Z M530,64 L552,213 L562,213 L545,122 Z" fill="#fff"/><g fill="#1A1A18"><circle cx="130.0" cy="392.6" r="2.5"/><circle cx="139.0" cy="392.2" r="3.1"/><circle cx="148.0" cy="391.8" r="3.7"/><circle cx="157.0" cy="390.8" r="4.2"/><circle cx="166.0" cy="391.0" r="2.5"/><circle cx="175.0" cy="390.0" r="3.1"/><circle cx="184.0" cy="388.5" r="3.7"/><circle cx="193.0" cy="387.0" r="4.2"/><circle cx="202.0" cy="386.6" r="2.5"/><circle cx="211.0" cy="385.0" r="3.1"/><circle cx="220.0" cy="383.3" r="3.7"/><circle cx="229.0" cy="381.5" r="4.2"/></g><path d="M251.8,372.4 L254.0,363.4 L256.2,372.4 Z M255.4,369.5 L258.3,357.5 L261.2,369.5 Z M261.2,367.0 L264.8,352.0 L268.4,367.0 Z M268.0,364.7 L270.6,354.2 L273.1,364.7 Z M272.4,362.8 L275.6,349.3 L278.8,362.8 Z M277.8,361.1 L279.9,352.1 L282.1,361.1 Z M283.5,357.6 L286.4,345.6 L289.3,357.6 Z M288.6,354.2 L292.2,339.2 L295.8,354.2 Z M294.7,351.2 L297.2,340.7 L299.7,351.2 Z M298.3,348.6 L301.5,335.1 L304.8,348.6 Z M305.8,344.7 L308.0,335.7 L310.2,344.7 Z M310.9,339.6 L313.8,327.6 L316.6,339.6 Z M315.2,334.7 L318.8,319.7 L322.4,334.7 Z M320.6,330.6 L323.1,320.1 L325.6,330.6 Z M326.4,324.3 L329.6,310.8 L332.8,324.3 Z M333.2,318.7 L335.4,309.7 L337.5,318.7 Z M337.5,313.9 L340.4,301.9 L343.3,313.9 Z M341.1,309.7 L344.7,294.7 L348.3,309.7 Z M348.7,303.5 L351.2,293.0 L353.7,303.5 Z M353.7,297.9 L357.0,284.4 L360.2,297.9 Z M359.8,293.0 L362.0,284.0 L364.2,293.0 Z M363.4,289.5 L366.3,277.5 L369.2,289.5 Z M369.2,285.6 L372.8,270.6 L376.4,285.6 Z M376.0,282.1 L378.6,271.6 L381.1,282.1 Z M380.4,279.1 L383.6,265.6 L386.8,279.1 Z M385.8,277.5 L387.9,268.5 L390.1,277.5 Z M391.5,287.1 L394.4,275.1 L397.3,287.1 Z M396.6,295.7 L400.2,280.7 L403.8,295.7 Z M402.7,303.1 L405.2,292.6 L407.7,303.1 Z M406.3,303.1 L409.5,289.6 L412.8,303.1 Z M413.8,301.6 L416.0,292.6 L418.2,301.6 Z M418.9,300.2 L421.8,288.2 L424.6,300.2 Z M423.2,295.3 L426.8,280.3 L430.4,295.3 Z M428.6,288.1 L431.1,277.6 L433.6,288.1 Z M434.4,277.4 L437.6,263.9 L440.8,277.4 Z" fill="#1A1A18"/><g transform="translate(58,392)">
