@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stone and Plan</title>
 <meta name="description" content="A map of monuments and a wall of floor plans at one scale, from 5th-century basilicas to a glass bridge.">
-<meta name="theme-color" content="#1A1A18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CB2B26'/%3E%3Cpath d='M4 27 L15 8 L20 16 L23 12 L29 27 Z' fill='%231A1A18'/%3E%3Cpath d='M15 8 L11.5 14 L15 12.6 L17.6 12.2 Z' fill='%23F8F7F2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cg fill='%23CB2B26'%3E%3Cpath d='M12.8 0h6.4v32h-6.4zM0 12.8h32v6.4H0z'/%3E%3Cg transform='translate%286.40 6.40%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%2825.60 6.40%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%286.40 25.60%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3Cg transform='translate%2825.60 25.60%29 scale%281.60%29'%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z'/%3E%3Cpath d='M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z' transform='rotate%2890%29'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Georgian:wght@400&display=swap">
@@ -159,19 +159,21 @@ footer.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;di
 *{box-sizing:border-box;min-width:0}a{color:inherit}
 .in{max-width:1240px;margin-inline:auto;padding-inline:clamp(12px,3.2vw,40px)}
 :focus-visible{outline:3px solid #F0D27C;outline-offset:2px}
-:host{border-bottom:1px solid #45423B}
+/* шапка под флаг: белое поле, красная полоса снизу */
+:host{background:#fff;color:#1A1A18;border-bottom:4px solid #CB2B26}
+:focus-visible{outline-color:#1A1A18}
 nav{display:flex;align-items:center;gap:8px 18px;min-height:52px}
 nav>a{text-decoration:none}
 .home{display:flex;align-items:center;gap:10px;min-height:44px;font:500 19px/1 Oswald,sans-serif}
-.home svg{flex:none}
-.subject{padding-block:12px;color:#CFCABD}
-.home:hover,.subject:hover{text-decoration:underline;text-underline-offset:5px}
-.pair{display:flex;border:1px solid #77736A;border-radius:3px}
+.home svg{flex:none;outline:1px solid #C2BDAE}
+.subject{padding-block:12px;color:#4E4A42}
+.home:hover,.subject:hover{text-decoration:underline;text-decoration-color:#CB2B26;text-decoration-thickness:2px;text-underline-offset:5px}
+.pair{display:flex;border:1px solid #1A1A18;border-radius:3px}
 .pair a,.lang{display:grid;place-items:center;min-height:38px;padding-inline:13px;text-decoration:none}
-.pair a[aria-current]{background:#EFEDE6;color:#1A1A18}
-.pair a:not([aria-current]):hover,.lang:hover{background:#33312C}
-.lang{margin-left:auto;min-width:46px;border:1px solid #77736A;border-radius:3px}
-@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Sakartvelo"><a class="home" href="index.html" aria-label="Sakartvelo"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#CB2B26" d="M0 0h32v32H0z"/><path fill="#1A1A18" d="M4 27 15 8l5 8 3-4 6 15z"/><path fill="#F8F7F2" d="m15 8-3.5 6 3.5-1.4 2.6-.4z"/></svg><span>Sakartvelo</span></a><a class="subject" href="index.html#architecture">Architecture</a><div class="pair"><a href="stone-and-plan.html" aria-current=page>Interactive</a><a href="how-it-stands.html">Book</a></div><a class="lang" href="ru/stone-and-plan.html" hreflang="ru" lang="ru" title="Русский">Ru</a></nav></template></div>
+.pair a[aria-current]{background:#CB2B26;color:#fff}
+.pair a:not([aria-current]):hover,.lang:hover{background:#EFEDE6}
+.lang{margin-left:auto;min-width:46px;border:1px solid #1A1A18;border-radius:3px}
+@media(max-width:640px){nav{gap:10px}.home span,.subject{display:none}.home{min-width:36px}.pair a,.lang{min-height:42px;padding-inline:11px}}</style><nav class="in" aria-label="Sakartvelo"><a class="home" href="index.html" aria-label="Sakartvelo"><svg width="42" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 28"><path fill="#fff" d="M0 0h42v28H0z"/><g fill="#CB2B26"><path d="M18.2 0h5.6v28h-5.6zM0 11.2h42v5.6H0z"/><g transform="translate(9.10 5.60) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(32.90 5.60) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(9.10 22.40) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g><g transform="translate(32.90 22.40) scale(1.40)"><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z"/><path d="M-.7032,-2.046 a5.4,5.4 0 0 0 1.4064,0 10.4,10.4 0 0 0 0,4.092 5.4,5.4 0 0 0 -1.4064,0 10.4,10.4 0 0 0 0,-4.092z" transform="rotate(90)"/></g></g></svg><span>Sakartvelo</span></a><a class="subject" href="index.html#architecture">Architecture</a><div class="pair"><a href="stone-and-plan.html" aria-current=page>Interactive</a><a href="how-it-stands.html">Book</a></div><a class="lang" href="ru/stone-and-plan.html" hreflang="ru" lang="ru" title="Русский">Ru</a></nav></template></div>
 <div id="root"></div>
 
 <script src="assets/react.production.min.js"></script>
@@ -291,30 +293,27 @@ function crossDome(L, W, o){
 
 
 function triconch(L, W, o){
-  o = o||{}; var t = o.t||1.5, p = o.p||1.8;
-  var rE = o.rE||W*0.20, rS = o.rS||W*0.20;
-  var Lb = L - rE, Wb = W - 2*rS, y0 = rS, cx = Lb*0.66, cy = y0 + Wb/2;
-  var outer = "M0,"+F(y0)+" L"+F(cx-rS)+","+F(y0)+
-    " A"+F(rS)+","+F(rS)+" 0 0 1 "+F(cx+rS)+","+F(y0)+
-    " L"+F(Lb)+","+F(y0)+
-    " L"+F(Lb)+","+F(cy-rE)+" A"+F(rE)+","+F(rE)+" 0 0 1 "+F(Lb)+","+F(cy+rE)+
-    " L"+F(Lb)+","+F(y0+Wb)+
-    " L"+F(cx+rS)+","+F(y0+Wb)+" A"+F(rS)+","+F(rS)+" 0 0 1 "+F(cx-rS)+","+F(y0+Wb)+
-    " L0,"+F(y0+Wb)+" Z";
-  var re = rE-t, rs = rS-t;
-  var inner = "M"+F(t)+","+F(y0+t)+" "+
-    apseAt(cx, y0+t, 1, 0, rs, t)+
-    "L"+F(Lb-t)+","+F(y0+t)+" "+
-    apseAt(Lb-t, cy, 0, 1, re, t)+
-    "L"+F(Lb-t)+","+F(y0+Wb-t)+" "+
-    apseAt(cx, y0+Wb-t, -1, 0, rs, t)+
-    "L"+F(t)+","+F(y0+Wb-t)+" Z";
-  var piers = [];
-  [cx-Wb*0.30, cx+Wb*0.30].forEach(function(x){
-    [cy-Wb*0.30, cy+Wb*0.30].forEach(function(y){ piers.push({x:x-p/2,y:y-p/2,w:p,h:p}); });
-  });
-  return {w:L, h:W, walls:outer+" "+inner, piers:piers,
-          dome:{cx:cx, cy:cy, r:Wb*0.32}};
+  
+  var cx = o.cx, r = o.r, arm = o.arm, nave = o.nave, east = o.east, t = o.t, p = o.p;
+  var cy = W/2, c = r+1.4, a = nave-t;
+  function at(x, y){ return F(x)+","+F(y); }
+  function ring(q){ return "M"+q.map(function(v){ return at(v[0], v[1]); }).join(" L")+" Z"; }
+  function bow(x, y){ return " A"+F(r)+","+F(r)+" 0 0 1 "+at(x, y); }
+  function to(x, y){ return " L"+at(x, y); }
+  var walls = ring([[0,cy-nave],[cx-arm,cy-nave],[cx-arm,0],[cx+arm,0],[cx+arm,cy-east],[L,cy-east],
+    [L,cy+east],[cx+arm,cy+east],[cx+arm,W],[cx-arm,W],[cx-arm,cy+nave],[0,cy+nave]]);
+  walls += " M"+at(t,cy-a)+to(cx-c,cy-a)+to(cx-c,cy-c)+to(cx-r,cy-c)+to(cx-r,t+r)+bow(cx+r,t+r)+
+    to(cx+r,cy-c)+to(cx+c,cy-c)+to(cx+c,cy-r)+to(L-t-r,cy-r)+bow(L-t-r,cy+r)+
+    to(cx+c,cy+r)+to(cx+c,cy+c)+to(cx+r,cy+c)+to(cx+r,W-t-r)+bow(cx-r,W-t-r)+
+    to(cx-r,cy+c)+to(cx-c,cy+c)+to(cx-c,cy+a)+to(t,cy+a)+" Z";
+  function room(x, y, w, h){ if(Math.min(w, h) > 1.2) walls += " "+ring([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]); }
+  var side = arm-r-2*t+0.4, deep = Math.min(5.6, cy-c-2*t);
+  [cx-arm+t, cx+arm-t-side].forEach(function(x){ [t, W-t-deep].forEach(function(y){ room(x, y, side, deep); }); });
+  side = east-r-2*t+0.4; deep = Math.min(5.6, L-cx-arm-t+1);
+  [cy-east+t, cy+east-t-side].forEach(function(y){ room(L-t-deep, y, deep, side); });
+  var piers = [], q = r+0.1;
+  [-1, 1].forEach(function(sx){ [-1, 1].forEach(function(sy){ piers.push({x:cx+sx*q-p/2, y:cy+sy*q-p/2, w:p, h:p}); }); });
+  return {w:L, h:W, walls:walls, piers:piers, dome:{cx:cx, cy:cy, r:r-p/4}};
 }
 
 
@@ -455,7 +454,7 @@ window.PERIODS = [
 {id:"p5",name:"Building at the edge",range:"645–975",tag:"Fragmentation",wiki:"ტაო-კლარჯეთი",
  lead:"While an emir sat in Tbilisi, the best buildings of the country went up in Tao, in what is now Turkey.",
  text:["The center was ruined and taxed, but the edges were building. Under David III Kuropalates, Oshki (963–973) and Khakhuli rose in Tao-Klarjeti, and Ishkhani was rebuilt. Scholars count them among the most complex churches of eastern Christianity of that time.",
- "Names appeared. The architect Grigol signed Oshki, and the architect Sakotsari signed Kumurdo in 964. They signed rarely, and almost always with humility: “by the hand of me, the sinner.”",
+ "Names appeared. Grigol, the supervisor of the works, signed Oshki, and the architect Sakotsari signed Kumurdo in 964. They signed rarely, and almost always with humility: “by the hand of me, the sinner.”",
  "Almost everything built then is abroad today, in the Turkish provinces of Artvin and Erzurum. One of the main churches, Khakhuli, serves as a mosque."],
  mons:["o_oshki","o_ishkhani","o_khakhuli","o_kumurdo","o_pitsunda","o_narikala"],ppl:["f_davidIII","f_grigol","f_sakotsari"]},
 {id:"p6",name:"The grand style",range:"975–1089",tag:"Unification",wiki:"სვეტიცხოველი",
@@ -535,7 +534,7 @@ window.TERMS = [
 {id:"t_arcature",name:"Blind arcade",ka:"არკატურა",wiki:"ნიკორწმინდა",
  text:["A row of arches on thin columns that runs around the front. It appeared in the 10th century, and in the 11th no large church did without it.",
  "It holds nothing: the arcade breaks a large wall into a rhythm and gives it shadows. So people had begun to see the wall as a surface."]},
-{id:"t_minankari",name:"Minankari",ka:"მინანქარი",wiki:"ხახულის კარედი",
+{id:"t_minankari",name:"Minankari",ka:"მინანქარი",wiki:"ხახულის ხატი",
  text:["Cloisonné enamel. The finest strips are soldered onto a gold plate, and the cells are filled with glass paste and fired. In the 10th to 12th centuries Georgian workshops were as good as those of Constantinople.",
  "The main work is the Khakhuli Triptych: 115 Georgian and Byzantine enamels of the 8th to 12th centuries, 1.47 m high. In 1859 it was stolen from Gelati, and the gold and the stones were broken out and sold off. The original came back to Georgia in 1923, in fragments."]},
 {id:"t_chasing",name:"Chasing",ka:"ჭედურობა",wiki:"ანჩისხატი",
@@ -639,7 +638,7 @@ window.REGIONS = [
 {id:"ke",name:"Kakheti",ka:"კახეთი",wiki:"კახეთი",kind:"core",
  prof:"The monasteries of the “Syrian Fathers,” tall Alaverdi, and the state wall of Sighnaghi.",
  p:{p4:"The “Syrian Fathers” came and founded Ikalto, Alaverdi and David Gareja.",
-    p6:"Alaverdi Cathedral, 11th century: more than 55 m high, the record of the country until 2004.",
+    p6:"Alaverdi Cathedral, 11th century: more than 50 m high, the record of the country until 2004.",
     p7:"An academy opened in Ikalto, the second after Gelati. Legend says that Rustaveli studied here.",
     p10:"The campaigns of Shah Abbas: building stopped, and the monasteries emptied.",
     p11:"Sighnaghi got a wall with twenty-three towers, one tower for each village.",
@@ -655,7 +654,7 @@ window.REGIONS = [
     p15:"Sameba of 1995–2004, the Bridge of Peace of 2010, and an endless dispute about building in the center."}},
 {id:"tao",name:"Tao-Klarjeti",ka:"ტაო-კლარჯეთი",wiki:"ტაო-კლარჯეთი",kind:"outer",
  prof:"The best that Georgia built in the 10th century stands today in the Turkish provinces of Artvin and Erzurum.",
- p:{p5:"Oshki (963–973) with the signature of the architect Grigol, Khakhuli, and Ishkhani rebuilt: the best building sites of the country.",
+ p:{p5:"Oshki (963–973) with the signature of Grigol, the supervisor of the works, Khakhuli, and Ishkhani rebuilt: the best building sites of the country.",
     p6:"The dynasty left for the center to put the state together, and building here died down.",
     p10:"In the 16th century the Ottomans conquered the land. The main church of Khakhuli became a mosque and still is one.",
     p15:"Scholars have been able to study the monuments since the 1990s. Some are in ruins, some have been made safe."}},
@@ -740,12 +739,12 @@ window.MONUMENTS = [
 
 {id:"o_oshki",name:"Oshki",ka:"ოშკი",wiki:"ოშკი",reg:"tao",x:70,y:176,
  kind:"church",dates:"963–973",per:["p5","p6"],state:"stands, Turkey",
- plan:{type:"triconch",L:38,W:31,exact:false,o:{rE:6.2,rS:6.0,t:1.6,p:2.0}},dims:"≈38 × 31 m",src:"e",
- text:["Bagrat II and David III Kuropalates ordered the church, and the architect Grigol built it: an inscription has kept his name. It is a triconch, a church with three apses, a dome and side chapels. Scholars count Oshki among the largest and most complex buildings of eastern Christianity of its time.",
+ plan:{type:"triconch",L:38.5,W:36,exact:false,o:{cx:24,r:4.2,arm:9.2,nave:8,east:9.6,t:1.6,p:1.9}},dims:"≈38 × 36 m",src:"e",
+ text:["Bagrat II and David III Kuropalates ordered the church, and Grigol ran the works: an inscription has kept his name. The name of the architect is unknown. It is a triconch, a church with three apses, a dome and side chapels. Scholars count Oshki among the largest and most complex buildings of eastern Christianity of its time.",
  "The south front shows an eagle with its prey, a sign of victory. Next to it are the archangels Michael and Gabriel and the donors themselves, the Bagrationi. All of this stands in the Turkish village of Çamlıyamaç. Until the 1990s it was almost impossible to get here."],
- facts:[["Built","963–973"],["Architect","Grigol"],["Type","triconch with a dome"],["Where","Uzundere, Erzurum, Turkey"]]},
+ facts:[["Built","963–973"],["Supervisor of works","Grigol"],["Type","triconch with a dome"],["Where","Uzundere, Erzurum, Turkey"]]},
 
-{id:"o_khakhuli",name:"Khakhuli",ka:"ხახული",wiki:"ხახულის მონასტერი",reg:"tao",x:64,y:169,
+{id:"o_khakhuli",name:"Khakhuli",ka:"ხახული",wiki:"ხახული",reg:"tao",x:64,y:169,
  kind:"monastery",dates:"2nd half of the 10th century",per:["p5","p6"],state:"in use as a mosque",
  plan:{type:"crossDome",L:26,W:18,exact:false,o:{apses:1,t:1.4,p:1.7,px:[11,18],rA:3.2}},dims:"≈26 × 18 m",src:"e",
  text:["Founded by David III Kuropalates. The dome rests on the corners of the apse and two free supports. It is a step from the church with four apses to the church with four supports.",
@@ -762,7 +761,7 @@ window.MONUMENTS = [
 
 {id:"o_bagrati",name:"Bagrati Cathedral",ka:"ბაგრატის ტაძარი",wiki:"ბაგრატის ტაძარი",reg:"im",x:167,y:92,
  kind:"church",dates:"consecrated in 1003",per:["p6","p11","p15"],state:"rebuilt, disputed",
- plan:{type:"crossDome",L:37,W:27,exact:false,o:{apses:3,t:1.7,p:2.2,px:[16,25],rA:3.6}},dims:"≈37 × 27 m",src:"e",
+ plan:{type:"triconch",L:43,W:35,exact:false,o:{cx:27.5,r:4.6,arm:9,nave:9.2,east:9.6,t:1.7,p:2.2}},dims:"≈43 × 35 m",src:"e",
  text:["A monument to the union of the country. It was consecrated in 1003 under Bagrat III in Kutaisi, the capital of that time. In 1691 the Ottomans blew it up, and it stood in ruins for three centuries. It was as a ruin that it got onto the UNESCO list.",
  "In 2009–2012 the cathedral was completed. UNESCO decided that the work had damaged the integrity and authenticity of the monument, and in 2017 it took it off the list. It does this very rarely. Gelati next door stayed on the list."],
  facts:[["Consecrated","1003"],["Destroyed","1691"],["Rebuilt","2009–2012"],["Taken off the UNESCO list","2017"]]},
@@ -790,10 +789,10 @@ window.MONUMENTS = [
 
 {id:"o_alaverdi",name:"Alaverdi Cathedral",ka:"ალავერდი",wiki:"ალავერდის ეპარქია",reg:"ke",x:291,y:94,
  kind:"church",dates:"11th century",per:["p6","p7","p15"],state:"stands",
- plan:{type:"crossDome",L:44,W:26,exact:false,o:{apses:3,t:1.7,p:2.2,px:[20,30],rA:3.4}},dims:"≈44 × 26 m, more than 55 m high",src:"e",
- text:["Built in the 11th century under Kvirike III on the site of an older monastery. Joseph of Alaverdi, one of the “Syrian Fathers,” had founded it in the 6th century. It is more than 55 m high. Nothing taller was built in Georgia until Sameba in Tbilisi in 2004.",
+ plan:{type:"triconch",L:41.7,W:26.4,exact:false,o:{cx:27.5,r:4.1,arm:7.8,nave:8.8,east:9.6,t:1.5,p:1.8}},dims:"≈42 × 26 m, more than 50 m high",src:"e",
+ text:["Built in the 11th century under Kvirike III on the site of an older monastery. Joseph of Alaverdi, one of the “Syrian Fathers,” had founded it in the 6th century. It is more than 50 m high. Nothing taller was built in Georgia until Sameba in Tbilisi in 2004.",
  "The monastery has a cellar of the 10th to 12th centuries. In 2006 the monks began to make wine in qvevri here again."],
- facts:[["Height","more than 55 m"],["Founder of the monastery","Joseph of Alaverdi, 6th century"],["Height record","until 2004"],["Marani","a cellar of the 10th to 12th centuries"]]},
+ facts:[["Height","more than 50 m"],["Founder of the monastery","Joseph of Alaverdi, 6th century"],["Height record","until 2004"],["Marani","a cellar of the 10th to 12th centuries"]]},
 
 {id:"o_gelati",name:"Gelati Monastery",ka:"გელათის მონასტერი",wiki:"გელათის მონასტერი",reg:"im",x:175,y:88,
  kind:"monastery",dates:"founded in 1106, church finished in 1130",per:["p7"],state:"stands, UNESCO",
@@ -823,7 +822,7 @@ window.MONUMENTS = [
  "It is a handy measure of the wealth of the age. In the “golden age” a provincial monastery could afford such an angel. Half a century later, after the Mongols, nobody ordered such frescoes."],
  facts:[["Period","early 13th century"],["Walls","brick, rare for Georgia"],["Fresco","the “angel of Kintsvisi,” lapis lazuli"]]},
 
-{id:"o_tsalenjikha",name:"Tsalenjikha",ka:"ცალენჯიხა",wiki:"ცალენჯიხის ტაძარი",reg:"sz",x:140,y:70,
+{id:"o_tsalenjikha",name:"Tsalenjikha",ka:"წალენჯიხა",wiki:"წალენჯიხის საკათედრო ტაძარი",reg:"sz",x:140,y:70,
  kind:"church",dates:"12th to 14th century",per:["p7","p9"],state:"stands",
  plan:{type:"crossDome",L:23,W:17,exact:false,o:{apses:1,t:1.2,p:1.5,px:[9.5,15.5],rA:2.6}},dims:"≈23 × 17 m",src:"e",
  text:["The church of the Dadiani princes is famous for its frescoes. Manuel Eugenikos, invited from Constantinople, painted them in the 1380s. His name is in the inscription. Byzantine masters who worked outside the empire signed very rarely.",
@@ -837,7 +836,7 @@ window.MONUMENTS = [
  "Within half a century after Jvari its plan was repeated in both Kartli and Egrisi. Architecture spread over the country faster than power did."],
  facts:[["Type","tetraconch"],["Period","7th century, rebuilt in the 10th"],["Site","a former pagan sanctuary"]]},
 
-{id:"o_pitsunda",name:"Bichvinta (Pitsunda)",ka:"ბიჭვინტა",wiki:"ბიჭვინტის ტაძარი",reg:"ab",x:66,y:47,
+{id:"o_pitsunda",name:"Bichvinta (Pitsunda)",ka:"ბიჭვინთა",wiki:"ბიჭვინთის ტაძარი",reg:"ab",x:66,y:47,
  kind:"church",dates:"10th century",per:["p5","p6"],state:"stands",
  plan:{type:"crossDome",L:37,W:25,exact:false,o:{apses:3,t:1.6,p:2.0,px:[16,25],rA:3.2}},dims:"≈37 × 25 m",src:"e",
  text:["A cathedral on the site of ancient Pityus. There was a bishop’s seat here as early as the 4th century: Bishop Stratophilus took part in the First Council of Nicaea in 325.",
@@ -974,7 +973,7 @@ window.MONUMENTS = [
  "The method was called the “space city” and was patented as No. 1538. The author, Giorgi Chakhava, was also a deputy minister, and so he was his own client. The building hardly touches the ground, and nature flows under it as it does under the crowns of a forest. It has been a cultural heritage monument since 2007, and the Bank of Georgia works in it."],
  facts:[["Built","1972–1975"],["Architects","Giorgi Chakhava, Zurab Jalaghania"],["Method","“space city,” patent No. 1538"],["Status","monument, No. 4013"]]},
 
-{id:"o_philharmonic",name:"Philharmonic Concert Hall",ka:"თბილისის საკონცერტო დარბაზი",wiki:"თბილისის საკონცერტო დარბაზი",reg:"tb",x:228,y:120,
+{id:"o_philharmonic",name:"Philharmonic Concert Hall",ka:"თბილისის საკონცერტო დარბაზი",wiki:"",reg:"tb",x:228,y:120,
  kind:"secular",dates:"1971",per:["p14"],state:"in use",
  plan:null,dims:"hall with 2,500 seats",src:"e",
  text:["A round building with ribs on the outside to hold it up, one of the easiest to recognize in Tbilisi.",
@@ -1032,9 +1031,9 @@ window.PEOPLE = [
  text:["The name of the man who built the main cathedral of the country is known from two inscriptions on the building itself. The east front says that the church was built by the hand of “your wretched slave Arsukisdze” and asks for rest for his soul. So he did not live to see the end of the work in 1029.",
  "On the north wall there is a carved right hand with a mason’s square and the words: “The hand of Arsukisdze, slave of God. May forgiveness be his.” Everybody knows the legend of the severed hand. Konstantine Gamsakhurdia invented it in a novel of 1939, and no document supports it."],
  facts:[["Work","Svetitskhoveli, 1010–1029"],["Died","before 1029"],["Legend","a novel of 1939"]],mark:"legend"},
-{id:"f_grigol",name:"Grigol",ka:"გრიგოლი",wiki:"ოშკი",role:"Architect of Oshki",years:"second half of the 10th century",per:["p5"],
+{id:"f_grigol",name:"Grigol",ka:"გრიგოლი",wiki:"ოშკი",role:"Supervisor of the works at Oshki",years:"second half of the 10th century",per:["p5"],
  text:["An inscription on the church of Oshki has kept his name. The church was one of the largest and most complex buildings of eastern Christianity of its time.",
- "Nothing is known about Grigol himself except that he signed. That is enough: people signed rarely."],
+ "All we know about Grigol is what he left on the walls: his signature and an account of the costs. He did not name the architect."],
  facts:[["Work","Oshki, 963–973"],["Signature","an inscription in asomtavruli"]]},
 {id:"f_sakotsari",name:"Sakotsari",ka:"საკოცარი",wiki:"კუმურდოს ტაძარი",role:"Architect of Kumurdo",years:"10th century",per:["p5"],
  text:["The inscription of 964 on the church in Javakheti: “With God’s help Bishop Ioane laid the foundation of this church by the hand of me, the sinner Sakotsari.”",
@@ -1064,7 +1063,7 @@ window.PEOPLE = [
  text:["A goldsmith from the monastery of Opiza in Klarjeti who worked under Tamar. The main piece of his that survives is the cover of the Ancha icon of the Savior. The church of Anchiskhati in Tbilisi is named after this icon.",
  "Chasing in silver and gold is the peak of the applied art of the “golden age.” Goldsmiths liked to sign their work, unlike architects: the master’s name raised the price."],
  facts:[["Work","the cover of the Ancha Savior"],["From","the monastery of Opiza, Klarjeti"],["Period","under Queen Tamar"]]},
-{id:"f_manuel",name:"Manuel Eugenikos",ka:"მანუელ ევგენიკოსი",wiki:"ცალენჯიხის ტაძარი",role:"Byzantine painter",years:"worked in the 1380s",per:["p9"],
+{id:"f_manuel",name:"Manuel Eugenikos",ka:"მანუელ ევგენიკოსი",wiki:"წალენჯიხის საკათედრო ტაძარი",role:"Byzantine painter",years:"worked in the 1380s",per:["p9"],
  text:["The Dadiani invited him from Constantinople to paint the church in Tsalenjikha. His name is in the inscription. Byzantine masters who worked outside the empire signed very rarely.",
  "Constantinople had seventy years left. The painting of the Palaiologan age was living its last decades there, and a Mingrelian village has preserved it."],
  facts:[["Work","the frescoes of Tsalenjikha, 1380s"],["From","Constantinople"],["Style","Palaiologan"]]},
