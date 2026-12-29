@@ -532,36 +532,66 @@ window.buildPlan = function(p){
 </script>
 <script>
 
-window.GEO = {
-  viewBox: "0 0 400 232",
+window.GEO = {"viewBox":"0 0 400 234","w":400,"h":234,"sea":"-60,-200 -157.6,-97.5 -139.3,-89.2 -133.3,-83.5 -133.0,-82.2 -134.0,-80.6 -129.9,-72.2 -123.2,-66.5 -122.7,-67.0 -119.2,-65.6 -116.3,-66.6 -110.9,-64.3 -107.5,-64.2 -106.4,-66.5 -108.7,-70.9 -103.6,-68.0 -100.4,-64.2 -100.8,-62.2 -97.9,-59.2 -96.5,-58.4 -94.2,-58.9 -93.8,-56.4 -91.4,-54.5 -87.8,-48.2 -85.8,-46.8 -82.0,-46.7 -80.9,-45.3 -66.0,-43.0 -57.5,-38.9 -52.4,-32.6 -46.0,-30.0 -44.3,-26.7 -41.7,-25.0 -38.8,-21.3 -27.7,-12.4 -21.0,-3.6 -12.6,5.3 -8.8,7.4 -7.4,10.7 -0.7,14.7 2.6,20.6 6.6,23.2 11.8,24.6 14.2,26.5 18.7,28.1 21.6,33.1 21.3,35.4 24.8,40.6 26.1,39.0 28.1,39.2 34.4,41.6 38.2,44.5 43.0,43.9 52.0,46.1 56.1,51.7 57.4,52.2 60.7,51.2 63.8,57.0 65.0,61.3 67.3,64.9 71.2,64.4 75.5,66.8 81.6,68.8 83.4,70.6 85.6,75.7 88.3,92.2 90.6,96.2 93.4,105.8 94.2,112.7 96.8,116.6 99.0,120.3 99.9,127.5 99.9,133.2 98.1,138.3 94.8,144.5 91.7,146.5 86.7,154.8 82.4,159.3 80.8,163.5 74.4,166.1 69.9,169.8 65.8,170.8 61.7,174.6 55.4,177.5 50.5,177.0 46.9,179.8 43.1,184.5 40.0,185.2 34.9,188.4 31.6,187.4 25.7,191.3 23.0,193.2 13.9,196.5 11.8,196.1 7.3,192.2 1.9,194.1 -3.2,190.9 -6.8,189.7 -9.9,190.7 -12.0,190.4 -19.2,183.8 -22.4,183.1 -30.6,187.4 -34.4,185.4 -37.2,185.9 -42.7,187.9 -49.7,188.2 -51.4,189.6 -56.2,190.8 -59.6,194.1 -61.7,194.5 -63.8,192.6 -68.9,196.0 -73.5,196.7 -76.8,196.0 -79.8,196.7 -82.1,194.6 -86.6,195.1 -91.1,193.9 -98.0,191.6 -100.5,191.3 -102.5,192.2 -104.0,189.8 -108.3,186.7 -108.4,182.3 -112.0,182.8 -113.3,181.1 -115.9,183.8 -117.5,187.4 -118.9,188.3 -121.9,188.3 -128.7,183.3 -131.8,182.6 -133.7,181.1 -141.3,180.6 -147.2,178.1 -147.6,173.9 -150.1,170.3 -157.8,166.3 -161.9,165.2 -169.1,164.6 -171.2,169.4 -174.4,172.5 -177.9,174.1 -180.9,172.9 -183.5,170.6 -184.1,168.2 -189.1,165.7 -190.8,162.4 -194.5,158.5 -195.2,156.2 -194.5,148.9 -199.1,141.7 -199.5,142.6 -202.9,139.7 -204.9,142.3 -205.9,145.6 -205.2,141.2 -203.7,139.3 -207.0,141.3 -221.3,146.5 -227.6,145.9 -232.7,142.3 -238.1,140.7 -241.9,137.4 -243.4,134.4 -242.8,134.0 -247.1,129.5 -248.9,125.8 -247.6,120.2 -246.5,119.3 -242.4,119.0 -244.7,117.6 -246.7,119.0 -249.4,118.7 -251.4,117.1 -252.4,114.2 -253.5,114.8 -256.4,113.8 -256.7,115.9 -259.5,120.2 -266.9,124.2 -276.5,124.1 -280.6,122.5 -288.6,124.4 -294.6,123.5 -305.6,121.9 -312.4,122.6 -326.1,121.1 -329.8,120.0 -341.1,119.4 -361.9,129.0 -368.5,130.6 -374.8,132.2 -378.2,132.0 -380.1,134.0 -382.3,134.0 -389.4,138.8 -390.3,137.9 -391.9,139.7 -396.5,140.4 -401.8,148.0 -403.3,148.9 -408.2,150.5 -416.9,155.5 -428.0,163.0 -436.4,166.2 -437.9,168.1 -441.4,168.7 -441.8,170.2 -440.5,171.3 -441.5,176.7 -444.4,180.3 -60,260","country":"43.3,13.8 45.9,15.8 53.0,18.5 60.1,24.2 67.2,23.9 74.1,27.2 77.8,26.5 79.4,27.0 81.1,30.1 85.9,32.3 89.7,35.4 107.5,36.1 113.9,37.8 119.7,35.2 130.6,34.0 133.8,34.5 139.6,39.0 143.8,40.9 146.9,38.9 150.9,38.1 155.0,38.7 159.5,42.0 163.9,43.6 163.8,47.6 173.0,55.2 184.0,58.5 190.9,60.4 194.5,62.0 198.5,66.0 205.7,68.4 206.3,70.4 201.8,74.8 201.6,76.9 203.1,78.7 211.3,81.0 213.9,81.8 216.7,78.6 219.0,77.6 225.8,76.7 230.3,71.5 234.9,71.3 242.6,68.1 249.4,68.8 253.9,72.2 256.4,77.9 260.9,67.4 263.2,67.9 269.8,72.4 272.2,72.2 274.7,71.5 276.4,72.1 284.0,81.4 285.1,83.5 286.9,84.2 293.3,82.7 300.7,83.5 304.8,85.1 306.9,87.7 300.7,105.0 301.2,106.6 310.7,112.7 314.3,113.6 317.8,119.1 320.2,118.4 321.9,119.5 323.5,119.3 324.4,121.2 325.6,121.8 332.2,121.2 335.8,125.0 340.4,126.0 343.0,128.4 339.8,134.3 336.9,137.8 331.3,137.9 330.3,139.0 329.9,144.9 330.5,148.1 332.0,149.3 333.7,147.7 335.1,150.8 336.9,156.2 343.7,161.0 351.4,164.7 352.2,166.7 353.4,166.6 356.7,172.0 355.7,172.5 355.4,174.8 354.1,176.3 352.6,183.3 351.9,184.3 348.9,184.1 346.4,187.8 345.3,187.8 342.0,184.5 337.8,182.8 331.5,176.9 326.4,177.2 322.7,179.3 318.9,179.1 311.1,176.2 305.3,172.1 304.1,170.1 307.1,167.4 295.0,163.2 292.5,160.7 289.0,161.2 285.7,159.8 283.0,159.1 281.3,159.8 268.4,170.6 265.9,172.5 258.9,171.8 257.9,172.7 258.4,173.8 260.7,175.2 260.3,176.2 259.0,176.5 251.3,176.3 248.1,175.3 244.9,178.5 243.8,178.2 243.1,176.4 239.8,178.3 234.1,176.0 231.0,177.5 225.5,174.8 224.4,177.0 222.6,178.4 218.2,178.1 214.9,179.3 208.9,179.8 203.2,183.3 193.5,182.2 186.9,183.4 187.5,181.6 186.7,180.0 183.9,177.8 180.7,177.4 175.9,178.8 172.9,173.9 169.3,173.4 172.1,172.0 173.5,169.9 170.4,168.9 164.0,164.0 161.7,160.2 158.1,157.9 157.0,155.8 155.0,157.7 151.7,155.5 153.6,153.4 154.5,150.8 146.2,149.6 142.3,150.3 140.7,152.3 139.7,156.3 137.0,159.9 135.2,160.7 125.4,157.1 121.6,157.1 119.9,155.8 115.3,155.9 112.7,156.9 109.0,155.4 106.2,156.8 101.9,161.3 99.2,159.1 96.4,158.4 96.2,156.6 92.2,157.2 86.7,154.8 91.7,146.5 94.8,144.5 98.1,138.3 99.9,133.2 99.9,127.5 99.0,120.3 96.8,116.6 94.2,112.7 93.4,105.8 90.6,96.2 88.3,92.2 85.6,75.7 83.4,70.6 81.6,68.8 75.5,66.8 71.2,64.4 67.3,64.9 65.0,61.3 63.8,57.0 60.7,51.2 57.4,52.2 56.1,51.7 52.0,46.1 43.0,43.9 38.2,44.5 34.4,41.6 28.1,39.2 26.1,39.0 24.8,40.6 21.3,35.4 21.6,33.1 18.7,28.1 14.2,26.5 11.8,24.6 6.6,23.2 11.1,11.9 15.9,10.1 19.5,10.1 32.4,14.8 34.4,15.1 41.3,12.7","city":{"x":257.8,"y":141.8,"r":4.4,"label":"TBILISI"},"seaLabel":{"x":40,"y":86,"text":"BLACK SEA"},"core":[{"id":"ab","pts":"43.3,13.8 45.9,15.8 53.0,18.5 60.1,24.2 67.2,23.9 74.1,27.2 77.8,26.5 79.4,27.0 81.1,30.1 85.9,32.3 89.7,35.4 107.5,36.1 113.9,37.8 119.7,35.2 118.4,38.7 118.6,42.7 114.7,49.3 106.9,51.4 105.7,53.0 108.1,60.3 106.1,63.2 107.1,70.5 108.6,73.1 108.5,77.3 101.5,84.1 94.2,87.7 92.3,90.0 88.3,92.2 85.6,75.7 83.4,70.6 81.6,68.8 75.5,66.8 71.2,64.4 67.3,64.9 65.0,61.3 63.8,57.0 60.7,51.2 57.4,52.2 56.1,51.7 52.0,46.1 43.0,43.9 38.2,44.5 34.4,41.6 28.1,39.2 26.1,39.0 24.8,40.6 21.3,35.4 21.6,33.1 18.7,28.1 14.2,26.5 11.8,24.6 6.6,23.2 11.1,11.9 15.9,10.1 19.5,10.1 32.4,14.8 34.4,15.1 41.3,12.7"},{"id":"sz","pts":"130.6,34.0 133.8,34.5 139.6,39.0 143.8,40.9 146.9,38.9 150.9,38.1 155.0,38.7 159.5,42.0 163.9,43.6 163.8,47.6 173.0,55.2 171.4,55.8 168.4,59.4 167.3,63.0 162.6,61.6 158.8,62.0 153.1,59.5 150.4,61.0 147.4,60.9 137.4,58.5 135.6,61.3 131.4,62.6 130.1,65.0 141.2,73.1 139.8,76.1 143.7,83.9 139.2,84.4 137.6,86.1 134.8,94.0 131.1,98.2 127.2,104.9 126.8,111.5 125.7,113.6 123.6,113.9 112.0,109.6 98.9,111.4 96.8,116.6 94.2,112.7 93.4,105.8 90.6,96.2 88.3,92.2 92.3,90.0 94.2,87.7 101.5,84.1 108.5,77.3 108.6,73.1 107.1,70.5 106.1,63.2 108.1,60.3 105.7,53.0 106.9,51.4 114.7,49.3 118.6,42.7 118.4,38.7 119.7,35.2"},{"id":"rl","pts":"184.0,58.5 190.9,60.4 194.5,62.0 198.5,66.0 205.7,68.4 206.3,70.4 201.8,74.8 201.6,76.9 203.1,78.7 211.3,81.0 211.0,84.5 208.2,86.5 207.1,88.6 198.8,89.6 194.5,93.0 190.1,91.4 179.2,91.2 172.4,95.7 166.5,96.9 161.6,94.3 160.9,92.0 155.4,87.7 152.9,88.9 150.3,88.3 144.7,90.2 143.7,83.9 139.8,76.1 141.2,73.1 130.1,65.0 131.4,62.6 135.6,61.3 137.4,58.5 147.4,60.9 150.4,61.0 153.1,59.5 158.8,62.0 162.6,61.6 167.3,63.0 168.4,59.4 171.4,55.8 173.0,55.2"},{"id":"mm","pts":"272.2,72.2 274.7,71.5 276.4,72.1 284.0,81.4 282.3,83.9 281.7,89.3 279.3,93.7 279.5,99.2 277.4,99.8 274.7,102.6 271.1,113.4 272.9,120.3 272.0,122.2 272.6,124.4 277.5,125.6 279.4,127.9 275.2,128.4 272.3,126.6 269.4,129.1 271.0,130.1 271.7,132.2 265.4,132.1 262.6,136.9 258.1,135.1 255.8,137.5 254.3,137.4 251.6,141.4 248.9,142.8 244.0,138.8 241.1,138.4 241.9,132.7 243.4,131.3 245.3,131.2 246.0,129.2 242.9,125.0 241.8,120.3 234.5,118.4 231.4,120.9 231.2,119.1 229.8,118.3 230.9,108.7 235.0,103.9 233.7,99.8 233.8,95.5 231.1,90.6 233.5,86.0 230.1,81.0 227.6,80.3 225.8,76.7 230.3,71.5 234.9,71.3 242.6,68.1 249.4,68.8 253.9,72.2 256.4,77.9 260.9,67.4 263.2,67.9 269.8,72.4"},{"id":"gu","pts":"136.9,134.8 131.7,132.0 127.5,134.3 123.7,134.8 119.6,133.0 115.0,134.0 109.2,130.7 108.9,129.2 106.7,127.9 99.9,127.5 99.0,120.3 96.8,116.6 98.9,111.4 112.0,109.6 123.6,113.9 122.4,115.7 123.7,117.6 127.2,118.3 129.7,117.0 131.6,117.5 133.3,121.2 141.4,125.5 144.7,125.9 145.6,132.4 143.1,133.2 141.8,135.2"},{"id":"im","pts":"186.1,126.6 170.5,133.0 163.4,133.0 161.2,133.9 154.3,132.9 148.8,134.3 145.6,132.4 144.7,125.9 141.4,125.5 133.3,121.2 131.6,117.5 129.7,117.0 127.2,118.3 123.7,117.6 122.4,115.7 123.6,113.9 125.7,113.6 126.8,111.5 127.2,104.9 131.1,98.2 134.8,94.0 137.6,86.1 139.2,84.4 143.7,83.9 144.7,90.2 150.3,88.3 152.9,88.9 155.4,87.7 160.9,92.0 161.6,94.3 166.5,96.9 172.4,95.7 179.2,91.2 190.1,91.4 194.5,93.0 198.4,94.5 203.0,93.1 204.2,94.5 203.6,99.0 199.5,100.1 196.0,102.6 195.6,108.8 192.5,114.0 189.4,116.7 188.4,122.2 186.5,123.9"},{"id":"sk","pts":"211.3,81.0 213.9,81.8 216.7,78.6 219.0,77.6 225.8,76.7 227.6,80.3 230.1,81.0 233.5,86.0 231.1,90.6 233.8,95.5 233.7,99.8 235.0,103.9 230.9,108.7 229.8,118.3 231.2,119.1 231.4,120.9 234.5,118.4 241.8,120.3 242.9,125.0 246.0,129.2 245.3,131.2 243.4,131.3 241.9,132.7 241.1,138.4 240.2,140.2 236.6,140.4 233.6,138.4 227.9,140.4 210.1,139.4 207.9,136.7 202.5,137.1 199.0,135.4 198.2,133.5 196.6,133.2 193.6,130.3 192.8,128.2 186.1,126.6 186.5,123.9 188.4,122.2 189.4,116.7 192.5,114.0 195.6,108.8 196.0,102.6 199.5,100.1 203.6,99.0 204.2,94.5 203.0,93.1 198.4,94.5 194.5,93.0 198.8,89.6 207.1,88.6 208.2,86.5 211.0,84.5"},{"id":"aj","pts":"135.2,160.7 125.4,157.1 121.6,157.1 119.9,155.8 115.3,155.9 112.7,156.9 109.0,155.4 106.2,156.8 101.9,161.3 99.2,159.1 96.4,158.4 96.2,156.6 92.2,157.2 86.7,154.8 91.7,146.5 94.8,144.5 98.1,138.3 99.9,133.2 99.9,127.5 106.7,127.9 108.9,129.2 109.2,130.7 115.0,134.0 119.6,133.0 123.7,134.8 127.5,134.3 131.7,132.0 136.9,134.8 137.6,137.0 137.2,142.7 142.3,150.3 140.7,152.3 139.7,156.3 137.0,159.9"},{"id":"sj","pts":"142.3,150.3 137.2,142.7 137.6,137.0 136.9,134.8 141.8,135.2 143.1,133.2 145.6,132.4 148.8,134.3 154.3,132.9 161.2,133.9 163.4,133.0 170.5,133.0 186.1,126.6 192.8,128.2 193.6,130.3 196.6,133.2 198.2,133.5 199.0,135.4 202.5,137.1 207.9,136.7 210.1,139.4 207.6,142.1 202.1,141.9 200.9,144.1 200.6,151.1 199.0,154.5 208.1,154.3 209.5,155.8 210.9,158.2 211.7,163.8 213.4,165.9 212.8,170.5 214.9,179.3 208.9,179.8 203.2,183.3 193.5,182.2 186.9,183.4 187.5,181.6 186.7,180.0 183.9,177.8 180.7,177.4 175.9,178.8 172.9,173.9 169.3,173.4 172.1,172.0 173.5,169.9 170.4,168.9 164.0,164.0 161.7,160.2 158.1,157.9 157.0,155.8 155.0,157.7 151.7,155.5 153.6,153.4 154.5,150.8 146.2,149.6"},{"id":"kk","pts":"268.4,170.6 265.9,172.5 258.9,171.8 257.9,172.7 258.4,173.8 260.7,175.2 260.3,176.2 259.0,176.5 251.3,176.3 248.1,175.3 244.9,178.5 243.8,178.2 243.1,176.4 239.8,178.3 234.1,176.0 231.0,177.5 225.5,174.8 224.4,177.0 222.6,178.4 218.2,178.1 214.9,179.3 212.8,170.5 213.4,165.9 211.7,163.8 210.9,158.2 209.5,155.8 208.1,154.3 199.0,154.5 200.6,151.1 200.9,144.1 202.1,141.9 207.6,142.1 210.1,139.4 227.9,140.4 233.6,138.4 236.6,140.4 240.2,140.2 241.1,138.4 244.0,138.8 248.9,142.8 251.6,141.4 253.5,143.6 255.0,143.5 259.2,145.7 263.3,146.9 267.3,146.4 268.7,144.2 268.3,142.5 265.5,144.5 262.6,143.0 261.0,139.5 262.6,136.9 265.4,132.1 271.7,132.2 274.2,135.6 277.9,137.1 280.3,145.0 278.5,149.2 279.1,152.4 283.4,153.6 285.7,159.8 283.0,159.1 281.3,159.8"},{"id":"ke","pts":"284.0,81.4 285.1,83.5 286.9,84.2 293.3,82.7 300.7,83.5 304.8,85.1 306.9,87.7 300.7,105.0 301.2,106.6 310.7,112.7 314.3,113.6 317.8,119.1 320.2,118.4 321.9,119.5 323.5,119.3 324.4,121.2 325.6,121.8 332.2,121.2 335.8,125.0 340.4,126.0 343.0,128.4 339.8,134.3 336.9,137.8 331.3,137.9 330.3,139.0 329.9,144.9 330.5,148.1 332.0,149.3 333.7,147.7 335.1,150.8 336.9,156.2 343.7,161.0 351.4,164.7 352.2,166.7 353.4,166.6 356.7,172.0 355.7,172.5 355.4,174.8 354.1,176.3 352.6,183.3 351.9,184.3 348.9,184.1 346.4,187.8 345.3,187.8 342.0,184.5 337.8,182.8 331.5,176.9 326.4,177.2 322.7,179.3 318.9,179.1 311.1,176.2 305.3,172.1 304.1,170.1 307.1,167.4 295.0,163.2 292.5,160.7 289.0,161.2 285.7,159.8 283.4,153.6 279.1,152.4 278.5,149.2 280.3,145.0 277.9,137.1 274.2,135.6 271.7,132.2 271.0,130.1 269.4,129.1 272.3,126.6 275.2,128.4 279.4,127.9 277.5,125.6 272.6,124.4 272.0,122.2 272.9,120.3 271.1,113.4 274.7,102.6 277.4,99.8 279.5,99.2 279.3,93.7 281.7,89.3 282.3,83.9"}],"outer":[{"id":"nca","pts":"6.6,23.2 2.6,20.6 -0.7,14.7 -7.4,10.7 -8.8,7.4 -12.6,5.3 -21.0,-3.6 -27.7,-12.4 -38.8,-21.3 -41.7,-25.0 -44.3,-26.7 -46.0,-30.0 -52.4,-32.6 -53.3,-33.7 385.7,-33.7 387.8,-26.2 391.3,-21.1 395.3,-10.9 396.8,-9.8 395.7,-6.9 397.9,-7.4 398.9,-4.3 395.9,-1.3 395.3,0.3 396.4,2.2 393.2,8.0 391.8,6.9 392.5,11.2 393.8,12.4 393.8,14.7 394.8,15.2 396.1,14.2 396.9,11.8 397.6,5.3 399.1,2.4 398.9,0.4 400.5,-3.9 401.1,-10.2 403.8,-12.7 406.7,-12.4 409.3,-10.8 406.3,-7.7 404.1,-3.2 398.3,18.0 398.4,29.8 399.3,30.0 400.5,28.0 402.4,27.1 403.3,29.5 402.2,31.7 398.0,35.6 397.8,41.6 396.4,43.5 396.8,49.1 400.3,53.2 403.5,54.5 405.1,57.2 409.1,59.9 410.6,74.2 411.9,76.0 418.0,79.7 424.5,91.2 429.9,96.2 436.4,108.4 440.7,113.5 445.1,125.1 446.6,126.7 453.7,129.4 455.1,131.6 448.6,140.8 445.4,148.9 435.4,156.3 427.7,158.6 425.0,165.5 422.4,165.9 419.2,171.1 419.4,175.5 415.1,177.1 411.5,177.4 408.9,176.4 405.2,174.8 401.2,176.5 398.8,173.6 391.8,172.5 385.8,168.7 385.1,161.7 382.0,156.4 379.2,151.2 374.1,151.8 372.9,148.5 368.3,143.1 367.5,140.9 364.1,139.7 360.6,136.4 359.1,131.2 357.5,132.3 350.1,135.7 348.9,133.7 348.9,129.6 343.0,128.4 340.4,126.0 335.8,125.0 332.2,121.2 325.6,121.8 324.4,121.2 323.5,119.3 321.9,119.5 320.2,118.4 317.8,119.1 314.3,113.6 310.7,112.7 301.2,106.6 300.7,105.0 306.9,87.7 304.8,85.1 300.7,83.5 293.3,82.7 286.9,84.2 285.1,83.5 284.0,81.4 276.4,72.1 274.7,71.5 272.2,72.2 269.8,72.4 263.2,67.9 260.9,67.4 256.4,77.9 253.9,72.2 249.4,68.8 242.6,68.1 234.9,71.3 230.3,71.5 225.8,76.7 219.0,77.6 216.7,78.6 213.9,81.8 211.3,81.0 203.1,78.7 201.6,76.9 201.8,74.8 206.3,70.4 205.7,68.4 198.5,66.0 194.5,62.0 190.9,60.4 184.0,58.5 173.0,55.2 163.8,47.6 163.9,43.6 159.5,42.0 155.0,38.7 150.9,38.1 146.9,38.9 143.8,40.9 139.6,39.0 133.8,34.5 130.6,34.0 119.7,35.2 113.9,37.8 107.5,36.1 89.7,35.4 85.9,32.3 81.1,30.1 79.4,27.0 77.8,26.5 74.1,27.2 67.2,23.9 60.1,24.2 53.0,18.5 45.9,15.8 43.3,13.8 41.3,12.7 34.4,15.1 32.4,14.8 19.5,10.1 15.9,10.1 11.1,11.9"},{"id":"tao","pts":"92.2,157.2 96.2,156.6 96.4,158.4 99.2,159.1 101.9,161.3 106.2,156.8 109.0,155.4 112.7,156.9 115.3,155.9 119.9,155.8 121.6,157.1 125.4,157.1 135.2,160.7 137.0,159.9 139.7,156.3 140.7,152.3 142.3,150.3 146.2,149.6 154.5,150.8 153.6,153.4 151.7,155.5 155.0,157.7 157.0,155.8 158.1,157.9 161.7,160.2 164.0,164.0 170.4,168.9 173.5,169.9 172.1,172.0 169.3,173.4 172.9,173.9 175.9,178.8 180.7,177.4 183.9,177.8 186.7,180.0 187.5,181.6 186.9,183.4 155.0,198.4 152.0,217.2 139.7,219.1 138.5,223.8 139.8,230.9 128.8,237.8 121.1,240.5 119.8,243.6 43.1,243.6 40.6,243.0 37.3,241.2 34.5,227.3 32.8,223.1 41.3,218.7 48.6,217.0 50.2,212.9 56.6,211.3 66.1,204.0 66.9,201.2 74.1,193.7 75.4,190.8 78.2,188.9 79.6,185.7 76.0,182.8 74.8,180.5"},{"id":"laz","pts":"25.7,191.3 31.6,187.4 34.9,188.4 40.0,185.2 43.1,184.5 46.9,179.8 50.5,177.0 55.4,177.5 61.7,174.6 65.8,170.8 69.9,169.8 74.4,166.1 80.8,163.5 82.4,159.3 86.7,154.8 92.2,157.2 74.8,180.5 76.0,182.8 79.6,185.7 78.2,188.9 75.4,190.8 74.1,193.7 66.9,201.2 66.1,204.0 56.6,211.3 50.2,212.9 48.6,217.0 41.3,218.7 32.8,223.1 32.1,218.6 32.7,213.9 29.4,205.4 28.9,200.4"},{"id":"her","pts":"343.0,128.4 348.9,129.6 348.9,133.7 350.1,135.7 357.5,132.3 359.1,131.2 360.6,136.4 364.1,139.7 367.5,140.9 368.3,143.1 372.9,148.5 374.1,151.8 379.2,151.2 382.0,156.4 380.1,161.8 367.0,169.1 362.9,175.9 362.9,182.0 365.3,183.2 368.9,189.2 369.0,197.2 360.1,193.3 358.6,185.9 352.6,183.3 354.1,176.3 355.4,174.8 355.7,172.5 356.7,172.0 353.4,166.6 352.2,166.7 351.4,164.7 343.7,161.0 336.9,156.2 335.1,150.8 333.7,147.7 332.0,149.3 330.5,148.1 329.9,144.9 330.3,139.0 331.3,137.9 336.9,137.8 339.8,134.3"},{"id":"shi","pts":"382.0,156.4 385.1,161.7 385.8,168.7 391.8,172.5 398.8,173.6 401.2,176.5 405.2,174.8 408.9,176.4 411.5,177.4 415.1,177.1 417.2,179.1 421.0,179.8 422.4,184.0 426.5,186.5 429.6,187.0 438.2,191.5 442.1,191.8 445.2,194.6 449.4,194.6 453.5,195.8 465.7,201.1 465.0,204.6 467.0,207.6 470.1,208.5 477.3,215.7 482.3,218.4 487.4,223.8 490.8,225.6 488.2,229.2 482.0,232.3 480.2,235.0 478.4,235.6 473.7,240.6 469.3,238.1 469.7,240.6 477.3,249.9 485.9,250.9 490.3,261.7 495.4,270.7 495.7,274.3 490.9,269.7 488.2,270.5 483.8,269.9 481.2,269.4 477.1,266.8 473.5,267.1 475.0,265.5 474.3,262.4 470.4,262.4 468.6,260.9 464.6,260.1 463.6,258.8 459.8,257.5 459.5,253.5 458.3,252.8 453.6,251.5 448.8,251.4 444.0,254.9 441.4,258.3 440.3,257.6 438.4,258.9 436.8,256.7 433.3,257.6 433.1,256.3 429.4,254.3 428.7,251.6 425.7,253.2 423.4,252.5 423.0,255.8 420.4,254.7 419.3,255.6 417.1,254.0 414.5,254.3 413.5,250.3 411.1,249.6 410.5,246.9 408.3,249.0 406.1,249.0 405.0,247.5 403.8,247.3 401.1,249.0 397.9,243.3 400.0,241.2 395.8,240.2 394.6,239.1 395.3,236.5 394.7,235.6 391.8,235.5 392.8,233.9 392.4,233.1 389.6,232.0 391.5,229.0 388.9,229.1 386.9,226.2 387.3,223.7 386.4,223.0 384.3,225.0 384.1,224.3 384.6,222.6 383.5,221.6 384.9,218.4 384.3,213.8 386.4,205.7 369.0,197.2 368.9,189.2 365.3,183.2 362.9,182.0 362.9,175.9 367.0,169.1 380.1,161.8"},{"id":"sou","pts":"214.9,179.3 218.2,178.1 222.6,178.4 224.4,177.0 225.5,174.8 231.0,177.5 234.1,176.0 239.8,178.3 243.1,176.4 243.8,178.2 244.9,178.5 248.1,175.3 251.3,176.3 259.0,176.5 260.3,176.2 260.7,175.2 258.4,173.8 257.9,172.7 258.9,171.8 265.9,172.5 268.4,170.6 270.3,174.7 270.1,177.0 275.3,177.7 278.7,180.9 278.8,182.0 277.0,183.3 271.8,183.1 271.3,185.4 271.9,186.6 274.1,187.4 274.5,185.3 279.9,189.9 284.6,191.1 290.1,189.7 290.0,193.7 293.3,195.8 296.4,199.6 299.5,200.5 298.7,205.0 297.3,206.6 289.1,211.3 287.8,215.4 288.5,218.3 291.5,221.4 292.0,224.3 293.6,225.7 295.7,230.2 298.8,233.1 311.0,240.2 313.3,242.8 316.6,242.4 318.1,243.6 319.5,246.2 318.5,251.1 315.8,255.3 313.9,260.4 310.2,260.8 301.7,259.4 298.4,262.2 296.8,261.2 295.0,263.3 292.3,264.5 279.9,266.0 274.0,270.5 272.4,274.5 272.2,278.7 270.1,277.2 264.5,280.4 256.5,282.0 258.2,286.4 249.9,280.8 246.9,277.1 240.0,282.3 240.0,286.2 237.1,285.0 227.8,287.2 219.9,285.5 214.7,286.2 209.9,285.3 209.2,283.3 201.2,280.2 198.5,275.4 193.3,272.8 191.7,272.4 184.8,276.3 183.0,275.6 181.4,272.2 181.7,267.2 180.5,263.3 177.7,262.0 167.2,261.9 151.2,266.6 141.1,264.5 137.0,257.0 133.9,255.8 129.9,251.2 123.8,249.9 119.5,244.2 121.1,240.5 128.8,237.8 139.8,230.9 138.5,223.8 139.7,219.1 152.0,217.2 155.0,198.4 186.9,183.4 193.5,182.2 203.2,183.3 208.9,179.8"}],"tb":"262.6,136.9 261.0,139.5 262.6,143.0 265.5,144.5 268.3,142.5 268.7,144.2 267.3,146.4 263.3,146.9 259.2,145.7 255.0,143.5 253.5,143.6 251.6,141.4 254.3,137.4 255.8,137.5 258.1,135.1","tskhinvali":"204.8,67.9 206.3,70.4 201.8,74.8 201.6,76.9 203.1,78.7 210.1,80.1 213.0,82.0 219.0,77.6 224.0,77.3 227.1,75.8 229.8,80.0 231.7,79.7 233.5,82.8 235.1,83.9 236.6,87.0 234.6,88.8 237.4,90.5 239.8,90.2 243.0,94.4 248.9,97.6 247.3,101.1 249.7,104.9 249.7,110.9 246.8,112.7 247.3,114.1 246.5,115.9 243.0,120.7 240.3,121.4 239.3,120.0 238.2,120.0 236.9,121.1 235.1,121.4 231.4,120.0 230.9,116.5 226.7,113.7 224.4,116.9 222.0,110.5 219.2,107.4 215.0,110.5 211.6,109.9 210.8,113.7 208.5,113.4 209.0,115.1 207.2,116.9 206.1,116.9 204.8,115.1 204.8,113.0 200.9,112.7 200.1,115.1 196.2,112.0 194.6,106.0 198.0,100.4 194.4,99.0 193.8,97.6 195.2,95.8 193.3,94.1 194.4,83.5 193.1,79.7 197.0,75.5 199.9,74.8 200.9,72.3 203.3,72.3","caspian":[367,86]};
+/* Общие слои настоящей карты. Вставляет сборка (build/maps.py) сразу после window.GEO. */
+(function(){
+  "use strict";
+  var h = React.createElement, G = window.GEO, still = {pointerEvents:"none"};
 
-  core: [
-    { id:"ab", pts:"32,54 58,18 118,26 106,70 60,78" },
-    { id:"sz", pts:"106,70 118,26 186,18 176,64 120,84" },
-    { id:"rl", pts:"176,64 186,18 240,16 232,58" },
-    { id:"mm", pts:"232,58 240,16 296,24 288,74 244,86" },
-    { id:"gu", pts:"60,78 106,70 120,84 100,112 58,106" },
-    { id:"im", pts:"120,84 176,64 232,58 244,86 176,122 124,116" },
-    { id:"sk", pts:"244,86 288,74 296,120 236,126 176,122" },
-    { id:"aj", pts:"58,106 100,112 92,150 44,148" },
-    { id:"sj", pts:"92,150 100,112 124,116 176,122 170,166 104,172" },
-    { id:"kk", pts:"170,166 176,122 236,126 248,170 196,180" },
-    { id:"ke", pts:"236,126 296,120 288,74 296,24 344,52 352,112 312,166 248,170" }
-  ],
+  /* под областями: суша соседей и два моря */
+  G.under = function(){
+    return h("g",{key:"under",style:still},
+      h("defs",null, h("clipPath",{id:"geo-country"}, h("polygon",{points:G.country}))),
+      h("rect",{width:G.w,height:G.h,fill:"#D3CEC0"}),
+      h("polygon",{points:G.sea,fill:"#C4D8E2"}),
+      G.caspian ? h("rect",{x:G.caspian[0],y:0,width:G.w-G.caspian[0],height:G.caspian[1],fill:"#C4D8E2"}) : null,
+      G.caspian ? h("polygon",{points:G.outer[0].pts,fill:"#D3CEC0"}) : null);      /* суша Дагестана: сама область полупрозрачна */
+  };
 
-  outer: [
-    { id:"tao", pts:"44,148 92,150 104,172 96,206 40,196" },
-    { id:"laz", pts:"6,132 44,148 40,196 2,180" },
-    { id:"her", pts:"312,166 352,112 392,140 356,192" },
-    { id:"shi", pts:"352,112 344,52 396,74 392,140" },
-    { id:"nca", pts:"20,34 58,18 118,26 186,18 240,16 296,24 344,52 368,28 232,0 48,4" },
-    { id:"sou", pts:"96,206 104,172 170,166 196,180 192,216 108,222" }
-  ],
-  city: { x:239, y:129, r:4.4, label:"TBILISI" },
-  seaLabel: { x:22, y:104, text:"BLACK SEA" },
+  /* поверх областей: нынешняя граница и выбранная область */
+  G.over = function(id, grid){
+    var list = grid==="phys" ? G.phys : grid==="adm" ? G.adm : (G.core||[]).concat(G.outer||[], G.tb ? [{id:"tb",pts:G.tb}] : []);
+    var hit = id && list.filter(function(g){ return g.id===id; })[0];
+    return h("g",{key:"over",style:still,fill:"none",strokeLinejoin:"round"},
+      h("polygon",{points:G.country,stroke:"var(--stone)",strokeWidth:1.1}),
+      hit ? h("polygon",{points:hit.pts,stroke:"var(--stone)",strokeWidth:2.8,clipPath:grid==="phys"?"url(#geo-country)":null}) : null);
+  };
 
-  ridge: "M26,40 C96,14 210,12 300,26 C336,32 356,44 372,56"
-};
+  /* Раздвигает значки, которым ближе gap. Настоящее место каждого остаётся в tx, ty. На телефоне карта мельче,
+     поэтому значкам нужно больше места, иначе в них не попасть пальцем. */
+  G.spread = function(list, gap){
+    if(window.innerWidth < 620) gap *= 1.35;
+    var P = list.map(function(p){ return {x:p.x, y:p.y}; }), i, j, step;
+    for(step=0; step<260; step++){
+      var most = 0, pull = step<170 ? .05 : 0;                         /* сначала тянем к месту, под конец только раздвигаем */
+      for(i=0; i<P.length; i++) for(j=i+1; j<P.length; j++){
+        var dx = P[j].x-P[i].x, dy = P[j].y-P[i].y, d = Math.sqrt(dx*dx+dy*dy);
+        if(d >= gap) continue;
+        if(d < .01){ var a = (i*7+j*3)*2.4; dx = Math.cos(a); dy = Math.sin(a); d = 1; }
+        var push = (gap-Math.min(d,gap))/2*.6+.01, ux = dx/d*push, uy = dy/d*push;
+        P[i].x -= ux; P[i].y -= uy; P[j].x += ux; P[j].y += uy;
+        if(push > most) most = push;
+      }
+      for(i=0; i<P.length; i++){
+        P[i].x += (list[i].x-P[i].x)*pull; P[i].y += (list[i].y-P[i].y)*pull;
+        P[i].x = Math.max(5, Math.min(G.w-5, P[i].x)); P[i].y = Math.max(5, Math.min(G.h-5, P[i].y));
+      }
+      if(!pull && most < .06) break;
+    }
+    return list.map(function(p,k){ return Object.assign({}, p, {x:+P[k].x.toFixed(1), y:+P[k].y.toFixed(1), tx:p.x, ty:p.y}); });
+  };
+
+  /* чёрточки от отодвинутых значков к их местам */
+  G.leaders = function(list, gap){
+    return h("g",{key:"leaders",style:still}, list.map(function(p){
+      var far = Math.sqrt(Math.pow(p.x-p.tx,2)+Math.pow(p.y-p.ty,2)) > gap*.45;
+      return far ? h("g",{key:p.id},
+        h("line",{x1:p.tx,y1:p.ty,x2:p.x,y2:p.y,stroke:"var(--stone)",strokeWidth:.6}),
+        h("circle",{cx:p.tx,cy:p.ty,r:.9,fill:"var(--stone)"})) : null;
+    }));
+  };
+})();
+
 
 </script>
 <script>
@@ -814,14 +844,14 @@ window.REGIONS = [
 
 window.MONUMENTS = [
 
-{id:"o_uplistsikhe",name:"Uplistsikhe",ka:"უფლისციხე",wiki:"უფლისციხე",reg:"sk",x:248,y:98,
+{id:"o_uplistsikhe",name:"Uplistsikhe",ka:"უფლისციხე",wiki:"უფლისციხე",reg:"sk",x:226.9,y:123.1,
  kind:"cave",dates:"1st millennium BC to 13th century",per:["p3","p5","p8"],state:"partly survives",
  plan:{type:"cave",L:350,W:46,exact:false,o:{tiers:7,per:18}},dims:"≈700 m along the cliff",src:"e",
  text:["The city is cut into the rock on the left bank of the Kura. In the 1st millennium BC it was a sanctuary. In the early Middle Ages it became a trade hub on the road to the sea. After the Mongol invasions it emptied.",
  "Halls survive whose ceilings are carved with coffers that copy wooden beams. Usually wood imitates stone. Here it was the other way around."],
  facts:[["Name","“the lord’s fortress”"],["At its height","1st millennium BC to 13th century"],["Feature","coffers cut into the rock"]]},
 
-{id:"o_gonio",name:"Gonio-Apsaros",ka:"გონიო",wiki:"გონიო",reg:"aj",x:57,y:131,
+{id:"o_gonio",name:"Gonio-Apsaros",ka:"გონიო",wiki:"გონიო",reg:"aj",x:89.4,y:151.6,
  kind:"fortress",dates:"1st to 2nd century, rebuilt until the 17th",per:["p3","p4","p10"],state:"walls survive",
  plan:{type:"fort",L:222,W:195,exact:true,o:{towers:[[0,58,7],[40,0,6],[160,12,6],[222,66,7],[195,195,6],[49,179,6]]}},
  dims:"222 × 195 m",src:"s",
@@ -829,7 +859,7 @@ window.MONUMENTS = [
  "Legend says that the apostle Matthias is buried here. This cannot be checked: nobody has dug on the supposed site."],
  facts:[["Size","222 × 195 m"],["Towers","18"],["Legend","the grave of the apostle Matthias"]]},
 
-{id:"o_bolnisi",name:"Bolnisi Sioni",ka:"ბოლნისის სიონი",wiki:"ბოლნისის სიონი",reg:"kk",x:200,y:160,
+{id:"o_bolnisi",name:"Bolnisi Sioni",ka:"ბოლნისის სიონი",wiki:"ბოლნისის სიონი",reg:"kk",x:242.8,y:163.6,
  kind:"church",dates:"478–493",per:["p4"],state:"stands",
  plan:{type:"basilica",L:33,W:22,exact:false,o:{bays:5,naves:3,t:1.3,p:1.2,rA:3.7}},dims:"≈33 × 22 m",src:"e",
  text:["The oldest church in Georgia that still stands, and the first building in the country with a date carved on its front. It is a basilica with three aisles. This type came from the late antique Mediterranean and lasted here until the 7th century.",
@@ -837,28 +867,28 @@ window.MONUMENTS = [
  "Its walls carry the oldest dated inscriptions inside Georgia, in asomtavruli script. The cross with equal arms in a circle gave its name to the “Bolnisi cross.” It marked the places where donors and builders stood during the service."],
  facts:[["Built","478–493"],["Type","basilica with three aisles, 5 pairs of supports"],["Stone","Bolnisi tuff with a greenish-blue tint"],["Masonry","shell walls, in lime"],["Mark","the Bolnisi cross on the state flag"]]},
 
-{id:"o_anchiskhati",name:"Anchiskhati",ka:"ანჩისხატი",wiki:"ანჩისხატი",reg:"tb",x:236,y:124,
+{id:"o_anchiskhati",name:"Anchiskhati",ka:"ანჩისხატი",wiki:"ანჩისხატი",reg:"tb",x:258.2,y:142.1,
  kind:"church",dates:"6th century",per:["p4","p11"],state:"stands",
  plan:{type:"basilica",L:24,W:14,exact:false,o:{bays:2,naves:3,t:1.0,p:1.0,rA:3.6}},dims:"≈24 × 14 m",src:"e",
  text:["The oldest church in Tbilisi that still stands. King Dachi built it in the 6th century, when the capital was moved here from Mtskheta. It is a basilica with three aisles and only two supports.",
  "It got its name only in 1675. The icon of the Savior from Ancha in Klarjeti was brought here then, to save it from the Ottomans. Its cover was made by Beka Opizari. The dome, which a basilica should not have, was added in the 1870s. The restoration of 1958–1964 took it off."],
  facts:[["Built","6th century"],["Type","basilica with three aisles"],["Renamed","1675, after the icon from Ancha"],["Restored","1958–1964, back to its 17th-century look"]]},
 
-{id:"o_jvari",name:"Jvari",ka:"ჯვარი (მცხეთა)",wiki:"ჯვარი (მცხეთა)",reg:"mm",x:252,y:58,
+{id:"o_jvari",name:"Jvari",ka:"ჯვარი (მცხეთა)",wiki:"ჯვარი (მცხეთა)",reg:"mm",x:254.4,y:132.1,
  kind:"church",dates:"590–605",per:["p4"],state:"stands",
  plan:{type:"tetraconch",S:25,exact:false,o:{}},dims:"≈25 × 25 m, up to 25 m high",src:"e",
  text:["A church on a cliff above the meeting of the Kura and the Aragvi, where, legend says, Saint Nino put up a cross. It was built between 590 and 605. Inscriptions on the front name those who paid for it: the patrician Stephanos and the hypatoi Demetre and Adarnase.",
  "It is the first tetraconch in these parts, a domed church with four apses and four niches. It was copied for decades: Ateni Sioni, Martvili, Dzveli Shuamta. Jvari became for architecture what Didgori became for military history: a model that everyone referred to later."],
  facts:[["Built","590–605"],["Type","tetraconch with corner niches"],["Height","up to 25 m"],["UNESCO","since 1994, with the monuments of Mtskheta"]]},
 
-{id:"o_ateni",name:"Ateni Sioni",ka:"ატენის სიონი",wiki:"ატენის სიონი",reg:"sk",x:240,y:107,
+{id:"o_ateni",name:"Ateni Sioni",ka:"ატენის სიონი",wiki:"ატენის სიონი",reg:"sk",x:221.1,y:127.4,
  kind:"church",dates:"early 7th century",per:["p4","p6"],state:"stands",
  plan:{type:"tetraconch",S:24,exact:true,o:{}},dims:"interior 24 × 19.2 m",src:"s",
  text:["The closest relative of Jvari: the same tetraconch, built soon after the model. It stands 10 km south of Gori, in a valley known for its grapes.",
  "The walls of Ateni are also a chronicle. Here are some of the oldest inscriptions in nuskhuri (835) and mkhedruli (980s). They record how Bugha al-Kabir took Tbilisi in 853 and what Bagrat IV built in the 1060s. At least four masters painted the frescoes of the second half of the 11th century."],
  facts:[["Type","tetraconch of the Jvari type"],["Size","24 × 19.2 m"],["Inscriptions","nuskhuri of 835, mkhedruli of the 980s"],["Frescoes","2nd half of the 11th century, 4 masters"]]},
 
-{id:"o_tsromi",name:"Tsromi",ka:"წრომი",wiki:"წრომი",reg:"sk",x:231,y:100,
+{id:"o_tsromi",name:"Tsromi",ka:"წრომი",wiki:"წრომი",reg:"sk",x:202.3,y:121.2,
  kind:"church",dates:"626–634",per:["p4"],state:"ruin, made safe",
  plan:{type:"crossDome",L:21,W:18,exact:false,o:{apses:1,t:1.2,p:1.5,px:[8.5,14.5],rA:3.2}},dims:"≈21 × 18 m",src:"e",
  text:["A plain ruin with a rightful place in any textbook: Tsromi is the first Georgian church where the dome stands on four free supports.",
@@ -866,21 +896,21 @@ window.MONUMENTS = [
  facts:[["Built","626–634"],["Invention","a dome on four free supports"],["Apse mosaic","fragments in the Art Museum of Georgia"],["Damaged","by the earthquake of 1940"]]},
 
 
-{id:"o_ishkhani",name:"Ishkhani",ka:"იშხანი",wiki:"იშხანი",reg:"tao",x:80,y:186,
+{id:"o_ishkhani",name:"Ishkhani",ka:"იშხანი",wiki:"იშხანი",reg:"tao",x:98.5,y:206.0,
  kind:"church",dates:"639, rebuilt in the 10th century",per:["p5","p6"],state:"damaged, Turkey",
  plan:{type:"crossDome",L:35,W:20.7,exact:true,o:{apses:1,t:1.5,p:2.0,px:[15,24],rA:3.6}},dims:"35.0 × 20.7 m",src:"s",
  text:["Founded in about 639 and rebuilt in the 10th century under Bagrat III. Inside there are four free supports, each about 2 m across, and an arcade on columns of single stones. The carving has twenty-two motifs, geometric and plant ones.",
  "In Tao-Klarjeti this was one of the largest centers for copying manuscripts. Today it is in Turkey, in the province of Artvin. The frescoes in the dome have survived, and the rest are barely holding on."],
  facts:[["Size","35.0 × 20.7 m"],["Carving","22 motifs"],["Frescoes","966"],["Where","Yusufeli, Artvin, Turkey"]]},
 
-{id:"o_oshki",name:"Oshki",ka:"ოშკი",wiki:"ოშკი",reg:"tao",x:70,y:176,
+{id:"o_oshki",name:"Oshki",ka:"ოშკი",wiki:"ოშკი",reg:"tao",x:87.8,y:218.0,
  kind:"church",dates:"963–973",per:["p5","p6"],state:"stands, Turkey",
  plan:{type:"triconch",L:38.5,W:36,exact:false,o:{cx:24,r:4.2,arm:9.2,nave:8,east:9.6,t:1.6,p:1.9}},dims:"≈38 × 36 m",src:"e",
  text:["Bagrat II and David III Kuropalates ordered the church, and Grigol ran the works: an inscription has kept his name. The name of the architect is unknown. It is a triconch, a church with three apses, a dome and side chapels. Scholars count Oshki among the largest and most complex buildings of eastern Christianity of its time.",
  "The south front shows an eagle with its prey, a sign of victory. Next to it are the archangels Michael and Gabriel and the donors themselves, the Bagrationi. All of this stands in the Turkish village of Çamlıyamaç. Until the 1990s it was almost impossible to get here."],
  facts:[["Built","963–973"],["Supervisor of works","Grigol"],["Type","triconch with a dome"],["Where","Uzundere, Erzurum, Turkey"]]},
 
-{id:"o_khakhuli",name:"Khakhuli",ka:"ხახული",wiki:"ხახული",reg:"tao",x:64,y:169,
+{id:"o_khakhuli",name:"Khakhuli",ka:"ხახული",wiki:"ხახული",reg:"tao",x:83.3,y:225.1,
  kind:"monastery",dates:"2nd half of the 10th century",per:["p5","p6"],state:"in use as a mosque",
  plan:{type:"crossDome",L:26,W:18,exact:false,o:{apses:1,t:1.4,p:1.7,px:[11,18],rA:3.2}},dims:"≈26 × 18 m",src:"e",
  text:["Founded by David III Kuropalates. The dome rests on the corners of the apse and two free supports. It is a step from the church with four apses to the church with four supports.",
@@ -888,91 +918,91 @@ window.MONUMENTS = [
  facts:[["Founder","David III Kuropalates"],["Now","a mosque, Bağbaşı, Erzurum"],["From here","the Khakhuli Triptych"]]},
 
 
-{id:"o_kumurdo",name:"Kumurdo",ka:"კუმურდო",wiki:"კუმურდოს ტაძარი",reg:"sj",x:135,y:152,
+{id:"o_kumurdo",name:"Kumurdo",ka:"კუმურდო",wiki:"კუმურდოს ტაძარი",reg:"sj",x:182.4,y:163.0,
  kind:"church",dates:"964",per:["p5","p6"],state:"without its dome",
  plan:{type:"crossDome",L:26,W:21,exact:false,o:{apses:3,t:1.4,p:1.8,px:[11,18],rA:2.8}},dims:"≈26 × 21 m",src:"e",
  text:["One of the few churches with an exact date in the inscription. It says: “With God’s help Bishop Ioane laid the foundation of this church by the hand of me, the sinner Sakotsari.” The architect called himself a sinner because humility required it. Only thanks to this formula have the masters’ names come down to us.",
  "The plan is unusual: the western arm has one apse, and the other three have two each. The dome has long been gone, and the vault of the western arm is lost too."],
  facts:[["Built","964"],["Architect","Sakotsari"],["Where","Javakheti Plateau, Akhalkalaki"],["Condition","without its dome"]]},
 
-{id:"o_bagrati",name:"Bagrati Cathedral",ka:"ბაგრატის ტაძარი",wiki:"ბაგრატის ტაძარი",reg:"im",x:167,y:92,
+{id:"o_bagrati",name:"Bagrati Cathedral",ka:"ბაგრატის ტაძარი",wiki:"ბაგრატის ტაძარი",reg:"im",x:148.5,y:101.3,
  kind:"church",dates:"consecrated in 1003",per:["p6","p11","p15"],state:"rebuilt, disputed",
  plan:{type:"triconch",L:43,W:35,exact:false,o:{cx:27.5,r:4.6,arm:9,nave:9.2,east:9.6,t:1.7,p:2.2}},dims:"≈43 × 35 m",src:"e",
  text:["A monument to the union of the country. It was consecrated in 1003 under Bagrat III in Kutaisi, the capital of that time. In 1691 the Ottomans blew it up, and it stood in ruins for three centuries. It was as a ruin that it got onto the UNESCO list.",
  "In 2009–2012 the cathedral was completed. UNESCO decided that the work had damaged the integrity and authenticity of the monument, and in 2017 it took it off the list. It does this very rarely. Gelati next door stayed on the list."],
  facts:[["Consecrated","1003"],["Destroyed","1691"],["Rebuilt","2009–2012"],["Taken off the UNESCO list","2017"]]},
 
-{id:"o_svetitskhoveli",name:"Svetitskhoveli",ka:"სვეტიცხოველი",wiki:"სვეტიცხოველი",reg:"mm",x:249,y:63,
+{id:"o_svetitskhoveli",name:"Svetitskhoveli",ka:"სვეტიცხოველი",wiki:"სვეტიცხოველი",reg:"mm",x:253.7,y:131.8,
  kind:"church",dates:"1010–1029",per:["p6","p7"],state:"stands",
  plan:{type:"crossDome",L:57.7,W:27,exact:true,o:{apses:3,t:1.8,p:2.4,px:[30,42],rA:3.6}},dims:"57.7 × 27 m, 49 m high",src:"s",
  text:["The main cathedral of the country and the largest building of the Georgian Middle Ages that still stands. It is 57.7 m long, 27 m wide and 49 m high. The inscription on the east front says that the architect Arsukisdze did not live to see the end of the work in 1029.",
  "Two earlier churches lie under the cathedral: the 4th-century church of Mirian III’s time and Vakhtang Gorgasali’s basilica of the late 5th century. The base of the basilica was found during the restoration of 1970–1971. Kings were crowned and buried here, from Vakhtang Gorgasali to Erekle II and the last king, Giorgi XII."],
  facts:[["Size","57.7 × 27 × 49 m"],["Architect","Arsukisdze"],["Under it","a basilica of the 5th century"],["Buried here","kings, among them Erekle II"]]},
 
-{id:"o_nikortsminda",name:"Nikortsminda",ka:"ნიკორწმინდა",wiki:"ნიკორწმინდა",reg:"rl",x:205,y:40,
+{id:"o_nikortsminda",name:"Nikortsminda",ka:"ნიკორწმინდა",wiki:"ნიკორწმინდა",reg:"rl",x:168.6,y:88.3,
  kind:"church",dates:"1010–1014",per:["p6"],state:"stands",
  plan:{type:"crossDome",L:25,W:21,exact:false,o:{apses:3,t:1.4,p:1.8,px:[10,17],rA:2.8}},dims:"≈25 × 21 m",src:"e",
  text:["Built under Bagrat III in the mountains of Racha. Six apses meet under the dome, and the whole plan fits into a rectangle.",
  "The main thing here is the fronts. They show the Transfiguration, the Last Judgment, the Ascension of the Cross, Saints George and Theodore, and animals both real and invented. A blind arcade runs around the building. This is the 11th century in its pure form: the wall has nothing left to carry, and it becomes a place for carving."],
  facts:[["Built","1010–1014"],["Decoration","reliefs with many figures and a blind arcade"],["Frescoes","17th century"],["Bell tower","late 19th century"]]},
 
-{id:"o_samtavisi",name:"Samtavisi",ka:"სამთავისი",wiki:"სამთავისი",reg:"sk",x:253,y:110,
+{id:"o_samtavisi",name:"Samtavisi",ka:"სამთავისი",wiki:"სამთავისი",reg:"sk",x:237.4,y:120.3,
  kind:"church",dates:"1030",per:["p6","p7"],state:"stands",
  plan:{type:"crossDome",L:25,W:18,exact:false,o:{apses:3,t:1.3,p:1.7,px:[11,17.5],rA:2.5}},dims:"≈25 × 18 m",src:"e",
  text:["The date is known from a stone inscription that is now lost: 1030. The architect was Bishop Ilarion, son of Vache Kanchaeli, who also built the church in Ashuriani nearby.",
  "No wall in Georgian architecture is quoted more often than the east front of Samtavisi. It has five arches, two niches, a large carved cross and two diamonds under it. It was repeated for eight centuries, and the Kashveti Church in Tbilisi, of 1910, simply copies it."],
  facts:[["Built","1030"],["Architect","Ilarion, son of Vache Kanchaeli"],["Motif","a cross and two diamonds on the east front"],["Copy","Kashveti in Tbilisi, 1904–1910"]]},
 
-{id:"o_alaverdi",name:"Alaverdi Cathedral",ka:"ალავერდი",wiki:"ალავერდის ეპარქია",reg:"ke",x:291,y:94,
+{id:"o_alaverdi",name:"Alaverdi Cathedral",ka:"ალავერდი",wiki:"ალავერდის ეპარქია",reg:"ke",x:288.0,y:118.4,
  kind:"church",dates:"11th century",per:["p6","p7","p15"],state:"stands",
  plan:{type:"triconch",L:41.7,W:26.4,exact:false,o:{cx:27.5,r:4.1,arm:7.8,nave:8.8,east:9.6,t:1.5,p:1.8}},dims:"≈42 × 26 m, more than 50 m high",src:"e",
  text:["Built in the 11th century under Kvirike III on the site of an older monastery. Joseph of Alaverdi, one of the “Syrian Fathers,” had founded it in the 6th century. It is more than 50 m high. Nothing taller was built in Georgia until Sameba in Tbilisi in 2004.",
  "The monastery has a cellar of the 10th to 12th centuries. In 2006 the monks began to make wine in qvevri here again."],
  facts:[["Height","more than 50 m"],["Founder of the monastery","Joseph of Alaverdi, 6th century"],["Height record","until 2004"],["Marani","a cellar of the 10th to 12th centuries"]]},
 
-{id:"o_gelati",name:"Gelati Monastery",ka:"გელათის მონასტერი",wiki:"გელათის მონასტერი",reg:"im",x:175,y:88,
+{id:"o_gelati",name:"Gelati Monastery",ka:"გელათის მონასტერი",wiki:"გელათის მონასტერი",reg:"im",x:151.8,y:100.0,
  kind:"monastery",dates:"founded in 1106, church finished in 1130",per:["p7"],state:"stands, UNESCO",
  plan:{type:"crossDome",L:36,W:25,exact:false,o:{apses:3,t:1.6,p:2.2,px:[15,24],rA:3.4}},dims:"≈36 × 25 m",src:"e",
  text:["David IV founded it in 1106, and the main church was finished under Demetre I in 1130. The academy at the monastery taught philosophy, geometry and astronomy. People of the time called it “a new Hellas” and “a second Athens.”",
  "In the apse there is a 12th-century mosaic of the Mother of God. No other large mosaic survives on a Georgian wall, and everything else here is fresco. A mosaic needs Byzantine masters and Byzantine money, and Gelati found both."],
  facts:[["Founded","1106, David IV"],["Mosaic","12th century, the only one still on its own wall"],["Academy","“a second Athens”"],["UNESCO","since 1994, status kept in 2017"]]},
 
-{id:"o_vardzia",name:"Vardzia",ka:"ვარძია",wiki:"ვარძია",reg:"sj",x:120,y:145,
+{id:"o_vardzia",name:"Vardzia",ka:"ვარძია",wiki:"ვარძია",reg:"sj",x:178.7,y:164.2,
  kind:"cave",dates:"1156–1186, rebuilt after 1283",per:["p7","p8"],state:"in part",
  plan:{type:"cave",L:500,W:52,exact:true,o:{tiers:9,per:26}},dims:"≈500 m along the cliff, up to 19 levels",src:"s",
  text:["A monastery and fortress in a sheer wall above the Kura, cut under Giorgi III and Tamar. It has about five hundred caves on up to nineteen levels and is about 500 m long. The eastern part has 79 dwellings on eight levels, 242 rooms in all. The western part has 40 dwellings on thirteen levels, 165 rooms.",
  "The earthquake of 1283 sliced off the outer wall of the cliff and opened the inner galleries. The secret city became a front. The Church of the Dormition keeps a portrait of Tamar painted in her lifetime, the earliest of the four that are known."],
  facts:[["Period","1156–1186"],["Caves","about 500, up to 19 levels"],["Earthquake","1283, the outer wall fell"],["Fresco","a portrait of Tamar from her lifetime"]]},
 
-{id:"o_betania",name:"Betania",ka:"ბეთანია",wiki:"ბეთანიის მონასტერი",reg:"kk",x:216,y:147,
+{id:"o_betania",name:"Betania",ka:"ბეთანია",wiki:"ბეთანიის მონასტერი",reg:"kk",x:248.0,y:142.5,
  kind:"church",dates:"late 12th to early 13th century",per:["p7","p8"],state:"stands",
  plan:{type:"crossDome",L:22,W:16,exact:false,o:{apses:1,t:1.2,p:1.5,px:[9,15],rA:2.6}},dims:"≈22 × 16 m",src:"e",
  text:["A monastery in a gorge near Tbilisi, famous for its frescoes. The donors are painted here: Giorgi III, Tamar and the young Giorgi IV Lasha. Much of what we know about the faces of Georgian rulers comes from here.",
  "The church was abandoned and forgotten. In the middle of the 19th century the Russian artist Grigory Gagarin discovered it again and drew it."],
  facts:[["Period","turn of the 12th and 13th centuries"],["Frescoes","portraits of Giorgi III, Tamar and Lasha"],["Discovered again","by Grigory Gagarin, 19th century"]]},
 
-{id:"o_kintsvisi",name:"Kintsvisi",ka:"ყინწვისი",wiki:"ყინწვისის მონასტერი",reg:"sk",x:237,y:113,
+{id:"o_kintsvisi",name:"Kintsvisi",ka:"ყინწვისი",wiki:"ყინწვისის მონასტერი",reg:"sk",x:207.6,y:123.5,
  kind:"church",dates:"early 13th century",per:["p7","p8"],state:"stands",
  plan:{type:"crossDome",L:20,W:15,exact:false,o:{apses:1,t:1.1,p:1.4,px:[8,13.5],rA:2.4}},dims:"≈20 × 15 m",src:"e",
  text:["A brick church of the early 13th century. Among its frescoes is the “angel of Kintsvisi,” painted in lapis lazuli. The blue pigment came from Afghanistan and cost more than gold.",
  "It is a handy measure of the wealth of the age. In the “golden age” a provincial monastery could afford such an angel. Half a century later, after the Mongols, nobody ordered such frescoes."],
  facts:[["Period","early 13th century"],["Walls","brick, rare for Georgia"],["Fresco","the “angel of Kintsvisi,” lapis lazuli"]]},
 
-{id:"o_tsalenjikha",name:"Tsalenjikha",ka:"წალენჯიხა",wiki:"წალენჯიხის საკათედრო ტაძარი",reg:"sz",x:140,y:70,
+{id:"o_tsalenjikha",name:"Tsalenjikha",ka:"წალენჯიხა",wiki:"წალენჯიხის საკათედრო ტაძარი",reg:"sz",x:116.0,y:78.6,
  kind:"church",dates:"12th to 14th century",per:["p7","p9"],state:"stands",
  plan:{type:"crossDome",L:23,W:17,exact:false,o:{apses:1,t:1.2,p:1.5,px:[9.5,15.5],rA:2.6}},dims:"≈23 × 17 m",src:"e",
  text:["The church of the Dadiani princes is famous for its frescoes. Manuel Eugenikos, invited from Constantinople, painted them in the 1380s. His name is in the inscription. Byzantine masters who worked outside the empire signed very rarely.",
  "This is how people painted in Constantinople in the last decades of its life. A Mingrelian village has preserved that painting."],
  facts:[["Frescoes","1380s"],["Master","Manuel Eugenikos of Constantinople"],["Style","Palaiologan"]]},
 
-{id:"o_martvili",name:"Martvili",ka:"მარტვილი",wiki:"მარტვილის მონასტერი",reg:"sz",x:134,y:63,
+{id:"o_martvili",name:"Martvili",ka:"მარტვილი",wiki:"მარტვილის მონასტერი",reg:"sz",x:131.4,y:92.3,
  kind:"monastery",dates:"7th century, rebuilt in the 10th",per:["p4","p6"],state:"stands",
  plan:{type:"tetraconch",S:22,exact:false,o:{}},dims:"≈22 × 22 m",src:"e",
  text:["Another tetraconch on the model of Jvari, in the west of the country. It was built in the 7th century on the site of a pagan sanctuary and rebuilt in the 10th.",
  "Within half a century after Jvari its plan was repeated in both Kartli and Egrisi. Architecture spread over the country faster than power did."],
  facts:[["Type","tetraconch"],["Period","7th century, rebuilt in the 10th"],["Site","a former pagan sanctuary"]]},
 
-{id:"o_pitsunda",name:"Bichvinta (Pitsunda)",ka:"ბიჭვინთა",wiki:"ბიჭვინთის ტაძარი",reg:"ab",x:66,y:47,
+{id:"o_pitsunda",name:"Bichvinta (Pitsunda)",ka:"ბიჭვინთა",wiki:"ბიჭვინთის ტაძარი",reg:"ab",x:25.0,y:39.3,
  kind:"church",dates:"10th century",per:["p5","p6"],state:"stands",
  plan:{type:"crossDome",L:37,W:25,exact:false,o:{apses:3,t:1.6,p:2.0,px:[16,25],rA:3.2}},dims:"≈37 × 25 m",src:"e",
  text:["A cathedral on the site of ancient Pityus. There was a bishop’s seat here as early as the 4th century: Bishop Stratophilus took part in the First Council of Nicaea in 325.",
@@ -980,35 +1010,35 @@ window.MONUMENTS = [
  facts:[["Period","10th century"],["Before that","ancient Pityus, a bishop’s seat from the 4th century"],["Masonry","brick, in the Byzantine way"]]},
 
 
-{id:"o_metekhi",name:"Metekhi",ka:"მეტეხი",wiki:"მეტეხი",reg:"tb",x:243,y:132,
+{id:"o_metekhi",name:"Metekhi",ka:"მეტეხი",wiki:"მეტეხი",reg:"tb",x:258.4,y:142.5,
  kind:"church",dates:"1278–1284",per:["p8","p12","p14"],state:"stands",
  plan:{type:"crossDome",L:21,W:16,exact:false,o:{apses:3,t:1.3,p:1.6,px:[9,15],rA:2.4}},dims:"≈21 × 16 m",src:"e",
  text:["Demetre II the Self-Sacrificer built the church on a cliff above the Kura. Buildings of Vakhtang Gorgasali had stood here before, and the Mongol invasion of 1235 tore them down.",
  "After that the building had a life that is rare even for Tbilisi. Under Russian rule it was a barracks, and from 1819 to 1938 a prison stood next to it. Then the church became a theater. In 1961 Elguja Amashukeli’s statue of Vakhtang Gorgasali on horseback was put up in front of it."],
  facts:[["Built","1278–1284"],["Was","a barracks, then a theater"],["Next to it","a prison, 1819–1938"],["Monument","to Vakhtang Gorgasali, 1961"]]},
 
-{id:"o_sioni",name:"Sioni of Tbilisi",ka:"სიონის ტაძარი",wiki:"სიონის ტაძარი",reg:"tb",x:237,y:128,
+{id:"o_sioni",name:"Sioni of Tbilisi",ka:"სიონის ტაძარი",wiki:"სიონის ტაძარი",reg:"tb",x:258.2,y:142.4,
  kind:"church",dates:"6th to 7th century, rebuilt in 1112",per:["p4","p7","p12"],state:"stands",
  plan:{type:"crossDome",L:26,W:18,exact:false,o:{apses:3,t:1.4,p:1.7,px:[11,18],rA:2.6}},dims:"≈26 × 18 m",src:"e",
  text:["Before Sameba this was the main cathedral of Tbilisi. It was begun in the 6th to 7th centuries, and David the Builder rebuilt it completely in 1112. It was repaired in 1657, in 1710 and in 1850–1860.",
  "To the left of the altar is the cross of Saint Nino, made of grapevine. Vakhtang III gave a case for it in the early 14th century. The cathedral survived Jalal al-Din in 1226, Timur in 1386 and Agha Mohammad Khan in 1795. The Russian artist Grigory Gagarin made the paintings of the 1850s and the stone icon screen."],
  facts:[["Rebuilt","1112, David IV"],["Relic","the cross of Saint Nino"],["Ravaged","1226, 1386, 1795"],["Paintings","G. Gagarin, 1850s"]]},
 
-{id:"o_gergeti",name:"Gergeti Trinity Church",ka:"გერგეტის სამება",wiki:"გერგეტის სამება",reg:"mm",x:270,y:34,
+{id:"o_gergeti",name:"Gergeti Trinity Church",ka:"გერგეტის სამება",wiki:"გერგეტის სამება",reg:"mm",x:248.5,y:74.2,
  kind:"church",dates:"14th century",per:["p9","p11"],state:"stands",
  plan:{type:"crossDome",L:17,W:13,exact:false,o:{apses:1,t:1.1,p:1.3,px:[7,11.5],rA:2.2}},dims:"≈17 × 13 m",src:"e",
  text:["A church at a height of 2,170 m under Mount Kazbek, with a view of the Darial Pass. It is small and squat, with a heavy dome. This is how people built in the 14th century: less ornament, thicker walls again.",
  "In times of invasion the relics of Mtskheta were brought here, the cross of Saint Nino among them. The enemy usually did not get as far as Gergeti."],
  facts:[["Height","2,170 m above the sea"],["Period","14th century"],["Role","store of the relics of Mtskheta"]]},
 
-{id:"o_ushguli",name:"Towers of Ushguli",ka:"უშგული",wiki:"უშგული",reg:"sz",x:160,y:42,
+{id:"o_ushguli",name:"Towers of Ushguli",ka:"უშგული",wiki:"უშგული",reg:"sz",x:164.7,y:56.3,
  kind:"tower",dates:"9th to 12th century",per:["p6","p7","p9","p15"],state:"stand, UNESCO",
  plan:{type:"tower",a:5.2,exact:false,o:{t:1.2}},dims:"≈5 × 5 m at the base, 20–25 m high",src:"e",
  text:["A family put up a tower, and no Georgian building has served longer. They were built in the 9th to 12th centuries and used until the 20th. The base is a square about 5 m wide. The walls are more than a meter thick at the bottom, and the tower narrows toward the top. Inside there are four or five levels, and the entrance is on the second level, up a ladder.",
  "In the village of Chazhashi alone UNESCO counted more than two hundred medieval tower houses, churches and fortifications. Upper Svaneti has been on the list since 1996. The community of Ushguli stands at a height of 2,100 m, and snow cuts it off for half the year."],
  facts:[["Period","9th to 12th century"],["Size","≈5 × 5 m, 20–25 m high"],["In Chazhashi","more than 200 tower houses, churches and fortifications"],["UNESCO","Upper Svaneti, 1996"]]},
 
-{id:"o_shatili",name:"Shatili",ka:"შატილი",wiki:"შატილი",reg:"mm",x:268,y:30,
+{id:"o_shatili",name:"Shatili",ka:"შატილი",wiki:"შატილი",reg:"mm",x:276.5,y:74.5,
  kind:"fortress",dates:"Middle Ages to early modern times",per:["p9","p11","p14"],state:"survives",
  plan:{type:"fort",L:95,W:60,exact:false,o:{towers:[[0,18,4.5],[17,0,4],[68,4,4],[95,20,4.5],[84,60,4],[21,55,4]]}},
  dims:"≈95 × 60 m",src:"e",
@@ -1016,21 +1046,21 @@ window.MONUMENTS = [
  "It stands at a height of 1,400 m in the Arghuni gorge, right on the border with Chechnya. By the census of 2014 it has 22 people."],
  facts:[["Towers","about 60, in one complex"],["Height","≈1,400 m"],["People","22 by the census of 2014"],["Region","Upper Khevsureti"]]},
 
-{id:"o_ananuri",name:"Ananuri",ka:"ანანური",wiki:"ანანური",reg:"mm",x:259,y:53,
+{id:"o_ananuri",name:"Ananuri",ka:"ანანური",wiki:"ანანური",reg:"mm",x:252.8,y:109.2,
  kind:"fortress",dates:"13th to 17th century, church of 1689",per:["p9","p10","p11"],state:"stands",
  plan:{type:"fort",L:110,W:78,exact:false,o:{}},dims:"≈110 × 78 m",src:"e",
  text:["The castle of the eristavs, the lords of the Aragvi, on the Georgian Military Road. The fortress was in use from the 13th century to the early 19th, and the Church of the Dormition was built in 1689.",
  "Its carving shows its time. The grapevine, the crosses and the animals are large and juicy, but this is no longer the 11th century. The masters of the 17th century quote the classics and do not try to do better."],
  facts:[["Fortress","13th to early 19th century"],["Church of the Dormition","1689"],["Owners","the eristavs of the Aragvi"],["UNESCO","on the tentative list since 2007"]]},
 
-{id:"o_gareji",name:"David Gareja",ka:"დავითგარეჯა",wiki:"დავითგარეჯა",reg:"ke",x:281,y:156,
+{id:"o_gareji",name:"David Gareja",ka:"დავითგარეჯა",wiki:"დავითგარეჯა",reg:"ke",x:287.9,y:159.5,
  kind:"cave",dates:"6th century and later",per:["p4","p7","p10"],state:"in part, disputed border",
  plan:{type:"cave",L:260,W:44,exact:false,o:{tiers:6,per:14}},dims:"dozens of monasteries",src:"e",
  text:["Cave monasteries in the semi-desert on the border with Azerbaijan. David of Gareja, one of the “Syrian Fathers,” founded them in the 6th century. The cells are cut into soft sandstone: it is quick to dig, and it is quick to crumble.",
  "Frescoes of the 11th to 13th centuries survive in Udabno. Some of the monasteries lie on a disputed stretch of the border, and it is hard to get there."],
  facts:[["Founded","6th century, David of Gareja"],["Frescoes","11th to 13th century, Udabno"],["Rock","sandstone"],["Problem","a disputed stretch of the border"]]},
 
-{id:"o_narikala",name:"Narikala",ka:"ნარიყალა",wiki:"ნარიყალა",reg:"tb",x:234,y:133,
+{id:"o_narikala",name:"Narikala",ka:"ნარიყალა",wiki:"ნარიყალა",reg:"tb",x:258.3,y:142.6,
  kind:"fortress",dates:"4th century and later",per:["p4","p5","p7","p12"],state:"ruin",
  plan:{type:"fort",L:150,W:70,exact:false,o:{towers:[[0,21,5],[27,0,4.5],[108,4,4.5],[150,24,5],[132,70,4.5],[33,64,4]]}},
  dims:"≈150 × 70 m",src:"e",
@@ -1038,14 +1068,14 @@ window.MONUMENTS = [
  "In 1827 the powder store blew up and took most of the walls with it. Narikala has been a ruin ever since, and it was as a ruin that it became the main silhouette of the city."],
  facts:[["Known from","4th century"],["Powder store explosion","1827"],["Today","a cable car from Rike Park"]]},
 
-{id:"o_rabati",name:"Rabati in Akhaltsikhe",ka:"რაბათი",wiki:"ახალციხე",reg:"sj",x:110,y:141,
+{id:"o_rabati",name:"Rabati in Akhaltsikhe",ka:"რაბათი",wiki:"ახალციხე",reg:"sj",x:163.2,y:146.1,
  kind:"fortress",dates:"9th century, present look 17th to 18th",per:["p10","p11","p15"],state:"rebuilt in 2011–2012",
  plan:{type:"fort",L:140,W:90,exact:false,o:{}},dims:"≈140 × 90 m",src:"e",
  text:["The fortress of the Jaqeli princes, and under the Ottomans the center of the province of Childir, with a mosque, a madrasa and a bath. Islamic buildings in Georgia usually survive one at a time. Here they stand as a whole small town.",
  "In 2011–2012 Rabati was rebuilt for tourists: new masonry, new roofs, a hotel inside the walls. Specialists call this a reconstruction based on themes from the past. The dispute is the same as the one around Bagrati."],
  facts:[["Ottoman period","from 1578, province of Childir"],["Complex","mosque, madrasa, bath"],["Reconstruction","2011–2012, disputed"]]},
 
-{id:"o_sighnaghi",name:"The wall of Sighnaghi",ka:"სიღნაღი",wiki:"სიღნაღი",reg:"ke",x:301,y:141,
+{id:"o_sighnaghi",name:"The wall of Sighnaghi",ka:"სიღნაღი",wiki:"სიღნაღი",reg:"ke",x:316.4,y:147.5,
  kind:"fortress",dates:"1770s",per:["p11"],state:"survives",
  plan:{type:"fort",L:180,W:120,exact:false,o:{}},dims:"a wall of ≈4 km, 23 towers",src:"s",
  text:["Erekle II put a wall with twenty-three towers around the town on a hill above the Alazani valley. It is one of the longest walls in the South Caucasus. In a raid the people of the villages around were brought inside with their livestock.",
@@ -1053,70 +1083,70 @@ window.MONUMENTS = [
  facts:[["Built","1770s, under Erekle II"],["Towers","23"],["Length","about 4 km"],["Principle","one tower for each village"]]},
 
 
-{id:"o_opera",name:"Tbilisi Opera House",ka:"თბილისის ოპერის თეატრი",wiki:"თბილისის ოპერისა და ბალეტის თეატრი",reg:"tb",x:232,y:120,
+{id:"o_opera",name:"Tbilisi Opera House",ka:"თბილისის ოპერის თეატრი",wiki:"თბილისის ოპერისა და ბალეტის თეატრი",reg:"tb",x:257.6,y:141.7,
  kind:"secular",dates:"1851, after the fire 1896",per:["p12"],state:"in use",
  plan:null,dims:"hall with 1,120 seats",src:"e",
  text:["The first theater burned down in 1874. The present building was finished by 1896 in the Moorish style: the empire believed that the Caucasus should have “eastern” architecture.",
  "To show local color, the Russian authorities put a building in the spirit of Arab Spain into a Georgian city. The people of Tbilisi have long considered it their own."],
  facts:[["Present building","1896"],["Style","Moorish"],["Logic","the empire’s idea of the “eastern”"]]},
 
-{id:"o_kashveti",name:"Kashveti Church",ka:"ქაშვეთის ეკლესია",wiki:"ქაშვეთის წმინდა გიორგის ეკლესია",reg:"tb",x:230,y:126,
+{id:"o_kashveti",name:"Kashveti Church",ka:"ქაშვეთის ეკლესია",wiki:"ქაშვეთის წმინდა გიორგის ეკლესია",reg:"tb",x:257.8,y:141.9,
  kind:"church",dates:"1904–1910",per:["p12","p14"],state:"stands",
  plan:{type:"crossDome",L:25,W:18,exact:false,o:{apses:3,t:1.3,p:1.7,px:[11,17.5],rA:2.5}},dims:"≈25 × 18 m",src:"e",
  text:["The church on Rustaveli Avenue was built to a design by Leopold Bielfeld as an almost exact copy of Samtavisi of 1030. The national revival of the early 20th century chose its own 11th century as a model.",
  "In 1946 Lado Gudiashvili painted the altar. For this he was expelled from the party and dismissed from the academy. To paint a church in Stalin’s USSR was an act, not a job."],
  facts:[["Built","1904–1910"],["Architect","Leopold Bielfeld"],["Model","Samtavisi, 1030"],["Paintings","Lado Gudiashvili, 1946"]]},
 
-{id:"o_rustaveli_theatre",name:"Rustaveli Theater",ka:"რუსთაველის თეატრი",wiki:"რუსთაველის თეატრი",reg:"tb",x:229,y:123,
+{id:"o_rustaveli_theatre",name:"Rustaveli Theater",ka:"რუსთაველის თეატრი",wiki:"რუსთაველის თეატრი",reg:"tb",x:257.7,y:141.8,
  kind:"secular",dates:"1899–1901",per:["p12","p14"],state:"in use",
  plan:null,dims:"—",src:"e",
  text:["The Neo-Baroque building on the main avenue was built for the Artistic Society. The Rustaveli Theater has been here since 1921.",
  "In the second half of the 20th century it was one of the most visible stages in the Soviet Union. Robert Sturua’s “The Caucasian Chalk Circle” (1975) and “Richard III” (1979) toured Europe."],
  facts:[["Built","1899–1901"],["Style","Neo-Baroque"],["Sturua","“The Caucasian Chalk Circle,” 1975"]]},
 
-{id:"o_funicular",name:"Tbilisi Funicular",ka:"თბილისის ფუნიკულიორი",wiki:"თბილისის ფუნიკულიორი",reg:"tb",x:233,y:117,
+{id:"o_funicular",name:"Tbilisi Funicular",ka:"თბილისის ფუნიკულიორი",wiki:"თბილისის ფუნიკულიორი",reg:"tb",x:257.3,y:142.1,
  kind:"secular",dates:"1905",per:["p12","p15"],state:"in use",
  plan:null,dims:"a climb of ≈270 m",src:"e",
  text:["It opened in 1905, and a Belgian company built it. It is one of the first funiculars of the Russian Empire. It goes up Mtatsminda, to the pantheon and the park.",
  "After an accident in 2000 it stood still for thirteen years, and in 2013 it started again."],
  facts:[["Opened","1905"],["Built by","a Belgian company"],["Break","2000–2013"]]},
 
-{id:"o_chiatura",name:"Cable cars of Chiatura",ka:"ჭიათურა",wiki:"ჭიათურა",reg:"im",x:186,y:78,
+{id:"o_chiatura",name:"Cable cars of Chiatura",ka:"ჭიათურა",wiki:"ჭიათურა",reg:"im",x:178.7,y:100.4,
  kind:"secular",dates:"1954",per:["p14","p15"],state:"partly renewed",
  plan:null,dims:"17 lines",src:"s",
  text:["The manganese town stands in a narrow gorge. There is almost no flat ground, and the mines are at the top. In 1954 seventeen cable car lines were built here. They carried people, not ore, from the houses to the mine faces.",
  "The Soviet cabins worked on the same equipment until 2021, and the town called them “Stalin’s cabins.” A new cable car opened in September 2021."],
  facts:[["Built","1954"],["Lines","17"],["On the old equipment","until 2021"],["Population of the town","12,000 in 2024"]]},
 
-{id:"o_rustavi",name:"Rustavi",ka:"რუსთავი",wiki:"რუსთავი",reg:"kk",x:250,y:146,
+{id:"o_rustavi",name:"Rustavi",ka:"რუსთავი",wiki:"რუსთავი",reg:"kk",x:268.9,y:152.8,
  kind:"city",dates:"1948",per:["p14"],state:"city",
  plan:null,dims:"—",src:"e",
  text:["A city of steelworkers was built from nothing from 1948, on the site of a medieval settlement. It is a Soviet model town by all the rules: a plant, housing next to it, and a green belt between them.",
  "Old Rustavi is Stalinist Empire style with colonnades. New Rustavi, across the river, is standard panel housing of the 1960s and 1970s. The border between them runs exactly along 1955, when a decree abolished “excess.”"],
  facts:[["Founded","1948"],["Type","a Soviet model town at a plant"],["Border","the decree of 1955 against excess"]]},
 
-{id:"o_tskaltubo",name:"Sanatoriums of Tskaltubo",ka:"წყალტუბო",wiki:"წყალტუბო",reg:"im",x:160,y:100,
+{id:"o_tskaltubo",name:"Sanatoriums of Tskaltubo",ka:"წყალტუბო",wiki:"წყალტუბო",reg:"im",x:143.0,y:97.8,
  kind:"secular",dates:"1940s to 1950s",per:["p14","p15"],state:"partly abandoned",
  plan:null,dims:"about 20 buildings",src:"e",
  text:["After the war the resort on radon springs was built up with sanatoriums with Stalinist porticoes, rotundas and colonnades. People came for treatment from the whole Soviet Union.",
  "After 1993 refugees from Abkhazia moved into the buildings, and some of them served as housing for a quarter of a century. Today it is the best-known collection of 20th-century ruins in Georgia. Some buildings are being emptied, others restored."],
  facts:[["At its height","1940s to 1950s"],["After 1993","housing for refugees from Abkhazia"],["Today","partly restored"]]},
 
-{id:"o_highways",name:"Highways Ministry building",ka:"საქართველოს ბანკის შტაბ-ბინა",wiki:"საქართველოს ბანკის შტაბ-ბინა",reg:"tb",x:243,y:120,
+{id:"o_highways",name:"Highways Ministry building",ka:"საქართველოს ბანკის შტაბ-ბინა",wiki:"საქართველოს ბანკის შტაბ-ბინა",reg:"tb",x:256.3,y:139.3,
  kind:"secular",dates:"1972–1975",per:["p14"],state:"monument, bank office",
  plan:{type:"spaceCity",L:62,W:42,exact:false,o:{}},dims:"≈62 × 42 m in plan",src:"e",
  text:["The former Ministry of Highway Construction of the Georgian SSR. Five horizontal concrete bars run through three vertical shafts. Three bars run east to west and two run north to south, and between them there is emptiness.",
  "The method was called the “space city” and was patented as No. 1538. The author, Giorgi Chakhava, was also a deputy minister, and so he was his own client. The building hardly touches the ground, and nature flows under it as it does under the crowns of a forest. It has been a cultural heritage monument since 2007, and the Bank of Georgia works in it."],
  facts:[["Built","1972–1975"],["Architects","Giorgi Chakhava, Zurab Jalaghania"],["Method","“space city,” patent No. 1538"],["Status","monument, No. 4013"]]},
 
-{id:"o_philharmonic",name:"Philharmonic Concert Hall",ka:"თბილისის საკონცერტო დარბაზი",wiki:"",reg:"tb",x:228,y:120,
+{id:"o_philharmonic",name:"Philharmonic Concert Hall",ka:"თბილისის საკონცერტო დარბაზი",wiki:"",reg:"tb",x:257.1,y:141.3,
  kind:"secular",dates:"1971",per:["p14"],state:"in use",
  plan:null,dims:"hall with 2,500 seats",src:"e",
  text:["A round building with ribs on the outside to hold it up, one of the easiest to recognize in Tbilisi.",
  "The circle was not chosen for beauty. Every seat is equally close to the stage, and no inner load-bearing walls are needed."],
  facts:[["Built","1971"],["Seats","about 2,500"],["Form","a circle with outer ribs"]]},
 
-{id:"o_sameba",name:"Sameba",ka:"სამების ტაძარი",wiki:"სამების საკათედრო ტაძარი",reg:"tb",x:246,y:126,
+{id:"o_sameba",name:"Sameba",ka:"სამების ტაძარი",wiki:"სამების საკათედრო ტაძარი",reg:"tb",x:258.7,y:142.0,
  kind:"church",dates:"1995–2004",per:["p15"],state:"stands",
  plan:{type:"crossDome",L:70.4,W:64.7,exact:true,o:{apses:3,t:2.6,p:3.0,px:[30,50],rA:6.0}},
  dims:"70.4 × 64.7 m, 86.1 m high",src:"s",
@@ -1124,35 +1154,35 @@ window.MONUMENTS = [
  "The design was put together on purpose from motifs of all periods of Georgian architecture. Part of the site was the Armenian cemetery of Khojavank. During the digging bones and gravestones were scattered over the site, and that story is not closed to this day."],
  facts:[["Built","1995–2004"],["Architect","Archil Mindiashvili"],["Height","86.1 m with the cross"],["Method","a blend of motifs of all periods"]]},
 
-{id:"o_bridge",name:"Bridge of Peace",ka:"მშვიდობის ხიდი",wiki:"მშვიდობის ხიდი",reg:"tb",x:240,y:124,
+{id:"o_bridge",name:"Bridge of Peace",ka:"მშვიდობის ხიდი",wiki:"მშვიდობის ხიდი",reg:"tb",x:258.3,y:142.3,
  kind:"secular",dates:"2010",per:["p15"],state:"stands",
  plan:null,dims:"156 m",src:"s",
  text:["A footbridge across the Kura in the very center of the old town, designed by the Italian Michele De Lucchi. It is 156 m of steel and glass with lighting that was switched on in 2010.",
  "Some people in Tbilisi nicknamed it “Always,” because its shape reminded them of the sanitary pad. The dispute about it is the same as the one about Rabati. What do you do with an old town when you need to show change fast?"],
  facts:[["Opened","2010"],["Architect","Michele De Lucchi"],["Length","156 m"]]},
 
-{id:"o_batumi",name:"New Batumi",ka:"ბათუმი",wiki:"ბათუმი",reg:"aj",x:52,y:122,
+{id:"o_batumi",name:"New Batumi",ka:"ბათუმი",wiki:"ბათუმი",reg:"aj",x:93.0,y:145.6,
  kind:"city",dates:"2007 to the 2020s",per:["p15"],state:"under construction",
  plan:null,dims:"—",src:"e",
  text:["In fifteen years the seaside city got a waterfront 7 km long, the Alphabetic Tower, and a tower with a Ferris wheel in its front. Skyscrapers by international firms grew up next to them.",
  "A world-class resort was attempted next to 19th-century streets. People still argue about what architecture is for: to impress, or to make a city comfortable."],
  facts:[["Period","since 2007"],["Waterfront","about 7 km"],["Dispute","the scale of new building next to the old town"]]},
 
-{id:"o_ikalto",name:"Ikalto",ka:"იყალთო",wiki:"იყალთოს მონასტერი",reg:"ke",x:286,y:104,
+{id:"o_ikalto",name:"Ikalto",ka:"იყალთო",wiki:"იყალთოს მონასტერი",reg:"ke",x:288.2,y:125.1,
  kind:"monastery",dates:"6th century, church of the 8th to 9th",per:["p4","p7"],state:"stands",
  plan:{type:"crossDome",L:20,W:15,exact:false,o:{apses:1,t:1.2,p:1.4,px:[8,13.5],rA:2.4}},dims:"≈20 × 15 m",src:"e",
  text:["Zenon of Ikalto, one of the “Syrian Fathers,” founded the monastery. Under David IV an academy opened here, the second after Gelati. Arsen of Ikalto taught in it.",
  "Legend says that Shota Rustaveli studied here. There is no way to check it, but the academy itself did exist. Rooms survive that are thought to be classrooms, and so does the monastery winery."],
  facts:[["Founded","6th century, Zenon of Ikalto"],["Academy","12th century, Arsen of Ikalto"],["Legend","Rustaveli studied here"]]},
 
-{id:"o_zarzma",name:"Zarzma",ka:"ზარზმა",wiki:"ზარზმის მონასტერი",reg:"sj",x:113,y:137,
+{id:"o_zarzma",name:"Zarzma",ka:"ზარზმა",wiki:"ზარზმის მონასტერი",reg:"sj",x:145.8,y:143.2,
  kind:"monastery",dates:"14th century",per:["p9"],state:"stands",
  plan:{type:"crossDome",L:19,W:14,exact:false,o:{apses:1,t:1.2,p:1.4,px:[8,12.5],rA:2.2}},dims:"≈19 × 14 m",src:"e",
  text:["A monastery in Samtskhe that was painted in the 14th century. The frescoes show how painting changed after the Mongols: the figures grow heavier, the colors darken, and the costly pigments disappear.",
  "Next to Kintsvisi of the early 13th century you can see what decline in art means. The skill stayed. The client was gone."],
  facts:[["Period","14th century"],["Frescoes","the manner after the Mongols"],["Region","Samtskhe"]]},
 
-{id:"o_jumati",name:"Jumati",ka:"ჯუმათის მონასტერი",wiki:"ჯუმათის მონასტერი",reg:"gu",x:86,y:92,
+{id:"o_jumati",name:"Jumati",ka:"ჯუმათის მონასტერი",wiki:"ჯუმათის მონასტერი",reg:"gu",x:110.9,y:118.6,
  kind:"monastery",dates:"12th to 16th century",per:["p7","p10"],state:"stands",
  plan:null,dims:"—",src:"e",
  text:["The monastery of the Gurieli princes in Guria was famous for its collection of medieval metalwork and enamel. In the 1920s some of the treasures went abroad and kept turning up at auctions for decades.",
@@ -1296,14 +1326,14 @@ function kindGroup(k){
 }
 
 var MAPLBL = {
-  ab:{x:73,y:48,l:["ABKHAZIA"]}, sz:{x:142,y:50,l:["SAMEGRELO"]}, rl:{x:208,y:40,l:["RACHA"]},
-  mm:{x:264,y:46,l:["MTSKHETA-","MTIANETI"]}, gu:{x:86,y:98,l:["GURIA"]}, im:{x:180,y:94,l:["IMERETI"]},
-  sk:{x:238,y:94,l:["SHIDA","KARTLI"]}, aj:{x:74,y:136,l:["ADJARA"]},
-  sj:{x:132,y:132,l:["SAMTSKHE-","JAVAKHETI"]}, kk:{x:208,y:156,l:["KVEMO","KARTLI"]},
-  ke:{x:312,y:100,l:["KAKHETI"]},
-  tao:{x:74,y:192,l:["TAO-","KLARJETI"],small:true}, laz:{x:22,y:166,l:["LAZETI"],small:true},
-  her:{x:355,y:152,l:["HERETI"],small:true}, shi:{x:371,y:96,l:["SHIRVAN"],small:true},
-  nca:{x:150,y:13,l:["NORTH CAUCASUS"],small:true}, sou:{x:150,y:200,l:["ARMENIAN HIGHLANDS"],small:true}
+  ab:{x:70.0,y:45.2,l:["ABKHAZIA"]}, sz:{x:128.5,y:57.2,l:["SAMEGRELO"]}, rl:{x:172.0,y:77.2,l:["RACHA"]},
+  mm:{x:255.5,y:93.2,l:["MTSKHETA-", "MTIANETI"]}, gu:{x:123.0,y:130.2,l:["GURIA"]}, im:{x:162.0,y:113.2,l:["IMERETI"]},
+  sk:{x:217.0,y:107.2,l:["SHIDA", "KARTLI"]}, aj:{x:116.0,y:147.2,l:["ADJARA"]},
+  sj:{x:188.5,y:142.2,l:["SAMTSKHE-", "JAVAKHETI"]}, kk:{x:230.0,y:150.2,l:["KVEMO", "KARTLI"]},
+  ke:{x:309.0,y:129.2,l:["KAKHETI"]},
+  tao:{x:113.0,y:193.0,l:["TAO-", "KLARJETI"],small:true}, laz:{x:55.5,y:194.0,l:["LAZETI"],small:true},
+  her:{x:356.5,y:157.0,l:["HERETI"],small:true}, shi:{x:383.5,y:193.0,l:["SHIRVAN"],small:true},
+  nca:{x:273.0,y:52.0,l:["NORTH CAUCASUS"],small:true}, sou:{x:224.0,y:209.0,l:["ARMENIAN HIGHLANDS"],small:true}
 };
 
 
@@ -1314,6 +1344,7 @@ function MapView(props){
       return m.per.indexOf(per.id)>=0 && (kind==="all" || kindGroup(m.kind)===kind);
     });
   },[per,kind]);
+  var spread = useMemo(function(){ return window.GEO.spread(pts, 8); },[pts]);
   var counts = useMemo(function(){
     var c={}; pts.forEach(function(m){ c[m.reg]=(c[m.reg]||0)+1; }); return c;
   },[pts]);
@@ -1325,7 +1356,7 @@ function MapView(props){
     var isSel = sel && sel.t==="reg" && sel.id===g.id, n = counts[g.id]||0;
     var title = (REG[g.id]?REG[g.id].name:g.id) + ", buildings in this period: " + n;
     return h("polygon",{key:g.id, points:g.pts, fill:fill(g.id),
-      stroke: isSel?"var(--stone)":"var(--surface2)", strokeWidth: isSel?2.6:1.8,
+      stroke: isSel?"var(--stone)":"var(--surface2)", strokeWidth:1.1, strokeLinejoin:"round",
       opacity: outer?.8:1, tabIndex:0, role:"button", "aria-pressed":!!isSel, "aria-label":title,
       style:{cursor:"pointer",outline:"none"},
       onClick:function(){ props.onReg(g.id); },
@@ -1333,33 +1364,35 @@ function MapView(props){
       h("title",null,title));
   }
   var labels = Object.keys(MAPLBL).map(function(id){
-    var L=MAPLBL[id], fs=L.small?6.2:7.8;
+    var L=MAPLBL[id], fs=L.small?5.8:7.2;
     return h("text",{key:"t"+id,x:L.x,y:L.y,textAnchor:"middle",fontFamily:"Oswald, sans-serif",
-      fontSize:fs,letterSpacing:"0.06em",fill:"#F6F4EE",stroke:"rgba(20,18,14,.5)",strokeWidth:1.6,
+      fontSize:fs,letterSpacing:"0.06em",fill:"#3B372F",stroke:"rgba(248,247,242,.8)",strokeWidth:1.7,
       paintOrder:"stroke",style:{pointerEvents:"none",textTransform:"uppercase"}},
       L.l.map(function(x,i){ return h("tspan",{key:i,x:L.x,dy:i===0?0:fs+1},x); }));
   });
   return h("div",{className:"mapwrap"},
-    h("svg",{viewBox:window.GEO.viewBox,role:"img","aria-label":"Schematic map of buildings: "+per.name},
-      h("path",{d:window.GEO.ridge,fill:"none",stroke:"var(--rule2)",strokeWidth:.9,strokeDasharray:"3 3"}),
+    h("svg",{viewBox:window.GEO.viewBox,role:"img","aria-label":"Map of buildings: "+per.name},
+      window.GEO.under(),
       window.GEO.outer.map(function(g){return poly(g,true);}),
       window.GEO.core.map(function(g){return poly(g,false);}),
+      window.GEO.over(sel && sel.t==="reg" ? sel.id : null),
       labels,
       h("text",{x:window.GEO.seaLabel.x,y:window.GEO.seaLabel.y,fontFamily:"Oswald, sans-serif",fontSize:6,
         fill:"var(--muted)",letterSpacing:"0.14em",textAnchor:"middle",
-        transform:"rotate(-90 "+window.GEO.seaLabel.x+" "+window.GEO.seaLabel.y+")",
+        
         style:{pointerEvents:"none"}}, window.GEO.seaLabel.text),
       h("g",{style:{cursor:"pointer"},tabIndex:0,role:"button","aria-label":"Tbilisi",
           onClick:function(){props.onReg("tb");},
           onKeyDown:function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();props.onReg("tb");} }},
         h("title",null,"Tbilisi, buildings in this period: "+(counts["tb"]||0)),
-        h("ellipse",{cx:237,cy:126,rx:13,ry:12,fill:fill("tb"),
+        h("polygon",{points:window.GEO.tb,strokeLinejoin:"round",fill:fill("tb"),
           stroke:(sel&&sel.t==="reg"&&sel.id==="tb")?"var(--stone)":"var(--surface2)",
           strokeWidth:(sel&&sel.t==="reg"&&sel.id==="tb")?2.4:1.6}),
-        h("text",{x:252,y:128,fontFamily:"Oswald, sans-serif",fontSize:7,fill:"#F6F4EE",
-          stroke:"rgba(20,18,14,.5)",strokeWidth:1.6,paintOrder:"stroke",letterSpacing:"0.07em",
+        h("text",{x:window.GEO.city.x+10+(counts["tb"]?4.6*Math.sqrt(counts["tb"]):0),y:window.GEO.city.y+2.6,textAnchor:"start",fontFamily:"Oswald, sans-serif",fontSize:7,fill:"#3B372F",
+          stroke:"rgba(248,247,242,.8)",strokeWidth:1.7,paintOrder:"stroke",letterSpacing:"0.07em",
           style:{pointerEvents:"none"}},"TBILISI")),
-      pts.map(function(m){
+      window.GEO.leaders(spread, 8),
+      spread.map(function(m){
         var on = sel && sel.t==="mon" && sel.id===m.id;
         return h("g",{key:m.id,style:{cursor:"pointer"},tabIndex:0,role:"button",
             "aria-label":m.name+", "+m.dates,
@@ -1375,7 +1408,7 @@ function MapView(props){
       [["var(--s0)","0"],["var(--s1)","1"],["var(--s2)","2"],["var(--s3)","3"],["var(--s4)","4+"]].map(function(s,i){
         return h("span",{key:i}, h("i",{style:{background:s[0]}}), s[1]);
       })),
-    h("div",{className:"map-note"},"This is a diagram and not a geographic map: it shows which lands touch.")
+    h("div",{className:"map-note"},"Every building stands in its real place. Where it is crowded, the sign is moved aside, and a thin line leads to the place.")
   );
 }
 
@@ -1622,7 +1655,7 @@ function App(){
             h("span",{className:"r ka"},t.ka)); }))),
       h("footer",{className:"foot"},
         h("p",null,"The plans are schematic: they show the type, the composition and the proportions, and they are not measured drawings. Sizes with the sign ≈ are our estimates from similar buildings. The others come from sources and are given in the card."),
-        h("p",null,"The main source is Georgian Wikipedia. If an article exists only in English, the link goes to en.wikipedia.org. The map is schematic and does not show real borders."),
+        h("p",null,"The main source is Georgian Wikipedia. If an article exists only in English, the link goes to en.wikipedia.org. The outlines of the map come from Natural Earth, and the coordinates of the buildings from Wikipedia and OpenStreetMap."),
         h("p",null,"The monuments of Tao-Klarjeti stand in Turkey. Some of the monasteries of David Gareja lie on a disputed stretch of the border. The central government does not control the monuments of Abkhazia and the Tskhinvali region."),
         h("p",null,"Other pages of the series: ",
           h("a",{href:"how-it-stands.html"},"Standing Costs"),
