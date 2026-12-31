@@ -205,6 +205,30 @@ p.cite{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;font:400 12
 @media(max-width:520px){.cite a{padding-block:3px}}
 
 @media(max-width:360px){.top .views{max-width:100%;overflow-x:auto}}
+/* кнопки со звуком: в книгах и в карточках */
+.ear{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}
+.ear button{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:7px 16px 7px 14px;overflow:hidden;border:1px solid #8F897B;border-radius:21px;background:#F8F7F2;color:#1A1A18;font:500 15px/1.25 "Golos Text",system-ui,sans-serif;text-align:start;cursor:pointer}
+.ear button:hover{border-color:#1A1A18}
+.ear button::before{content:"";flex:0 0 auto;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#CB2B26}
+.ear button[aria-pressed="true"]{border-color:#CB2B26}
+.ear button[aria-pressed="true"]::before{width:10px;height:10px;border:0;background:#CB2B26}
+.ear button.on::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:#CB2B26;transform-origin:0 0;animation:ear var(--sec,1s) linear both}
+.ear p{flex:1 1 100%;margin:0;font:400 13px/1.45 "Golos Text",system-ui,sans-serif;color:#66635B;max-width:64ch}
+.ear p a{color:inherit}
+.planbox .ear{margin:2px 0 0}
+@keyframes ear{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.ear button.on::after{animation:none}}
+/* планы и аксонометрия на странице «Камень и план» */
+.wall{background:#F8F7F2}
+.planbox{background:#F8F7F2;align-items:stretch;gap:10px;overflow:visible}
+.planbox svg.plan{width:100%;height:auto}
+.plan-cap{font-family:"Golos Text",system-ui,sans-serif;font-size:12.5px;line-height:1.45;text-align:start;color:#5F5C55}
+.look{flex-wrap:nowrap;gap:0}
+.look button{flex:0 0 auto;min-height:32px;padding:5px 13px;font-size:13px;border-radius:0}
+.look button:first-child{border-radius:2px 0 0 2px}
+.look button:last-child{border-radius:0 2px 2px 0;border-inline-start:0}
+.stage-bar .look{margin-inline-start:auto}
+@media(max-width:620px){.stage-bar .look{margin-inline-start:0}}
 </style>
 </head>
 <body>
@@ -344,215 +368,929 @@ if (typeof React === "undefined" || typeof ReactDOM === "undefined") {
 }
 </script>
 <script>
+/* Планы зданий: чертёж сверху и аксонометрия. Оба рисунка строятся по одним и тем же контурам.
 
-(function(){
+   Координаты в метрах: x идёт на восток, к алтарю, y на юг. Здание описано простыми фигурами:
+   body  сплошные объёмы, room  пустоты внутри них (залы, апсиды, двери), pier  столбы и пилястры в этих пустотах.
+   Контур стены программа находит сама: складывает объёмы, вычитает пустоты, добавляет опоры.
+
+   Аксонометрия: X = (x+y)·c, Y = (y−x)·c/2 − z·1,2247·c. Высота показана в том же масштабе, что и план,
+   поэтому человек рядом со стеной настоящего роста. Этот файл берут и страница, и книга (tools/plans.js). */
+(function(root){
 "use strict";
-var F = function(n){ return (Math.round(n*100)/100); };
+var TALL = 1.2247, MAN = 1.75;                 /* вертикаль в точках на метр при c = 1; рост человека */
+var INK = {
+  floor:"#FFFCF4", mark:"#EFBDA2", red:"#AB3921", wall:"#302A23", line:"#302A23", top:"#EFDCB4",
+  south:"#927456", west:"#C6A578", corner:"#AC8C67", slab:"#F8F7F2", slabWest:"#E6DFCE", slabSouth:"#D1C6AE", slabLine:"#9D9581",
+  house:"#F6EFDE", earth:"#F1E8D3", rockWest:"#CFC4A8", rockSouth:"#B5AA8C", redTop:"#DC7950", wood:"#DDE3D3", man:"#BFB49B", call:"#A0977F", ground:"#E6E0D2", dash:"#9D9581"
+};
+var N = function(v){ return String(Math.round(v*100)/100); };
 
-
-function arcSide(ax, ay, bx, by, r){
-
-  var dx = bx-ax, dy = by-ay, len = Math.hypot(dx,dy);
-  if(!r || r <= 0.05) return "L"+F(bx)+","+F(by)+" ";
-  if(r*2 >= len) r = Math.max(0.1, len/2 - 0.01);
-  var ux = dx/len, uy = dy/len, mx = (ax+bx)/2, my = (ay+by)/2;
-  var s1x = mx-ux*r, s1y = my-uy*r, s2x = mx+ux*r, s2y = my+uy*r;
-  return "L"+F(s1x)+","+F(s1y)+" A"+F(r)+","+F(r)+" 0 0 1 "+F(s2x)+","+F(s2y)+" L"+F(bx)+","+F(by)+" ";
+/* ---------- фигуры: список вершин [x, y, номер дуги] ---------- */
+var arcs = 0;
+function poly(p){ var out = []; for(var i=0;i<p.length;i+=2) out.push([p[i], p[i+1], 0]); return out; }
+function box(x0, y0, x1, y1){ return poly([x0,y0, x1,y0, x1,y1, x0,y1]); }
+function turn(cx, cy, rx, ry, from, to, steps){
+  var out = [], id = ++arcs;
+  for(var i=0;i<=steps;i++){ var a = (from+(to-from)*i/steps)*Math.PI/180; out.push([cx+rx*Math.cos(a), cy+ry*Math.sin(a), id]); }
+  return out;
+}
+function disc(cx, cy, r){ return turn(cx, cy, r, r, 5, 355, 35); }
+function octa(cx, cy, r){ var p = []; for(var i=0;i<8;i++){ var a = (22.5+45*i)*Math.PI/180; p.push(cx+r*Math.cos(a)*1.05, cy+r*Math.sin(a)*1.05); } return poly(p); }
+function cross(cx, cy, r, t){ return poly([cx-t,cy-r, cx+t,cy-r, cx+t,cy-t, cx+r,cy-t, cx+r,cy+t, cx+t,cy+t, cx+t,cy+r, cx-t,cy+r, cx-t,cy+t, cx-r,cy+t, cx-r,cy-t, cx-t,cy-t]); }
+/* апсида: полукруг с прямым входом длиной stem; dir смотрит, куда она выгнута: r вправо, l влево, u вверх, d вниз; deep вытягивает её */
+function apse(cx, cy, r, dir, stem, deep){
+  var a = {r:-90, d:0, l:90, u:180}[dir], out, last, k = deep || 1, side = dir==="r"||dir==="l";
+  out = turn(cx, cy, side ? r*k : r, side ? r : r*k, a, a+180, 18); last = out[out.length-1]; last[2] = 0;
+  var dx = {r:-1, l:1, u:0, d:0}[dir]*stem, dy = {u:1, d:-1, r:0, l:0}[dir]*stem;
+  out.push([last[0]+dx, last[1]+dy, 0], [out[0][0]+dx, out[0][1]+dy, 0]);
+  return out;
 }
 
-function apseAt(px, py, ux, uy, ri, off){
-  if(ri <= Math.abs(off)+0.05) return "";
-  var h = Math.sqrt(ri*ri - off*off);
-  return "L"+F(px-ux*h)+","+F(py-uy*h)+
-         " A"+F(ri)+","+F(ri)+" 0 1 1 "+F(px+ux*h)+","+F(py+uy*h)+" ";
+/* ---------- контур стены: объёмы сложить, пустоты вычесть ---------- */
+function area(p){ var s = 0; for(var i=0;i<p.length;i++){ var a = p[i], b = p[(i+1)%p.length]; s += a[0]*b[1]-b[0]*a[1]; } return s/2; }
+function tidy(p){
+  var out = p.filter(function(v, i){ var w = p[(i+1)%p.length]; return Math.hypot(v[0]-w[0], v[1]-w[1]) > 1e-6; });
+  if(area(out) >= 0) return out;
+  var back = [];                                /* обход в одну сторону; номер дуги принадлежит ребру, поэтому сдвигается */
+  for(var i=out.length-1;i>=0;i--) back.push([out[i][0], out[i][1], out[(i-1+out.length)%out.length][2]]);
+  return back;
 }
-function poly(pts){ return "M"+pts.map(function(p){return F(p[0])+","+F(p[1]);}).join(" L")+" Z"; }
-
-
-function basilica(L, W, o){
-  o = o||{}; var t = o.t||1.1, naves = o.naves||3, bays = o.bays||4;
-  var rA = o.rA || W*0.26, Lb = L - rA, cy = W/2;
-  var outer = "M0,0 L"+F(Lb)+",0 L"+F(Lb)+","+F(cy-rA)+
-    " A"+F(rA)+","+F(rA)+" 0 0 1 "+F(Lb)+","+F(cy+rA)+
-    " L"+F(Lb)+","+F(W)+" L0,"+F(W)+" Z";
-  var inner = "M"+F(t)+","+F(t)+" L"+F(Lb-t)+","+F(t)+" "+
-    apseAt(Lb-t, cy, 0, 1, rA-t, t)+
-    "L"+F(Lb-t)+","+F(W-t)+" L"+F(t)+","+F(W-t)+" Z";
-  var piers = [], p = o.p || 1.0;
-  for(var r0=1; r0<naves; r0++){
-    var y = W*r0/naves;
-    for(var b=0; b<bays; b++){
-      var x = Lb*(0.18 + 0.64*(bays===1?0.5:b/(bays-1)));
-      piers.push({x:x-p/2, y:y-p/2, w:p, h:p});
+function swell(p, e){                           /* чуть раздуть: соседние фигуры перекрываются и не оставляют щели */
+  return p.map(function(v, i){
+    var a = p[(i-1+p.length)%p.length], b = p[(i+1)%p.length];
+    var ux = v[0]-a[0], uy = v[1]-a[1], wx = b[0]-v[0], wy = b[1]-v[1], u = Math.hypot(ux, uy), w = Math.hypot(wx, wy);
+    var nx = uy/u+wy/w, ny = -ux/u-wx/w, k = Math.max(0.5, (nx*nx+ny*ny)/2);
+    return [v[0]+nx*e/k, v[1]+ny*e/k, v[2]];
+  });
+}
+function inside(p, x, y){
+  var on = false;
+  for(var i=0, j=p.length-1; i<p.length; j=i++){
+    var a = p[i], b = p[j];
+    if((a[1]>y)!==(b[1]>y) && x < (b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) on = !on;
+  }
+  return on;
+}
+function walls(body, room, pier){                /* стена там, где есть объём и нет пустоты, или стоит опора */
+  function as(list, kind){ return (list||[]).map(function(p){ return {p:p, kind:kind}; }); }
+  var shapes = as(body, 0).concat(as(room, 1), as(pier, 2));
+  function solid(x, y){
+    var has = [false, false, false];
+    shapes.forEach(function(q){ if(!has[q.kind] && x>q.box[0] && x<q.box[2] && y>q.box[1] && y<q.box[3] && inside(q.p, x, y)) has[q.kind] = true; });
+    return has[2] || has[0] && !has[1];
+  }
+  shapes.forEach(function(s, k){
+    s.p = swell(tidy(s.p), 0.004+0.0003*k);
+    s.box = [Infinity, Infinity, -Infinity, -Infinity];
+    s.p.forEach(function(v){ s.box = [Math.min(s.box[0], v[0]), Math.min(s.box[1], v[1]), Math.max(s.box[2], v[0]), Math.max(s.box[3], v[1])]; });
+    s.e = s.p.map(function(v, i){ return {a:v, b:s.p[(i+1)%s.p.length], c:v[2], cut:[]}; });
+  });
+  shapes.forEach(function(s, k){ shapes.slice(k+1).forEach(function(q){
+    if(s.box[2]<q.box[0] || q.box[2]<s.box[0] || s.box[3]<q.box[1] || q.box[3]<s.box[1]) return;
+    s.e.forEach(function(e){ q.e.forEach(function(f){
+      var rx = e.b[0]-e.a[0], ry = e.b[1]-e.a[1], sx = f.b[0]-f.a[0], sy = f.b[1]-f.a[1], d = rx*sy-ry*sx;
+      if(Math.abs(d) < 1e-12) return;
+      var t = ((f.a[0]-e.a[0])*sy-(f.a[1]-e.a[1])*sx)/d, u = ((f.a[0]-e.a[0])*ry-(f.a[1]-e.a[1])*rx)/d;
+      if(t<=0 || t>=1 || u<=0 || u>=1) return;
+      var at = [e.a[0]+rx*t, e.a[1]+ry*t, 0]; e.cut.push([t, at]); f.cut.push([u, at]);
+    }); });
+  }); });
+  var kept = [], inner = 0;                     /* inner: длина стен и опор, которые видно изнутри */
+  shapes.forEach(function(s, k){ s.e.forEach(function(e){
+    var row = [[0, e.a]].concat(e.cut.sort(function(a, b){ return a[0]-b[0]; }), [[1, e.b]]);
+    for(var i=1;i<row.length;i++){
+      var a = row[i-1][1], b = row[i][1], x = (a[0]+b[0])/2, y = (a[1]+b[1])/2, n = Math.hypot(b[0]-a[0], b[1]-a[1]);
+      if(n < 1e-9) continue;
+      var ex = (a[1]-b[1])/n*1e-5, ey = (b[0]-a[0])/n*1e-5, one = solid(x+ex, y+ey), two = solid(x-ex, y-ey);   /* по обе стороны ребра */
+      if(one===two) continue;
+      kept.push(one ? {a:a, b:b, c:e.c} : {a:b, b:a, c:e.c}); if(s.kind) inner += n;
+    }
+  }); });
+  var from = new Map(), rings = [];
+  kept.forEach(function(e){ if(!from.has(e.a)) from.set(e.a, []); from.get(e.a).push(e); });
+  kept.forEach(function(first){
+    if(first.used) return;
+    var ring = [], e = first;
+    while(e && !e.used){ e.used = true; ring.push([e.a[0], e.a[1], e.c]); e = (from.get(e.b)||[]).filter(function(n){ return !n.used; })[0]; }
+    if(ring.length > 2 && Math.abs(area(ring)) > 0.004) rings.push(plain(ring));
+  });
+  rings.inner = inner;
+  return rings;
+}
+function plain(ring){                           /* стена, сложенная из двух фигур, рисуется одной гранью: лишние вершины на прямой убираем */
+  for(var again=true; again && ring.length>3;){
+    again = false;
+    for(var i=0;i<ring.length;i++){
+      var n = ring.length, a = ring[(i-1+n)%n], v = ring[i], b = ring[(i+1)%n], d = Math.hypot(b[0]-a[0], b[1]-a[1]);
+      var short = Math.hypot(v[0]-a[0], v[1]-a[1]) < .02, off = d ? Math.abs((b[0]-a[0])*(v[1]-a[1])-(b[1]-a[1])*(v[0]-a[0]))/d : 0;
+      if(short || !a[2] && !v[2] && off < .02 && (b[0]-v[0])*(v[0]-a[0])+(b[1]-v[1])*(v[1]-a[1]) > 0){ if(short) a[2] = v[2]; ring.splice(i, 1); again = true; break; }
     }
   }
-  return {w:L, h:W, walls:outer+" "+inner, piers:piers, dome:null};
+  return ring;
 }
 
-
-function tetraconch(S, o){
-  o = o||{}; var t = o.t||1.6, k = o.k || S*0.25;
-  var rA = o.rA || S*0.155, rn = o.rn || k*0.40;
-  function ring(s, kk, ra, rn2, off, back){
-    var v = [[kk,0],[s-kk,0],[s,kk],[s,s-kk],[s-kk,s],[kk,s],[0,s-kk],[0,kk]];
-    var d = "M"+F(v[0][0]+off)+","+F(v[0][1]+off)+" ";
-    for(var i=0;i<8;i++){
-      var a = v[i], b = v[(i+1)%8];
-      var ax = a[0]+off, ay = a[1]+off, bx = b[0]+off, by = b[1]+off;
-      if(i%2===0 && back){
-
-        var len = Math.hypot(bx-ax, by-ay), ux = (bx-ax)/len, uy = (by-ay)/len;
-        d += apseAt((ax+bx)/2, (ay+by)/2, ux, uy, ra, back) + "L"+F(bx)+","+F(by)+" ";
-      } else {
-        d += arcSide(ax, ay, bx, by, i%2===0 ? ra : rn2);
-      }
-    }
-    return d + "Z";
+/* ---------- стена крепости: линия с толщиной ---------- */
+function lines(d){
+  var out = [], p = null, x = 0, y = 0;
+  d.replace(/([MLHVZ])([^MLHVZ]*)/g, function(_, c, rest){
+    var v = (rest.match(/-?\d*\.?\d+/g)||[]).map(Number);
+    if(c==="Z"){ if(p) p.closed = true; return; }
+    if(c==="H"){ x = v[0]; p.push([x,y,0]); return; }
+    if(c==="V"){ y = v[0]; p.push([x,y,0]); return; }
+    for(var i=0;i<v.length;i+=2){ x = v[i]; y = v[i+1]; if(c==="M" && i===0){ p = []; out.push(p); } p.push([x,y,0]); }
+  });
+  return out;
+}
+function band(p, w){
+  var parts = [], n = p.length, last = n-(p.closed ? 0 : 1), r = w/2;
+  function way(i){ var a = p[i], b = p[(i+1)%n]; return Math.atan2(b[1]-a[1], b[0]-a[0]); }
+  function over(i){                             /* насколько звено заходит за угол i, чтобы угол вышел острым */
+    if(!p.closed && (i===0 || i===n-1)) return 0;
+    var turn = Math.abs(way(i%n)-way((i-1+n)%n))%(2*Math.PI); if(turn > Math.PI) turn = 2*Math.PI-turn;
+    return Math.min(1.1, Math.tan(turn/2));
   }
-
-  var outer = ring(S, k, rA, 0, 0, 0);
-  var si = S-2*t;
-  var inner = ring(si, k-t, rA-t, rn, t, t);
-  return {w:S, h:S, bulge:rA, walls:outer+" "+inner, piers:[],
-          dome:{cx:S/2, cy:S/2, r:(S-2*k)*0.46}, pad:rA*0.55};
+  for(var i=0;i<last;i++){
+    var a = p[i], b = p[(i+1)%n], d = Math.hypot(b[0]-a[0], b[1]-a[1]); if(d < 0.05) continue;
+    var ux = (b[0]-a[0])/d*r, uy = (b[1]-a[1])/d*r, k = over(i), q = over(i+1);
+    parts.push(poly([a[0]-ux*k-uy, a[1]-uy*k+ux, b[0]+ux*q-uy, b[1]+uy*q+ux, b[0]+ux*q+uy, b[1]+uy*q-ux, a[0]-ux*k+uy, a[1]-uy*k-ux]));
+  }
+  return parts;
 }
 
+/* ---------- рисунок ---------- */
+var STEP = 10;                                   /* точность записи: на готовом рисунке хватает десятых */
+function way(points, close){
+  return "M"+points.map(function(q){ return Math.round(q[0]*STEP)/STEP+" "+Math.round(q[1]*STEP)/STEP; }).join("L")+(close===false ? "" : "Z");
+}
+function tag(name, more){ var s = "<"+name; for(var k in more) if(more[k]!=null) s += " "+k+'="'+more[k]+'"'; return s+"/>"; }
+function edges(plan){
+  var all = plan.body.concat(plan.pier||[], plan.solid||[], plan.dash||[], plan.rock ? [plan.rock] : []), b = [Infinity, Infinity, -Infinity, -Infinity];
+  all.forEach(function(p){ p.forEach(function(v){ b = [Math.min(b[0], v[0]), Math.min(b[1], v[1]), Math.max(b[2], v[0]), Math.max(b[3], v[1])]; }); });
+  return b;
+}
+function ready(plan){                           /* контуры считаем один раз */
+  if(plan.rings) return plan;
+  if(plan.at){                                  /* храм стоит внутри общего габарита с пристройками */
+    var go = function(p){ return p.map(function(v){ return [v[0]+plan.at[0], v[1]+plan.at[1], v[2]]; }); };
+    ["body","room","pier","mark"].forEach(function(k){ if(plan[k]) plan[k] = plan[k].map(go); });
+    if(plan.nave) plan.nave = go(plan.nave);
+    if(plan.dome) plan.dome = [plan.dome[0]+plan.at[0], plan.dome[1]+plan.at[1], plan.dome[2]];
+  }
+  plan.rings = plan.body.length ? walls(plan.body, plan.room, plan.pier) : [];
+  plan.posts = (plan.solid||[]).map(tidy);
+  if(plan.church) plan.red = walls(plan.church.body, plan.church.room);      /* здание, которое выделено красным */
+  plan.floor = (plan.room||[]).map(tidy);        /* все в одну сторону, иначе наложения останутся незакрашенными */
+  plan.edge = edges(plan);
+  return plan;
+}
 
-function crossDome(L, W, o){
-  o = o||{}; var t = o.t||1.3, apses = o.apses||3, p = o.p||1.6;
-  var rA = o.rA || W*0.17, proj = o.proj||0, Lb = L - proj, cy = W/2;
-  var outer, inner;
-  if(proj>0){
-    outer = "M0,0 L"+F(Lb)+",0 L"+F(Lb)+","+F(cy-proj)+
-      " A"+F(proj)+","+F(proj)+" 0 0 1 "+F(Lb)+","+F(cy+proj)+
-      " L"+F(Lb)+","+F(W)+" L0,"+F(W)+" Z";
+/* план сверху */
+function flat(plan, o){
+  ready(plan); o = o || {}; STEP = o.step || 10;
+  var b = plan.edge, L = b[2]-b[0], W = b[3]-b[1], k = o.k || Math.min((o.w||1000)-60, 940)/L, room = o.h ? o.h-60 : 0, pad = o.pad==null ? 30 : o.pad;
+  if(room && W*k > room) k = room/W;
+  var w = o.w || L*k+2*pad, h = o.h || W*k+2*pad, ox = (w-L*k)/2-b[0]*k, oy = (h-W*k)/2-b[1]*k, s = "", ink = o.ink || INK, pen = o.pen || 1;
+  function at(p){ return p.map(function(v){ return [ox+v[0]*k, oy+v[1]*k]; }); }
+  function thin(n){ return {"stroke-width":N(n*pen)}; }
+  if(plan.rock) s += tag("path", Object.assign({d:way(at(plan.rock)), fill:ink.earth, stroke:ink.slabLine, "stroke-linejoin":"round"}, thin(3)));
+  (plan.dash||[]).forEach(function(p){ s += tag("path", Object.assign({d:way(at(p), p.closed!==false), fill:"none", stroke:ink.dash, "stroke-dasharray":N(9*pen)+" "+N(7*pen)}, thin(2.4))); });
+  if(plan.floor.length) s += tag("path", {d:plan.floor.map(function(p){ return way(at(p)); }).join(""), fill:ink.floor});
+  if(plan.nave) s += tag("path", {d:way(at(plan.nave)), fill:ink.mark});
+  if(plan.dome) s += tag("circle", Object.assign({cx:N(ox+plan.dome[0]*k), cy:N(oy+plan.dome[1]*k), r:N(plan.dome[2]*k), fill:ink.mark, stroke:ink.red, "stroke-dasharray":N(10*pen)+" "+N(7*pen)}, thin(3.4)));
+  if(plan.rings.length) s += tag("path", Object.assign({d:plan.rings.map(function(p){ return way(at(p)); }).join(""), fill:plan.wall || ink.wall, "fill-rule":"evenodd", stroke:ink.wall, "stroke-linejoin":"round"}, thin(1.6)));
+  if(plan.posts.length) s += tag("path", Object.assign({d:plan.posts.map(function(p){ return way(at(p)); }).join(""), fill:plan.tint || ink.wall, stroke:ink.wall, "stroke-linejoin":"round"}, thin(1.6)));
+  (plan.mark||[]).forEach(function(p){ s += tag("path", {d:way(at(p)), fill:ink.red}); });
+  if(plan.church) s += tag("path", {d:plan.church.room.map(function(p){ return way(at(tidy(p))); }).join(""), fill:ink.mark})
+    +tag("path", Object.assign({d:plan.red.map(function(p){ return way(at(p)); }).join(""), fill:ink.red, "fill-rule":"evenodd", stroke:ink.wall, "stroke-linejoin":"round"}, thin(1.6)));
+  (plan.jars||[]).forEach(function(q){ [[1, ink.west], [.5, ink.wall]].forEach(function(r){
+    s += tag("circle", Object.assign({cx:N(ox+q[0]*k), cy:N(oy+q[1]*k), r:N(q[2]*r[0]*k), fill:r[1], stroke:ink.wall}, thin(1.4))); }); });
+  return {w:w, h:h, k:k, x:ox+b[0]*k, y:oy+b[1]*k, svg:s};
+}
+
+/* вертикальные грани, которые видит зритель: он стоит на юго-западе и смотрит сверху */
+function faces(rings){
+  var out = [];
+  rings.forEach(function(ring){
+    var n = ring.length, row = ring.map(function(a, i){
+      var b = ring[(i+1)%n], dx = b[0]-a[0], dy = b[1]-a[1], sum = -dx-dy;
+      if(sum <= 1e-9) return null;
+      var south = -dx/sum;                      /* 0 смотрит на запад, 1 на юг, посередине прямо на зрителя */
+      return {a:a, b:b, c:a[2], tone:a[2] ? (south > .5 ? "south" : "west") : south < .3 ? "west" : south > .7 ? "south" : "corner"};
+    });
+    var start = 0;                              /* начать там, где дуга не разорвана */
+    for(var i=0;i<n;i++){ var p = row[(i-1+n)%n], q = row[i]; if(!p || !q || p.c!==q.c || !q.c || p.tone!==q.tone){ start = i; break; } }
+    var now = null;
+    for(i=0;i<n;i++){
+      var e = row[(start+i)%n];
+      if(!e){ now = null; continue; }
+      if(now && e.c && now.c===e.c && now.tone===e.tone) now.p.push(e.b);
+      else { now = {c:e.c, tone:e.tone, p:[e.a, e.b]}; out.push(now); }
+    }
+  });
+  return out;
+}
+function order(list){                           /* от дальних к ближним: сравниваем только грани, которые заслоняют друг друга */
+  list.forEach(function(f){ f.x1 = f.p[0][0]+f.p[0][1]; var z = f.p[f.p.length-1]; f.x0 = z[0]+z[1]; f.near = []; f.wait = 0; });
+  function deep(f, x){
+    for(var i=1;i<f.p.length;i++){
+      var a = f.p[i-1], b = f.p[i], xa = a[0]+a[1], xb = b[0]+b[1];
+      if(x <= xa+1e-9 && x >= xb-1e-9){ var t = xa===xb ? 0 : (xa-x)/(xa-xb); return (a[1]-a[0])+((b[1]-b[0])-(a[1]-a[0]))*t; }
+    }
+    return 0;
+  }
+  for(var i=0;i<list.length;i++) for(var j=i+1;j<list.length;j++){
+    var f = list[i], g = list[j], lo = Math.max(f.x0, g.x0), hi = Math.min(f.x1, g.x1);
+    if(hi-lo < 1e-3) continue;
+    var d = deep(f, (lo+hi)/2)-deep(g, (lo+hi)/2);
+    if(d < 0){ f.near.push(g); g.wait++; } else { g.near.push(f); f.wait++; }
+  }
+  var out = [], open = list.filter(function(f){ return !f.wait; });
+  while(open.length){ var f0 = open.shift(); f0.done = true; out.push(f0); f0.near.forEach(function(g){ if(!--g.wait) open.push(g); }); }
+  return out.concat(list.filter(function(f){ return !f.done; }));
+}
+
+/* человек: тот же силуэт, что в книгах, рост 175, руки опущены */
+var BODY = "M-20-141Q-26-141-26-134V-88Q-26-83-21.5-83Q-17-83-17-88V-128H-14V-5Q-14 0-8.5 0Q-3 0-3-5V-82H3V-5Q3 0 8.5 0Q14 0 14-5V-128H17V-88Q17-83 21.5-83Q26-83 26-88V-134Q26-141 20-141Z";
+function person(x, y, tall, ink, word){         /* tall: рост в точках рисунка; word: подпись, если фигура слишком мала */
+  var k = tall/174, call = "";
+  if(word && tall < 18){
+    var up = y-tall-7;
+    call = tag("path", {d:"M"+N(x)+" "+N(up)+"v-34", fill:"none", stroke:ink.call, "stroke-width":2.4})
+      +'<text x="'+N(x+12)+'" y="'+N(up-46)+'" text-anchor="end" font-size="27" fill="'+ink.call+'" font-family="Golos Text,system-ui,sans-serif">'+word+"</text>";
+  }
+  return call+'<g class="axo-man" transform="translate('+N(x)+" "+N(y)+") scale("+(Math.round(k*10000)/10000)+')" fill="'+ink.man+'"><ellipse cx="4" cy="1" rx="34" ry="9" fill="'+ink.ground+'"/><circle cx="0" cy="-160" r="14"/><path d="'+BODY+'"/></g>';
+}
+var CUTS = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+function level(c, W){                           /* высота среза: круглое число метров, при котором пол ещё виден */
+  var want = Math.min(47/(TALL*c), 0.114*W), best = CUTS[0];
+  CUTS.forEach(function(v){ if(Math.abs(v-want) < Math.abs(best-want)) best = v; });
+  return best;
+}
+/* аксонометрия со срезанными стенами; справа человек */
+function axo(plan, o){
+  ready(plan); o = o || {}; STEP = 10;
+  var ink = o.ink || INK, pen = o.pen || 1, b = plan.edge, L = b[2]-b[0], W = b[3]-b[1], edge = o.edge==null ? 24 : o.edge, thick = o.thick==null ? 9 : o.thick;
+  var side = o.pad==null ? 30 : o.pad, gap = o.gap==null ? 12 : o.gap, wide = 0.62*1.2247;                    /* ширина фигуры в метрах */
+  var c = o.c || ((o.w||1000)-2*side-4*edge-gap)/(L+W+wide);
+  var cut = plan.cut || o.cut || level(c, W), h = cut*TALL*c, m = edge/c;
+  var left = side+2*edge-(b[0]+b[1])*c, up = side+edge+h+(b[2]-b[1])*c/2;                                     /* начало координат на листе */
+  if(o.c) left = side+2*edge-(b[0]+b[1])*c;
+  function put(x, y, z){ return [left+(x+y)*c, up+(y-x)*c/2-(z||0)]; }
+  function flatAt(p, z){ return p.map(function(v){ return put(v[0], v[1], z); }); }
+  var x0 = b[0]-m, y0 = b[1]-m, x1 = b[2]+m, y1 = b[3]+m, s = "";
+  var A = put(x0,y0), B = put(x1,y0), C = put(x1,y1), D = put(x0,y1), low = function(p){ return [p[0], p[1]+thick]; };
+  var thin = function(n){ return {"stroke-width":N(n*pen), "stroke-linejoin":"round"}; };
+  if(plan.rock){                                /* вместо плиты верх скалы, края уходят вниз */
+    var deep = plan.deep*TALL*c;
+    order(faces([tidy(plan.rock)])).forEach(function(f){ s += tag("path", Object.assign({d:way(flatAt(f.p).concat(flatAt(f.p.slice().reverse(), -deep))), fill:f.tone==="south" ? ink.rockSouth : ink.rockWest, stroke:ink.slabLine}, thin(1.6))); });
+    s += tag("path", Object.assign({d:way(flatAt(plan.rock)), fill:ink.earth, stroke:ink.slabLine}, thin(2)));
   } else {
-    outer = poly([[0,0],[L,0],[L,W],[0,W]]);
+    s += tag("path", Object.assign({d:way([A,D,low(D),low(A)]), fill:ink.slabWest, stroke:ink.slabLine}, thin(1.6)));
+    s += tag("path", Object.assign({d:way([D,C,low(C),low(D)]), fill:ink.slabSouth, stroke:ink.slabLine}, thin(1.6)));
+    s += tag("path", Object.assign({d:way([A,B,C,D]), fill:ink.slab, stroke:ink.slabLine}, thin(1.6)));
   }
-
-  var niches = [];
-  if(apses===3) rA = Math.min(rA, (W-6*t)/6.4);
-  else if(apses===2) rA = Math.min(rA, (W-5*t)/4.0);
-  else rA = Math.min(rA, (W-4*t)/2.4);
-  var rm = rA*1.2, ys, rs;
-  if(apses===3){ ys = [cy-(rm+t+rA), cy, cy+(rm+t+rA)]; rs = [rA, rm, rA]; }
-  else if(apses===1){ ys = [cy]; rs = [rm]; }
-  else { ys = [cy-(rA+t*0.6), cy+(rA+t*0.6)]; rs = [rA, rA]; }
-  var rMax = Math.max.apply(null, rs);
-  var tE = o.tE || (rMax + t);
-  inner = poly([[t,t],[L-tE,t],[L-tE,W-t],[t,W-t]]);
-  ys.forEach(function(y,i){ niches.push({cx:L-tE, cy:y, r:rs[i]}); });
-  var piers = [], px = o.px || [L*0.40, L*0.66], py = [W*0.30, W*0.70];
-  px.forEach(function(x){ py.forEach(function(y){ piers.push({x:x-p/2,y:y-p/2,w:p,h:p}); }); });
-  return {w:L, h:W, walls:outer+" "+inner, piers:piers, niches:niches,
-          dome:{cx:(px[0]+px[1])/2, cy:W/2, r:Math.min(Math.abs(px[1]-px[0]), W*0.40)*0.56}};
+  (plan.dash||[]).forEach(function(p){ s += tag("path", Object.assign({d:way(flatAt(p), p.closed!==false), fill:"none", stroke:ink.dash, "stroke-dasharray":N(9*pen)+" "+N(7*pen)}, thin(2.2))); });
+  if(plan.floor.length) s += tag("path", {d:plan.floor.map(function(p){ return way(flatAt(p)); }).join(""), fill:ink.floor});
+  if(plan.nave) s += tag("path", {d:way(flatAt(plan.nave)), fill:ink.mark});
+  if(plan.dome){ var q = put(plan.dome[0], plan.dome[1]), r = plan.dome[2]*c*Math.SQRT2;
+    s += tag("ellipse", Object.assign({cx:N(q[0]), cy:N(q[1]), rx:N(r), ry:N(r/2), fill:ink.mark, stroke:ink.red, "stroke-dasharray":N(12*pen)+" "+N(8*pen)}, thin(4.2))); }
+  (plan.mark||[]).forEach(function(p){ s += tag("path", {d:way(flatAt(p)), fill:ink.red}); });
+  if(plan.church) s += tag("path", {d:plan.church.room.map(function(p){ return way(flatAt(tidy(p))); }).join(""), fill:ink.mark});
+  (plan.jars||[]).forEach(function(q){ var p = put(q[0], q[1]); [[1, ink.west], [.5, ink.wall]].forEach(function(r){
+    var rx = q[2]*r[0]*c*Math.SQRT2; s += tag("ellipse", Object.assign({cx:N(p[0]), cy:N(p[1]), rx:N(rx), ry:N(rx/2), fill:r[1], stroke:ink.line}, thin(1.4))); }); });
+  s += '<g stroke="'+ink.line+'" stroke-width="'+N(1.9*pen)+'" stroke-linejoin="round">';
+  order(faces(plan.rings.concat(plan.posts, plan.red||[]))).forEach(function(f){
+    s += tag("path", {d:way(flatAt(f.p).concat(flatAt(f.p.slice().reverse(), h))), fill:ink[f.tone]});
+  });
+  s += "</g>";
+  if(plan.rings.length) s += tag("path", Object.assign({d:plan.rings.map(function(p){ return way(flatAt(p, h)); }).join(""), fill:ink.top, "fill-rule":"evenodd", stroke:ink.line}, thin(3)));
+  if(plan.posts.length) s += tag("path", Object.assign({d:plan.posts.map(function(p){ return way(flatAt(p, h)); }).join(""), fill:plan.solid ? ink.house : ink.top, stroke:ink.line}, thin(2.8)));
+  if(plan.red) s += tag("path", Object.assign({d:plan.red.map(function(p){ return way(flatAt(p, h)); }).join(""), fill:ink.redTop, "fill-rule":"evenodd", stroke:ink.line}, thin(3)));
+  var tall = MAN*TALL*c, half = 34/174*tall, foot = [C[0]+gap+half, C[1]+Math.min(edge*.6, 14)], w = foot[0]+half+side, bottom = D[1]+(plan.rock ? deep-edge*.5 : thick)+side;
+  if(o.man!==false) s += person(foot[0], foot[1], tall, ink, o.word);
+  return {w:o.w || w, h:bottom, c:c, cut:cut, o:[left, up], man:{x:foot[0], y:foot[1], tall:tall}, svg:s};
 }
 
-
-function triconch(L, W, o){
-  
-  var cx = o.cx, r = o.r, arm = o.arm, nave = o.nave, east = o.east, t = o.t, p = o.p;
-  var cy = W/2, c = r+1.4, a = nave-t;
-  function at(x, y){ return F(x)+","+F(y); }
-  function ring(q){ return "M"+q.map(function(v){ return at(v[0], v[1]); }).join(" L")+" Z"; }
-  function bow(x, y){ return " A"+F(r)+","+F(r)+" 0 0 1 "+at(x, y); }
-  function to(x, y){ return " L"+at(x, y); }
-  var walls = ring([[0,cy-nave],[cx-arm,cy-nave],[cx-arm,0],[cx+arm,0],[cx+arm,cy-east],[L,cy-east],
-    [L,cy+east],[cx+arm,cy+east],[cx+arm,W],[cx-arm,W],[cx-arm,cy+nave],[0,cy+nave]]);
-  walls += " M"+at(t,cy-a)+to(cx-c,cy-a)+to(cx-c,cy-c)+to(cx-r,cy-c)+to(cx-r,t+r)+bow(cx+r,t+r)+
-    to(cx+r,cy-c)+to(cx+c,cy-c)+to(cx+c,cy-r)+to(L-t-r,cy-r)+bow(L-t-r,cy+r)+
-    to(cx+c,cy+r)+to(cx+c,cy+c)+to(cx+r,cy+c)+to(cx+r,W-t-r)+bow(cx-r,W-t-r)+
-    to(cx-r,cy+c)+to(cx-c,cy+c)+to(cx-c,cy+a)+to(t,cy+a)+" Z";
-  function room(x, y, w, h){ if(Math.min(w, h) > 1.2) walls += " "+ring([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]); }
-  var side = arm-r-2*t+0.4, deep = Math.min(5.6, cy-c-2*t);
-  [cx-arm+t, cx+arm-t-side].forEach(function(x){ [t, W-t-deep].forEach(function(y){ room(x, y, side, deep); }); });
-  side = east-r-2*t+0.4; deep = Math.min(5.6, L-cx-arm-t+1);
-  [cy-east+t, cy+east-t-side].forEach(function(y){ room(L-t-deep, y, deep, side); });
-  var piers = [], q = r+0.1;
-  [-1, 1].forEach(function(sx){ [-1, 1].forEach(function(sy){ piers.push({x:cx+sx*q-p/2, y:cy+sy*q-p/2, w:p, h:p}); }); });
-  return {w:L, h:W, walls:walls, piers:piers, dome:{cx:cx, cy:cy, r:r-p/4}};
-}
-
-
-function hall(L, W, o){
-  o = o||{}; var t = o.t||0.9, rA = o.rA||W*0.30, Lb = L-rA, cy = W/2;
-  var outer = "M0,0 L"+F(Lb)+",0 L"+F(Lb)+","+F(cy-rA)+
-    " A"+F(rA)+","+F(rA)+" 0 0 1 "+F(Lb)+","+F(cy+rA)+
-    " L"+F(Lb)+","+F(W)+" L0,"+F(W)+" Z";
-  var inner = "M"+F(t)+","+F(t)+" L"+F(Lb-t)+","+F(t)+" "+
-    apseAt(Lb-t, cy, 0, 1, rA-t, t)+
-    "L"+F(Lb-t)+","+F(W-t)+" L"+F(t)+","+F(W-t)+" Z";
-  return {w:L, h:W, walls:outer+" "+inner, piers:[], dome:null};
-}
-
-
-function tower(a, o){
-  o = o||{}; var t = o.t||1.2;
-  return {w:a, h:a, walls: poly([[0,0],[a,0],[a,a],[0,a]])+" "+poly([[t,t],[a-t,t],[a-t,a-t],[t,a-t]]),
-          piers:[], dome:null};
-}
-
-
-function fort(L, W, o){
-  
-  return {w:L, h:W, line:o.line||"", inside:o.inside||"", wall:o.wall||2.2, marks:o.marks||[], piers:[], dome:null};
-}
-
-
-function stretch(r, p){
-  var b = r.bulge||0;
-  r.sx = p.size[0]/(r.w+2*b); r.sy = p.size[1]/(r.h+2*b);
-  r.ox = b*r.sx; r.oy = b*r.sy;
-  r.w = p.size[0]; r.h = p.size[1]; r.pad = 0;
-  r.at = p.at||[0,0]; r.full = p.full||p.size;
-  r.rim = p.rim || (p.full ? "M0,0H"+p.full[0]+"V"+p.full[1]+"H0Z" : "");
-  return r;
-}
-
-
-function cave(L, H, o){
-  o = o||{}; var tiers = o.tiers||8, per = o.per||14;
-  var cells = [];
-  for(var i=0;i<tiers;i++){
-    var y = H*0.16 + (H*0.74)*(i/(tiers-1||1));
-    var n = Math.max(3, Math.round(per*(0.55 + 0.45*Math.sin(Math.PI*(i+0.6)/tiers))));
-    for(var j=0;j<n;j++){
-      var x = L*0.05 + (L*0.90)*(j+0.5)/n;
-      cells.push({x:x-L*0.012, y:y-H*0.030, w:L*0.024, h:H*0.052});
-    }
+/* ---------- дом из ящиков на склоне: ничего не срезано, корпуса лежат друг на друге ---------- */
+function stack(plan, o){
+  o = o || {};
+  var ink = o.ink || INK, pen = o.pen || 1, side = o.pad==null ? 30 : o.pad, hill = plan.hill, all = plan.boxes, gap = 16;
+  var L = hill.x1-hill.x0, W = hill.y1-hill.y0, c = o.c || ((o.w||1000)-2*side-gap)/(L+W+0.76), v = TALL*c;
+  var top = 0; all.forEach(function(b){ top = Math.max(top, b[5]*v-(b[1]-b[2])*c/2); });      /* самая высокая точка рисунка */
+  var left = side-(hill.x0+hill.y0)*c, up = side+top;
+  function put(x, y, z){ return [left+(x+y)*c, up+(y-x)*c/2-z*v]; }
+  function thin(n){ return {"stroke-width":N(n*pen), "stroke-linejoin":"round", stroke:ink.line}; }
+  function face(points, fill, n){ return tag("path", Object.assign({d:way(points), fill:fill}, thin(n))); }
+  var s = "", h = hill, low = -1.2, x0 = h.x0, x1 = h.x1, y0 = h.y0, y1 = h.y1, m = h.flat, z = h.z;
+  var soil = {stroke:ink.slabLine, "stroke-width":N(1.6*pen), "stroke-linejoin":"round"};
+  s += tag("path", Object.assign({d:way([put(x0,y0,z), put(x0,y1,z), put(x0,y1,low), put(x0,y0,low)]), fill:ink.slabWest}, soil));
+  s += tag("path", Object.assign({d:way([put(x0,y1,z), put(m,y1,0), put(x1,y1,0), put(x1,y1,low), put(x0,y1,low)]), fill:ink.slabSouth}, soil));
+  s += tag("path", Object.assign({d:way([put(x0,y0,z), put(m,y0,0), put(m,y1,0), put(x0,y1,z)]), fill:ink.wood}, soil));
+  s += tag("path", Object.assign({d:way([put(m,y0,0), put(x1,y0,0), put(x1,y1,0), put(m,y1,0)]), fill:ink.wood}, soil));
+  function soilAt(x){ return x>=m ? 0 : z*(m-x)/(m-x0); }
+  var list = all.map(function(b){ return {b:b, near:[], wait:0}; });
+  function ahead(a, b){                         /* a ближе к зрителю: западнее, южнее или выше */
+    var yes = a[2]<=b[0]+.01 || a[1]>=b[3]-.01 || a[4]>=b[5]-.01, no = b[2]<=a[0]+.01 || b[1]>=a[3]-.01 || b[4]>=a[5]-.01;
+    return yes===no ? 0 : yes ? 1 : -1;
   }
-  var face = "M0,"+F(H)+" L0,"+F(H*0.34)+" Q"+F(L*0.22)+","+F(H*0.02)+" "+F(L*0.52)+","+F(H*0.10)+
-             " Q"+F(L*0.80)+","+F(H*0.18)+" "+F(L)+","+F(H*0.06)+" L"+F(L)+","+F(H)+" Z";
-  return {w:L, h:H, walls:face, piers:[], voids:cells, dome:null, section:true};
+  list.forEach(function(p, i){ list.slice(i+1).forEach(function(q){ var a = ahead(p.b, q.b); if(a>0){ q.near.push(p); p.wait++; } else if(a<0){ p.near.push(q); q.wait++; } }); });
+  var open = list.filter(function(p){ return !p.wait; });
+  while(open.length){
+    var p = open.shift(), b = p.b, core = b[6], root0 = b[4] ? b[4] : soilAt(b[0]), root1 = b[4] ? b[4] : soilAt(b[2]);
+    s += face([put(b[0],b[1],root0), put(b[0],b[3],root0), put(b[0],b[3],b[5]), put(b[0],b[1],b[5])], core ? ink.corner : ink.west, 1.9);
+    s += face([put(b[0],b[3],root0)].concat(!b[4] && b[0]<m && b[2]>m ? [put(m,b[3],0)] : [], [put(b[2],b[3],root1), put(b[2],b[3],b[5]), put(b[0],b[3],b[5])]), core ? "#7F654B" : ink.south, 1.9);
+    if(!core) [.18, .62].forEach(function(f){   /* два этажа окон */
+      var za = b[4]+(b[5]-b[4])*f, zb = za+(b[5]-b[4])*.2, d = 1.4;
+      s += tag("path", {d:way([put(b[0],b[1]+d,za), put(b[0],b[3]-d,za), put(b[0],b[3]-d,zb), put(b[0],b[1]+d,zb)])+way([put(b[0]+d,b[3],za), put(b[2]-d,b[3],za), put(b[2]-d,b[3],zb), put(b[0]+d,b[3],zb)]), fill:ink.line, "fill-opacity":".62"});
+    });
+    s += face([put(b[0],b[1],b[5]), put(b[2],b[1],b[5]), put(b[2],b[3],b[5]), put(b[0],b[3],b[5])], core ? ink.mark : ink.top, 2.4);
+    p.near.forEach(function(q){ if(!--q.wait) open.push(q); });
+  }
+  var tall = MAN*v, foot = put(x1, y1, 0), fx = foot[0]+gap*.6+tall*.2, bottom = put(x0, y1, low)[1]+side;
+  if(o.man!==false) s += person(fx, foot[1]+4, tall, ink, o.word);
+  return {w:o.w || fx+tall*.2+side, h:bottom, c:c, man:{x:fx, y:foot[1]+4, tall:tall}, svg:s};
+}
+function tiers(plan, o){                        /* тот же дом сверху: верхние корпуса лежат на нижних */
+  o = o || {}; STEP = o.step || 10; var ink = o.ink || INK, pen = o.pen || 1, L = plan.size[0], W = plan.size[1], pad = o.pad==null ? 30 : o.pad;
+  var k = o.k || Math.min(((o.w||1000)-2*pad)/L, o.h ? (o.h-2*pad)/W : 1e9), w = o.w || L*k+2*pad, h = o.h || W*k+2*pad, ox = (w-L*k)/2, oy = (h-W*k)/2, s = "";
+  plan.boxes.slice().sort(function(a, b){ return a[5]-b[5]; }).forEach(function(b){
+    s += tag("path", {d:way([[ox+b[0]*k,oy+b[1]*k],[ox+b[2]*k,oy+b[1]*k],[ox+b[2]*k,oy+b[3]*k],[ox+b[0]*k,oy+b[3]*k]]), fill:b[6] ? ink.red : ink.top, stroke:ink.wall, "stroke-width":N(3*pen), "stroke-linejoin":"round"});
+  });
+  return {w:w, h:h, k:k, x:ox, y:oy, svg:s};
 }
 
-
-function spaceCity(L, W, o){
-  
-  return {w:L, h:W, walls:null, piers:[], dome:null,
-          bars:o.bars.map(function(b){ return {x:b[0], y:b[1], w:b[2], h:b[3]}; }),
-          cores:o.cores.map(function(c){ return {cx:c[0], cy:c[1], r:6}; })};
+/* ---------- скала с пещерами: разрез, а не план ---------- */
+function cliff(plan, o){
+  o = o || {}; var ink = o.ink || INK, L = plan.size[0], H = plan.size[1], pad = o.pad==null ? 30 : o.pad;
+  var k = o.k || Math.min(((o.w||1000)-2*pad)/L, o.h ? (o.h-2*pad)/H : 1e9), w = o.w || L*k+2*pad, h = o.h || H*k+2*pad, ox = (w-L*k)/2, oy = (h-H*k)/2, s, holes = "";
+  function X(v){ return N(ox+v*L*k); } function Y(v){ return N(oy+v*H*k); }
+  s = tag("path", {d:"M"+X(0)+" "+Y(1)+"V"+Y(.34)+"Q"+X(.22)+" "+Y(.02)+" "+X(.52)+" "+Y(.1)+"Q"+X(.8)+" "+Y(.18)+" "+X(1)+" "+Y(.06)+"V"+Y(1)+"Z", fill:ink.wall});
+  for(var i=0;i<plan.tiers;i++){
+    var y = .16+.74*i/(plan.tiers-1||1), n = Math.max(3, Math.round(plan.per*(.55+.45*Math.sin(Math.PI*(i+.6)/plan.tiers))));
+    for(var j=0;j<n;j++){ var x = .05+.9*(j+.5)/n; holes += "M"+X(x-.012)+" "+Y(y-.03)+"H"+X(x+.012)+"V"+Y(y+.022)+"H"+X(x-.012)+"Z"; }
+  }
+  return {w:w, h:h, k:k, x:ox, y:oy, svg:s+tag("path", {d:holes, fill:ink.floor})};
 }
 
-window.PLANGEN = {
-  basilica:basilica, tetraconch:tetraconch, crossDome:crossDome, triconch:triconch,
-  hall:hall, tower:tower, fort:fort, cave:cave, spaceCity:spaceCity
-};
-window.buildPlan = function(p){
+/* Эхо пустого храма. Площадь пола и длина стен берутся с плана, средняя высота зала оценена: 0,45 высоты храма,
+   а если она неизвестна, 0,45 от полутора его ширин. Дальше формула Сэбина, поглощение камня с окнами 0,06 */
+function hall(plan, id){
+  if(plan.hall) return plan.hall;
+  ready(plan);
+  var b = plan.edge, box0 = [Infinity, Infinity, -Infinity, -Infinity], hit = 0, d = .3, x, y;
+  plan.floor.forEach(function(p){ p.forEach(function(v){ box0 = [Math.min(box0[0], v[0]), Math.min(box0[1], v[1]), Math.max(box0[2], v[0]), Math.max(box0[3], v[1])]; }); });
+  for(x=b[0]+d/2;x<b[2];x+=d) for(y=b[1]+d/2;y<b[3];y+=d)
+    if(plan.floor.some(function(p){ return inside(p, x, y); }) && !(plan.pier||[]).some(function(p){ return inside(p, x, y); })) hit++;
+  var floor = hit*d*d, L = box0[2]-box0[0], W = box0[3]-box0[1], tall = root.PLANS.tall[id], H = tall<0 ? -tall : .45*(tall || 1.5*W);
+  var V = floor*H, A = .06*(2*floor+plan.rings.inner*H)+.0044*V;
+  return plan.hall = {floor:floor, volume:V, high:H, echo:.161*V/A, spec:[(.161*V/A).toFixed(2), L.toFixed(1), W.toFixed(1), H.toFixed(1), Math.round(A)].join(",")};
+}
+
+/* план постройки по карточке страницы: у зданий форма в таблице, у крепостей линии с карты */
+var made = {};
+function of(m){
+  if(made[m.id]) return made[m.id];
+  var p = m.plan, plan;
   if(!p) return null;
-  var g = window.PLANGEN[p.type];
-  if(!g) return null;
-  var r;
-  if(p.type==="tetraconch") r = g(p.S, p.o);
-  else if(p.type==="tower") r = g(p.a, p.o);
-  else if(p.type==="cave") r = g(p.L, p.W || p.H, p.o);
-  else r = g(p.L, p.W, p.o);
-  if(p.size) stretch(r, p);  r.type = p.type; r.exact = !!p.exact; r.note = p.note||"";
-  r.group = (p.type==="cave"||p.type==="fort") ? "complex" : "building";
-  return r;
-};
+  if(p.type==="cave") plan = {kind:"cliff", size:[p.L, p.W], tiers:p.o.tiers, per:p.o.per};
+  else if(p.type==="spaceCity") plan = Object.assign({kind:"stack"}, root.PLANS.house[m.id]);
+  else if(p.type==="fort"){
+    var body = [], half = p.L*.012;
+    lines(p.o.line||"").forEach(function(q){ body = body.concat(band(q, p.o.wall||2.2)); });
+    (p.o.marks||[]).forEach(function(q){ body.push(box(q[0]-half, q[1]-half, q[0]+half, q[1]+half)); });
+    plan = {kind:"fort", body:body, room:[], pier:[], solid:lines(p.o.inside||""), cut:5};
+  } else {
+    var home = root.PLANS.house[m.id];
+    if(!home) throw new Error("нет плана: "+m.id);
+    plan = Object.assign({kind:"house"}, home);
+    if(p.rim && !home.whole) plan.dash = lines(p.rim);
+    else if(p.full && !home.whole) plan.dash = lines("M0,0H"+p.full[0]+"V"+p.full[1]+"H0Z");
+  }
+  return made[m.id] = plan;
+}
+/* любой вид любой постройки: view "axo" или "plan" */
+function draw(plan, view, o){
+  if(plan.kind==="cliff") return cliff(plan, o);
+  if(plan.kind==="stack") return view==="axo" ? stack(plan, o) : tiers(plan, o);
+  return view==="axo" ? axo(plan, o) : flat(plan, o);
+}
+
+/* внешний контур здания без внутренних стен, в метрах: бледная тень для сравнения размеров */
+function shade(plan){ ready(plan); STEP = 100; return walls(plan.body.concat(plan.hull||[]), []).map(function(p){ return way(p.map(function(v){ return [v[0]-plan.edge[0], v[1]-plan.edge[1]]; })); }).join(""); }
+/* линейка в левом нижнем углу плана */
+function ruler(r, metres, ink){
+  var y = r.h-12, x = Math.max(30, r.x), w = metres*r.k;
+  return tag("path", {d:"M"+N(x)+" "+N(y)+"h"+N(w)+"M"+N(x)+" "+N(y-7)+"v14M"+N(x+w)+" "+N(y-7)+"v14", fill:"none", stroke:(ink||INK).call, "stroke-width":3});
+}
+/* готовый рисунок для страницы: без ppm во всю ширину карточки, с ppm в общем масштабе стены планов */
+var shots = {};
+function picture(m, view, ppm){
+  var key = m.id+view+(ppm||""), plan = of(m), T = root.PLANS.say, r, a;
+  if(shots[key]) return shots[key];
+  if(ppm) r = view==="axo" && plan.kind!=="cliff" ? draw(plan, "axo", {c:ppm*.7, pad:2, edge:5, thick:2.4, gap:4, pen:.36, cut:3}) : draw(plan, "plan", {k:ppm, pad:2, pen:.42});
+  else {
+    a = plan.kind==="cliff" ? null : draw(plan, "axo", {w:1000, word:T.man});
+    r = a && view==="axo" ? a : draw(plan, "plan", {w:1000, h:a ? a.h : null});       /* оба вида одной высоты: страница не прыгает */
+    if(r!==a) r.svg += ruler(r, plan.kind==="house" || plan.kind==="stack" ? 10 : 50);
+  }
+  return shots[key] = r;
+}
+/* подпись под рисунком в карточке */
+function caption(m, view){
+  var plan = of(m), T = root.PLANS.say, from = T.from[root.PLANS.from[m.id]], map = m.src==="о" || m.src==="e";
+  if(plan.kind==="cliff") return T.cliff;
+  if(plan.kind==="fort") return view==="axo" ? T.fortAxo : T.fort;
+  if(plan.kind==="stack") return view==="axo" ? T.stackAxo : T.stack;
+  if(view==="axo"){ var cut = draw(plan, "axo", {w:1000}).cut; return T.cut.replace("{}", String(cut).replace(".", T.comma)+"\u00a0"+T.m); }
+  return [T.top, from, map ? T.osm : T.src, T.ruler+" 10\u00a0"+T.m, plan.nave ? T.nave : plan.dome ? T.dome : "", plan.mark ? T.cross : "", plan.dash ? T.dash : ""].filter(Boolean).join(" · ");
+}
+
+root.PLANS = {of:of, hall:hall, shade:shade, picture:picture, caption:caption, ruler:ruler, draw:draw, stack:stack, tiers:tiers, cliff:cliff, ink:INK, poly:poly, box:box, disc:disc, octa:octa, cross:cross, apse:apse, turn:turn, walls:walls, lines:lines, band:band, flat:flat, axo:axo, ready:ready, person:person, MAN:MAN};
+})(typeof window!=="undefined" ? window : globalThis);
+/* Здания страницы «Камень и план» и книги «Как это стоит»: из чего сложен план.
+
+   traced(длина, ширина, рамка на чертеже, вид, части): точки сняты с опубликованного обмера в точках картинки,
+   рамка растягивается до настоящего размера в метрах. Вид говорит, где на чертеже восток: e справа, n вверху, w слева.
+   Откуда взят каждый план, написано в поле src, список чертежей стоит в build/README.md.
+   Окна не показаны. Двери показаны только там, где они видны на обмере. */
+(function(P){
+"use strict";
+var box = P.box, poly = P.poly, disc = P.disc, octa = P.octa, cross = P.cross, apse = P.apse;
+
+function traced(L, W, f, view, parts, shift, more){
+  var X = f[2]-f[0], Y = f[3]-f[1], dx = shift ? shift[0] : 0, dy = shift ? shift[1] : 0;
+  var to = {
+    e:function(x, y){ return [(x-f[0])/X*L+dx, (y-f[1])/Y*W+dy]; },
+    n:function(x, y){ return [(f[3]-y)/Y*L+dx, (x-f[0])/X*W+dy]; },
+    w:function(x, y){ return [(f[2]-x)/X*L+dx, (f[3]-y)/Y*W+dy]; }
+  }[view];
+  function map(p){ return p.map(function(v){ var q = to(v[0], v[1]); return [q[0], q[1], v[2]]; }); }
+  var out = {};
+  ["body","room","pier","mark","hull"].forEach(function(k){ if(parts[k]) out[k] = parts[k].map(map); });
+  if(parts.dome){ var c = to(parts.dome[0], parts.dome[1]); out.dome = [c[0], c[1], parts.dome[2]*Math.sqrt(view==="n" ? L/Y*W/X : L/X*W/Y)]; }
+  if(parts.nave) out.nave = map(parts.nave);
+  return Object.assign(out, more);
+}
+/* отразить через ось восток-запад: половины храма одинаковы */
+function twin(axis, p){ return p.map(function(v){ return [v[0], 2*axis-v[1], v[2]]; }); }
+function both(axis, list){ return list.concat(list.map(function(p){ return twin(axis, p); })); }
+
+/* базилика: корпус с апсидой и ряды опор */
+function basilica(L, W, o){
+  var t = o.t, r = o.r, cy = W/2, x1 = o.flat ? L : L-r, pier = [], y = o.row, x, i;
+  for(i=0;i<o.pairs;i++){ x = o.from+(o.to-o.from)*(o.pairs===1 ? .5 : i/(o.pairs-1)); pier.push(o.form(x, y), o.form(x, W-y)); }
+  return {
+    body:o.flat ? [box(0,0,L,W)] : [box(0,0,x1,W), apse(x1-t, cy, r+t, "r", t)],
+    room:[box(t, t, o.hall||x1-t, W-t), apse((o.flat ? o.hall : x1-t)+(o.stem||0), cy, r, "r", (o.stem||0)+1)].concat(o.room||[]),
+    pier:pier, nave:box(t, y, o.hall||x1-t, W-y)
+  };
+}
+/* вписанный крест: купол на двух западных столбах и на концах алтарной стены, по бокам алтаря комнаты с малыми апсидами */
+function inscribed(L, W, o){
+  var t = o.t, cy = W/2, a = o.half, p = o.p, x1 = o.x[0], x2 = o.x[1], deep = o.deep, side = cy-a-1.0-t, r = side/2-.05, end = o.out ? L-o.out*.45 : L, cx = end-t-.25-r;
+  var body = [box(0,0,L,W)], room = [
+    box(t, t, x2-p/2, W-t), box(x2-p/2-.3, cy-a, L-t-.3-a*deep, cy+a), apse(L-t-.3-a*deep, cy, a, "r", .4, deep)];
+  both(cy, [box(x2+p/2, t, cx, t+side), apse(cx, t+side/2, r, "r", .4), box(x2-p/2-.4, t+side/2-.45, x2+p/2+.3, t+side/2+.45)]).forEach(function(q){ room.push(q); });
+  if(o.out){                                    /* апсиды выступают наружу гранями */
+    body = [box(0,0,L-o.out,W)];
+    [[cy, a+t], [t+side/2-.1, side/2+t-.1], [W-t-side/2+.1, side/2+t-.1]].forEach(function(q){
+      var y = q[0], w = q[1], e = q[1]===a+t ? L : end; body.push(poly([L-o.out-1,y-w, L-o.out,y-w, e-w*.2,y-w*.74, e,y-w*.42, e,y+w*.42, e-w*.2,y+w*.74, L-o.out,y+w, L-o.out-1,y+w])); });
+  }
+  (o.door||[]).forEach(function(d){ room.push(box.apply(null, d)); });
+  var pier = (o.free||[x1]).reduce(function(all, x){ return all.concat([o.form(x, cy-a-p/2+.1), o.form(x, cy+a+p/2-.1)]); }, []);
+  return {body:body, room:room, pier:pier, dome:[(x1+x2)/2, cy, Math.min(a, (x2-x1-p)/2)*.98]};
+}
+function square(w){ return function(x, y){ return box(x-w/2, y-w/2, x+w/2, y+w/2); }; }
+function eight(w){ return function(x, y){ return octa(x, y, w/2); }; }
+function plus(w){ return function(x, y){ return cross(x, y, w/2, w*.28); }; }
+
+var jvari = (function(){
+  var half = poly([0,9.5, 0,8.3, 1.7,7, 1.7,1.35, 6.2,1.35, 6.2,2.75, 8.2,2.75, 9.8,0, 12.7,0, 14.4,2.6, 16.1,2.6, 16.1,1.25, 21.2,1.25, 21.2,6.4, 22.3,8, 22.3,9.5]);
+  return {
+    body:[half.concat(twin(9.5, half).reverse())],
+    room:[box(6.55,4.5,16.2,14.5), box(16,7,18.8,12), apse(18.8,9.5,2.27,"r",1), box(4.05,7,6.8,12), apse(3.6,9.5,2.26,"l",1)].concat(both(9.5, [
+      apse(11.35,3.83,2.35,"u",1.2), disc(16.2,4.5,.95), disc(6.55,4.5,.95), box(17.4,2.5,20.1,5.6), box(2.45,2.5,5.1,5.7),
+      box(16.4,4.1,17.6,4.95), box(4.9,4.1,6.2,4.95), box(10.85,-.3,11.85,2)])),
+    pier:[], mark:[octa(11.9,9.75,1.5)], dome:[11.38,9.5,4.65]
+  };
 })();
 
+var samtavisi = {
+  body:[box(295,301,655,800)],
+  room:[box(327,434,617,762), box(412,395,532,440), apse(472,392,55,"u",10), box(326,352,383,420), apse(354.5,352,20,"u",5), box(560,352,617,420), apse(588.5,352,20,"u",5),
+    box(340,415,368,440), box(575,415,602,440), box(290,640,332,671), box(612,628,660,668), box(456,758,495,805), poly([378,297,404,342,428,297]), poly([518,297,543,342,568,297])],
+  pier:[octa(397,474,20), octa(545,474,20), octa(397,618,20), octa(546,617,20)], dome:[472,545,63]
+};
+
+P.house = {
+  o_bolnisi:basilica(30.9, 23.9, {t:1.3, r:2.9, row:7.4, pairs:5, from:4.6, to:22.6, form:plus(1.6), room:[box(6.2,-.3,7.8,1.6), box(17,-.3,18.6,1.6), box(11,22.4,12.8,24.2)]}),
+  o_anchiskhati:basilica(23, 13, {t:1.1, r:2.3, row:4.2, pairs:2, from:6.2, to:13.2, form:square(1.3), flat:true, hall:18.6, stem:.6,
+    room:[box(18.2,1.1,21.7,2.9), box(18.2,10.1,21.7,11.9), box(-.3,5.8,1.4,7.2), box(9.2,-.3,10.4,1.4)]}),
+  o_jvari:jvari,
+  o_ateni:traced(24, 19.2, [276,258,743,799], "n", {
+    body:[poly([482,258, 540,258, 580,284, 706,284, 706,400, 676,400, 676,455, 743,493, 743,557, 676,605, 676,655, 714,655, 716,777, 575,777, 535,799, 483,799, 440,779, 306,779, 306,655, 343,655, 343,603, 276,560, 276,497, 343,455, 343,398, 306,398, 306,278, 415,278, 442,287])],
+    room:[box(398,415,628,640), box(446,352,577,425), apse(510,336,53,"u",25), box(450,630,578,698), apse(515,718,55,"d",25), apse(366,529,59,"l",40), apse(657,525,57,"r",40),
+      disc(393,418,26), disc(629,416,26), disc(393,640,26), disc(631,638,26), box(340,305,424,377), box(598,306,680,377), box(333,680,420,750), box(605,674,688,745),
+      box(383,370,403,402), box(615,370,635,402), box(379,655,399,690), box(629,650,648,684), box(270,508,312,548), box(706,511,750,541)],
+    pier:[], dome:[513,528,114]}),
+  o_martvili:traced(27.5, 21.3, [270,228,947,706], "w", {
+    body:[poly([270,408, 293,388, 293,228, 418,228, 418,285, 465,285, 515,231, 592,231, 640,290, 706,290, 706,228, 947,228, 947,706, 706,706, 706,646, 640,646, 592,702, 510,702, 465,646, 418,646, 418,700, 293,700, 293,545, 270,517])],
+    room:[box(408,326,700,608), apse(552,312,60,"u",20), apse(551,622,60,"d",20), box(355,402,415,531), apse(356,466,56,"l",8), box(695,407,765,526), apse(765,466,48,"r",6,1.15),
+      disc(437,338,27), disc(676,338,28), disc(437,597,27), disc(670,597,27), box(357,257,392,368), apse(358,310,48,"l",6), box(354,567,392,672), apse(356,618,46,"l",6),
+      box(729,259,822,379), box(731,549,822,680), box(388,336,420,354), box(388,584,420,600), box(371,362,388,408), box(371,525,388,572), box(696,332,735,355), box(700,581,738,599),
+      box(849,259,924,379), box(849,549,924,679), box(849,400,924,529), box(918,426,955,507), box(872,370,906,405), box(872,520,906,555), box(812,454,855,481), box(540,224,565,262), box(540,672,565,710)],
+    pier:[], dome:[551,466,137]}, [0, 3.1]),
+  o_tsromi:traced(25.6, 19.85, [195,111,1057,773], "e", {
+    body:[box(195,183,1057,708), box(870,111,1057,773)],
+    room:[box(235,220,330,675), box(363,218,860,674), box(850,325,888,563), apse(886,444,109,"r",12,1.09), box(893,134,1015,297), apse(1013,214,26,"r",6), box(897,590,1013,750), apse(1011,668,25,"r",6),
+      box(850,209,900,243), box(850,607,904,640), box(325,418,370,478), box(325,242,370,273), box(325,623,370,655), box(188,418,240,478), box(593,178,645,222), box(594,668,657,714),
+      poly([1064,318, 1010,346, 1064,380]), poly([1064,508, 1010,545, 1064,572])],
+    pier:[cross(483,310,32,18), cross(765,305,32,18), cross(481,587,32,18), cross(763,585,32,18)], dome:[623,447,128]}),
+  o_ishkhani:{
+    body:[box(0,0,17,16.4), box(16.4,0,35,20.7)],
+    room:[box(1.3,5.6,17.6,15), box(1.1,1.1,15.4,4.5), box(17,1.4,28,19.3), box(27.4,6.3,29.8,14.4), apse(29.6,10.35,4.05,"r",.6), box(29.2,1.3,31.8,4.8), apse(31.6,3.05,1.5,"r",.4), box(29.2,15.9,31.8,19.4), apse(31.6,17.65,1.5,"r",.4),
+      box(27.6,2.6,29.6,3.6), box(27.6,17.1,29.6,18.1), box(-.3,9.6,1.6,11.2), box(8.6,14.6,10.2,16.8)],
+    pier:[plus(2.2)(18.2,6), plus(2.2)(18.2,14.7), plus(2.2)(26.8,6), plus(2.2)(26.8,14.7)].concat([-72,-51,-30,-10,10,30,51,72].map(function(a){ a *= Math.PI/180; return disc(29.7+3.15*Math.cos(a), 10.35+3.15*Math.sin(a), .28); })),
+    dome:[22.5,10.35,3.95]
+  },
+  o_oshki:traced(43.8, 29.7, [188,80,1185,745], "e", {
+    body:[box(188,184,600,549), box(570,80,1030,745), box(1000,192,1185,637), box(530,540,600,680)],
+    room:[box(213,292,610,517), box(595,300,1012,512), box(695,216,902,310), apse(803,195,97,"u",25), box(695,500,905,602), apse(802,625,97,"d",30), box(1005,316,1062,504), apse(1077,409,88,"r",30),
+      box(213,208,553,268), apse(553,238,31,"r",6), box(227,262,252,297), box(615,220,675,275), box(598,140,675,193), apse(636,142,34,"u",6), box(625,188,645,226), box(630,270,655,304),
+      box(935,222,1008,310), box(933,132,998,192), apse(966,134,30,"u",6), box(944,188,962,228), box(1033,219,1117,293), apse(1115,256,35,"r",6,1.35), box(1003,250,1038,272),
+      box(935,500,1008,598), box(1033,530,1117,605), apse(1115,567,36,"r",6,1.3), box(1003,545,1038,570), box(923,628,998,678), apse(960,676,33,"d",6,1.2), box(940,594,960,632),
+      box(612,536,672,594), box(600,623,675,674), apse(637,672,32,"d",6,1.3), box(622,590,642,628), box(630,508,655,540), box(668,235,700,265), box(898,238,940,270), box(668,547,700,580), box(898,547,940,575),
+      box(183,387,217,420), box(394,512,431,553), box(783,72,822,104), box(783,715,822,750),
+      poly([672,74, 702,138, 731,74]), poly([878,74, 906,138, 932,74]), poly([674,751, 703,692, 732,751]), poly([876,751, 905,692, 933,751]), poly([1191,262, 1124,316, 1191,352]), poly([1191,458, 1124,505, 1191,560])],
+    pier:[octa(921,290,24), octa(922,527,24), octa(684,297,20), octa(684,516,20), octa(218,628,12), octa(296,628,9), octa(374,628,9), octa(452,628,9), octa(214,670,11), octa(296,670,8), octa(374,670,8), octa(452,670,8), octa(760,824,11), octa(846,824,11)],
+    dome:[803,409,104]}),
+  o_khakhuli:{
+    body:[box(0,4.2,24.7,22.4), box(16.6,0,32.9,20), box(20,6.1,36.2,17.7), box(24.7,6,30.9,29.3)],
+    room:[box(1.2,8.6,18.4,18.6), box(18,7.6,31.6,16.2), apse(31.4,11.9,3.3,"r",.6), box(20,1.4,26,8), box(25.9,16,29.7,28), box(1.2,5.4,17.4,7.4), box(1.2,19.7,23.5,21.3), box(27.6,1.3,30.2,5), apse(30,3.15,1.6,"r",.4), box(25.6,2.7,28,3.6),
+      box(-.3,12.8,1.6,14.4), box(8.6,18,10,20.1)],
+    pier:[plus(1.6)(20.4,8.6), plus(1.6)(20.4,15.4), octa(8,10.6,.6), octa(8,16.6,.6), octa(13.6,10.6,.6), octa(13.6,16.6,.6)], dome:[24.2,12,3.3]
+  },
+  o_kumurdo:{
+    body:[box(0,6.3,8,16.7), box(7.5,0,18.9,21.7), box(18.5,4.5,26.8,17.1)],
+    room:[box(1.1,7.5,8.6,15.5), poly([7.6,7.6, 10.6,5.4, 15.8,5.4, 18.9,7.8, 18.9,13.9, 15.8,16.3, 10.6,16.3, 7.6,14.1]), box(18,8,21.6,13.7), apse(21.4,10.85,2.85,"r",.5,1.25)].concat(both(10.85, [
+      apse(10.6,3.6,2.25,"u",3), apse(15.6,3.6,2.25,"u",3), box(20,5.6,23.4,7.2), apse(23.2,6.4,.8,"r",.3)]), [box(-.3,10.2,1.4,11.6)]),
+    pier:[], dome:[13.2,10.85,4.1]
+  },
+  o_bagrati:traced(43, 35, [370,42,884,700], "n", {
+    body:[box(453,42,793,440), box(370,270,884,436), box(457,430,797,700)],
+    room:[box(549,145,699,275), apse(620,128,63,"u",20), box(470,97,535,181), apse(502.5,97,28,"u",5), box(490,175,512,205), box(712,97,777,181), apse(744.5,95,30,"u",5), box(731,172,757,205),
+      box(470,197,777,590), apse(460,361,64,"l",20,1.03), apse(788,349,62,"r",20,1.05), box(476,603,541,675), box(560,605,775,675), box(572,583,590,610), box(617,583,641,610), box(668,583,692,610),
+      box(536,615,565,636), box(622,670,652,706), box(364,344,398,383), box(848,322,890,364)],
+    pier:[disc(546,279,14), disc(705,275,14), disc(548,432,14), disc(705,427,14), disc(548,494,13.5), disc(705,494,13.5), box(541,552,560,592), box(697,552,716,592)], dome:[627,351,65]}),
+  o_svetitskhoveli:traced(57.7, 27, [168,281,1075,720], "e", {
+    body:[box(282,281,1075,720), box(238,396,290,432), box(238,566,290,603), box(168,396,216,452), box(168,546,216,603)],
+    room:[box(314,314,416,688), box(446,318,868,688), box(860,436,975,566), apse(973,501,65,"r",8), box(903,318,1038,400), box(903,603,1038,688), box(862,342,908,375), box(862,627,908,661),
+      box(276,460,320,532), box(410,460,452,532), box(776,274,824,324), box(776,682,800,727), poly([1082,403, 1046,430, 1082,457]), poly([1082,545, 1046,573, 1082,601])],
+    pier:[box(529,396,567,434), box(702,396,739,434), box(530,565,567,602), box(702,565,739,602), box(441,397,472,434), box(441,566,472,602)], dome:[803,499.5,64], hull:[box(168,396,290,603)]}),
+  o_nikortsminda:traced(19.9, 14.4, [388,199,967,653], "e", {
+    body:[box(388,332,967,516), box(499,199,864,653)],
+    room:[box(421,360,560,487), box(815,360,882,487), apse(880,423.5,63.5,"r",10), poly([545,360, 664,284, 700,284, 828,360, 828,487, 700,566, 664,566, 545,487]), disc(600,300,66), disc(764,302,66), disc(600,553,66), disc(764,553,66),
+      box(380,409,428,443), box(600,193,622,245), box(600,608,622,660)],
+    pier:[], dome:[682,424,113]}, [4.4, 0]),
+  o_samtavisi:traced(25, 18, [295,301,655,800], "n", samtavisi),
+  o_kashveti:traced(23.12, 18.75, [295,301,655,800], "n", samtavisi),
+  o_alaverdi:{
+    body:[box(0,4.4,20,22), box(19.7,0,35.3,26.4), box(34,3.6,41.7,22.8)],
+    room:[box(1.5,5.9,20.6,20.5), box(20,7.6,35.4,18.8), box(33,9.1,36,17.3), apse(35.9,13.2,4.1,"r",.6), box(-.3,12.2,2,14.2)].concat(both(13.2, [
+      apse(27.5,5.7,4.1,"u",3), box(21.2,1.6,22.4,6.6), box(32.6,1.6,33.8,6.6), box(35.4,5,38.6,7.6), apse(38.4,6.3,1.3,"r",.4), box(33.6,5.8,35.8,6.8)])),
+    pier:[plus(2.2)(23.2,8.9), plus(2.2)(23.2,17.5), plus(2.2)(31.8,8.9), plus(2.2)(31.8,17.5), plus(1.5)(9,9.4), plus(1.5)(9,17), plus(1.5)(15.6,9.4), plus(1.5)(15.6,17)], dome:[27.5,13.2,4.1]
+  },
+  o_gelati:Object.assign(inscribed(36, 25, {t:1.7, half:4.9, p:2.4, x:[13.4,25.2], deep:1.1, out:4.2, form:plus(2.5), door:[[-.3,11.6,2,13.4], [14.6,-.3,16.4,2], [14.6,23,16.4,25.3]]}), {at:[0, 5]}),
+  o_pitsunda:traced(37, 25, [202,174,1050,657], "e", {
+    body:[box(202,174,924,657), apse(925,414,125,"r",60), apse(922,238,62,"r",40), apse(922,592,62,"r",40)],
+    room:[box(235,207,343,622), box(373,207,804,622), box(798,312,920,517), apse(917,414.5,101,"r",10), box(831,207,924,282), apse(922,244.5,35,"r",5), box(798,222,835,250), box(831,548,924,622), apse(922,585,35,"r",5), box(798,577,835,605),
+      box(338,383,378,447), box(338,221,378,249), box(338,577,378,605), box(195,384,240,445), box(504,167,552,212), box(509,617,543,664)],
+    pier:[octa(480,296,24), octa(592,295,24), octa(479,531,24), octa(592,531,24)], dome:[699,414,101]}),
+  o_betania:traced(23, 14.5, [393,65,1130,587], "e", {
+    body:[box(393,65,1130,587), box(393,580,765,725)],
+    room:[box(443,103,884,548), box(880,103,1048,194), apse(1046,148.5,45,"r",5), box(880,235,1012,418), apse(1010,326.5,91.5,"r",5), box(880,460,905,548), box(900,480,926,538), box(920,460,1048,548), apse(1046,504,44,"r",5), box(950,188,977,242),
+      box(386,320,448,370), box(562,543,602,602), box(435,597,742,695), box(533,690,630,732), poly([1136,200, 1088,222, 1136,250]), poly([1136,405, 1088,432, 1136,455])],
+    pier:[octa(677,212,19), octa(677,437,19), box(440,190,473,238), box(440,408,473,458)], dome:[790,325,83]}, null, {whole:true}),
+  o_kintsvisi:inscribed(19.7, 14, {t:1.1, half:2.75, p:1.25, x:[7,14], deep:1, form:eight(1.35), door:[[-.3,6.3,1.4,7.7], [7.6,12.6,8.8,14.3]]}),
+  o_tsalenjikha:Object.assign(inscribed(23, 17, {t:1.2, half:3.3, p:1.5, x:[8.2,16.6], deep:1, form:plus(1.6), door:[[-.3,7.7,1.5,9.3], [8.4,-.3,9.8,1.5], [8.4,15.5,9.8,17.3]]}), {at:[3.8, 3]}),
+  o_metekhi:{
+    body:[box(0,5.2,16.6,21.3), poly([15,9.8, 18.3,9.8, 19.5,10.8, 20.3,12.5, 20.3,14.3, 19.5,15.9, 18.3,16.9, 15,16.9]), poly([15,5.2, 16.3,5.2, 18,5.8, 19,7.2, 18.9,8.9, 18.3,9.8, 15,9.8]), poly([15,16.9, 18.3,16.9, 19,17.8, 19,19.5, 17.9,20.8, 16.3,21.3, 15,21.3])],
+    room:[box(1.2,6.4,15.2,20.1), box(14.8,10.9,16.4,15.7), apse(16.2,13.3,2.4,"r",.6,1.15), box(15.9,6.4,16.3,8.9), apse(16.1,7.65,1.25,"r",.3,1.2), box(15,7.2,16.2,8.1), apse(16.1,18.85,1.25,"r",.3,1.2), box(15,18.4,16.2,19.3),
+      box(7.2,4.9,8.8,6.7), box(-.3,12.5,1.5,14.1)],
+    pier:[eight(1.5)(5.7,10.3), eight(1.5)(5.7,16.3), eight(1.5)(11.9,10.3), eight(1.5)(11.9,16.3)], dome:[8.8,13.3,2.4]
+  },
+  o_sioni:Object.assign(inscribed(31.1, 24.8, {t:1.6, half:4.6, p:2.1, x:[10.4,20.8], deep:1, out:4.6, form:plus(2.3), door:[[-.3,11.5,1.9,13.3], [9,23,10.6,25.1]]}), {at:[5.2, 3.1]}),
+  o_gergeti:traced(15.6, 12, [86,83,740,908], "n", {
+    body:[box(86,83,740,908), box(732,485,970,738)],
+    room:[box(122,285,706,872), box(122,120,218,290), box(607,120,704,290), apse(412,254,134,"u",36), box(214,246,285,290), box(702,534,747,577), box(742,515,940,703), box(934,573,976,645), box(385,866,455,914)],
+    pier:[octa(252,341,58), octa(578,341,58), octa(252,660,57), octa(580,660,57), box(212,843,296,876), box(540,843,622,876), box(118,300,148,382), box(118,615,148,700), box(680,300,710,382), box(682,612,710,695)], dome:[415,500,134]}),
+  o_ikalto:Object.assign(inscribed(22.7, 13.3, {t:1.2, half:2.7, p:1.5, x:[7.4,14.6], deep:1, form:square(1.5), free:[7.4], door:[[-.3,6,1.5,7.3]]}), {at:[4.4, 5.1]}),
+  o_zarzma:inscribed(20.5, 14, {t:1.2, half:2.8, p:1.4, x:[7,14.2], deep:1, form:plus(1.5), door:[[-.3,6.3,1.5,7.7], [6.4,12.5,7.8,14.3]]}),
+  o_sameba:(function(){
+    var half = poly([0,25.6, 1.2,25.6, 1.2,20.6, 8.9,20.6, 8.9,15.3, 11.9,15.3, 11.9,10, 30.6,10, 30.6,6, 36.3,6, 36.3,1.8, 39.5,1.8, 39.5,0, 46.9,0, 46.9,1.8, 50.2,1.8, 50.2,6, 55.2,6, 55.2,9, 62.9,9, 62.9,15.3, 66.4,15.3, 66.4,24.6, 70.4,28.2, 70.4,32.35]);
+    return {
+      body:[half.concat(twin(32.35, half).reverse())],
+      room:[box(12.4,24.4,62,40.3), apse(60.6,32.35,7.9,"r",1), box(2.8,27.6,13,37.1), box(-.4,30.6,3.2,34.1)].concat(both(32.35, [
+        box(33.6,9.6,52.6,26), apse(43.2,10.2,7.4,"u",1), box(15,13.2,32.4,23), box(54.4,12.4,60.6,22.4), apse(60.2,18.7,3,"r",1), box(31.6,16.4,34.6,20.4), box(51.8,16.4,55.2,20.4), box(41.8,-.4,44.6,4)])),
+      pier:both(32.35, [octa(36.4,22.6,1.7), octa(50,22.6,1.7), octa(33.4,26.2,1.7), octa(53,26.2,1.7)]), dome:[43.2,32.35,9.6]
+    };
+  })(),
+  /* корпуса по фотографии и по контуру карты: x0, y0, x1, y1, низ, верх, ствол ли это; высоты условны, этаж 3,75 м */
+  o_highways:{size:[77, 75.8], hill:{x0:-6, x1:84, y0:-5, y1:81, flat:56, z:27}, boxes:[
+    [39.1,12.7,77,26, 17,24.5], [51.1,0,65.2,75.8, 24.5,32], [0,12.7,77,26, 32,39.5], [37.6,52.8,75.2,65.2, 32,39.5], [51.1,0,65.2,75.8, 39.5,47],
+    [52.2,13.4,64.2,25.4, 0,17,1], [52.2,53,64.2,65, 0,24.5,1], [9.9,13.4,21.9,25.4, 0,32,1], [9.9,13.4,21.9,25.4, 39.5,43.5,1], [52.2,13.4,64.2,25.4, 47,52,1], [52.2,53,64.2,65, 47,50,1]]},
+  /* верх Кацхского столпа, 15 × 10 м: церковь, три кельи, восемь зарытых кувшинов. Места условны, очертания скалы тоже */
+  katskhi:(function(){
+    var edge = [[1.2,2.2],[4,.5],[8.5,.2],[12.6,1],[15.2,3.4],[15.4,6.5],[13,9.2],[9,10],[4.6,9.6],[1.4,7.8],[.2,5]], rock = [], n = edge.length, jars = [], i, k;
+    for(i=0;i<n;i++) for(k=0;k<8;k++){           /* тот же сглаженный край, что на плане */
+      var a = edge[(i-1+n)%n], b = edge[i], c = edge[(i+1)%n], u = k/8, p = [(a[0]+b[0])/2, (a[1]+b[1])/2], q = [(b[0]+c[0])/2, (b[1]+c[1])/2];
+      rock.push([(1-u)*(1-u)*p[0]+2*u*(1-u)*b[0]+u*u*q[0], (1-u)*(1-u)*p[1]+2*u*(1-u)*b[1]+u*u*q[1], 900001]);
+    }
+    for(i=0;i<8;i++) jars.push([2.6+(i%4)*.95, 5.6+Math.floor(i/4)*1.05, .38]);
+    return {rock:rock, deep:3.2, jars:jars, cut:1.5, pier:[],
+      body:[4.2, 6.4, 8.6].map(function(x){ return box(x, 1.6, x+1.9, 3.4); }), room:[4.2, 6.4, 8.6].map(function(x){ return box(x+.3, 1.9, x+1.6, 3.1); }),
+      church:{body:[box(9.4,5.5,13.9,8.6)], room:[box(9.8,5.9,12.3,8.2), apse(12.2,7.05,1.15,"r",.3)]}};
+  })(),
+  o_ushguli:{body:[box(0,0,5,5)], room:[box(1.2,1.2,3.8,3.8)], pier:[]}
+};
+/* высота храма в метрах, если она известна; у базилик со знаком минус сразу средняя высота зала, она оценена */
+P.tall = {o_jvari:25, o_svetitskhoveli:49, o_alaverdi:50, o_gergeti:18, o_betania:27, o_sameba:75, o_bolnisi:-8.5, o_anchiskhati:-6.5};
+/* откуда форма: ключи подписей из build/plans.py */
+P.from = {o_jvari:"survey", o_tsromi:"survey", o_ateni:"measured", o_samtavisi:"measured", o_kashveti:"copy", o_martvili:"neale", o_nikortsminda:"neale", o_pitsunda:"neale", o_svetitskhoveli:"neale",
+  o_betania:"gagarin", o_gergeti:"norev", o_oshki:"sazhen", o_bagrati:"wiki", o_metekhi:"map", o_khakhuli:"map", o_kumurdo:"map", o_anchiskhati:"map", o_sameba:"map", o_ushguli:"tower",
+  o_bolnisi:"type", o_ishkhani:"type", o_alaverdi:"type", o_gelati:"type", o_kintsvisi:"type", o_tsalenjikha:"type", o_sioni:"map", o_ikalto:"type", o_zarzma:"type"};
+})(typeof window!=="undefined" ? window.PLANS : globalThis.PLANS);
+/* Звук в книгах и карточках. Записей нет: каждую волну страница считает сама, когда нажали кнопку.
+   Функция звука получает частоту отсчётов и параметр, возвращает готовый массив, а для двух ушей пару массивов. Поэтому её проверяет
+   tools/ear_try.js, без браузера и без ушей: высоту, длину, число ударов, время эха. На что звук похож, скажет tools/listen.swift.
+
+   Кнопка в тексте:  <button data-ear="bell:2">  имя звука и параметр. Играет что-нибудь одно. */
+(function(root){
+"use strict";
+var TAU = Math.PI*2;
+
+/* ---------- кирпичи ---------- */
+function make(rate, sec){ return new Float32Array(Math.ceil(rate*sec)); }
+function dice(seed){ return function(){ seed = seed*16807%2147483647; return seed/1073741824-1; }; }
+/* звон: затухающие частоты; t60 время, за которое тише в тысячу раз */
+function ring(out, rate, at, tones, force){
+  var from = Math.floor(at*rate);
+  tones.forEach(function(p){                    /* [герцы, сила, t60] */
+    var w = TAU*p[0]/rate, fall = Math.pow(.001, 1/(p[2]*rate)), a = p[1]*force, n = Math.min(out.length-from, Math.ceil(p[2]*rate*1.1));
+    var c = 2*Math.cos(w), s1 = Math.sin(-w), s2 = Math.sin(-2*w), attack = rate*.0012;
+    for(var i=0;i<n;i++){ var s = c*s1-s2; s2 = s1; s1 = s; out[from+i] += s*a*Math.min(1, i/attack); a *= fall; }
+  });
+}
+/* фильтры второго порядка: "low", "high", "band" */
+function filter(buf, rate, kind, hz, q){
+  var w = TAU*hz/rate, al = Math.sin(w)/2/(q||.707), c = Math.cos(w), b0, b1, b2, a0 = 1+al, a1 = -2*c, a2 = 1-al, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  if(kind==="low"){ b1 = 1-c; b0 = b2 = b1/2; } else if(kind==="high"){ b1 = -(1+c); b0 = b2 = -b1/2; } else { b0 = al; b1 = 0; b2 = -al; }
+  for(var i=0;i<buf.length;i++){ var x = buf[i], y = (b0*x+b1*x1+b2*x2-a1*y1-a2*y2)/a0; x2 = x1; x1 = x; y2 = y1; y1 = y; buf[i] = y; }
+  return buf;
+}
+function hiss(rate, sec, seed){ var b = make(rate, sec), r = dice(seed); for(var i=0;i<b.length;i++) b[i] = r(); return b; }
+function add(out, part, rate, at, level){ var from = Math.floor(at*rate), n = Math.min(part.length, out.length-from); for(var i=0;i<n;i++) out[from+i] += part[i]*level; return out; }
+function top(buf){ var m = 0; for(var i=0;i<buf.length;i++) m = Math.max(m, Math.abs(buf[i])); return m; }
+function even(buf, peak){ var k = peak/(top(buf)||1); for(var i=0;i<buf.length;i++) buf[i] *= k; return buf; }
+function bump(x){ return x<=0 || x>=1 ? 0 : Math.sin(Math.PI*x); }
+function copy(buf){ return new Float32Array(buf); }
+function power(buf){ for(var e=0,i=0;i<buf.length;i++) e += buf[i]*buf[i]; return e; }
+function level(buf, rms){ var k = rms/Math.sqrt(power(buf)/buf.length); for(var i=0;i<buf.length;i++) buf[i] *= k; return buf; }
+/* удар намного громче своего отзвука. Магнитофон мягко срезает вершины, и отзвук становится слышен. Здесь так же, k во сколько раз поднять тихое */
+function press(buf, k, m){ for(var i=0;i<buf.length;i++) buf[i] = Math.tanh(k*buf[i]/m)/Math.tanh(k); return buf; }
+/* для двух ушей: одна громкость на оба */
+function both(one, peak, k){
+  var pair = [one(0), one(1)], m = Math.max(top(pair[0]), top(pair[1]));
+  pair.forEach(function(b){ if(k) press(b, k, m); for(var i=0;i<b.length;i++) b[i] *= k ? peak : peak/m; }); return pair;
+}
+/* небольшое помещение: четыре петли отзвука и две решётки; T время затихания, part сколько его в смеси */
+function room(buf, rate, T, part, seed){
+  var n = buf.length, wet = new Float32Array(n), i;
+  [.0297, .0371, .0411, .0437].forEach(function(d, k){
+    var D = Math.floor((d+.0011*((seed*7+k*5)%9))*rate), g = Math.pow(10, -3*D/rate/T), line = new Float32Array(D), low = 0, j = 0;
+    for(i=0;i<n;i++){ var y = line[j]; low += (y-low)*.62; line[j] = buf[i]+low*g; if(++j===D) j = 0; wet[i] += y*.25; }
+  });
+  [.0051, .0017].forEach(function(d){
+    var D = Math.floor(d*rate), line = new Float32Array(D), j = 0;
+    for(i=0;i<n;i++){ var y = line[j], x = wet[i]; line[j] = x+y*.6; wet[i] = y-.6*line[j]; if(++j===D) j = 0; }
+  });
+  for(i=0;i<n;i++) wet[i] = buf[i]+wet[i]*part;
+  return wet;
+}
+
+/* ---------- голос ---------- */
+/* Связки жужжат, рот и горло отвечают пятью резонансами. Гласная это их место в герцах, согласная рвёт звук, перед фразой слышен вдох.
+   Измерено по живому мужскому голосу: ровного вибрато в нём нет, высота плавает на 11–17 центов без ритма, а около 3 кГц есть ещё одна вершина.
+   Считаем вчетверо реже обычного: пять резонансов должны занять всю полосу, иначе верх проваливается и вместо певца выходит фагот */
+var MOUTH = {a:[760,1270,2680,3180,3650], e:[450,1880,2560,3200,3700], i:[290,2180,2820,3260,3850], o:[440,850,2620,3120,3600], u:[330,740,2520,3080,3560]};
+var WIDE = [60, 75, 105, 125, 170];
+/* согласная: сколько длится, сколько остаётся голоса, сколько шума, где первый резонанс */
+var LIPS = {t:[.055,0,.5,300], k:[.055,0,.45,300], p:[.05,0,.35,300], c:[.075,0,.8,300], s:[.085,0,1,300], x:[.075,0,.6,500], m:[.06,.38,0,240], n:[.055,.42,0,250], d:[.04,.3,.05,260], b:[.04,.3,.03,250], g:[.045,.3,.05,270], l:[.045,.6,0,330], v:[.045,.5,.04,300], r:[.04,.45,.03,400]};
+/* ступени от ре: в старом строе терция стоит между минорной и мажорной */
+var OLD = [0, 180, 350, 500, 700, 870, 1040];
+function step(d){ var n = d-1, o = Math.floor(n/7); return 146.83*Math.pow(2, o+OLD[n-o*7]/1200); }
+/* слоги в события: [время, голос, шум, резонансы] */
+function spell(notes){
+  var ev = [], last = -9;
+  notes.forEach(function(n, m){
+    var word = n[3], at = 0, long = 0; while(!MOUTH[word[at]]) at++;
+    var heads = word.slice(0, at).split("").slice(-2), vowel = MOUTH[word[at]]; heads.forEach(function(c){ long += LIPS[c][0]; });
+    var t = n[0]-long; if(n[0]-last>.25) ev.push([Math.max(0, t-.34), 0, .16, [520,1500,2500,3400,4300]], [t-.07, 0, 0, vowel]);
+    heads.forEach(function(c){
+      var q = LIPS[c], shape = function(hz){ return [hz].concat(vowel.slice(1)); };
+      ev.push([t, q[1], q[1] ? q[2] : 0, shape(q[3])]); if(!q[1]) ev.push([t+q[0]*(q[2]>.5 ? .15 : .7), 0, q[2], shape(q[3]+200)]); t += q[0];
+    });
+    ev.push([n[0], 1, 0, vowel]); last = n[1]; if(m===notes.length-1 || notes[m+1][0]-last>.08) ev.push([last-.06, 0, 0, vowel]);
+  });
+  return ev;
+}
+/* notes: [начало, конец, герцы, слог]; who: {seed, size размер рта, sway и jit на сколько центов плавает и дрожит, scoop подъезд к ноте, air придыхание} */
+function sing(rate, notes, sec, who){
+  var out = make(rate, sec), r = dice(who.seed*7919+11), top = Math.max.apply(null, notes.map(function(n){ return n[2]; })), buzz = new Float32Array(1025), i, j, h;
+  for(h=1; h*top<8500; h++) for(i=0;i<1024;i++) buzz[i] += Math.sin(TAU*h*i/1024)/h/Math.sqrt(1+Math.pow(h*top/5000, 2));
+  buzz[1024] = buzz[0]; even(buzz, 1);
+  var wave = function(k, hz){ return level(filter(hiss(rate, sec+.1, who.seed*k+k-26), rate, "low", hz), 1); }, sway = wave(31, 1.8), jit = wave(37, 45), amp = wave(41, 3);
+  var ev = spell(notes), e = -1, note = 0, F = MOUTH.a.slice(), goal = F, v = 0, vg = 0, u = 0, ug = 0, hz = notes[0][2], phase = 0, was = 0, A = [], B = [], C = [], y1 = [0,0,0,0,0], y2 = [0,0,0,0,0];
+  var soon = function(sec){ return 1-Math.exp(-1/rate/sec); }, kf = soon(.022/32), kv = soon(.018), ku = soon(.006), kh = soon(.03);
+  for(i=0;i<out.length;i++){
+    var t = i/rate; while(e+1<ev.length && t>=ev[e+1][0]){ e++; vg = ev[e][1]; ug = ev[e][2]; goal = ev[e][3]; }
+    if(i%32===0) for(j=0;j<5;j++){ F[j] += (goal[j]-F[j])*kf; var R = Math.exp(-Math.PI*WIDE[j]/rate); B[j] = 2*R*Math.cos(TAU*F[j]*who.size/rate); C[j] = -R*R; A[j] = 1-B[j]-C[j]; }
+    while(note<notes.length-1 && t>=notes[note+1][0]-.03) note++;
+    hz += (notes[note][2]-hz)*kh; v += (vg-v)*kv; u += (ug-u)*ku;
+    phase += hz*Math.pow(2, (who.sway*sway[i]+who.jit*jit[i]-who.scoop*Math.exp(-Math.max(0, t-notes[note][0]+.03)/.07))/1200)/rate; if(phase>=1) phase -= 1;
+    var x = phase*1024, q = Math.floor(x), n = r(), s = (buzz[q]+(buzz[q+1]-buzz[q])*(x-q))*v*(1+.09*amp[i])+n*(who.air*v*(phase<.5 ? 1 : .4)+.35*u);
+    for(j=0;j<5;j++){ s = A[j]*s+B[j]*y1[j]+C[j]*y2[j]; y2[j] = y1[j]; y1[j] = s; }
+    out[i] = s+u*.05*(n-was); was = n;
+  }
+  return out;
+}
+/* вернуть полную частоту отсчётов: плавная кривая через четыре соседние точки */
+function finer(x){
+  var o = new Float32Array(x.length*4);
+  for(var i=1;i<x.length-2;i++) for(var k=0;k<4;k++){ var f = k/4, a = x[i-1], b = x[i], c = x[i+1], d = x[i+2]; o[4*i+k] = b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a))); }
+  return o;
+}
+/* ещё одна плёнка: уже полоса, шум, лёгкое плавание скорости */
+function tape(buf, rate, seed){
+  var out = new Float32Array(buf.length), noise = hiss(rate, buf.length/rate, seed);
+  for(var i=0;i<out.length;i++){
+    var t = i/rate, x = i-rate*(.0009*(1+Math.sin(TAU*.7*t))+.00006*(1+Math.sin(TAU*6.3*t))), j = Math.floor(x);
+    out[i] = j<0 || j+1>=buf.length ? 0 : Math.tanh(1.5*(buf[j]+(buf[j+1]-buf[j])*(x-j)))/1.5;
+  }
+  filter(filter(out, rate, "low", 2700, .8), rate, "high", 190, .8); filter(noise, rate, "high", 900, .7);
+  return add(out, noise, rate, 0, .009);
+}
+
+/* ---------- хлопок ---------- */
+/* Сухой удар в полной тишине ухо принимает за щелчок, даже если хлопнули живые руки. Ладони узнаются по тому, что звучит
+   вокруг и сразу после. Поэтому хлопок один, а место у него всегда есть: зал или поле. Место слышно двумя ушами: [левое, правое] */
+/* ладони сходятся не разом: пальцы, середина, запястья, шесть касаний за сотую секунды. Окраска подобрана по спектру живых хлопков */
+function hands(rate, seed){
+  var r = dice(seed), hit = make(rate, .09), out = make(rate, .09);
+  [[0,.35], [.0012,.7], [.0026,1], [.0043,.6], [.0066,.35], [.0098,.2]].forEach(function(t, n){
+    var puff = hiss(rate, .03, seed*31+n+1);
+    for(var i=0;i<puff.length;i++) puff[i] *= Math.exp(-i/rate/.0021);
+    add(hit, puff, rate, .001+t[0]*(1+.2*r()), t[1]*(1+.2*r()));
+  });
+  [[565,2.1,.79], [1030,2.2,2.43], [1340,1.7,1.05], [9200,.4,.35]].forEach(function(b){ add(out, filter(copy(hit), rate, "band", b[0], b[1]), rate, 0, b[2]); });
+  return even(filter(out, rate, "low", 8000, .6), 1);
+}
+/* то, что возвращается со всех сторон сразу: гаснущий шум, T время затихания на 60 дБ */
+function scatter(rate, T, seed, rise){
+  var n = hiss(rate, T*1.1, seed), fall = Math.pow(.001, 1/(T*rate)), a = 1;
+  for(var i=0;i<n.length;i++){ n[i] *= a*Math.min(1, i/rate/rise); a *= fall; }
+  return n;
+}
+/* В храме: первые отражения от стен, пола и свода, потом хвост. Он отвечает теми же частотами, что были в хлопке, а верхние гаснут раньше,
+   как в настоящих соборах. Полосы берут один и тот же шум, на стыках гасят друг друга, и у зала появляется своя окраска.
+   Хвост считаем с половинной частотой отсчётов: на слух то же, телефону вдвое легче */
+var FALL = [[180,1.02], [360,1.03], [720,1.02], [1440,.93], [2880,.74], [5760,.53]];                    /* герцы и доля от общего времени эха */
+function hall(rate, T, size, A){
+  var c = 343, half = rate/2, snap = hands(rate, 3), sec = Math.min(T*1.02, 9)+.3, L = size[0], W = size[1], H = size[2], wait = 2*L*W*H/(L*W+W*H+L*H)/c;
+  var part = function(buf, rate, hz){ return filter(filter(buf, rate, "band", hz, 1.2), rate, "band", hz, 1.2); };
+  return both(function(ear){
+    var out = add(make(rate, sec), snap, rate, .02, 1), tail = make(half, sec-.03), i, from = Math.floor(.02*rate);
+    [[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1],[2,0,0],[0,2,0]].forEach(function(p, k){ var d = Math.hypot(p[0]*L, p[1]*W, p[2]*H); add(out, snap, rate, .02+d/c+(k%2===ear ? .0004 : 0), Math.min(.5, 1.6/d)); });
+    FALL.forEach(function(b){ var n = part(scatter(half, T*b[1], 51+ear, wait), half, b[0]); add(tail, n, half, 0, Math.sqrt(power(part(copy(snap), rate, b[0]))*b[1]/power(n))); });
+    var k = Math.sqrt(power(snap)*400/A/power(tail));                                               /* хлопают в четырёх метрах от слушателя: чем больше зал, тем тише и длиннее хвост */
+    for(i=0;i<tail.length-1 && from+2*i+1<out.length;i++){ out[from+2*i] += tail[i]*k; out[from+2*i+1] += (tail[i]+tail[i+1])/2*k; }
+    return out;
+  }, .6, 2.5);
+}
+/* В поле: земля отзывается через четыре тысячных секунды, трава рассеивает остаток, и всё. Человек хлопнул, прислушался, хлопнул ещё раз.
+   Поле условное, но песня снята с полевого сверчка: 4,7 кГц, в трели четыре слога по 22 мс. Потревоженные замолкают, дальние поют */
+var CRICKETS = [[4700,.35,1,.12,.41,1], [4460,-.6,.55,.3,.47,1], [4930,.85,.4,.05,.38,1], [4580,-.3,.16,.22,.44,0], [4390,.6,.1,.4,.5,0]];  /* герцы, где стоит, сила, начало, шаг, близко ли */
+var CLAPS = [1.3, 2.6];
+function field(rate){
+  var sec = 5;
+  return both(function(ear){
+    var out = make(rate, sec), side = ear ? 1 : -1, i, grass = level(filter(filter(hiss(rate, sec, 71+ear), rate, "high", 700, .5), rate, "low", 3600, .5), .003);
+    var sway = level(filter(hiss(rate, sec+1, 81), rate, "low", 1.1), .4), choir = level(filter(filter(hiss(rate, sec, 75+ear), rate, "band", 4650, 5), rate, "band", 4900, 5), .003), lag = Math.floor(rate*(.5+.12*ear));
+    for(i=0;i<out.length;i++) out[i] = grass[i]*Math.max(.2, 1+sway[i+lag])+choir[i]*(.65+.35*Math.sin(TAU*27*i/rate+ear));
+    CRICKETS.forEach(function(c, k){
+      var r = dice(400+k), hush = c[5] ? CLAPS[0]+.04+.04*k : sec, loud = .022*c[2]*(1+.7*side*c[1]), voice = make(rate, sec), size = Math.floor(.022*rate);
+      for(var t=c[3]; t<hush; t+=c[4]*(1+.05*r())) for(var s=0;s<4 && t+s*.038<hush;s++)
+        for(var j=0, at=Math.floor((t+s*.038)*rate); j<size && at+j<voice.length; j++) voice[at+j] += loud*[.55,.8,1,.95][s]*Math.pow(bump(j/size), .7)*Math.sin(TAU*(c[0]-70*j/size)*j/rate);
+      add(add(out, voice, rate, 0, 1), voice, rate, .013+.006*k+.004*ear, .25);
+    });
+    CLAPS.forEach(function(when, n){
+      var snap = hands(rate, 3+n), at = when+(ear ? .0002 : 0), haze = even(filter(filter(scatter(rate, .4, 91+ear+2*n, .006), rate, "low", 3200), rate, "high", 350), 1);
+      add(add(add(out, snap, rate, at, 1), filter(copy(snap), rate, "low", 2600), rate, at+.0038, .4), haze, rate, at+.006, .1);
+    });
+    for(i=0;i<out.length;i++){ var e = Math.min(1, i/rate/.5, (out.length-i)/rate/.9); out[i] *= e*e*(3-2*e); }
+    return out;
+  }, .65, 2);
+}
+
+/* ---------- звуки ---------- */
+var SOUND = {
+  /* звонок в подпольной типографии: сколько сигналов, столько и смысла */
+  bell:function(rate, n){
+    n = Number(n); var out = make(rate, n*.95+.7), tones = [[1190,1,.34], [2710,.7,.26], [4390,.42,.17], [6240,.2,.1]];
+    for(var i=0;i<n;i++) for(var k=0;k<8;k++) ring(out, rate, .05+i*.95+k*.066, tones, 1-.04*k);
+    return even(out, .42);
+  },
+  /* обычный тетерев бормочет, кавказский прыгает молча: слышно только перья */
+  grouse:function(rate, kind){
+    var out, i, k;
+    if(kind==="common"){
+      out = make(rate, 5.6); var phase = 0, beats = [0,.2,.34,.46,.58,.7,.82,1,1.2,1.34,1.46,1.58,1.7,1.9];
+      for(var turn=0;turn<2;turn++) beats.forEach(function(b, n){
+        var long = n%7===0 ? .17 : .095, from = Math.floor((.1+turn*2.6+b)*rate), size = Math.floor(long*rate), hz = n%7===0 ? 430 : 520+30*(n%3);
+        for(k=0;k<size;k++){ var x = k/size; phase += TAU*hz*(1+.12*Math.sin(Math.PI*x))/rate; out[from+k] += (Math.sin(phase)+.35*Math.sin(2*phase)+.12*Math.sin(3*phase))*Math.pow(bump(x), .8)*(.75+.25*Math.sin(TAU*31*k/rate)); }
+      });
+      return even(filter(out, rate, "low", 1800), .42);
+    }
+    out = make(rate, 5.6); var air = filter(filter(hiss(rate, .95, 9), rate, "band", 4700, 3.2), rate, "band", 4700, 1.6);
+    for(i=0;i<air.length;i++){ var t = i/rate; air[i] *= bump(t/.95)*Math.pow(.5+.5*Math.sin(TAU*11.5*t), 2); }
+    even(air, 1); add(out, air, rate, 1.1, 1); add(out, air, rate, 3.7, .8);
+    return even(out, .085);                     /* нарочно почти не слышно */
+  },
+  /* один и тот же аккорд: терция минорная, певческая, мажорная. Поют трое разных людей «о-де-ла», средний голос стоит посередине */
+  third:function(rate, cents){
+    var slow = rate/4, sec = 5.6, trio = [1, Math.pow(2, Number(cents)/1200), 1.5].map(function(k, i){
+      return even(sing(slow, [[.2+i*.62, 2.55, 196*k, "o"], [2.6, 3.25, 196*k, "de"], [3.3, 4.95, 196*k, "la"]], sec, {seed:21+i, size:[1.04,1,.95][i], sway:10, jit:7, scoop:110, air:.11}), [.8,1,.8][i]);
+    });
+    return both(function(ear){
+      var out = make(slow, sec), side = ear ? 1 : -1; trio.forEach(function(v, i){ add(out, v, slow, (i-1)*side<0 ? .0004 : 0, 1+.35*(i-1)*side); });
+      return finer(room(out, slow, .9, .55, ear+1));
+    }, .36);
+  },
+  /* Артем поёт один за троих: проход 1, 2 или 3. Ноты и секунды настоящей записи лежат в самой странице, слоги из текста песнопения.
+     Прежние проходы магнитофон играет вслух в той же комнате, поэтому каждый раз к ним прибавляются и комната, и плёнка */
+  passes:function(rate, n, data){
+    var slow = rate/4, lead = .5, sec = data.sec+lead+.8, starts = data.voices[0].map(function(x){ return x[0]; }), out = make(slow, sec);
+    for(var i=0;i<Number(n);i++){
+      var was = -1, notes = data.voices[i].map(function(x){
+        var k = 0; while(k<starts.length-1 && starts[k+1]<=x[0]+.1) k++;
+        var word = data.words[k]; if(k===was) word = word.replace(/^[^aeiou]+/, ""); was = k;             /* вторая нота на том же слоге: распев */
+        return [x[0]+lead, x[1]+lead, step(x[2]), word];
+      });
+      add(out, even(sing(slow, notes, sec, {seed:i+1, size:1, sway:18, jit:8, scoop:90, air:.1}), 1), slow, 0, i===2 ? .34 : .5);                     /* бас на плёнках слышно слабее всего */
+      out = tape(room(out, slow, .55, .3, i+1), slow, 100+i);
+    }
+    return even(finer(out), .42);
+  },
+  /* хлопок в зале: время эха в секундах, длина, ширина и средняя высота в метрах, поглощение в м². "clap:0" тот же хлопок в поле */
+  clap:function(rate, spec){
+    var v = String(spec).split(",").map(Number);
+    return v[0] ? hall(rate, v[0], v.slice(1, 4), v[4]) : field(rate);
+  }
+};
+
+/* ---------- игра ---------- */
+var live = null;
+function stop(){
+  var l = live; if(!l) return; live = null;
+  l.gain.gain.setTargetAtTime(0, l.ctx.currentTime, .02); setTimeout(function(){ l.ctx.close(); }, 160); l.done();
+}
+function play(name, done, data, begun){
+  stop();
+  var cut = name.split(":"), Ctx = root.AudioContext || root.webkitAudioContext, ctx = new Ctx(), gain = ctx.createGain(), me = live = {ctx:ctx, gain:gain, done:done};
+  gain.connect(ctx.destination); ctx.resume();  /* телефон разрешает звук только внутри нажатия, поэтому сначала это */
+  setTimeout(function(){                        /* волну считаем следом: кнопка успевает откликнуться */
+    if(live!==me) return;
+    var wave = SOUND[cut[0]](ctx.sampleRate, cut[1], data), ears = wave.length===2 ? wave : [wave];
+    var buf = ctx.createBuffer(ears.length, ears[0].length, ctx.sampleRate), src = ctx.createBufferSource();
+    ears.forEach(function(w, i){ buf.getChannelData(i).set(w); }); src.buffer = buf; src.connect(gain); src.onended = function(){ if(live===me) stop(); };
+    src.start(); if(begun) begun(buf.duration);
+  }, 30);
+}
+/* кнопка: нажали, играет; нажали ещё раз, замолчала */
+function toggle(button, name, data){
+  if(button.getAttribute("aria-pressed")==="true"){ stop(); return; }
+  play(name, function(){ button.setAttribute("aria-pressed", "false"); button.classList.remove("on"); }, data, function(sec){ button.style.setProperty("--sec", sec+"s"); button.classList.add("on"); });
+  button.setAttribute("aria-pressed", "true");
+}
+root.Ear = {sounds:SOUND, play:play, stop:stop, toggle:toggle, step:step, hands:hands};
+if(root.document) root.document.addEventListener("click", function(ev){
+  var b = ev.target.closest && ev.target.closest("[data-ear]"); if(!b) return;
+  var box = b.closest(".ear"), notes = box && box.querySelector("script[type='application/json']");
+  toggle(b, b.getAttribute("data-ear"), notes ? JSON.parse(notes.textContent) : null);
+});
+})(typeof window!=="undefined" ? window : globalThis);
+window.PLANS.say = {"plan": "Plan", "axo": "Axonometry", "group": "View of the building", "man": "a person", "m": "m", "comma": ".", "ruler": "the line is", "top": "Plan from above", "osm": "sizes from the map © OpenStreetMap", "src": "sizes from the source", "dash": "annexes in dashes", "dome": "red circle: the place under the dome", "nave": "the central nave is highlighted", "cross": "red octagon: the base of the cross", "cliff": "Schematic section · the line is 50 m", "fort": "Plan from the map © OpenStreetMap, north is up · the line is 50 m", "stack": "Plan from the map © OpenStreetMap · the shafts are red", "cut": "View from the southwest. The walls are cut at {}, on the right is a person 1.75 m tall", "fortAxo": "View from the southwest. The walls are drawn 5 m high, which is notional. Outline © OpenStreetMap", "stackAxo": "View from the southwest. The blocks follow a photograph, the heights and the slope are notional", "along": " along a wall", "wall": " The walls are cut at 3 m, on the right is a person 1.75 m tall.", "clap": "Clap your hands", "field": "The same in a field", "echo": "In the empty church the echo fades in about {} s. This is a calculation from the plan, and the height of the vaults is an estimate. The field is imaginary: nothing answers there, and only the nearest crickets fall silent.", "aplan": "Plan: ", "aaxo": "Axonometry: ", "from": {"survey": "from a survey published in 1990", "measured": "from a measured plan", "neale": "from a drawing in John Neale’s book of 1850", "gagarin": "from Grigory Gagarin’s drawing of 1847", "norev": "from P. Norev’s survey, about 1850", "sazhen": "from an old survey in sazhens, Russian fathoms", "wiki": "from a drawing on Wikipedia", "copy": "from the plan of Samtavisi, its model", "map": "outline from the map, the inside shows the type", "type": "shows the type of church", "tower": "shows the type of tower"}};
 </script>
 <script>
 
@@ -716,7 +1454,7 @@ window.TERMS = [
  text:["A rectangular hall that two rows of supports divide into three aisles, with an apse in the east. It came from the late antique Mediterranean. Until the 7th century it was the main type of Georgian church.",
  "A basilica has no dome, and this is its main limit: the space runs lengthwise and does not gather around a center."]},
 {id:"t_tetraconch",name:"Tetraconch",ka:"ტეტრაკონქი",wiki:"ჯვარი (მცხეთა)",
- text:["A church with four apses around a square under a dome. In the Georgian version small niches are cut into the corners between the apses, and outside the corners are cut flat.",
+ text:["A church with four apses around a square under a dome. In the Georgian version there are niches in the corners between the apses, and they lead into four corner rooms.",
  "The model is Jvari (590–605). The type is called “Jvari type,” because everyone after it built with an eye on Jvari."]},
 {id:"t_crossdome",name:"Cross-domed church",ka:"ჯვარ-გუმბათოვანი",wiki:"სამთავისი",
  text:["A dome on a drum stands on four free supports, and the plan makes a cross inside a rectangle. The first in Georgia is Tsromi, 626–634.",
@@ -793,7 +1531,7 @@ window.REGIONS = [
     p15:"Bagrati was completed in 2009–2012 and taken off the UNESCO list in 2017."}},
 {id:"rl",name:"Racha-Lechkhumi and Kvemo Svaneti",ka:"რაჭა-ლეჩხუმი",wiki:"რაჭა",kind:"core",
  prof:"A mountain land with one first-class monument: in Nikortsminda the carving of the 11th century survives on every front.",
- p:{p6:"Nikortsminda (1010–1014): reliefs with many figures, a blind arcade all around, six apses inside a rectangle.",
+ p:{p6:"Nikortsminda (1010–1014): reliefs with many figures, a blind arcade all around, and inside five apses around the dome.",
     p7:"Small churches in the manner of Nikortsminda, but simpler.", p11:"Barakoni, 1753: one of the last churches of the old tradition, with rich carving.",
     p14:"The Lajanuri power station was built, villages were moved, and the land emptied."}},
 {id:"sj",name:"Samtskhe-Javakheti",ka:"სამცხე-ჯავახეთი",wiki:"სამცხე-ჯავახეთი",kind:"core",
@@ -894,7 +1632,7 @@ window.MONUMENTS = [
 {id:"o_anchiskhati",name:"Anchiskhati",ka:"ანჩისხატი",wiki:"ანჩისხატი",reg:"tb",x:258.2,y:142.1,
  kind:"church",dates:"6th century",per:["p4","p11"],state:"stands",
  plan:{type:"basilica",L:24,W:14,size:[23,13],exact:false,o:{bays:2,naves:3,t:1.0,p:1.0,rA:3.6}},dims:"≈23 × 13 m",src:"e",
- text:["The oldest church in Tbilisi that still stands. King Dachi built it in the 6th century, when the capital was moved here from Mtskheta. It is a basilica with three aisles and only two supports.",
+ text:["The oldest church in Tbilisi that still stands. King Dachi built it in the 6th century, when the capital was moved here from Mtskheta. It is a basilica with three aisles. It has two pairs of supports, and at first there were three.",
  "It got its name only in 1675. The icon of the Savior from Ancha in Klarjeti was brought here then, to save it from the Ottomans. Its cover was made by Beka Opizari. The dome, which a basilica should not have, was added in the 1870s. The restoration of 1958–1964 took it off."],
  facts:[["Built","6th century"],["Type","basilica with three aisles"],["Renamed","1675, after the icon from Ancha"],["Restored","1958–1964, back to its 17th-century look"]]},
 
@@ -929,7 +1667,7 @@ window.MONUMENTS = [
 
 {id:"o_oshki",name:"Oshki",ka:"ოშკი",wiki:"ოშკი",reg:"tao",x:87.8,y:218.0,
  kind:"church",dates:"963–973",per:["p5","p6"],state:"stands, Turkey",
- plan:{type:"triconch",L:38.5,W:36,exact:false,o:{cx:24,r:4.2,arm:9.2,nave:8,east:9.6,t:1.6,p:1.9}},dims:"38.5 × 36 m without the west porch",src:"s",
+ plan:{type:"triconch",L:38.5,W:36,exact:false,o:{cx:24,r:4.2,arm:9.2,nave:8,east:9.6,t:1.6,p:1.9}},dims:"43.8 × 29.7 m without the west porch",src:"s",
  text:["Bagrat II and David III Kuropalates ordered the church, and Grigol ran the works: an inscription has kept his name. The name of the architect is unknown. It is a triconch, a church with three apses, a dome and side chapels. Scholars count Oshki among the largest and most complex buildings of eastern Christianity of its time.",
  "The south front shows an eagle with its prey, a sign of victory. Next to it are the archangels Michael and Gabriel and the donors themselves, the Bagrationi. All of this stands in the Turkish village of Çamlıyamaç. From Soviet Georgia it was impossible to get here: the border opened in 1988."],
  facts:[["Built","963–973"],["Supervisor of works","Grigol"],["Type","triconch with a dome"],["Where","Uzundere, Erzurum, Turkey"]]},
@@ -946,7 +1684,7 @@ window.MONUMENTS = [
  kind:"church",dates:"964",per:["p5","p6"],state:"without its dome",
  plan:{type:"triconch",L:26.8,W:21.7,exact:false,o:{cx:13.2,r:3.3,arm:5.6,nave:5.2,east:6.2,t:1.3,p:1.3}},dims:"≈27 × 22 m",src:"e",
  text:["One of the few churches with an exact date in the inscription. It says: “With God’s help Bishop Ioane laid the foundation of this church by the hand of me, the sinner Sakotsari.” The architect called himself a sinner because humility required it. Only thanks to this formula have the masters’ names come down to us.",
- "The plan is unusual: the western arm has one apse, and the other three have two each. The dome has long been gone, and the vault of the western arm is lost too."],
+ "The plan is unusual, with five apses. One faces east, two stand side by side in the north and two in the south. The western arm is rectangular. The dome has long been gone, and the vault of the western arm is lost too."],
  facts:[["Built","964"],["Architect","Sakotsari"],["Where","Javakheti Plateau, Akhalkalaki"],["Condition","without its dome"]]},
 
 {id:"o_bagrati",name:"Bagrati Cathedral",ka:"ბაგრატის ტაძარი",wiki:"ბაგრატის ტაძარი",reg:"im",x:148.5,y:101.3,
@@ -966,7 +1704,7 @@ window.MONUMENTS = [
 {id:"o_nikortsminda",name:"Nikortsminda",ka:"ნიკორწმინდა",wiki:"ნიკორწმინდის ტაძარი",reg:"rl",x:168.6,y:88.3,
  kind:"church",dates:"1010–1014",per:["p6"],state:"stands",
  plan:{type:"crossDome",L:25,W:21,size:[19.9,14.4],full:[24.3,20.2],at:[4.4,0],rim:"M9.5,20.2V14.4H6.1V12.1H0V3.6H4.4V1.4H7.1V0H22.2V3.3H24.3V14H21.5V20.2Z",exact:false,o:{apses:3,t:1.4,p:1.8,px:[10,17],rA:2.8}},dims:"≈20 × 14 m, with the porches 24 × 20",src:"e",
- text:["Built under Bagrat III in the mountains of Racha. Six apses meet under the dome, and the whole plan fits into a rectangle.",
+ text:["Built under Bagrat III in the mountains of Racha. From the outside it is a short straight cross. Inside, five apses meet under the dome. The western arm is rectangular.",
  "The main thing here is the fronts. They show the Transfiguration, the Last Judgment, the Ascension of the Cross, Saints George and Theodore, and animals both real and invented. A blind arcade runs around the building. This is the 11th century in its pure form: the wall has nothing left to carry, and it becomes a place for carving."],
  facts:[["Built","1010–1014"],["Decoration","reliefs with many figures and a blind arcade"],["Frescoes","17th century"],["Bell tower","late 19th century"]]},
 
@@ -1000,7 +1738,7 @@ window.MONUMENTS = [
 
 {id:"o_betania",name:"Betania",ka:"ბეთანია",wiki:"ბეთანიის მონასტერი",reg:"kk",x:248.0,y:142.5,
  kind:"church",dates:"late 12th to early 13th century",per:["p7","p8"],state:"stands",
- plan:{type:"crossDome",L:22,W:16,size:[23.7,12.9],full:[23.7,17.3],rim:"M0,0H23.7V12.9H8.3V17.3H0Z",exact:false,o:{apses:1,t:1.2,p:1.5,px:[9,15],rA:2.6}},dims:"≈24 × 13 m without the side chapel",src:"e",
+ plan:{type:"crossDome",L:22,W:16,size:[23.7,12.9],full:[23.7,17.3],rim:"M0,0H23.7V12.9H8.3V17.3H0Z",exact:false,o:{apses:1,t:1.2,p:1.5,px:[9,15],rA:2.6}},dims:"23 × 14.5 m without the porch, height 27 m",src:"s",
  text:["A monastery in a gorge near Tbilisi, famous for its frescoes. The donors are painted here: Giorgi III, Tamar and the young Giorgi IV Lasha. Much of what we know about the faces of Georgian rulers comes from here.",
  "The church was abandoned and forgotten. In the middle of the 19th century the Russian artist Grigory Gagarin discovered it again and drew it."],
  facts:[["Period","turn of the 12th and 13th centuries"],["Frescoes","portraits of Giorgi III, Tamar and Lasha"],["Discovered again","by Grigory Gagarin, 19th century"]]},
@@ -1438,37 +2176,20 @@ function MapView(props){
 
 
 function PlanSVG(props){
-  
-  var p = props.p, ppm = props.ppm;
-  if(!p) return null;
-  var full = p.full||[p.w, p.h], at = p.at||[0,0], sx = p.sx||1, sy = p.sy||1, ox = at[0]+(p.ox||0), oy = at[1]+(p.oy||0);
-  var complex = p.group==="complex", mark = complex ? 50 : 10, tick = full[0]*0.012+0.4, foot = full[1]+(complex ? full[0]*0.03+2 : 1.6);
-  var pad = (p.pad||0) + (complex ? full[0]*0.02+2 : 2.2);
-  var vbw = full[0]+pad*2, vbh = full[1]+pad*2, side = full[0]*0.026;
-  function line(d, color, width, more){
-    return h("path",Object.assign({d:d,fill:"none",stroke:color,strokeWidth:width,vectorEffect:"non-scaling-stroke"},more));
-  }
-  return h("svg",{className:"plan",width:vbw*ppm,height:vbh*ppm,viewBox:(-pad)+" "+(-pad)+" "+vbw+" "+vbh,
-      role:"img","aria-label":"Schematic plan: "+(props.name||"")},
-    p.rim ? line(p.rim,"var(--muted)",1.2,{strokeDasharray:"4 3"}) : null,
-    p.inside ? h("path",{d:p.inside,fill:p.line ? "var(--muted)" : "var(--ink)"}) : null,
-    p.line ? h("path",{d:p.line,fill:"none",stroke:"var(--ink)",strokeWidth:p.wall,strokeLinejoin:"round"}) : null,
-    (p.marks||[]).map(function(m,i){ return h("rect",{key:"m"+i,x:m[0]-side/2,y:m[1]-side/2,width:side,height:side,fill:"var(--ink)"}); }),
-    h("g",{transform:"translate("+ox+" "+oy+") scale("+sx+" "+sy+")"},
-      p.walls ? h("path",{d:p.walls,fill:"var(--ink)",fillRule:"evenodd",stroke:"var(--ink)",strokeWidth:0.8,vectorEffect:"non-scaling-stroke"}) : null,
-      (p.niches||[]).map(function(n,i){ return h("path",{key:"n"+i,
-        d:"M"+(n.cx-0.4)+","+(n.cy-n.r)+" L"+n.cx+","+(n.cy-n.r)+
-          " A"+n.r+","+n.r+" 0 0 1 "+n.cx+","+(n.cy+n.r)+" L"+(n.cx-0.4)+","+(n.cy+n.r)+" Z",
-        fill:"var(--surface2)",stroke:"none"}); }),
-      (p.voids||[]).map(function(q,i){ return h("rect",{key:"v"+i,x:q.x,y:q.y,width:q.w,height:q.h,fill:"var(--surface2)"}); }),
-      (p.piers||[]).map(function(q,i){ return h("rect",{key:"p"+i,x:q.x,y:q.y,width:q.w,height:q.h,fill:"var(--ink)"}); })),
-    (p.bars||[]).map(function(b,i){ return h("rect",{key:"b"+i,x:b.x,y:b.y,width:b.w,height:b.h,
-      fill:"none",stroke:"var(--ink)",strokeWidth:2,vectorEffect:"non-scaling-stroke"}); }),
-    (p.cores||[]).map(function(c,i){ return h("rect",{key:"c"+i,x:c.cx-c.r,y:c.cy-c.r,width:c.r*2,height:c.r*2,fill:"var(--red)"}); }),
-    p.dome ? h("circle",{cx:ox+p.dome.cx*sx,cy:oy+p.dome.cy*sy,r:p.dome.r*Math.sqrt(sx*sy),fill:"none",stroke:"var(--red)",
-      strokeWidth:1.3,strokeDasharray:"4 3",vectorEffect:"non-scaling-stroke"}) : null,
-    props.scale ? line("M0,"+foot+"H"+mark+"M0,"+(foot-tick)+"V"+(foot+tick)+"M"+mark+","+(foot-tick)+"V"+(foot+tick),"var(--muted)",1.4) : null
-  );
+  var r = window.PLANS.picture(props.m, props.view, props.ppm), T = window.PLANS.say;
+  return h("svg",{className:"plan",width:props.ppm ? r.w : undefined,height:props.ppm ? r.h : undefined,viewBox:"0 0 "+r.w+" "+r.h,
+    role:"img","aria-label":(props.view==="axo" ? T.aaxo : T.aplan)+props.m.name,dangerouslySetInnerHTML:{__html:r.svg}});
+}
+function Look(props){
+  var T = window.PLANS.say;
+  return h("div",{className:"chips look",role:"group","aria-label":T.group}, ["plan","axo"].map(function(v){
+    return h("button",{key:v,type:"button","aria-pressed":props.view===v,onClick:function(){ props.set(v); }}, T[v]); }));
+}
+function Clap(props){
+  var T = window.PLANS.say, r = window.PLANS.hall(window.PLANS.of(props.m), props.m.id);
+  useEffect(function(){ return window.Ear.stop; }, []);
+  return h("div",{className:"ear"}, h("button",{type:"button","data-ear":"clap:"+r.spec,"aria-pressed":"false"}, T.clap), h("button",{type:"button","data-ear":"clap:0","aria-pressed":"false"}, T.field),
+    h("p",null, T.echo.replace("{}", String(Math.round(r.echo*2)/2).replace(".", T.comma))));
 }
 
 
@@ -1491,11 +2212,10 @@ function Wall(props){
   var complexes = list.filter(function(m){ return m.plan.type==="cave" || m.plan.type==="fort"; });
   var ppm = props.ppm;
   function tile(m, scale){
-    var p = window.buildPlan(m.plan);
     var on = sel && sel.t==="mon" && sel.id===m.id;
     return h("button",{key:m.id,className:"tile"+(on?" on":"")+(m.per.indexOf(per.id)>=0?" cur":""),
         onClick:function(){ props.onMon(m.id); }, "aria-pressed":!!on},
-      h("div",{className:"tile-plan"}, h(PlanSVG,{p:p,ppm:scale,name:m.name})),
+      h("div",{className:"tile-plan"}, h(PlanSVG,{m:m,ppm:scale,view:props.view})),
       h("div",{className:"tile-cap"},
         h("b",null,m.name),
         h("span",{className:"d"}, m.dates),
@@ -1504,16 +2224,16 @@ function Wall(props){
   return h("div",{className:"wall"},
     h("div",{className:"wall-head"},
       h("div",{className:"scalebar"},
-        h("span",{className:"sb-line",style:{width:(10*ppm)+"px"}}),
-        h("span",null,"10 m")),
+        h("span",{className:"sb-line",style:{width:(10*ppm*(props.view==="axo" ? .783 : 1))+"px"}}),
+        h("span",null,"10 m"+(props.view==="axo" ? window.PLANS.say.along : ""))),
       h("div",{className:"wall-note"},
         mode==="all" ? "All plans are at one scale, in the order of building. Plans of the chosen period are highlighted."
-                     : "Plans of the buildings of the chosen period, at one scale.")),
+                     : "Plans of the buildings of the chosen period, at one scale.", props.view==="axo" ? window.PLANS.say.wall : null)),
     buildings.length ? h("div",{className:"tiles"}, buildings.map(function(m){ return tile(m, ppm); })) :
       h("p",{className:"empty"},"No buildings with a plan survive from this period."),
     complexes.length ? h("div",{className:"wall-sub"},
       h("h4",null,"Complexes, at another scale. Fortresses from the map © OpenStreetMap"),
-      h("div",{className:"scalebar small"}, h("span",{className:"sb-line",style:{width:(50*ppm*0.26)+"px"}}), h("span",null,"50 m")),
+      h("div",{className:"scalebar small"}, h("span",{className:"sb-line",style:{width:(50*ppm*0.26*(props.view==="axo" ? .783 : 1))+"px"}}), h("span",null,"50 m"+(props.view==="axo" ? window.PLANS.say.along : ""))),
       h("div",{className:"tiles"}, complexes.map(function(m){ return tile(m, ppm*0.26/(m.plan.less||1)); }))) : null
   );
 }
@@ -1547,15 +2267,16 @@ function RegionPanel(p){
 }
 function MonPanel(p){
   var m = MON[p.id]; if(!m) return null;
-  var plan = m.plan ? window.buildPlan(m.plan) : null;
+  var plan = m.plan ? window.PLANS.of(m) : null;
   return h("div",{className:"panel"},
     h("button",{className:"back",onClick:p.onBack},"← back"),
     h("div",{className:"ptag"}, m.kind), h("h3",null,m.name),
     m.ka?h("div",{className:"ka sub"},m.ka):null, h("div",{className:"redbar"}),
     plan ? h("div",{className:"planbox"},
-      h(PlanSVG,{p:plan,ppm:p.ppm*1.25,name:m.name,scale:true}),
-      h("div",{className:"plan-cap"}, (plan.type==="fort" ? "Plan from the map © OpenStreetMap, north is up · the line is 50 m" : plan.type==="cave" ? ("Schematic section · the line is 50 m") : "Schematic plan · the line is 10 m") +
-        (m.src==="e" ? (plan.type==="fort" ? "" : " · sizes from the map © OpenStreetMap") : m.src==="n" ? (" · sizes are notional") : " · sizes from the source") + (plan.rim ? (" · annexes in dashes") : ""))) : null,
+      plan.kind==="cliff" ? null : h(Look,{view:p.view,set:p.setView}),
+      h(PlanSVG,{m:m,view:p.view}),
+      h("div",{className:"plan-cap"}, window.PLANS.caption(m, p.view)),
+      plan.kind==="house" && plan.room.length>1 ? h(Clap,{key:m.id,m:m}) : null) : null,
     (m.text||[]).map(function(t,i){ return h("p",{key:i},t); }),
     h(KV,{rows:[["Date",m.dates],["Size",m.dims],["Condition",m.state],
       ["Region",REG[m.reg]?REG[m.reg].name:m.reg]].concat(m.facts||[])}),
@@ -1603,6 +2324,7 @@ function App(){
   var d=useState("all"), wallMode=d[0], setWallMode=d[1];
   var e=useState({t:"mon",id:"o_svetitskhoveli"}), sel=e[0], setSel=e[1];
   var f=useState(3.0), ppm=f[0], setPpm=f[1];
+  var g=useState("plan"), look=g[0], setLook=g[1];
   var per = window.PERIODS[pi];
   var kindOf = function(id){ return MON[id] ? "mon" : PPL[id] ? "ppl" : TRM[id] ? "trm" : REG[id] ? "reg" : ""; };
   useAddress(per.id, sel && kindOf(sel.id) && sel.id, function(step, id){
@@ -1627,7 +2349,7 @@ function App(){
 
   var panel = !sel ? h(PeriodPanel,{period:per})
     : sel.t==="reg" ? h(RegionPanel,{id:sel.id,period:per,onBack:back,onMon:function(i){open("mon",i);}})
-    : sel.t==="mon" ? h(MonPanel,{id:sel.id,onBack:back,ppm:ppm})
+    : sel.t==="mon" ? h(MonPanel,{id:sel.id,onBack:back,view:look,setView:setLook})
     : sel.t==="ppl" ? h(PplPanel,{id:sel.id,onBack:back})
     : h(TrmPanel,{id:sel.id,onBack:back});
 
@@ -1664,10 +2386,11 @@ function App(){
                   return h("button",{key:k.id,"aria-pressed":kind===k.id,onClick:function(){setKind(k.id);}}, k.name); }))
               : h("div",{className:"chips",role:"group","aria-label":"What the wall covers"},
                   [["all","All periods in a row"],["per","Only this period"]].map(function(w){
-                    return h("button",{key:w[0],"aria-pressed":wallMode===w[0],onClick:function(){setWallMode(w[0]);}}, w[1]); }))),
+                    return h("button",{key:w[0],"aria-pressed":wallMode===w[0],onClick:function(){setWallMode(w[0]);}}, w[1]); })),
+            view==="map" ? null : h(Look,{view:look,set:setLook})),
           view==="map"
             ? h(MapView,{period:per,sel:sel,kind:kind,onMon:toggleMon,onReg:toggleReg})
-            : h(Wall,{period:per,wallMode:wallMode,sel:sel,ppm:ppm,onMon:toggleMon})),
+            : h(Wall,{period:per,wallMode:wallMode,sel:sel,ppm:ppm,view:look,onMon:toggleMon})),
         h("div",{id:"panelTop"}, panel)),
       h(SameTime,{id:per.id}),
       h(CardList,{title:"Buildings of the period",ids:per.mons,store:MON,t:"mon",onOpen:open,sel:sel}),
@@ -1680,12 +2403,13 @@ function App(){
             h("span",{className:"d"},"term"), h("span",{className:"t"},t.name),
             h("span",{className:"r ka"},t.ka)); }))),
       h("footer",{className:"foot"},
-        h("p",null,"The plans of churches are schematic: they show the type, the composition and the proportions, and they are not measured drawings. The fortresses and the Highways Ministry follow the outlines on the map. Sizes with the sign ≈ are measured on the OpenStreetMap map. The others come from sources."),
+        h("p",null,"The plans of twelve churches are taken from published drawings, and the caption says whose. For the other churches the overall size is exact, and the inside shows the type: where the supports stand and how many apses there are. The plans have no windows. Without a drawing, the doors are placed notionally. The axonometry is built from the same plans, and the person beside it is 1.75 m tall. The fortresses and the Highways Ministry follow the outlines on the map. Sizes with the sign ≈ are measured on the OpenStreetMap map. The others come from sources."),
+        h("p",null,"The drawings of the churches: ",h("a",{href:"https://ka.wikipedia.org/wiki/File:Mcxetis_jvris_monasteri_-_GEGMA.jpg",target:"_blank",rel:"noopener noreferrer"},"Jvari")," and ",h("a",{href:"https://commons.wikimedia.org/wiki/File:Plan_of_Tsromi_church.jpg",target:"_blank",rel:"noopener noreferrer"},"Tsromi")," from the Description of the Monuments of History and Culture of Georgia, 1990. ",h("a",{href:"https://ka.wikipedia.org/wiki/File:Atenis_sionis_-_GEGMA.jpg",target:"_blank",rel:"noopener noreferrer"},"Ateni"),", ",h("a",{href:"https://ka.wikipedia.org/wiki/File:Samtavisi_-_GEGMA.JPG",target:"_blank",rel:"noopener noreferrer"},"Samtavisi")," and ",h("a",{href:"https://commons.wikimedia.org/wiki/File:Bagrati_Cathedral_Kutaisi.jpg",target:"_blank",rel:"noopener noreferrer"},"Bagrati")," from Wikipedia. ",h("a",{href:"https://commons.wikimedia.org/wiki/Category:Plans_of_churches_in_Georgia_(country)",target:"_blank",rel:"noopener noreferrer"},"Svetitskhoveli, Martvili, Nikortsminda and Pitsunda")," from the book by John Neale, 1850. ",h("a",{href:"https://commons.wikimedia.org/wiki/File:Plan,_coupe_et_exterieur_de_l'eglise_de_Bethanie.jpg",target:"_blank",rel:"noopener noreferrer"},"Betania")," by Grigory Gagarin, 1847. ",h("a",{href:"https://commons.wikimedia.org/wiki/File:Норев_(Норов)_П.П._Обмер_церкви_Самеба_(Казбек).jpg",target:"_blank",rel:"noopener noreferrer"},"Gergeti")," by P. Norev, about 1850. ",h("a",{href:"https://commons.wikimedia.org/wiki/File:Oshki_plan.jpg",target:"_blank",rel:"noopener noreferrer"},"Oshki")," is an old survey in sazhens, Russian fathoms. The Highways Ministry follows ",h("a",{href:"https://commons.wikimedia.org/wiki/File:Bank-of-georgia-hq.jpg",target:"_blank",rel:"noopener noreferrer"},"a photograph"),", and its heights are notional."),
         h("p",null,"The main source is Georgian Wikipedia. If an article exists only in English, the link goes to en.wikipedia.org. The outlines of the map come from Natural Earth, and the coordinates of the buildings from Wikipedia and ",h("a",{href:"https://www.openstreetmap.org/copyright",target:"_blank",rel:"noopener noreferrer"},"OpenStreetMap"),". The outlines of the fortresses are © OpenStreetMap contributors, ODbL license."),
         h("p",null,"The monuments of Tao-Klarjeti stand in Turkey. Some of the monasteries of David Gareja lie on a disputed stretch of the border. The central government does not control the monuments of Abkhazia and the Tskhinvali region."),
         h("p",null,"Other pages of the series: ",
           h("a",{href:"how-it-stands.html"},"Standing Costs"),
-          ", twelve problems of a builder with drawings, and ",
+          ", thirteen problems of a builder with drawings, and ",
           h("a",{href:"golden-fleece.html"},"The Golden Fleece and the Hippo"),
           ", historical anecdotes period by period.")))
   );

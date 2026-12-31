@@ -300,6 +300,19 @@ p.cite{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;font:400 12
 @media(max-width:520px){.cite a{padding-block:3px}}
 
 @media(max-width:360px){.top .views{max-width:100%;overflow-x:auto}}
+/* кнопки со звуком: в книгах и в карточках */
+.ear{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}
+.ear button{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:7px 16px 7px 14px;overflow:hidden;border:1px solid #8F897B;border-radius:21px;background:#F8F7F2;color:#1A1A18;font:500 15px/1.25 "Golos Text",system-ui,sans-serif;text-align:start;cursor:pointer}
+.ear button:hover{border-color:#1A1A18}
+.ear button::before{content:"";flex:0 0 auto;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#CB2B26}
+.ear button[aria-pressed="true"]{border-color:#CB2B26}
+.ear button[aria-pressed="true"]::before{width:10px;height:10px;border:0;background:#CB2B26}
+.ear button.on::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:#CB2B26;transform-origin:0 0;animation:ear var(--sec,1s) linear both}
+.ear p{flex:1 1 100%;margin:0;font:400 13px/1.45 "Golos Text",system-ui,sans-serif;color:#66635B;max-width:64ch}
+.ear p a{color:inherit}
+.planbox .ear{margin:2px 0 0}
+@keyframes ear{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.ear button.on::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1555,6 +1568,284 @@ window.SECTIONS = [
 
 </script>
 <script>
+/* Звук в книгах и карточках. Записей нет: каждую волну страница считает сама, когда нажали кнопку.
+   Функция звука получает частоту отсчётов и параметр, возвращает готовый массив, а для двух ушей пару массивов. Поэтому её проверяет
+   tools/ear_try.js, без браузера и без ушей: высоту, длину, число ударов, время эха. На что звук похож, скажет tools/listen.swift.
+
+   Кнопка в тексте:  <button data-ear="bell:2">  имя звука и параметр. Играет что-нибудь одно. */
+(function(root){
+"use strict";
+var TAU = Math.PI*2;
+
+/* ---------- кирпичи ---------- */
+function make(rate, sec){ return new Float32Array(Math.ceil(rate*sec)); }
+function dice(seed){ return function(){ seed = seed*16807%2147483647; return seed/1073741824-1; }; }
+/* звон: затухающие частоты; t60 время, за которое тише в тысячу раз */
+function ring(out, rate, at, tones, force){
+  var from = Math.floor(at*rate);
+  tones.forEach(function(p){                    /* [герцы, сила, t60] */
+    var w = TAU*p[0]/rate, fall = Math.pow(.001, 1/(p[2]*rate)), a = p[1]*force, n = Math.min(out.length-from, Math.ceil(p[2]*rate*1.1));
+    var c = 2*Math.cos(w), s1 = Math.sin(-w), s2 = Math.sin(-2*w), attack = rate*.0012;
+    for(var i=0;i<n;i++){ var s = c*s1-s2; s2 = s1; s1 = s; out[from+i] += s*a*Math.min(1, i/attack); a *= fall; }
+  });
+}
+/* фильтры второго порядка: "low", "high", "band" */
+function filter(buf, rate, kind, hz, q){
+  var w = TAU*hz/rate, al = Math.sin(w)/2/(q||.707), c = Math.cos(w), b0, b1, b2, a0 = 1+al, a1 = -2*c, a2 = 1-al, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  if(kind==="low"){ b1 = 1-c; b0 = b2 = b1/2; } else if(kind==="high"){ b1 = -(1+c); b0 = b2 = -b1/2; } else { b0 = al; b1 = 0; b2 = -al; }
+  for(var i=0;i<buf.length;i++){ var x = buf[i], y = (b0*x+b1*x1+b2*x2-a1*y1-a2*y2)/a0; x2 = x1; x1 = x; y2 = y1; y1 = y; buf[i] = y; }
+  return buf;
+}
+function hiss(rate, sec, seed){ var b = make(rate, sec), r = dice(seed); for(var i=0;i<b.length;i++) b[i] = r(); return b; }
+function add(out, part, rate, at, level){ var from = Math.floor(at*rate), n = Math.min(part.length, out.length-from); for(var i=0;i<n;i++) out[from+i] += part[i]*level; return out; }
+function top(buf){ var m = 0; for(var i=0;i<buf.length;i++) m = Math.max(m, Math.abs(buf[i])); return m; }
+function even(buf, peak){ var k = peak/(top(buf)||1); for(var i=0;i<buf.length;i++) buf[i] *= k; return buf; }
+function bump(x){ return x<=0 || x>=1 ? 0 : Math.sin(Math.PI*x); }
+function copy(buf){ return new Float32Array(buf); }
+function power(buf){ for(var e=0,i=0;i<buf.length;i++) e += buf[i]*buf[i]; return e; }
+function level(buf, rms){ var k = rms/Math.sqrt(power(buf)/buf.length); for(var i=0;i<buf.length;i++) buf[i] *= k; return buf; }
+/* удар намного громче своего отзвука. Магнитофон мягко срезает вершины, и отзвук становится слышен. Здесь так же, k во сколько раз поднять тихое */
+function press(buf, k, m){ for(var i=0;i<buf.length;i++) buf[i] = Math.tanh(k*buf[i]/m)/Math.tanh(k); return buf; }
+/* для двух ушей: одна громкость на оба */
+function both(one, peak, k){
+  var pair = [one(0), one(1)], m = Math.max(top(pair[0]), top(pair[1]));
+  pair.forEach(function(b){ if(k) press(b, k, m); for(var i=0;i<b.length;i++) b[i] *= k ? peak : peak/m; }); return pair;
+}
+/* небольшое помещение: четыре петли отзвука и две решётки; T время затихания, part сколько его в смеси */
+function room(buf, rate, T, part, seed){
+  var n = buf.length, wet = new Float32Array(n), i;
+  [.0297, .0371, .0411, .0437].forEach(function(d, k){
+    var D = Math.floor((d+.0011*((seed*7+k*5)%9))*rate), g = Math.pow(10, -3*D/rate/T), line = new Float32Array(D), low = 0, j = 0;
+    for(i=0;i<n;i++){ var y = line[j]; low += (y-low)*.62; line[j] = buf[i]+low*g; if(++j===D) j = 0; wet[i] += y*.25; }
+  });
+  [.0051, .0017].forEach(function(d){
+    var D = Math.floor(d*rate), line = new Float32Array(D), j = 0;
+    for(i=0;i<n;i++){ var y = line[j], x = wet[i]; line[j] = x+y*.6; wet[i] = y-.6*line[j]; if(++j===D) j = 0; }
+  });
+  for(i=0;i<n;i++) wet[i] = buf[i]+wet[i]*part;
+  return wet;
+}
+
+/* ---------- голос ---------- */
+/* Связки жужжат, рот и горло отвечают пятью резонансами. Гласная это их место в герцах, согласная рвёт звук, перед фразой слышен вдох.
+   Измерено по живому мужскому голосу: ровного вибрато в нём нет, высота плавает на 11–17 центов без ритма, а около 3 кГц есть ещё одна вершина.
+   Считаем вчетверо реже обычного: пять резонансов должны занять всю полосу, иначе верх проваливается и вместо певца выходит фагот */
+var MOUTH = {a:[760,1270,2680,3180,3650], e:[450,1880,2560,3200,3700], i:[290,2180,2820,3260,3850], o:[440,850,2620,3120,3600], u:[330,740,2520,3080,3560]};
+var WIDE = [60, 75, 105, 125, 170];
+/* согласная: сколько длится, сколько остаётся голоса, сколько шума, где первый резонанс */
+var LIPS = {t:[.055,0,.5,300], k:[.055,0,.45,300], p:[.05,0,.35,300], c:[.075,0,.8,300], s:[.085,0,1,300], x:[.075,0,.6,500], m:[.06,.38,0,240], n:[.055,.42,0,250], d:[.04,.3,.05,260], b:[.04,.3,.03,250], g:[.045,.3,.05,270], l:[.045,.6,0,330], v:[.045,.5,.04,300], r:[.04,.45,.03,400]};
+/* ступени от ре: в старом строе терция стоит между минорной и мажорной */
+var OLD = [0, 180, 350, 500, 700, 870, 1040];
+function step(d){ var n = d-1, o = Math.floor(n/7); return 146.83*Math.pow(2, o+OLD[n-o*7]/1200); }
+/* слоги в события: [время, голос, шум, резонансы] */
+function spell(notes){
+  var ev = [], last = -9;
+  notes.forEach(function(n, m){
+    var word = n[3], at = 0, long = 0; while(!MOUTH[word[at]]) at++;
+    var heads = word.slice(0, at).split("").slice(-2), vowel = MOUTH[word[at]]; heads.forEach(function(c){ long += LIPS[c][0]; });
+    var t = n[0]-long; if(n[0]-last>.25) ev.push([Math.max(0, t-.34), 0, .16, [520,1500,2500,3400,4300]], [t-.07, 0, 0, vowel]);
+    heads.forEach(function(c){
+      var q = LIPS[c], shape = function(hz){ return [hz].concat(vowel.slice(1)); };
+      ev.push([t, q[1], q[1] ? q[2] : 0, shape(q[3])]); if(!q[1]) ev.push([t+q[0]*(q[2]>.5 ? .15 : .7), 0, q[2], shape(q[3]+200)]); t += q[0];
+    });
+    ev.push([n[0], 1, 0, vowel]); last = n[1]; if(m===notes.length-1 || notes[m+1][0]-last>.08) ev.push([last-.06, 0, 0, vowel]);
+  });
+  return ev;
+}
+/* notes: [начало, конец, герцы, слог]; who: {seed, size размер рта, sway и jit на сколько центов плавает и дрожит, scoop подъезд к ноте, air придыхание} */
+function sing(rate, notes, sec, who){
+  var out = make(rate, sec), r = dice(who.seed*7919+11), top = Math.max.apply(null, notes.map(function(n){ return n[2]; })), buzz = new Float32Array(1025), i, j, h;
+  for(h=1; h*top<8500; h++) for(i=0;i<1024;i++) buzz[i] += Math.sin(TAU*h*i/1024)/h/Math.sqrt(1+Math.pow(h*top/5000, 2));
+  buzz[1024] = buzz[0]; even(buzz, 1);
+  var wave = function(k, hz){ return level(filter(hiss(rate, sec+.1, who.seed*k+k-26), rate, "low", hz), 1); }, sway = wave(31, 1.8), jit = wave(37, 45), amp = wave(41, 3);
+  var ev = spell(notes), e = -1, note = 0, F = MOUTH.a.slice(), goal = F, v = 0, vg = 0, u = 0, ug = 0, hz = notes[0][2], phase = 0, was = 0, A = [], B = [], C = [], y1 = [0,0,0,0,0], y2 = [0,0,0,0,0];
+  var soon = function(sec){ return 1-Math.exp(-1/rate/sec); }, kf = soon(.022/32), kv = soon(.018), ku = soon(.006), kh = soon(.03);
+  for(i=0;i<out.length;i++){
+    var t = i/rate; while(e+1<ev.length && t>=ev[e+1][0]){ e++; vg = ev[e][1]; ug = ev[e][2]; goal = ev[e][3]; }
+    if(i%32===0) for(j=0;j<5;j++){ F[j] += (goal[j]-F[j])*kf; var R = Math.exp(-Math.PI*WIDE[j]/rate); B[j] = 2*R*Math.cos(TAU*F[j]*who.size/rate); C[j] = -R*R; A[j] = 1-B[j]-C[j]; }
+    while(note<notes.length-1 && t>=notes[note+1][0]-.03) note++;
+    hz += (notes[note][2]-hz)*kh; v += (vg-v)*kv; u += (ug-u)*ku;
+    phase += hz*Math.pow(2, (who.sway*sway[i]+who.jit*jit[i]-who.scoop*Math.exp(-Math.max(0, t-notes[note][0]+.03)/.07))/1200)/rate; if(phase>=1) phase -= 1;
+    var x = phase*1024, q = Math.floor(x), n = r(), s = (buzz[q]+(buzz[q+1]-buzz[q])*(x-q))*v*(1+.09*amp[i])+n*(who.air*v*(phase<.5 ? 1 : .4)+.35*u);
+    for(j=0;j<5;j++){ s = A[j]*s+B[j]*y1[j]+C[j]*y2[j]; y2[j] = y1[j]; y1[j] = s; }
+    out[i] = s+u*.05*(n-was); was = n;
+  }
+  return out;
+}
+/* вернуть полную частоту отсчётов: плавная кривая через четыре соседние точки */
+function finer(x){
+  var o = new Float32Array(x.length*4);
+  for(var i=1;i<x.length-2;i++) for(var k=0;k<4;k++){ var f = k/4, a = x[i-1], b = x[i], c = x[i+1], d = x[i+2]; o[4*i+k] = b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a))); }
+  return o;
+}
+/* ещё одна плёнка: уже полоса, шум, лёгкое плавание скорости */
+function tape(buf, rate, seed){
+  var out = new Float32Array(buf.length), noise = hiss(rate, buf.length/rate, seed);
+  for(var i=0;i<out.length;i++){
+    var t = i/rate, x = i-rate*(.0009*(1+Math.sin(TAU*.7*t))+.00006*(1+Math.sin(TAU*6.3*t))), j = Math.floor(x);
+    out[i] = j<0 || j+1>=buf.length ? 0 : Math.tanh(1.5*(buf[j]+(buf[j+1]-buf[j])*(x-j)))/1.5;
+  }
+  filter(filter(out, rate, "low", 2700, .8), rate, "high", 190, .8); filter(noise, rate, "high", 900, .7);
+  return add(out, noise, rate, 0, .009);
+}
+
+/* ---------- хлопок ---------- */
+/* Сухой удар в полной тишине ухо принимает за щелчок, даже если хлопнули живые руки. Ладони узнаются по тому, что звучит
+   вокруг и сразу после. Поэтому хлопок один, а место у него всегда есть: зал или поле. Место слышно двумя ушами: [левое, правое] */
+/* ладони сходятся не разом: пальцы, середина, запястья, шесть касаний за сотую секунды. Окраска подобрана по спектру живых хлопков */
+function hands(rate, seed){
+  var r = dice(seed), hit = make(rate, .09), out = make(rate, .09);
+  [[0,.35], [.0012,.7], [.0026,1], [.0043,.6], [.0066,.35], [.0098,.2]].forEach(function(t, n){
+    var puff = hiss(rate, .03, seed*31+n+1);
+    for(var i=0;i<puff.length;i++) puff[i] *= Math.exp(-i/rate/.0021);
+    add(hit, puff, rate, .001+t[0]*(1+.2*r()), t[1]*(1+.2*r()));
+  });
+  [[565,2.1,.79], [1030,2.2,2.43], [1340,1.7,1.05], [9200,.4,.35]].forEach(function(b){ add(out, filter(copy(hit), rate, "band", b[0], b[1]), rate, 0, b[2]); });
+  return even(filter(out, rate, "low", 8000, .6), 1);
+}
+/* то, что возвращается со всех сторон сразу: гаснущий шум, T время затихания на 60 дБ */
+function scatter(rate, T, seed, rise){
+  var n = hiss(rate, T*1.1, seed), fall = Math.pow(.001, 1/(T*rate)), a = 1;
+  for(var i=0;i<n.length;i++){ n[i] *= a*Math.min(1, i/rate/rise); a *= fall; }
+  return n;
+}
+/* В храме: первые отражения от стен, пола и свода, потом хвост. Он отвечает теми же частотами, что были в хлопке, а верхние гаснут раньше,
+   как в настоящих соборах. Полосы берут один и тот же шум, на стыках гасят друг друга, и у зала появляется своя окраска.
+   Хвост считаем с половинной частотой отсчётов: на слух то же, телефону вдвое легче */
+var FALL = [[180,1.02], [360,1.03], [720,1.02], [1440,.93], [2880,.74], [5760,.53]];                    /* герцы и доля от общего времени эха */
+function hall(rate, T, size, A){
+  var c = 343, half = rate/2, snap = hands(rate, 3), sec = Math.min(T*1.02, 9)+.3, L = size[0], W = size[1], H = size[2], wait = 2*L*W*H/(L*W+W*H+L*H)/c;
+  var part = function(buf, rate, hz){ return filter(filter(buf, rate, "band", hz, 1.2), rate, "band", hz, 1.2); };
+  return both(function(ear){
+    var out = add(make(rate, sec), snap, rate, .02, 1), tail = make(half, sec-.03), i, from = Math.floor(.02*rate);
+    [[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1],[2,0,0],[0,2,0]].forEach(function(p, k){ var d = Math.hypot(p[0]*L, p[1]*W, p[2]*H); add(out, snap, rate, .02+d/c+(k%2===ear ? .0004 : 0), Math.min(.5, 1.6/d)); });
+    FALL.forEach(function(b){ var n = part(scatter(half, T*b[1], 51+ear, wait), half, b[0]); add(tail, n, half, 0, Math.sqrt(power(part(copy(snap), rate, b[0]))*b[1]/power(n))); });
+    var k = Math.sqrt(power(snap)*400/A/power(tail));                                               /* хлопают в четырёх метрах от слушателя: чем больше зал, тем тише и длиннее хвост */
+    for(i=0;i<tail.length-1 && from+2*i+1<out.length;i++){ out[from+2*i] += tail[i]*k; out[from+2*i+1] += (tail[i]+tail[i+1])/2*k; }
+    return out;
+  }, .6, 2.5);
+}
+/* В поле: земля отзывается через четыре тысячных секунды, трава рассеивает остаток, и всё. Человек хлопнул, прислушался, хлопнул ещё раз.
+   Поле условное, но песня снята с полевого сверчка: 4,7 кГц, в трели четыре слога по 22 мс. Потревоженные замолкают, дальние поют */
+var CRICKETS = [[4700,.35,1,.12,.41,1], [4460,-.6,.55,.3,.47,1], [4930,.85,.4,.05,.38,1], [4580,-.3,.16,.22,.44,0], [4390,.6,.1,.4,.5,0]];  /* герцы, где стоит, сила, начало, шаг, близко ли */
+var CLAPS = [1.3, 2.6];
+function field(rate){
+  var sec = 5;
+  return both(function(ear){
+    var out = make(rate, sec), side = ear ? 1 : -1, i, grass = level(filter(filter(hiss(rate, sec, 71+ear), rate, "high", 700, .5), rate, "low", 3600, .5), .003);
+    var sway = level(filter(hiss(rate, sec+1, 81), rate, "low", 1.1), .4), choir = level(filter(filter(hiss(rate, sec, 75+ear), rate, "band", 4650, 5), rate, "band", 4900, 5), .003), lag = Math.floor(rate*(.5+.12*ear));
+    for(i=0;i<out.length;i++) out[i] = grass[i]*Math.max(.2, 1+sway[i+lag])+choir[i]*(.65+.35*Math.sin(TAU*27*i/rate+ear));
+    CRICKETS.forEach(function(c, k){
+      var r = dice(400+k), hush = c[5] ? CLAPS[0]+.04+.04*k : sec, loud = .022*c[2]*(1+.7*side*c[1]), voice = make(rate, sec), size = Math.floor(.022*rate);
+      for(var t=c[3]; t<hush; t+=c[4]*(1+.05*r())) for(var s=0;s<4 && t+s*.038<hush;s++)
+        for(var j=0, at=Math.floor((t+s*.038)*rate); j<size && at+j<voice.length; j++) voice[at+j] += loud*[.55,.8,1,.95][s]*Math.pow(bump(j/size), .7)*Math.sin(TAU*(c[0]-70*j/size)*j/rate);
+      add(add(out, voice, rate, 0, 1), voice, rate, .013+.006*k+.004*ear, .25);
+    });
+    CLAPS.forEach(function(when, n){
+      var snap = hands(rate, 3+n), at = when+(ear ? .0002 : 0), haze = even(filter(filter(scatter(rate, .4, 91+ear+2*n, .006), rate, "low", 3200), rate, "high", 350), 1);
+      add(add(add(out, snap, rate, at, 1), filter(copy(snap), rate, "low", 2600), rate, at+.0038, .4), haze, rate, at+.006, .1);
+    });
+    for(i=0;i<out.length;i++){ var e = Math.min(1, i/rate/.5, (out.length-i)/rate/.9); out[i] *= e*e*(3-2*e); }
+    return out;
+  }, .65, 2);
+}
+
+/* ---------- звуки ---------- */
+var SOUND = {
+  /* звонок в подпольной типографии: сколько сигналов, столько и смысла */
+  bell:function(rate, n){
+    n = Number(n); var out = make(rate, n*.95+.7), tones = [[1190,1,.34], [2710,.7,.26], [4390,.42,.17], [6240,.2,.1]];
+    for(var i=0;i<n;i++) for(var k=0;k<8;k++) ring(out, rate, .05+i*.95+k*.066, tones, 1-.04*k);
+    return even(out, .42);
+  },
+  /* обычный тетерев бормочет, кавказский прыгает молча: слышно только перья */
+  grouse:function(rate, kind){
+    var out, i, k;
+    if(kind==="common"){
+      out = make(rate, 5.6); var phase = 0, beats = [0,.2,.34,.46,.58,.7,.82,1,1.2,1.34,1.46,1.58,1.7,1.9];
+      for(var turn=0;turn<2;turn++) beats.forEach(function(b, n){
+        var long = n%7===0 ? .17 : .095, from = Math.floor((.1+turn*2.6+b)*rate), size = Math.floor(long*rate), hz = n%7===0 ? 430 : 520+30*(n%3);
+        for(k=0;k<size;k++){ var x = k/size; phase += TAU*hz*(1+.12*Math.sin(Math.PI*x))/rate; out[from+k] += (Math.sin(phase)+.35*Math.sin(2*phase)+.12*Math.sin(3*phase))*Math.pow(bump(x), .8)*(.75+.25*Math.sin(TAU*31*k/rate)); }
+      });
+      return even(filter(out, rate, "low", 1800), .42);
+    }
+    out = make(rate, 5.6); var air = filter(filter(hiss(rate, .95, 9), rate, "band", 4700, 3.2), rate, "band", 4700, 1.6);
+    for(i=0;i<air.length;i++){ var t = i/rate; air[i] *= bump(t/.95)*Math.pow(.5+.5*Math.sin(TAU*11.5*t), 2); }
+    even(air, 1); add(out, air, rate, 1.1, 1); add(out, air, rate, 3.7, .8);
+    return even(out, .085);                     /* нарочно почти не слышно */
+  },
+  /* один и тот же аккорд: терция минорная, певческая, мажорная. Поют трое разных людей «о-де-ла», средний голос стоит посередине */
+  third:function(rate, cents){
+    var slow = rate/4, sec = 5.6, trio = [1, Math.pow(2, Number(cents)/1200), 1.5].map(function(k, i){
+      return even(sing(slow, [[.2+i*.62, 2.55, 196*k, "o"], [2.6, 3.25, 196*k, "de"], [3.3, 4.95, 196*k, "la"]], sec, {seed:21+i, size:[1.04,1,.95][i], sway:10, jit:7, scoop:110, air:.11}), [.8,1,.8][i]);
+    });
+    return both(function(ear){
+      var out = make(slow, sec), side = ear ? 1 : -1; trio.forEach(function(v, i){ add(out, v, slow, (i-1)*side<0 ? .0004 : 0, 1+.35*(i-1)*side); });
+      return finer(room(out, slow, .9, .55, ear+1));
+    }, .36);
+  },
+  /* Артем поёт один за троих: проход 1, 2 или 3. Ноты и секунды настоящей записи лежат в самой странице, слоги из текста песнопения.
+     Прежние проходы магнитофон играет вслух в той же комнате, поэтому каждый раз к ним прибавляются и комната, и плёнка */
+  passes:function(rate, n, data){
+    var slow = rate/4, lead = .5, sec = data.sec+lead+.8, starts = data.voices[0].map(function(x){ return x[0]; }), out = make(slow, sec);
+    for(var i=0;i<Number(n);i++){
+      var was = -1, notes = data.voices[i].map(function(x){
+        var k = 0; while(k<starts.length-1 && starts[k+1]<=x[0]+.1) k++;
+        var word = data.words[k]; if(k===was) word = word.replace(/^[^aeiou]+/, ""); was = k;             /* вторая нота на том же слоге: распев */
+        return [x[0]+lead, x[1]+lead, step(x[2]), word];
+      });
+      add(out, even(sing(slow, notes, sec, {seed:i+1, size:1, sway:18, jit:8, scoop:90, air:.1}), 1), slow, 0, i===2 ? .34 : .5);                     /* бас на плёнках слышно слабее всего */
+      out = tape(room(out, slow, .55, .3, i+1), slow, 100+i);
+    }
+    return even(finer(out), .42);
+  },
+  /* хлопок в зале: время эха в секундах, длина, ширина и средняя высота в метрах, поглощение в м². "clap:0" тот же хлопок в поле */
+  clap:function(rate, spec){
+    var v = String(spec).split(",").map(Number);
+    return v[0] ? hall(rate, v[0], v.slice(1, 4), v[4]) : field(rate);
+  }
+};
+
+/* ---------- игра ---------- */
+var live = null;
+function stop(){
+  var l = live; if(!l) return; live = null;
+  l.gain.gain.setTargetAtTime(0, l.ctx.currentTime, .02); setTimeout(function(){ l.ctx.close(); }, 160); l.done();
+}
+function play(name, done, data, begun){
+  stop();
+  var cut = name.split(":"), Ctx = root.AudioContext || root.webkitAudioContext, ctx = new Ctx(), gain = ctx.createGain(), me = live = {ctx:ctx, gain:gain, done:done};
+  gain.connect(ctx.destination); ctx.resume();  /* телефон разрешает звук только внутри нажатия, поэтому сначала это */
+  setTimeout(function(){                        /* волну считаем следом: кнопка успевает откликнуться */
+    if(live!==me) return;
+    var wave = SOUND[cut[0]](ctx.sampleRate, cut[1], data), ears = wave.length===2 ? wave : [wave];
+    var buf = ctx.createBuffer(ears.length, ears[0].length, ctx.sampleRate), src = ctx.createBufferSource();
+    ears.forEach(function(w, i){ buf.getChannelData(i).set(w); }); src.buffer = buf; src.connect(gain); src.onended = function(){ if(live===me) stop(); };
+    src.start(); if(begun) begun(buf.duration);
+  }, 30);
+}
+/* кнопка: нажали, играет; нажали ещё раз, замолчала */
+function toggle(button, name, data){
+  if(button.getAttribute("aria-pressed")==="true"){ stop(); return; }
+  play(name, function(){ button.setAttribute("aria-pressed", "false"); button.classList.remove("on"); }, data, function(sec){ button.style.setProperty("--sec", sec+"s"); button.classList.add("on"); });
+  button.setAttribute("aria-pressed", "true");
+}
+root.Ear = {sounds:SOUND, play:play, stop:stop, toggle:toggle, step:step, hands:hands};
+if(root.document) root.document.addEventListener("click", function(ev){
+  var b = ev.target.closest && ev.target.closest("[data-ear]"); if(!b) return;
+  var box = b.closest(".ear"), notes = box && box.querySelector("script[type='application/json']");
+  toggle(b, b.getAttribute("data-ear"), notes ? JSON.parse(notes.textContent) : null);
+});
+})(typeof window!=="undefined" ? window : globalThis);
+window.EARS = {"s_grouse": [[["grouse:common", "Обычный тетерев"], ["grouse:caucasian", "Кавказский"]], "Звуки синтезированы. Если во втором почти ничего не слышно, всё исправно: так он и токует."]};
+function EarBox(props){
+  var e = window.EARS[props.id];
+  React.useEffect(function(){ return window.Ear.stop; }, []);
+  return e ? React.createElement("div",{className:"ear"}, e[0].map(function(b){ return React.createElement("button",{key:b[0],type:"button","data-ear":b[0],"aria-pressed":"false"}, b[1]); }),
+    React.createElement("p",null,e[1])) : null;
+}
+</script>
+<script>
 (function(){
 "use strict";
 var h = React.createElement, useState = React.useState, useMemo = React.useMemo,
@@ -2017,6 +2308,7 @@ function SpeciesPanel(p){
       s.iucn ? h("span",{className:"tag iu iu-"+s.iucn}, IUCN[s.iucn]) : null,
       s.end!=="—" ? h("span",{className:"tag end"}, ENDNAME[s.end]||s.end) : null),
     h("p",null,s.note),
+    h(EarBox,{key:s.id,id:s.id}),
     h(KV,{rows:[["Пояс", BL[s.b]?BL[s.b].name:s.b]].concat(s.facts||[])
       .concat(inSec.length?[["На разрезе", inSec.join(", ")]]:[])}),
     h(WikiLink,{title:s.wiki}));
