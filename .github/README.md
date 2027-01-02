@@ -2,7 +2,7 @@
 
 English · [Русский](README.ru.md)
 
-[![The flag of Georgia, and in front of it a black cross-section of the country: a ship off Colchis, the towers of Ushguli, Mount Shkhara, Tbilisi on the Kura, wine vessels in the Alazani valley, a shepherd with his flock in the Shiraki steppe](cover.png)](https://3c1e02w9a2q2.github.io/sakartvelo/)
+[![A colour lithograph of Georgia beneath Mount Kazbek, with a ship off the Black Sea coast, Svan towers, Tbilisi, a vineyard and a shepherd with his flock.](cover.png)](https://3c1e02w9a2q2.github.io/sakartvelo/)
 
 Sakartvelo is the Georgian name for Georgia. This site shows the country in maps, scale drawings and stories with their sources, in English and Russian.
 
