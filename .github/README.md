@@ -2,7 +2,7 @@
 
 English · [Русский](README.ru.md)
 
-[![A colour lithograph of Georgia beneath Mount Kazbek, with a ship off the Black Sea coast, Svan towers, Tbilisi, a vineyard and a shepherd with his flock.](cover.png)](https://3c1e02w9a2q2.github.io/sakartvelo/)
+[![A drawing of Georgia beneath Mount Kazbek in the style of a color lithograph, with a ship off the Black Sea coast, Svan towers, Tbilisi, a vineyard and a shepherd with his flock.](cover.jpg)](https://3c1e02w9a2q2.github.io/sakartvelo/)
 
 Sakartvelo is the Georgian name for Georgia. This site shows the country in maps, scale drawings and stories with their sources, in English and Russian.
 
