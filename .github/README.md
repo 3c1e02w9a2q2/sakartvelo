@@ -6,6 +6,8 @@ English · [Русский](README.ru.md)
 
 Sakartvelo is the Georgian name for Georgia. This site shows the country in maps, scale drawings and stories with their sources, in English and Russian.
 
+Author: [ზურაბ ჩაჩუა (Zurab Chachua)](https://github.com/3c1e02w9a2q2)
+
 **[Open the site](https://3c1e02w9a2q2.github.io/sakartvelo/)**
 
 Each of the six subjects gets two pages. On the interactive page you choose the period, the place and the layer, and the page rearranges itself. The book has short chapters to read in order, and one question runs through it.
